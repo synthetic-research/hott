@@ -29,10 +29,12 @@ PINS = ROOT / "pins.json"
 # Check every file from source, and write nothing next to the sources.
 SOURCE_FLAGS = ["-no-reformat", "-source-only", "-no-write-compiled", "-v"]
 DEFAULT_SNAPSHOT = "checkpoint-xv-import"
-# Each tagged snapshot's archived reports and expected rejections, under the names they
-# ran with: the probe constant, and text its E0401 conversion error must contain.
+# Each tagged snapshot's commit, which its tag must still name, and its archived reports
+# and expected rejections, under the names they ran with: the probe constant, and text its
+# E0401 conversion error must contain.
 SNAPSHOTS = {
     "checkpoint-xv-import": {
+        "commit": "0209179494b507901d813f97f26a091335a00da8f18d76df0c85c9e62373beff",
         "suites": {
             "native": ("native", "results.json"),
             "obstruction": ("obstruction", "results.json"),
@@ -348,16 +350,39 @@ def check(args, report, refuse):
 
 # replay -----------------------------------------------------------------------------
 
-def extract_snapshot(tag, directories, into, refuse):
-    """Unpack the tagged snapshot's suite directories; return the snapshot's commit."""
+def same_file(path, other):
+    """Whether two paths name one file, through symbolic or hard links."""
+    try:
+        return path.samefile(other)
+    except OSError:
+        return False
+
+
+def tracked(path):
+    """Whether Git tracks this path in the repository."""
+    try:
+        return subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)], cwd=ROOT,
+                              capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
+def extract_snapshot(tag, expected, directories, into, refuse):
+    """Unpack the snapshot's suite directories, once its tag is shown to name the expected
+    commit; return that commit."""
     try:
         commit = subprocess.run(["git", "rev-parse", "--verify", "--quiet",
                                  f"refs/tags/{tag}^{{commit}}"], cwd=ROOT, capture_output=True,
                                 text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        refuse(f"the {tag} tag is not available here; fetch it with: git fetch origin tag {tag}")
+    if commit != expected:
+        refuse(f"the {tag} tag names commit {commit}, not the recorded snapshot {expected}")
+    try:
         archive = subprocess.run(["git", "archive", "--format=tar", commit, *directories],
                                  cwd=ROOT, capture_output=True, check=True).stdout
     except (OSError, subprocess.CalledProcessError):
-        refuse(f"the {tag} tag is not available here; fetch it with: git fetch origin tag {tag}")
+        refuse(f"could not unpack commit {commit} of the {tag} tag")
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(into, filter="data")
     return commit
@@ -413,7 +438,8 @@ def replay(args, report, refuse):
     directories = sorted({directory for directory, _ in snapshot["suites"].values()})
     with tempfile.TemporaryDirectory(prefix="hott-replay-") as temporary:
         tree = Path(temporary)
-        report["snapshot_commit"] = extract_snapshot(args.snapshot, directories, tree, refuse)
+        report["snapshot_commit"] = extract_snapshot(args.snapshot, snapshot["commit"],
+                                                     directories, tree, refuse)
         baselines, cases = load_cases(tree, snapshot, args.suite, report["compiler_sha256"],
                                       refuse)
         for directory in sorted({case[1] for case in cases}):
@@ -482,9 +508,10 @@ def main():
     output = args.output.resolve()
     protected = {MANIFEST.resolve(), PINS.resolve(), Path(__file__).resolve(),
                  *(path.resolve() for path in ROOT.glob("*/*results.json"))}
-    if output in protected or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}:
-        parser.error("output must not overwrite tests.json, pins.json, an archived report "
-                     "or a test source")
+    if (output in protected or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}
+            or same_file(output, args.binary) or tracked(output)):
+        parser.error("output must not overwrite the Narya executable, tests.json, pins.json, "
+                     "an archived report, a test source or any other file Git tracks")
     if output.is_dir():
         parser.error("output must be a file, not a directory")
     if output.is_file():
