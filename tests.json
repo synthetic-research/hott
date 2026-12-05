@@ -124,6 +124,11 @@
       "comparison/backward_step_rebase.ny": {"flags": "parametric"},
       "obstructions/fixed_transport_obstruction.ny": {"flags": "parametric"},
       "tests/fixed_transport_probes.ny": {"flags": "parametric"},
+      "comparison/identity_comparison.ny": {"flags": "parametric"},
+      "comparison/comparison_rebase.ny": {"flags": "parametric"},
+      "comparison/rebase_tower.ny": {"flags": "parametric"},
+      "tests/rebase_probes.ny": {"flags": "parametric"},
+      "tests/negative_comparison_unit.ny": {"flags": "parametric", "rejects": {"probe": "bad_comparison_unit", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

@@ -49,15 +49,15 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 28 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 34 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 37 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 13 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 15 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 95 modules are registered for verification; none was discarded.
+All 100 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -126,6 +126,19 @@ All 95 modules are registered for verification; none was discarded.
   arbitrary fixed-opposite witness transport. Its counterexamples do
   not establish impossibility for the specialised comparison fibres or
   for only the bridges induced by their Total input slices.
+
+- [Identity comparison](comparison/identity_comparison.ny),
+  [comparison rebasing](comparison/comparison_rebase.ny) and
+  [boundary actions](comparison/rebase_tower.ny): common-source and
+  common-target cancellation, reflexivity, inversion and composition
+  of identity comparisons, and pre-/postcomposition of an actual
+  FibIso without changing its equivalence. The full boundary action
+  preserves the specified new first witness at every internal depth.
+  This constructs the code at the composed boundary only. The
+  [local unit laws](tests/rebase_probes.ny) and
+  [whole-code conversion rejection](tests/negative_comparison_unit.ny)
+  distinguish pointwise proof-pair coherence from judgmental equality
+  of the full higher codata. Arbitrary fixed-opposite transport remains open.
 
 ## Verification and history
 

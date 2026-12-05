@@ -18,6 +18,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXV](research/checkpoints/CHECKPOINT-XXV.md) isolates transport of the relative witness with one endpoint state and value fixed. Both projected Step extensions now use ordinary same-depth lifts plus this restricted transport, not full output fibrancy; at depth zero the existing bridge fillers supply the transport without importing the square fillers. A weak-fibrancy family gives a nonmodal counterexample to deriving even the transport-only interface from ordinary lifts in general. This does not refute the specialised comparison construction or the narrower operation on bridges arising from the actual Total input slices.
 
+[Checkpoint XXVI](research/checkpoints/CHECKPOINT-XXVI.md) constructs full identity comparisons by cancelling a common source or target of actual FibIso witnesses, and rebases comparison codes by pre- and postcomposition with identity comparisons. The arbitrary-depth action preserves the specified new first witness and produces a full comparison at the composed boundary. Local proof-pair unit laws hold, but the whole-codata judgmental unit law is rejected. This does not construct fixed-opposite transport on independently prescribed comparison boundaries.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
