@@ -108,6 +108,16 @@
       "comparison/forward_step_lifts.ny": {"flags": "parametric"},
       "obstructions/section_lift_obstruction.ny": {"flags": "parametric"},
       "tests/section_lift_probes.ny": {"flags": "parametric"},
+      "boundary/fibrant_slices.ny": {"flags": "parametric"},
+      "boundary/fibrant_sigma.ny": {"flags": "parametric"},
+      "boundary/fibrant_pi.ny": {"flags": "parametric"},
+      "boundary/fibrant_domain.ny": {"flags": "parametric"},
+      "boundary/section_coherence.ny": {"flags": "parametric"},
+      "boundary/fibrant_split.ny": {"flags": "parametric"},
+      "comparison/step_input_fibrancy.ny": {"flags": "parametric"},
+      "comparison/forward_step_fibrant.ny": {"flags": "parametric"},
+      "comparison/backward_step_fibrant.ny": {"flags": "parametric"},
+      "tests/fibrant_section_probes.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

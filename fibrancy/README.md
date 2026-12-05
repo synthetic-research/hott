@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 20 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 29 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 26 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 32 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction and section-lifting obstructions | 3 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 11 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 12 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 79 modules are registered for verification; none was discarded.
+All 89 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -92,6 +92,26 @@ All 79 modules are registered for verification; none was discarded.
   pointwise two-way lifts and a pointwise section do not imply even a
   right lift of ordinary or split sections along arbitrary input relations.
   This does not refute the specialised comparison lifting problem.
+
+- [Fibrant slices](boundary/fibrant_slices.ny),
+  [dependent sums](boundary/fibrant_sigma.ny) and
+  [dependent functions](boundary/fibrant_pi.ny): hereditary inhabitance
+  of the complete related-input slices, and full fixed-signature
+  fibrancy constructions for dependent sums and functions.
+- [Actual Step inputs](comparison/step_input_fibrancy.ny) and
+  [choice coherence](boundary/section_coherence.ny): the forward
+  packed inputs are fibrant at every depth, and ordinary same-depth
+  comparison lifts give complete coherent choice squares. Their
+  opposite-output edges are inner bridges, not outer equalities.
+- [Forward](comparison/forward_step_fibrant.ny) and
+  [reverse](comparison/backward_step_fibrant.ny) projected Step
+  lifting: the outer-contractible-slice restriction is removed when
+  full pointwise comparison-fibre fibrancy is supplied. The reverse
+  uses [split section lifting](boundary/fibrant_split.ny), with
+  pointwise dependent pair equalities rather than outer function
+  extensionality. Deriving the necessary relative-output transport
+  from ordinary same-depth lifts, and assembling the full comparison
+  codata, remain open.
 
 ## Verification and history
 

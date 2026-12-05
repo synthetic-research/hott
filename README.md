@@ -14,6 +14,8 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.md) extends the actual forward projected Step at variable depth using same-depth comparison lifts when the complete related-input slices are outer-contractible. A checked counterexample rules out generic closure of one-sided lifts under arbitrary dependent section formation, even with an inhabited constant pointwise family and identity input equivalences. The unrestricted comparison lift problem remains open.
 
+[Checkpoint XXIV](research/checkpoints/CHECKPOINT-XXIV.md) constructs hereditary inhabitance of the complete slices of a fibrant relation, and fixed-signature dependent sum and function fibrancy. The actual forward projected Step input slices are hereditarily inhabited at every internal dimension without comparison lifts. Same-depth lifts yield coherent choice squares; full forward and reverse projected Step lifts without the outer-contractibility restriction are constructed under the stronger hypothesis of full pointwise comparison-fibre fibrancy. The remaining task is to obtain the required relative-output transport from the weaker ordinary comparison lift data or the specialised comparison structure.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
