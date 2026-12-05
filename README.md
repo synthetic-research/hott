@@ -78,3 +78,7 @@ CI does not replay the archived runs. Replay reads the sources and the archived 
 Exact revisions and CI identifiers are in [pins.json](pins.json). Native univalence and J declarations are derived from [Narya's pinned HOTT tests](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb/test/black/hott.t). The outer equality fragment and specialised comparison signatures originate in [Shulman's fibrancy development](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); the exact original indexed comparison is in bisim.ny. The remaining source is our standalone reconstruction; no upstream repository has been modified.
 
 The branch is a research snapshot, not a proposed upstream contribution or a publication-priority claim.
+
+## Checkpoint XVII continuation
+
+See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square and [checkpoint XVII](fibrancy/CHECKPOINT-XVII.md) for the internal boundary tower, uniform reverse selection and exact equivalence of provability between the specialised higher bisimulation and a dimension-indexed filler interface. The latter interface is not yet inhabited unconditionally. The pinned Narya reference workflow checks the current registered sources; compiler acceptance is not an independent metatheory certificate.

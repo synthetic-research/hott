@@ -70,6 +70,12 @@
       "total_criterion.ny": {"flags": "parametric"},
       "transfer.ny": {"flags": "parametric"},
       "uniform_local.ny": {"flags": "parametric"},
+      "boundary_tower.ny": {"flags": "parametric"},
+      "comparison_tower.ny": {"flags": "parametric"},
+      "comparison_tower_depths.ny": {"flags": "parametric"},
+      "reverse_selection_uniform.ny": {"flags": "parametric"},
+      "total_presentation.ny": {"flags": "parametric"},
+      "uniform_selection.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }
