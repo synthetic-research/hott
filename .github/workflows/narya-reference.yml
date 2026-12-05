@@ -46,6 +46,15 @@ jobs:
           printf '%s  %s\n' 'aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d' "$RUNNER_TEMP/narya" | sha256sum --check
           chmod 0755 "$RUNNER_TEMP/narya"
           "$RUNNER_TEMP/narya" -version
+      - name: Package private local reproduction inputs
+        run: tar -czf "$RUNNER_TEMP/narya-iteration-bundle.tar.gz" -C "$GITHUB_WORKSPACE" fibrancy/tests -C "$RUNNER_TEMP" narya
+      - name: Upload reproduction bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: narya-iteration-bundle
+          path: ${{ runner.temp }}/narya-iteration-bundle.tar.gz
+          if-no-files-found: error
+          retention-days: 1
       - name: Check current sources
         run: python3 verify.py check "$RUNNER_TEMP/narya" --timeout 120 --output "$RUNNER_TEMP/verification_check.json"
       - name: Preserve check evidence

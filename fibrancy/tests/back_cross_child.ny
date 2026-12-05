@@ -1,3 +1,11 @@
+import "outer_fragment"
+import "contraction"
+import "transfer"
+import "bridge_iso"
+import "back_transfer"
+import "backward_step"
+import "back_child_fill"
+import "back_direction_fill"
 import "back_square_selection"
 
 {` Compatible choices on an input square are sufficient to build the

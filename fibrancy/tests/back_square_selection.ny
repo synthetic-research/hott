@@ -1,3 +1,8 @@
+import "outer_fragment"
+import "contraction"
+import "reverse_obs"
+import "backward_step"
+import "selections"
 import "back_child_fill"
 
 {` A compatible square of inverse-image selections, not four unrelated
