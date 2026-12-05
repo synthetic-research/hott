@@ -1,7 +1,7 @@
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
-import "directbridge"
-import "directback"
+import "direct_bridge"
+import "direct_back"
 
 {` This packages exactly the four ordinary fields of the desired
    bisimulation on relative bridges. It does not supply its higher id field. `}

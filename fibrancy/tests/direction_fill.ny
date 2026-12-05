@@ -1,33 +1,33 @@
-import "genericlocal"
+import "generic_local"
 import "outer_fragment"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
 import "contraction"
-import "fiberstep"
-import "uniformlocal"
-import "totalassembly"
+import "fibre_step"
+import "uniform_local"
+import "total_assembly"
 
 def longRightFill (r0 r1 : RelativeState) (r2 : Br RelativeState r0 r1)
-  (z0 : RelativeFiber r0) (z1 : RelativeFiber r1)
+  (z0 : RelativeFibre r0) (z1 : RelativeFibre r1)
   : Br Actual (rel longRight r2) (encodeStep r0 z0 .lr) (encodeStep r1 z1 .lr) ≔
     totalActualBridgeByRel (longRight r0) (longRight r1) (rel longRight r2)
-      (encodeStep r0 z0 .lr) (encodeStep r1 z1 .lr) .center
+      (encodeStep r0 z0 .lr) (encodeStep r1 z1 .lr) .centre
 
 def longLeftFill (r0 r1 : RelativeState) (r2 : Br RelativeState r0 r1)
-  (z0 : RelativeFiber r0) (z1 : RelativeFiber r1)
+  (z0 : RelativeFibre r0) (z1 : RelativeFibre r1)
   : Br Actual (rel longLeft r2) (encodeStep r0 z0 .ll) (encodeStep r1 z1 .ll) ≔
     totalActualBridgeByRel (longLeft r0) (longLeft r1) (rel longLeft r2)
-      (encodeStep r0 z0 .ll) (encodeStep r1 z1 .ll) .center
+      (encodeStep r0 z0 .ll) (encodeStep r1 z1 .ll) .centre
 
 def longChildFill (r0 r1 : RelativeState) (r2 : Br RelativeState r0 r1)
-  (z0 : RelativeFiber r0) (z1 : RelativeFiber r1)
+  (z0 : RelativeFibre r0) (z1 : RelativeFibre r1)
   (b0 : ChildInput r0) (b1 : ChildInput r1) (b2 : Br ChildInput r2 b0 b1)
-  : Br ForwardFiber (rel longChild r2 b2) (encodeStep r0 z0 .li b0) (encodeStep r1 z1 .li b1) ≔
+  : Br ForwardFibre (rel longChild r2 b2) (encodeStep r0 z0 .li b0) (encodeStep r1 z1 .li b1) ≔
     canonical (s0 ≔ longChild r0 b0, s1 ≔ longChild r1 b1, s2 ≔ rel longChild r2 b2,
       z0 ≔ encodeStep r0 z0 .li b0, z1 ≔ encodeStep r1 z1 .li b1)
 
 def stepBridgeFill (r0 r1 : RelativeState) (r2 : Br RelativeState r0 r1)
-  (z0 : RelativeFiber r0) (z1 : RelativeFiber r1)
+  (z0 : RelativeFibre r0) (z1 : RelativeFibre r1)
   : Br Step r2 (encodeStep r0 z0) (encodeStep r1 z1) ≔ (
     lr ≔ longRightFill r0 r1 r2 z0 z1,
     ll ≔ longLeftFill r0 r1 r2 z0 z1,
@@ -35,9 +35,9 @@ def stepBridgeFill (r0 r1 : RelativeState) (r2 : Br RelativeState r0 r1)
 
 def SquareState : Type ≔ sig (
   r0 : RelativeState, r1 : RelativeState, r2 : Br RelativeState r0 r1,
-  z0 : RelativeFiber r0, z1 : RelativeFiber r1)
+  z0 : RelativeFibre r0, z1 : RelativeFibre r1)
 
-def squareType (q : SquareState) : Type ≔ Br RelativeFiber (q .r2) (q .z0) (q .z1)
+def squareType (q : SquareState) : Type ≔ Br RelativeFibre (q .r2) (q .z0) (q .z1)
 
 def swapSquare (q : SquareState) : SquareState ≔ (
   r0 ≔ (s0 ≔ q .r0 .s0, s1 ≔ q .r1 .s0, s2 ≔ q .r2 .s0, z0 ≔ q .r0 .z0, z1 ≔ q .r1 .z0),
@@ -116,7 +116,7 @@ def crossRightFill (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : Actual⁽
     (encodeStep (u .r0) (u .z0) .lr) (encodeStep (u .r1) (u .z1) .lr)
     (encodeStep (v .r0) (v .z0) .lr) (encodeStep (v .r1) (v .z1) .lr)
     (rightEdge u (crossSideY0 q0 q1 q2)) (rightEdge v (crossSideY1 q0 q1 q2))
-    (rightEdge w (crossSideX0 q0 q1 q2)) (rightEdge t (crossSideX1 q0 q1 q2)) .center
+    (rightEdge w (crossSideX0 q0 q1 q2)) (rightEdge t (crossSideX1 q0 q1 q2)) .centre
 
 def crossLeftFill (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : Actual⁽ᵖᵖ⁾
     (leftAt⁽ᵖᵖ⁾ (crossParams q0 q1 q2))
@@ -132,7 +132,7 @@ def crossLeftFill (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : Actual⁽�
     (encodeStep (u .r0) (u .z0) .ll) (encodeStep (u .r1) (u .z1) .ll)
     (encodeStep (v .r0) (v .z0) .ll) (encodeStep (v .r1) (v .z1) .ll)
     (leftEdge u (crossSideY0 q0 q1 q2)) (leftEdge v (crossSideY1 q0 q1 q2))
-    (leftEdge w (crossSideX0 q0 q1 q2)) (leftEdge t (crossSideX1 q0 q1 q2)) .center
+    (leftEdge w (crossSideX0 q0 q1 q2)) (leftEdge t (crossSideX1 q0 q1 q2)) .centre
 
 def SpecInput (p : SpecState) : Type ≔ ChildInput (s0 ≔ p .s0, s1 ≔ p .s1, s2 ≔ p .s2,
   z0 ≔ (transfer (p .s0 .A) (p .s0 .B) (p .s0 .e) (p .s0 .Af), transferCompare (p .s0 .A) (p .s0 .B) (p .s0 .e) (p .s0 .Af)),
@@ -145,7 +145,7 @@ def childSideState (q : SquareState) (b0 : ChildInput (q .r0)) (b1 : ChildInput 
   z0 ≔ encodeStep (q .r0) (q .z0) .li b0, z1 ≔ encodeStep (q .r1) (q .z1) .li b1)
 
 def childSideFill (q : SquareState) (w : squareType q) (b0 : ChildInput (q .r0)) (b1 : ChildInput (q .r1)) (b2 : Br ChildInput (q .r2) b0 b1)
-  : RelativeFiber (childSideState q b0 b1 b2) ≔ (rel encodeStep (q .r2) w) .li b2
+  : RelativeFibre (childSideState q b0 b1 b2) ≔ (rel encodeStep (q .r2) w) .li b2
 
 {` All child parameters are taken from the same selected cube of inputs. `}
 def crossChild (q0 q1 : SquareState) (q2 : Br SquareState q0 q1)

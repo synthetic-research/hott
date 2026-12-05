@@ -1,11 +1,11 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
-import "localboundary"
-import "uniformlocal"
-import "totalcriterion"
-import "reverseobs"
+import "bridge_iso"
+import "local_boundary"
+import "uniform_local"
+import "total_criterion"
+import "reverse_obs"
 
 {` Local total fibres need not be outer-contractible. `}
 def WeakSpec : Type ≔ sig (
@@ -18,7 +18,7 @@ def WeakActual (s : WeakSpec) : Type ≔ sig (
   obs : (b : s .B) → s .O b,
   wit : (a : s .A) → s .Code a (obs (s .e .to a)))
 
-def obsAtImage (s : WeakSpec) (a : s .A) : s .O (s .e .to a) ≔ s .c a .center .fst
+def obsAtImage (s : WeakSpec) (a : s .A) : s .O (s .e .to a) ≔ s .c a .centre .fst
 
 def chooseObs (s : WeakSpec) (b : s .B) : s .O b ≔
   outer.tr (s .B) (s .O) (s .e .to (s .e .fro b)) b (s .e .to_fro b) (obsAtImage s (s .e .fro b))
@@ -29,7 +29,7 @@ def chooseCoherence (s : WeakSpec) (a : s .A) : eq (s .O (s .e .to a)) (chooseOb
 
 def chooseWit (s : WeakSpec) (a : s .A) : s .Code a (chooseObs s (s .e .to a)) ≔
   outer.tr (s .O (s .e .to a)) (s .Code a) (obsAtImage s a) (chooseObs s (s .e .to a))
-    (eq.inv (s .O (s .e .to a)) (chooseObs s (s .e .to a)) (obsAtImage s a) (chooseCoherence s a)) (s .c a .center .snd)
+    (eq.inv (s .O (s .e .to a)) (chooseObs s (s .e .to a)) (obsAtImage s a) (chooseCoherence s a)) (s .c a .centre .snd)
 
 def chooseActual (s : WeakSpec) : WeakActual s ≔ (obs ≔ chooseObs s, wit ≔ chooseWit s)
 
@@ -62,7 +62,7 @@ def weakBridgeEqv (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActual s
     fro_to ≔ u ↦ rfl., to_fro ≔ v ↦ rfl., to_fro_to ≔ u ↦ rfl.)
 
 def totalWeakOver (s : WeakSpec) (X : Type) (e : Eqv (WeakActual s) X) : Total X ≔ [
-| .center ↦ e .to (chooseActual s)
+| .centre ↦ e .to (chooseActual s)
 | .id.p ↦ x0 x1 ↦
     let v0 ≔ e.0 .fro x0 in let v1 ≔ e.1 .fro x1 in
     totalWeakOver (weakBridgeSpec s.0 s.1 s.2 v0 v1) (X.2 x0 x1)

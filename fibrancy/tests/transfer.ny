@@ -1,7 +1,7 @@
 import "outer_fragment"
 import "local"
 
-import "bridgeiso"
+import "bridge_iso"
 
 def isFibrant (A : Type) : Type ≔ codata [
 | x .trr.p : A.0 → A.1

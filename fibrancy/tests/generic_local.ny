@@ -1,8 +1,8 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
-import "localboundary"
+import "bridge_iso"
+import "local_boundary"
 
 def LocalSpec : Type ≔ sig (
   A : Type, B : Type, e : Eqv A B,
@@ -22,8 +22,8 @@ def selectedTuple (s : LocalSpec) (a : s .A) : Tuple s a ≔ (s .selected (s .e 
 
 def tuplePath (s : LocalSpec) (v : Actual s) (a : s .A)
   : eq (Tuple s a) (actualTuple s v a) (selectedTuple s a)
-  ≔ let c ≔ s .c a in eq.cat (Tuple s a) (actualTuple s v a) (c .center) (selectedTuple s a)
-    (c .contract (actualTuple s v a)) (eq.inv (Tuple s a) (selectedTuple s a) (c .center) (c .contract (selectedTuple s a)))
+  ≔ let c ≔ s .c a in eq.cat (Tuple s a) (actualTuple s v a) (c .centre) (selectedTuple s a)
+    (c .contract (actualTuple s v a)) (eq.inv (Tuple s a) (selectedTuple s a) (c .centre) (c .contract (selectedTuple s a)))
 
 def pathAtImage (s : LocalSpec) (v : Actual s) (a : s .A)
   : eq (s .O (s .e .to a)) (v .obs (s .e .to a)) (s .selected (s .e .to a))

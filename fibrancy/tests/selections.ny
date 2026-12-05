@@ -1,26 +1,26 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 import "inverse"
-import "reverseobs"
+import "reverse_obs"
 
 def Selection (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1) : Type ≔
-  Pair (Fiber B0 A0 (e0 .fro) a0) (z0 ↦
-    Pair (Fiber B1 A1 (e1 .fro) a1) (z1 ↦ (rel Fiber B2 A2 (e2 .fro) a2) z0 z1))
+  Pair (Fibre B0 A0 (e0 .fro) a0) (z0 ↦
+    Pair (Fibre B1 A1 (e1 .fro) a1) (z1 ↦ (rel Fibre B2 A2 (e2 .fro) a2) z0 z1))
 
 def selectionContr (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
   : Contr (Selection A0 A1 B0 B1 A2 B2 e0 e1 e2 a0 a1 a2) ≔
-    let F0 ≔ Fiber B0 A0 (e0 .fro) a0 in
-    let F1 ≔ Fiber B1 A1 (e1 .fro) a1 in
-    let F2 ≔ rel Fiber B2 A2 (e2 .fro) a2 in
-    let c0 ≔ eqvFiber B0 A0 (inverseEqv A0 B0 e0) a0 in
-    let c1 ≔ eqvFiber B1 A1 (inverseEqv A1 B1 e1) a1 in
-    let c2 ≔ rel eqvFiber B2 A2 (rel inverseEqv A2 B2 e2) a2 in
+    let F0 ≔ Fibre B0 A0 (e0 .fro) a0 in
+    let F1 ≔ Fibre B1 A1 (e1 .fro) a1 in
+    let F2 ≔ rel Fibre B2 A2 (e2 .fro) a2 in
+    let c0 ≔ eqvFibre B0 A0 (inverseEqv A0 B0 e0) a0 in
+    let c1 ≔ eqvFibre B1 A1 (inverseEqv A1 B1 e1) a1 in
+    let c2 ≔ rel eqvFibre B2 A2 (rel inverseEqv A2 B2 e2) a2 in
     sigmaContr F0 (z0 ↦ Pair F1 (z1 ↦ F2 z0 z1)) c0
       (z0 ↦ sigmaContr F1 (z1 ↦ F2 z0 z1) c1 (z1 ↦ contrBridge F0 F1 F2 c0 c1 c2 z0 z1))
 
@@ -46,4 +46,4 @@ def selectionPath (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
     let c ≔ selectionContr A0 A1 B0 B1 A2 B2 e0 e1 e2 a0 a1 a2 in
     let u ≔ requiredBoundary A0 A1 B0 B1 A2 B2 e0 e1 e2 b0 b1 b2 in
     let v ≔ selectedBoundary A0 A1 B0 B1 A2 B2 e0 e1 e2 a0 a1 a2 in
-    eq.cat D u (c .center) v (c .contract u) (eq.inv D v (c .center) (c .contract v))
+    eq.cat D u (c .centre) v (c .contract u) (eq.inv D v (c .centre) (c .contract v))

@@ -4,8 +4,11 @@ import "tree_collision"
 import "total"
 import "outer_fragment"
 
-{` Exact M-type specification and correspondence from bisim.ny, with only local
-aliases for the sum and product type constructors and imported isBisim. `}
+{` M-type specification and correspondence from bisim.ny, with local aliases for
+the sum and product type constructors and imported isBisim. One deviation:
+𝕄_spec_isBisim keeps the index field b2 .R, which upstream comments out as
+unused. That only adds a hypothesis to Claim and ForwardClaim, so the upstream
+signature implies ours and every consequence of them below applies to it. `}
 def Σ ≔ Pair
 def prod (A B : Type) : Type ≔ sig ( fst : A, snd : B )
 notation(2) A "×" B ≔ prod A B
@@ -64,7 +67,7 @@ def 𝕄_spec_isBisim (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1) : Type ≔
           (a1 : s1 .A r1) (a2 : s2 .A r0 r1 r2 a0 a1)
           → isBisim (s0 .B r0 a0) (s1 .B r1 a1) (s2 .B r0 r1 r2 a0 a1 a2) )
 
-{` Exact type of upstream M_bisim, not its unfinished body. `}
+{` Type of upstream M_bisim (up to the b2 .R field above), not its unfinished body. `}
 def Claim : Type ≔ (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1)
   (sb : 𝕄_spec_isBisim s0 s1 s2) (r0 : s0 .R) (r1 : s1 .R)
   (r2 : s2 .R r0 r1) → isBisim (𝕄 s0 r0) (𝕄 s1 r1)
@@ -131,7 +134,7 @@ def collapseBisim (claim : Claim) (B C : Type) (S : B → C → Type) (sb : isBi
       (sb .liftr (sb .trl c)) (sb .liftl c))
 def collapseTotal (claim : Claim) (A : Type) (ta : Total A) : Contr A ≔
   let beta ≔ allBisim A I (a b ↦ I) ta totalI (a b ↦ totalI) in
-  (center ≔ ta .center, contract ≔ a ↦ indexed_collision claim A I (a b ↦ I) beta a (ta .center) () () ())
+  (centre ≔ ta .centre, contract ≔ a ↦ indexed_collision claim A I (a b ↦ I) beta a (ta .centre) () () ())
 
 {` The claimed theorem would force the support to be the graph of its forward map. No witness uniqueness is asserted. `}
 def supportToGraph (claim : Claim) (B C : Type) (S : B → C → Type) (sb : isBisim B C S)

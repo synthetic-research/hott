@@ -1,20 +1,20 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
 import "observations"
 
 {` Right and left observation fibres on a degenerate fibrancy bridge. `}
-def rightFiber (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
-  ObsFiber B (b ↦ Br B (e .to a) b) (e .to ((rel Af) .trr a))
+def rightFibre (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
+  ObsFibre B (b ↦ Br B (e .to a) b) (e .to ((rel Af) .trr a))
     ((rel e) .to ((rel Af) .liftr a))
 def rightContr (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
-  : Contr (rightFiber A B e Af a) ≔
+  : Contr (rightFibre A B e Af a) ≔
   localRight A A B B (rel A) (rel B) e e (rel e) Af Af (rel Af) a
 
 def rightActual (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
-  (w : FibIso A B e Af Bf) (a : A) : rightFiber A B e Af a ≔
+  (w : FibIso A B e Af Bf) (a : A) : rightFibre A B e Af a ≔
   (((rel Bf) .trr (e .to a),(rel Bf) .liftr (e .to a)),((rel w) .trr a,(rel w) .liftr a))
 
 def rightSquare (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
@@ -23,24 +23,24 @@ def rightSquare (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
-  : Contr ((rel rightFiber A2 B2 e2 Af2 a2)
+  : Contr ((rel rightFibre A2 B2 e2 Af2 a2)
       (rightActual A0 B0 e0 Af0 Bf0 w0 a0) (rightActual A1 B1 e1 Af1 Bf1 w1 a1))
-  ≔ contrBridge (rightFiber A0 B0 e0 Af0 a0) (rightFiber A1 B1 e1 Af1 a1)
-    (rel rightFiber A2 B2 e2 Af2 a2)
+  ≔ contrBridge (rightFibre A0 B0 e0 Af0 a0) (rightFibre A1 B1 e1 Af1 a1)
+    (rel rightFibre A2 B2 e2 Af2 a2)
     (rightContr A0 B0 e0 Af0 a0) (rightContr A1 B1 e1 Af1 a1)
     (rel rightContr A2 B2 e2 Af2 a2)
     (rightActual A0 B0 e0 Af0 Bf0 w0 a0) (rightActual A1 B1 e1 Af1 Bf1 w1 a1)
 
 {` The analogous left observation. `}
-def leftFiber (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
-  ObsFiber B (b ↦ Br B b (e .to a)) (e .to ((rel Af) .trl a))
+def leftFibre (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
+  ObsFibre B (b ↦ Br B b (e .to a)) (e .to ((rel Af) .trl a))
     ((rel e) .to ((rel Af) .liftl a))
 def leftContr (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
-  : Contr (leftFiber A B e Af a) ≔
+  : Contr (leftFibre A B e Af a) ≔
   localLeft A A B B (rel A) (rel B) e e (rel e) Af Af (rel Af) a
 
 def leftActual (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
-  (w : FibIso A B e Af Bf) (a : A) : leftFiber A B e Af a ≔
+  (w : FibIso A B e Af Bf) (a : A) : leftFibre A B e Af a ≔
   (((rel Bf) .trl (e .to a),(rel Bf) .liftl (e .to a)),((rel w) .trl a,(rel w) .liftl a))
 
 def leftSquare (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
@@ -49,16 +49,16 @@ def leftSquare (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
-  : Contr ((rel leftFiber A2 B2 e2 Af2 a2)
+  : Contr ((rel leftFibre A2 B2 e2 Af2 a2)
       (leftActual A0 B0 e0 Af0 Bf0 w0 a0) (leftActual A1 B1 e1 Af1 Bf1 w1 a1))
-  ≔ contrBridge (leftFiber A0 B0 e0 Af0 a0) (leftFiber A1 B1 e1 Af1 a1)
-    (rel leftFiber A2 B2 e2 Af2 a2)
+  ≔ contrBridge (leftFibre A0 B0 e0 Af0 a0) (leftFibre A1 B1 e1 Af1 a1)
+    (rel leftFibre A2 B2 e2 Af2 a2)
     (leftContr A0 B0 e0 Af0 a0) (leftContr A1 B1 e1 Af1 a1)
     (rel leftContr A2 B2 e2 Af2 a2)
     (leftActual A0 B0 e0 Af0 Bf0 w0 a0) (leftActual A1 B1 e1 Af1 Bf1 w1 a1)
 
 {` At a fixed input, compare the *whole* target observation to the
-   canonical transferred observation, using paths of the ObsFiber. `}
+   canonical transferred observation, using paths of the ObsFibre. `}
 def RightPair (B : Type) (b : B) : Type ≔ Pair B (y ↦ Br B b y)
 def LeftPair (B : Type) (b : B) : Type ≔ Pair B (y ↦ Br B y b)
 def rightPair (B : Type) (Bf : isFibrant B) (b : B) : RightPair B b ≔
@@ -68,38 +68,38 @@ def leftPair (B : Type) (Bf : isFibrant B) (b : B) : LeftPair B b ≔
 
 def rightTuplePath (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
-  : eq (rightFiber A B e Af a) (rightActual A B e Af Bf w a)
+  : eq (rightFibre A B e Af a) (rightActual A B e Af Bf w a)
       (rightActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a)
-  ≔ let F ≔ rightFiber A B e Af a in
+  ≔ let F ≔ rightFibre A B e Af a in
     let c ≔ rightContr A B e Af a in
     let u ≔ rightActual A B e Af Bf w a in
     let v ≔ rightActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a in
-    eq.cat F u (c .center) v (c .contract u) (eq.inv F v (c .center) (c .contract v))
+    eq.cat F u (c .centre) v (c .contract u) (eq.inv F v (c .centre) (c .contract v))
 
 def rightPathAtImage (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
   : eq (RightPair B (e .to a)) (rightPair B Bf (e .to a))
       (rightPair B (transfer A B e Af) (e .to a))
-  ≔ outer.ap (rightFiber A B e Af a) (RightPair B (e .to a)) (z ↦ z .fst)
+  ≔ outer.ap (rightFibre A B e Af a) (RightPair B (e .to a)) (z ↦ z .fst)
       (rightActual A B e Af Bf w a)
       (rightActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a)
       (rightTuplePath A B e Af Bf w a)
 
 def leftTuplePath (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
-  : eq (leftFiber A B e Af a) (leftActual A B e Af Bf w a)
+  : eq (leftFibre A B e Af a) (leftActual A B e Af Bf w a)
       (leftActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a)
-  ≔ let F ≔ leftFiber A B e Af a in
+  ≔ let F ≔ leftFibre A B e Af a in
     let c ≔ leftContr A B e Af a in
     let u ≔ leftActual A B e Af Bf w a in
     let v ≔ leftActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a in
-    eq.cat F u (c .center) v (c .contract u) (eq.inv F v (c .center) (c .contract v))
+    eq.cat F u (c .centre) v (c .contract u) (eq.inv F v (c .centre) (c .contract v))
 
 def leftPathAtImage (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
   : eq (LeftPair B (e .to a)) (leftPair B Bf (e .to a))
       (leftPair B (transfer A B e Af) (e .to a))
-  ≔ outer.ap (leftFiber A B e Af a) (LeftPair B (e .to a)) (z ↦ z .fst)
+  ≔ outer.ap (leftFibre A B e Af a) (LeftPair B (e .to a)) (z ↦ z .fst)
       (leftActual A B e Af Bf w a)
       (leftActual A B e Af (transfer A B e Af) (transferCompare A B e Af) a)
       (leftTuplePath A B e Af Bf w a)
@@ -185,10 +185,10 @@ def rightFullCross (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1
   (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
-  : (rel rightFiber A2 B2 e2 Af2 a2)
+  : (rel rightFibre A2 B2 e2 Af2 a2)
       (rightActual A0 B0 e0 Af0 Bf0 w0 a0) (rightActual A1 B1 e1 Af1 Bf1 w1 a1)
-  ≔ bridge_back (rightFiber A0 B0 e0 Af0 a0) (rightFiber A1 B1 e1 Af1 a1)
-      (rel rightFiber A2 B2 e2 Af2 a2)
+  ≔ bridge_back (rightFibre A0 B0 e0 Af0 a0) (rightFibre A1 B1 e1 Af1 a1)
+      (rel rightFibre A2 B2 e2 Af2 a2)
       (rightActual A0 B0 e0 Af0 Bf0 w0 a0)
       (rightActual A0 B0 e0 Af0 (transfer A0 B0 e0 Af0) (transferCompare A0 B0 e0 Af0) a0)
       (rightActual A1 B1 e1 Af1 Bf1 w1 a1)
@@ -205,9 +205,9 @@ def rightCrossCoherence (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type 
   : eq (Br RightPair B2 (e2 .to a2) (rightPair B0 Bf0 (e0 .to a0)) (rightPair B1 Bf1 (e1 .to a1)))
     ((rightFullCross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 a0 a1 a2) .fst)
     (rightCross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2))
-  ≔ let F0 ≔ rightFiber A0 B0 e0 Af0 a0 in
-    let F1 ≔ rightFiber A1 B1 e1 Af1 a1 in
-    let F2 ≔ rel rightFiber A2 B2 e2 Af2 a2 in
+  ≔ let F0 ≔ rightFibre A0 B0 e0 Af0 a0 in
+    let F1 ≔ rightFibre A1 B1 e1 Af1 a1 in
+    let F2 ≔ rel rightFibre A2 B2 e2 Af2 a2 in
     let D0 ≔ RightPair B0 (e0 .to a0) in
     let D1 ≔ RightPair B1 (e1 .to a1) in
     let D2 ≔ rel RightPair B2 (e2 .to a2) in
@@ -249,10 +249,10 @@ def leftFullCross (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
-  : (rel leftFiber A2 B2 e2 Af2 a2)
+  : (rel leftFibre A2 B2 e2 Af2 a2)
       (leftActual A0 B0 e0 Af0 Bf0 w0 a0) (leftActual A1 B1 e1 Af1 Bf1 w1 a1)
-  ≔ bridge_back (leftFiber A0 B0 e0 Af0 a0) (leftFiber A1 B1 e1 Af1 a1)
-      (rel leftFiber A2 B2 e2 Af2 a2)
+  ≔ bridge_back (leftFibre A0 B0 e0 Af0 a0) (leftFibre A1 B1 e1 Af1 a1)
+      (rel leftFibre A2 B2 e2 Af2 a2)
       (leftActual A0 B0 e0 Af0 Bf0 w0 a0)
       (leftActual A0 B0 e0 Af0 (transfer A0 B0 e0 Af0) (transferCompare A0 B0 e0 Af0) a0)
       (leftActual A1 B1 e1 Af1 Bf1 w1 a1)
@@ -269,9 +269,9 @@ def leftCrossCoherence (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B
   : eq (Br LeftPair B2 (e2 .to a2) (leftPair B0 Bf0 (e0 .to a0)) (leftPair B1 Bf1 (e1 .to a1)))
     ((leftFullCross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 a0 a1 a2) .fst)
     (leftCross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2))
-  ≔ let F0 ≔ leftFiber A0 B0 e0 Af0 a0 in
-    let F1 ≔ leftFiber A1 B1 e1 Af1 a1 in
-    let F2 ≔ rel leftFiber A2 B2 e2 Af2 a2 in
+  ≔ let F0 ≔ leftFibre A0 B0 e0 Af0 a0 in
+    let F1 ≔ leftFibre A1 B1 e1 Af1 a1 in
+    let F2 ≔ rel leftFibre A2 B2 e2 Af2 a2 in
     let D0 ≔ LeftPair B0 (e0 .to a0) in
     let D1 ≔ LeftPair B1 (e1 .to a1) in
     let D2 ≔ rel LeftPair B2 (e2 .to a2) in

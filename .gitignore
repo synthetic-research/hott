@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
-*.nyc
+*.nyo
+*.ny.bak.*
 *.agdai
-verification-run.json
+verification_run.json

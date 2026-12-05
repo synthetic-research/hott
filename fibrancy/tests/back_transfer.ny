@@ -1,7 +1,7 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
 import "reverse"
 import "inverse"
@@ -44,17 +44,17 @@ def backCompareAt (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
     let a0 ≔ e.0 .fro b0 in let a1 ≔ e.1 .fro b1 in
     let X ≔ A.2 a0 a1 in let Y ≔ B.2 b0 b1 in
     let D ≔ isFibrant X in
-    let F0 ≔ Fiber B.0 A.0 (e.0 .fro) a0 in
-    let F1 ≔ Fiber B.1 A.1 (e.1 .fro) a1 in
+    let F0 ≔ Fibre B.0 A.0 (e.0 .fro) a0 in
+    let F1 ≔ Fibre B.1 A.1 (e.1 .fro) a1 in
     let H : F0 → F1 → D ≔ z0 z1 ↦ backTransfer X (B.2 (z0 .fst) (z1 .fst))
       (nextAt A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0 a1 (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd))
       (Bf.2 .id (z0 .fst) (z1 .fst)) in
-    let c0 ≔ eqvFiber B.0 A.0 (inverseEqv A.0 B.0 e.0) a0 in
-    let c1 ≔ eqvFiber B.1 A.1 (inverseEqv A.1 B.1 e.1) a1 in
+    let c0 ≔ eqvFibre B.0 A.0 (inverseEqv A.0 B.0 e.0) a0 in
+    let c1 ≔ eqvFibre B.1 A.1 (inverseEqv A.1 B.1 e.1) a1 in
     let z0 : F0 ≔ (b0,rfl.) in let z1 : F1 ≔ (b1,rfl.) in
     let E ≔ next A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1 in
-    let p ≔ apTwo F0 F1 D H z0 (c0 .center) z1 (c1 .center) (c0 .contract z0) (c1 .contract z1) in
-    backCompareAt X Y E (Bf.2 .id b0 b1) (H (c0 .center) (c1 .center)) p ] ]
+    let p ≔ apTwo F0 F1 D H z0 (c0 .centre) z1 (c1 .centre) (c0 .contract z0) (c1 .contract z1) in
+    backCompareAt X Y E (Bf.2 .id b0 b1) (H (c0 .centre) (c1 .centre)) p ] ]
 
 def backCompare (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
   : FibIso A B e (backTransfer A B e Bf) Bf

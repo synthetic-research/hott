@@ -17,7 +17,7 @@ def contrPairBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
     let E ≔ rel Pair A2 B2 (a0,b0) (a1,b1) in
     let f : E → D ≔ z ↦ (z .fst,z .snd) in
     let g : D → E ≔ z ↦ (z .fst,z .snd) in
-    (center ≔ f (c .center), contract ≔ z ↦ ap E D f (g z) (c .center) (c .contract (g z)))
+    (centre ≔ f (c .centre), contract ≔ z ↦ ap E D f (g z) (c .centre) (c .contract (g z)))
 
 def Outer11 (A B : Type) (R : A → B → Type) : Type ≔ sig (
   cr : (a : A) → Contr (Pair B (b ↦ R a b)),
@@ -36,10 +36,10 @@ def outer11Bridge (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type) (B2 : Br Ty
 
 def bisimOuter11 (A B : Type) (R : A → B → Type) (e : Outer11 A B R)
   : isBisim A B R ≔ [
-| .trr ↦ a ↦ e .cr a .center .fst
-| .liftr ↦ a ↦ e .cr a .center .snd
-| .trl ↦ b ↦ e .cl b .center .fst
-| .liftl ↦ b ↦ e .cl b .center .snd
+| .trr ↦ a ↦ e .cr a .centre .fst
+| .liftr ↦ a ↦ e .cr a .centre .snd
+| .trl ↦ b ↦ e .cl b .centre .fst
+| .liftl ↦ b ↦ e .cl b .centre .snd
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦
   bisimOuter11 (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
    (outer11Bridge A.0 A.1 A.2 B.0 B.1 B.2 R.0 R.1 R.2 e.0 e.1 e.2 a0 b0 r0 a1 b1 r1) ]

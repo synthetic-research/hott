@@ -1,9 +1,9 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
-import "genericlocal"
-import "reverseobs"
+import "bridge_iso"
+import "generic_local"
+import "reverse_obs"
 
 def pairCode (X : Type) (P : X → Type) (u v : Pair X P) : Type ≔
   Pair (eq X (u .fst) (v .fst)) (p ↦ eqd X P (u .fst) (v .fst) p (u .snd) (v .snd))
@@ -23,9 +23,9 @@ def pairRound (X : Type) (P : X → Type) (u v : Pair X P) (p : eq (Pair X P) u 
   : eq (eq (Pair X P) u v) (pairDecode X P u v (pairEncode X P u v p .fst) (pairEncode X P u v p .snd)) p
   ≔ match p [ rfl. ↦ rfl. ]
 
-def fiberRound (D X : Type) (P : X → Type) (f : D → Pair X P) (v : Pair X P) (z : Fiber D (Pair X P) f v)
-  : eq (Fiber D (Pair X P) f v) (z .fst,pairDecode X P (f (z .fst)) v (pairEncode X P (f (z .fst)) v (z .snd) .fst) (pairEncode X P (f (z .fst)) v (z .snd) .snd)) z
-  ≔ outer.ap (eq (Pair X P) (f (z .fst)) v) (Fiber D (Pair X P) f v) (p ↦ (z .fst,p))
+def fibreRound (D X : Type) (P : X → Type) (f : D → Pair X P) (v : Pair X P) (z : Fibre D (Pair X P) f v)
+  : eq (Fibre D (Pair X P) f v) (z .fst,pairDecode X P (f (z .fst)) v (pairEncode X P (f (z .fst)) v (z .snd) .fst) (pairEncode X P (f (z .fst)) v (z .snd) .snd)) z
+  ≔ outer.ap (eq (Pair X P) (f (z .fst)) v) (Fibre D (Pair X P) f v) (p ↦ (z .fst,p))
     (pairDecode X P (f (z .fst)) v (pairEncode X P (f (z .fst)) v (z .snd) .fst) (pairEncode X P (f (z .fst)) v (z .snd) .snd)) (z .snd)
     (pairRound X P (f (z .fst)) v (z .snd))
 
@@ -34,14 +34,14 @@ def sigmaEqv (X Y : Type) (P : X → Type) (Q : Y → Type) (e : Eqv X Y)
   (F : (x : X) → Eqv (P x) (Q (e .to x))) : Eqv (Pair X P) (Pair Y Q)
   ≔ let D ≔ Pair X P in let E ≔ Pair Y Q in
     let f : D → E ≔ z ↦ (e .to (z .fst), F (z .fst) .to (z .snd)) in
-    fromFiber D E f (v ↦
-      let R ≔ ReverseFiber X Y P Q e F (v .fst) (v .snd) in
-      let S ≔ Fiber D E f v in
+    fromFibre D E f (v ↦
+      let R ≔ ReverseFibre X Y P Q e F (v .fst) (v .snd) in
+      let S ≔ Fibre D E f v in
       retractContr R S
         (z ↦ (z .fst, pairDecode Y Q (f (z .fst)) v (z .snd .fst) (z .snd .snd)))
         (z ↦ (z .fst, pairEncode Y Q (f (z .fst)) v (z .snd)))
-        (fiberRound D Y Q f v)
-        (reverseFiberContr X Y P Q e F (v .fst) (v .snd)))
+        (fibreRound D Y Q f v)
+        (reverseFibreContr X Y P Q e F (v .fst) (v .snd)))
 
 def Inputs (A0 A1 : Type) (A2 : Br Type A0 A1) : Type ≔
   Pair (Pair A0 (a ↦ A1)) (z ↦ A2 (z .fst) (z .snd))
@@ -86,10 +86,10 @@ def actualBridgeEqv (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1) (v0 : Actual s
 {` Compose equivalences without any extensionality. `}
 def composeEqv (A B C : Type) (e : Eqv A B) (d : Eqv B C) : Eqv A C
   ≔ let f : A → C ≔ a ↦ d .to (e .to a) in
-    fromFiber A C f (c ↦
-      let X ≔ Fiber B C (d .to) c in
-      let P : X → Type ≔ z ↦ Fiber A B (e .to) (z .fst) in
-      let Y ≔ Pair X P in let Z ≔ Fiber A C f c in
+    fromFibre A C f (c ↦
+      let X ≔ Fibre B C (d .to) c in
+      let P : X → Type ≔ z ↦ Fibre A B (e .to) (z .fst) in
+      let Y ≔ Pair X P in let Z ≔ Fibre A C f c in
       retractContr Y Z
         (z ↦ (z .snd .fst,eq.cat C (f (z .snd .fst)) (d .to (z .fst .fst)) c
           (outer.ap B C (d .to) (e .to (z .snd .fst)) (z .fst .fst) (z .snd .snd)) (z .fst .snd)))
@@ -97,10 +97,10 @@ def composeEqv (A B C : Type) (e : Eqv A B) (d : Eqv B C) : Eqv A C
         (z ↦ outer.ap (eq C (f (z .fst)) c) Z (p ↦ (z .fst,p))
           (eq.cat C (f (z .fst)) (f (z .fst)) c rfl. (z .snd)) (z .snd)
           (cat_left C (f (z .fst)) c (z .snd)))
-        (sigmaContr X P (eqvFiber B C d c) (z ↦ eqvFiber A B e (z .fst))))
+        (sigmaContr X P (eqvFibre B C d c) (z ↦ eqvFibre A B e (z .fst))))
 
 def Total (A : Type) : Type ≔ codata [
-| x .center : A
+| x .centre : A
 | x .id.p : (a0 : A.0) (a1 : A.1) → Total (A.2 a0 a1) ]
 
 def selectedActual (s : LocalSpec) : Actual s ≔ (obs ≔ s .selected, wit ≔ s .witness)
@@ -108,7 +108,7 @@ def selectedActual (s : LocalSpec) : Actual s ≔ (obs ≔ s .selected, wit ≔ 
 {` Keep the outer equivalence in the corecursive state rather than apply
    a transport to the result of the recursive call. `}
 def totalActualOver (s : LocalSpec) (X : Type) (e : Eqv (Actual s) X) : Total X ≔ [
-| .center ↦ e .to (selectedActual s)
+| .centre ↦ e .to (selectedActual s)
 | .id.p ↦ x0 x1 ↦ totalActualOver
     (bridgeSpec s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1))
     (X.2 x0 x1)

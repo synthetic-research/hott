@@ -1,12 +1,12 @@
 import "outer_fragment"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
-import "reverseobs"
-import "backtransfer"
+import "reverse_obs"
+import "back_transfer"
 import "contraction"
 import "inverse"
 import "local"
-import "genericlocal"
+import "generic_local"
 import "selections"
 
 def directBackward (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)

@@ -15,7 +15,7 @@ echo k0
 echo k1
 def totalUnit : Total Unit ≔ totalContr Unit ((), x ↦ rfl.)
 def totalK : Total K ≔ [
-| .center ↦ k0
+| .centre ↦ k0
 | .id.p ↦ a b ↦ totalContr (Br K a b) ((), x ↦ rfl.) ]
 def R : K → Unit → Type ≔ a b ↦ Unit
 def counterBisim : isBisim K Unit R ≔ allBisim K Unit R totalK totalUnit (a b ↦ totalUnit)

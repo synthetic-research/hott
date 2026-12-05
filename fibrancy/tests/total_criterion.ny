@@ -1,13 +1,13 @@
-import "reverseobs"
+import "reverse_obs"
 import "transfer"
-import "uniformlocal"
-import "outercriterion"
+import "uniform_local"
+import "outer_criterion"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 
 {` Hereditary inhabitance transports along outer equivalence. `}
 def totalTransfer (A B : Type) (e : Eqv A B) (t : Total A) : Total B ≔ [
-| .center ↦ e .to (t .center)
+| .centre ↦ e .to (t .centre)
 | .id.p ↦ b0 b1 ↦ totalTransfer
     (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
     (next A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
@@ -43,10 +43,10 @@ def total11Bridge (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type) (B2 : Br Ty
       ((e2 .cl b2) .id (a0,r0) (a1,r1)))
 
 def bisimTotal11 (A B : Type) (R : A → B → Type) (t : Total11 A B R) : isBisim A B R ≔ [
-| .trr ↦ a ↦ t .cr a .center .fst
-| .liftr ↦ a ↦ t .cr a .center .snd
-| .trl ↦ b ↦ t .cl b .center .fst
-| .liftl ↦ b ↦ t .cl b .center .snd
+| .trr ↦ a ↦ t .cr a .centre .fst
+| .liftr ↦ a ↦ t .cr a .centre .snd
+| .trl ↦ b ↦ t .cl b .centre .fst
+| .liftl ↦ b ↦ t .cl b .centre .snd
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦ bisimTotal11
     (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
     (total11Bridge A.0 A.1 A.2 B.0 B.1 B.2 R.0 R.1 R.2 t.0 t.1 t.2 a0 b0 r0 a1 b1 r1) ]
@@ -55,12 +55,12 @@ def bisimTotal11 (A B : Type) (R : A → B → Type) (t : Total11 A B R) : isBis
    corecursive state. This proves logical equivalence, not equality of proofs. `}
 import "inverse"
 
-def RightFiber (A B : Type) (R : A → B → Type) (a : A) : Type ≔ Pair B (b ↦ R a b)
-def LeftFiber (A B : Type) (R : A → B → Type) (b : B) : Type ≔ Pair A (a ↦ R a b)
+def RightFibre (A B : Type) (R : A → B → Type) (a : A) : Type ≔ Pair B (b ↦ R a b)
+def LeftFibre (A B : Type) (R : A → B → Type) (b : B) : Type ≔ Pair A (a ↦ R a b)
 
 def totalRightOver (A B : Type) (R : A → B → Type) (t : isBisim A B R) (a : A)
-  (X : Type) (e : Eqv (RightFiber A B R a) X) : Total X ≔ [
-| .center ↦ e .to (t .trr a,t .liftr a)
+  (X : Type) (e : Eqv (RightFibre A B R a) X) : Total X ≔ [
+| .centre ↦ e .to (t .trr a,t .liftr a)
 | .id.p ↦ x0 x1 ↦
     let z0 ≔ e.0 .fro x0 in let z1 ≔ e.1 .fro x1 in
     let a0 ≔ a.0 in let a1 ≔ a.1 in let a2 ≔ a.2 in
@@ -71,12 +71,12 @@ def totalRightOver (A B : Type) (R : A → B → Type) (t : isBisim A B R) (a : 
       (t.2 .id a0 b0 r0 a1 b1 r1) a2 (X.2 x0 x1)
       (composeEqv D E (X.2 x0 x1)
         (inverseEqv E D (pairBridgeEqv B.0 B.1 B.2 (R.0 a0) (R.1 a1) (R.2 a2) b0 b1 r0 r1))
-        (next (RightFiber A.0 B.0 R.0 a0) (RightFiber A.1 B.1 R.1 a1)
-          (rel RightFiber A.2 B.2 R.2 a2) X.0 X.1 X.2 e.0 e.1 e.2 x0 x1)) ]
+        (next (RightFibre A.0 B.0 R.0 a0) (RightFibre A.1 B.1 R.1 a1)
+          (rel RightFibre A.2 B.2 R.2 a2) X.0 X.1 X.2 e.0 e.1 e.2 x0 x1)) ]
 
 def totalLeftOver (A B : Type) (R : A → B → Type) (t : isBisim A B R) (b : B)
-  (X : Type) (e : Eqv (LeftFiber A B R b) X) : Total X ≔ [
-| .center ↦ e .to (t .trl b,t .liftl b)
+  (X : Type) (e : Eqv (LeftFibre A B R b) X) : Total X ≔ [
+| .centre ↦ e .to (t .trl b,t .liftl b)
 | .id.p ↦ x0 x1 ↦
     let z0 ≔ e.0 .fro x0 in let z1 ≔ e.1 .fro x1 in
     let b0 ≔ b.0 in let b1 ≔ b.1 in let b2 ≔ b.2 in
@@ -88,12 +88,12 @@ def totalLeftOver (A B : Type) (R : A → B → Type) (t : isBisim A B R) (b : B
       (t.2 .id a0 b0 r0 a1 b1 r1) b2 (X.2 x0 x1)
       (composeEqv D E (X.2 x0 x1)
         (inverseEqv E D (pairBridgeEqv A.0 A.1 A.2 (a ↦ R.0 a b0) (a ↦ R.1 a b1) P2 a0 a1 r0 r1))
-        (next (LeftFiber A.0 B.0 R.0 b0) (LeftFiber A.1 B.1 R.1 b1)
-          (rel LeftFiber A.2 B.2 R.2 b2) X.0 X.1 X.2 e.0 e.1 e.2 x0 x1)) ]
+        (next (LeftFibre A.0 B.0 R.0 b0) (LeftFibre A.1 B.1 R.1 b1)
+          (rel LeftFibre A.2 B.2 R.2 b2) X.0 X.1 X.2 e.0 e.1 e.2 x0 x1)) ]
 
 def total11FromBisim (A B : Type) (R : A → B → Type) (t : isBisim A B R) : Total11 A B R ≔ (
-  cr ≔ a ↦ totalRightOver A B R t a (RightFiber A B R a) (idEqv (RightFiber A B R a)),
-  cl ≔ b ↦ totalLeftOver A B R t b (LeftFiber A B R b) (idEqv (LeftFiber A B R b)))
+  cr ≔ a ↦ totalRightOver A B R t a (RightFibre A B R a) (idEqv (RightFibre A B R a)),
+  cl ≔ b ↦ totalLeftOver A B R t b (LeftFibre A B R b) (idEqv (LeftFibre A B R b)))
 
 {` The remaining full fibrancy comparison is equivalent to this family
    of hereditary inhabitance witnesses, not outer equality contractions. `}

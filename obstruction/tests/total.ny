@@ -1,8 +1,8 @@
 import "outer_fragment"
 
-def Contr (A : Type) : Type ≔ sig ( center : A, contract : (a : A) → eq A a center )
+def Contr (A : Type) : Type ≔ sig ( centre : A, contract : (a : A) → eq A a centre )
 def Total (A : Type) : Type ≔ codata [
-| x .center : A
+| x .centre : A
 | x .id.p : (a0 : A.0) (a1 : A.1) → Total (A.2 a0 a1) ]
 
 def bridge_back (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 c0 : A0) (a1 c1 : A1)
@@ -18,13 +18,13 @@ def bridge_back_eq (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 c0 : A0) (a1 c1 : A1)
 def contrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   (c0 : Contr A0) (c1 : Contr A1) (c2 : Br Contr A2 c0 c1)
   (a0 : A0) (a1 : A1) : Contr (A2 a0 a1)
-  ≔ (center ≔ bridge_back A0 A1 A2 a0 (c0 .center) a1 (c1 .center)
-      (c0 .contract a0) (c1 .contract a1) (c2 .center),
-     contract ≔ p ↦ bridge_back_eq A0 A1 A2 a0 (c0 .center) a1 (c1 .center)
-      (c0 .contract a0) (c1 .contract a1) p (c2 .center) (c2 .contract p))
+  ≔ (centre ≔ bridge_back A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
+      (c0 .contract a0) (c1 .contract a1) (c2 .centre),
+     contract ≔ p ↦ bridge_back_eq A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
+      (c0 .contract a0) (c1 .contract a1) p (c2 .centre) (c2 .contract p))
 
 def totalContr (A : Type) (c : Contr A) : Total A ≔ [
-| .center ↦ c .center
+| .centre ↦ c .centre
 | .id.p ↦ a b ↦ totalContr (A.2 a b) (contrBridge A.0 A.1 A.2 c.0 c.1 c.2 a b) ]
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B
@@ -36,10 +36,10 @@ def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 
 def allBisim (A B : Type) (R : A → B → Type) (ta : Total A) (tb : Total B)
   (tr : (a : A) (b : B) → Total (R a b)) : isBisim A B R ≔ [
-| .trr ↦ a ↦ tb .center
-| .liftr ↦ a ↦ tr a (tb .center) .center
-| .trl ↦ b ↦ ta .center
-| .liftl ↦ b ↦ tr (ta .center) b .center
+| .trr ↦ a ↦ tb .centre
+| .liftr ↦ a ↦ tr a (tb .centre) .centre
+| .trl ↦ b ↦ ta .centre
+| .liftl ↦ b ↦ tr (ta .centre) b .centre
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦
   allBisim (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
     (ta.2 .id a0 a1) (tb.2 .id b0 b1) (a2 b2 ↦ tr.2 a2 b2 .id r0 r1) ]

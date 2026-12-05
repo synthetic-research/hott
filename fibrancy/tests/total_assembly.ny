@@ -1,16 +1,16 @@
 import "outer_fragment"
 import "contraction"
-import "bridgeiso"
-import "reverseobs"
+import "bridge_iso"
+import "reverse_obs"
 import "inverse"
-import "uniformlocal"
-import "totalcriterion"
+import "uniform_local"
+import "total_criterion"
 
 {` Dependent sums of hereditarily inhabited types. Carry representation
    equivalence in the recursive state so that the recursive call is direct. `}
 def totalSigmaOver (A : Type) (P : A → Type) (t : Total A) (c : (a : A) → Total (P a))
   (X : Type) (e : Eqv (Pair A P) X) : Total X ≔ [
-| .center ↦ e .to (t .center,c (t .center) .center)
+| .centre ↦ e .to (t .centre,c (t .centre) .centre)
 | .id.p ↦ x0 x1 ↦
     let z0 ≔ e.0 .fro x0 in let z1 ≔ e.1 .fro x1 in
     let a0 ≔ z0 .fst in let a1 ≔ z1 .fst in let p0 ≔ z0 .snd in let p1 ≔ z1 .snd in
@@ -37,7 +37,7 @@ def piBridgeEqv (A0 A1 : Type) (A2 : Br Type A0 A1)
 {` No inhabitance of the domain is needed. `}
 def totalPiOver (A : Type) (P : A → Type) (c : (a : A) → Total (P a))
   (X : Type) (e : Eqv (Pi A P) X) : Total X ≔ [
-| .center ↦ e .to (a ↦ c a .center)
+| .centre ↦ e .to (a ↦ c a .centre)
 | .id.p ↦ x0 x1 ↦
     let f0 ≔ e.0 .fro x0 in let f1 ≔ e.1 .fro x1 in
     let I ≔ Inputs A.0 A.1 A.2 in

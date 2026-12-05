@@ -1,14 +1,14 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
-import "uniformlocal"
+import "bridge_iso"
+import "uniform_local"
 
 {` Hereditary inhabitance is preserved by a proof-relevant outer retraction.
    The homotopy is a supplied term, not an axiom or function extensionality. `}
 def totalRetract (A B : Type) (f : A → B) (g : B → A)
   (h : (b : B) → eq B (f (g b)) b) (t : Total A) : Total B ≔ [
-| .center ↦ f (t .center)
+| .centre ↦ f (t .centre)
 | .id.p ↦ b0 b1 ↦
     let a0 ≔ g.0 b0 in let a1 ≔ g.1 b1 in
     let X ≔ A.2 a0 a1 in let Y ≔ B.2 b0 b1 in

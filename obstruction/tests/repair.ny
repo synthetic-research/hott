@@ -59,4 +59,4 @@ def forward_inverse (claim : ForwardClaim) (B C : Type) (R : B → C → Type) (
 
 def forward_total (claim : ForwardClaim) (A : Type) (ta : Total A) : Contr A ≔
   let beta ≔ allBisim A I (a b ↦ I) ta totalI (a b ↦ totalI) in
-  (center ≔ ta .center, contract ≔ a ↦ forward_collision claim A I (a b ↦ I) beta a (ta .center) () () ())
+  (centre ≔ ta .centre, contract ≔ a ↦ forward_collision claim A I (a b ↦ I) beta a (ta .centre) () () ())

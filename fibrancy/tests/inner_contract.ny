@@ -2,19 +2,19 @@ import "outer_fragment"
 import "local"
 import "contraction"
 import "transfer"
-import "uniformlocal"
+import "uniform_local"
 
 {` An inner contraction, independent of the chosen fibrancy witness. `}
-def InnerContr (A : Type) : Type ≔ sig (center : A, contract : (a : A) → Br A a center)
+def InnerContr (A : Type) : Type ≔ sig (centre : A, contract : (a : A) → Br A a centre)
 
 def totalInner (A : Type) (t : Total A) : InnerContr A ≔ (
-  center ≔ t .center, contract ≔ a ↦ (rel t .id a (t .center)) .center)
+  centre ≔ t .centre, contract ≔ a ↦ (rel t .id a (t .centre)) .centre)
 
 def totalFibrant (A : Type) (t : Total A) : isFibrant A ≔ [
-| .trr.p ↦ a ↦ t.1 .center
-| .trl.p ↦ a ↦ t.0 .center
-| .liftr.p ↦ a ↦ (t.2 .id a (t.1 .center)) .center
-| .liftl.p ↦ a ↦ (t.2 .id (t.0 .center) a) .center
+| .trr.p ↦ a ↦ t.1 .centre
+| .trl.p ↦ a ↦ t.0 .centre
+| .liftr.p ↦ a ↦ (t.2 .id a (t.1 .centre)) .centre
+| .liftl.p ↦ a ↦ (t.2 .id (t.0 .centre) a) .centre
 | .id.p ↦ a b ↦ totalFibrant (A.2 a b) (t.2 .id a b)]
 
 {` A supplied lift and the chosen backward lift have inner-identified sources. `}
@@ -32,13 +32,13 @@ def innerContrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   let F : (a : A0) (b : A1) → isFibrant (P a b) ≔ a b ↦ f2 .id a b in
   let p0 ≔ c0 .contract a0 in let p1 ≔ c1 .contract a1 in
   let D ≔ rel P p0 p1 in let Df ≔ rel F p0 p1 in
-  (center ≔ Df .trl (c2 .center),
-   contract ≔ u ↦ liftSource (A2 a0 a1) (A2 (c0 .center) (c1 .center)) D
-     (f2 .id a0 a1) (f2 .id (c0 .center) (c1 .center)) Df
-     u (c2 .center) (sym (c2 .contract u)))
+  (centre ≔ Df .trl (c2 .centre),
+   contract ≔ u ↦ liftSource (A2 a0 a1) (A2 (c0 .centre) (c1 .centre)) D
+     (f2 .id a0 a1) (f2 .id (c0 .centre) (c1 .centre)) Df
+     u (c2 .centre) (sym (c2 .contract u)))
 
 def innerTotal (A : Type) (f : isFibrant A) (c : InnerContr A) : Total A ≔ [
-| .center ↦ c .center
+| .centre ↦ c .centre
 | .id.p ↦ a b ↦ innerTotal (A.2 a b) (f.2 .id a b)
     (innerContrBridge A.0 A.1 A.2 f.0 f.1 f.2 c.0 c.1 c.2 a b)]
 
@@ -61,6 +61,6 @@ def totalInnerRetract (A B : Type) (f : A → B) (g : B → A)
   (t : Total A) (Bf : isFibrant B) : Total B ≔
   let c ≔ totalInner A t in
   innerTotal B Bf (
-    center ≔ f (c .center),
-    contract ≔ b ↦ innerConcat B Bf b (f (g b)) (f (c .center))
+    centre ≔ f (c .centre),
+    contract ≔ b ↦ innerConcat B Bf b (f (g b)) (f (c .centre))
       (innerInverse B Bf (f (g b)) b (h b)) (rel f (c .contract (g b))))

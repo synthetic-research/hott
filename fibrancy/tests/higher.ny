@@ -1,8 +1,8 @@
 import "outer_fragment"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
-import "backtransfer"
+import "back_transfer"
 
 {` Canonical boundaries: no outer contraction assumption is needed. `}
 def higherForward (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
@@ -39,36 +39,36 @@ def higherBackwardLift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B
    Only the exact two boundary paths are needed for this one-dimensional lift. `}
 def ForwardPair (A B : Type) (e : Eqv A B) (a : isFibrant A) : Type ≔
   Pair (isFibrant B) (b ↦ FibIso A B e a b)
-def forwardCenter (A B : Type) (e : Eqv A B) (a : isFibrant A) : ForwardPair A B e a ≔
+def forwardCentre (A B : Type) (e : Eqv A B) (a : isFibrant A) : ForwardPair A B e a ≔
   (transfer A B e a,transferCompare A B e a)
 
 def higherForwardPair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (a0 : isFibrant A0) (a1 : isFibrant A1) (a2 : Br isFibrant A2 a0 a1)
   (z0 : ForwardPair A0 B0 e0 a0) (z1 : ForwardPair A1 B1 e1 a1)
-  (p0 : eq (ForwardPair A0 B0 e0 a0) z0 (forwardCenter A0 B0 e0 a0))
-  (p1 : eq (ForwardPair A1 B1 e1 a1) z1 (forwardCenter A1 B1 e1 a1))
+  (p0 : eq (ForwardPair A0 B0 e0 a0) z0 (forwardCentre A0 B0 e0 a0))
+  (p1 : eq (ForwardPair A1 B1 e1 a1) z1 (forwardCentre A1 B1 e1 a1))
   : Pair (Br isFibrant B2 (z0 .fst) (z1 .fst))
       (b2 ↦ Br FibIso A2 B2 e2 a2 b2 (z0 .snd) (z1 .snd))
   ≔ let w ≔ bridge_back (ForwardPair A0 B0 e0 a0) (ForwardPair A1 B1 e1 a1)
-      (rel ForwardPair A2 B2 e2 a2) z0 (forwardCenter A0 B0 e0 a0) z1 (forwardCenter A1 B1 e1 a1)
-      p0 p1 (rel forwardCenter A2 B2 e2 a2) in
+      (rel ForwardPair A2 B2 e2 a2) z0 (forwardCentre A0 B0 e0 a0) z1 (forwardCentre A1 B1 e1 a1)
+      p0 p1 (rel forwardCentre A2 B2 e2 a2) in
     (w .fst,w .snd)
 
 def BackwardPair (A B : Type) (e : Eqv A B) (b : isFibrant B) : Type ≔
   Pair (isFibrant A) (a ↦ FibIso A B e a b)
-def backwardCenter (A B : Type) (e : Eqv A B) (b : isFibrant B) : BackwardPair A B e b ≔
+def backwardCentre (A B : Type) (e : Eqv A B) (b : isFibrant B) : BackwardPair A B e b ≔
   (backTransfer A B e b,backCompare A B e b)
 
 def higherBackwardPair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (b0 : isFibrant B0) (b1 : isFibrant B1) (b2 : Br isFibrant B2 b0 b1)
   (z0 : BackwardPair A0 B0 e0 b0) (z1 : BackwardPair A1 B1 e1 b1)
-  (p0 : eq (BackwardPair A0 B0 e0 b0) z0 (backwardCenter A0 B0 e0 b0))
-  (p1 : eq (BackwardPair A1 B1 e1 b1) z1 (backwardCenter A1 B1 e1 b1))
+  (p0 : eq (BackwardPair A0 B0 e0 b0) z0 (backwardCentre A0 B0 e0 b0))
+  (p1 : eq (BackwardPair A1 B1 e1 b1) z1 (backwardCentre A1 B1 e1 b1))
   : Pair (Br isFibrant A2 (z0 .fst) (z1 .fst))
       (a2 ↦ Br FibIso A2 B2 e2 a2 b2 (z0 .snd) (z1 .snd))
   ≔ let w ≔ bridge_back (BackwardPair A0 B0 e0 b0) (BackwardPair A1 B1 e1 b1)
-      (rel BackwardPair A2 B2 e2 b2) z0 (backwardCenter A0 B0 e0 b0) z1 (backwardCenter A1 B1 e1 b1)
-      p0 p1 (rel backwardCenter A2 B2 e2 b2) in
+      (rel BackwardPair A2 B2 e2 b2) z0 (backwardCentre A0 B0 e0 b0) z1 (backwardCentre A1 B1 e1 b1)
+      p0 p1 (rel backwardCentre A2 B2 e2 b2) in
     (w .fst,w .snd)

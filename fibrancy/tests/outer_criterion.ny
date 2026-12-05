@@ -1,8 +1,8 @@
-import "bridgeiso"
+import "bridge_iso"
 import "outer_fragment"
 import "contraction"
 import "transfer"
-import "backtransfer"
+import "back_transfer"
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B
 | x .liftr : (a : A) → R a (x .trr a)
@@ -28,10 +28,10 @@ def outer11Bridge (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type) (B2 : Br Ty
 
 def bisimOuter11 (A B : Type) (R : A → B → Type) (e : Outer11 A B R)
   : isBisim A B R ≔ [
-| .trr ↦ a ↦ e .cr a .center .fst
-| .liftr ↦ a ↦ e .cr a .center .snd
-| .trl ↦ b ↦ e .cl b .center .fst
-| .liftl ↦ b ↦ e .cl b .center .snd
+| .trr ↦ a ↦ e .cr a .centre .fst
+| .liftr ↦ a ↦ e .cr a .centre .snd
+| .trl ↦ b ↦ e .cl b .centre .fst
+| .liftl ↦ b ↦ e .cl b .centre .snd
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦
   bisimOuter11 (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
    (outer11Bridge A.0 A.1 A.2 B.0 B.1 B.2 R.0 R.1 R.2 e.0 e.1 e.2 a0 b0 r0 a1 b1 r1) ]

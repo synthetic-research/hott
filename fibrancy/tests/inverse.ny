@@ -1,6 +1,6 @@
 import "outer_fragment"
 import "local"
-import "bridgeiso"
+import "bridge_iso"
 import "contraction"
 
 def apComp (A B C : Type) (f : A → B) (g : B → C) (x y : A) (p : eq A x y)

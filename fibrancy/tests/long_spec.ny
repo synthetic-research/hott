@@ -1,10 +1,10 @@
 import "outer_fragment"
 import "local"
 import "contraction"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
 import "observations"
-import "genericlocal"
+import "generic_local"
 
 def rightSpec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)

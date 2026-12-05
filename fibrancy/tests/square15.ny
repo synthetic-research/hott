@@ -1,10 +1,10 @@
 import "outer_fragment"
-import "bridgeiso"
+import "bridge_iso"
 import "transfer"
-import "fiberstep"
-import "uniformlocal"
-import "genericlocal"
-import "directionfill"
+import "fibre_step"
+import "uniform_local"
+import "generic_local"
+import "direction_fill"
 
 def SquareFst (q : SquareState) : Type ≔ Br ((r : RelativeState) ↦ Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst)) (q .r2) (q .z0 .fst) (q .z1 .fst)
 

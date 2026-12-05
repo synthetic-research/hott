@@ -1,7 +1,7 @@
 import "transfer"
 import "outer_fragment"
 import "local"
-import "bridgeiso"
+import "bridge_iso"
 import "contraction"
 
 {` A graph square gives the equality of lifts after changing only the first source coordinate. `}
