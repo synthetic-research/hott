@@ -46,18 +46,12 @@ jobs:
         if: ${{ !cancelled() && steps.narya.outcome == 'success' }}
         run: python3 verify.py format --check "$NARYA"
 
-  verify:
-    name: ${{ matrix.command }}
+  check:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        command: [check, replay]
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # replay unpacks the checkpoint-xv-import tag
           persist-credentials: false
 
       - uses: actions/setup-python@v7
@@ -66,10 +60,10 @@ jobs:
 
       - uses: ./.github/actions/pinned-narya
 
-      - name: python3 verify.py ${{ matrix.command }}
+      - name: python3 verify.py check
         run: |
           status=0
-          python3 verify.py ${{ matrix.command }} "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
+          python3 verify.py check "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
           cat "$RUNNER_TEMP/output.txt"
           { echo '```'; cat "$RUNNER_TEMP/output.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
@@ -77,6 +71,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: verification_${{ matrix.command }}
-          path: verification_${{ matrix.command }}.json
+          name: verification_check
+          path: verification_check.json
           if-no-files-found: warn

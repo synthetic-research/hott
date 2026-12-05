@@ -1,0 +1,58 @@
+name: replay
+
+# replay reads the sources and the archived reports from the checkpoint-xv-import tag, and
+# runs the executable that pins.json names, so only these files can change its result.
+on:
+  push:
+    branches: [main]
+    paths:
+      - verify.py
+      - pins.json
+      - .github/workflows/replay.yml
+      - .github/actions/pinned-narya/**
+  pull_request:
+    paths:
+      - verify.py
+      - pins.json
+      - .github/workflows/replay.yml
+      - .github/actions/pinned-narya/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replay-${{ github.ref }}
+  # A newer push to a pull request supersedes its older runs; every run on main completes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  replay:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # replay unpacks the checkpoint-xv-import tag
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - uses: ./.github/actions/pinned-narya
+
+      - name: python3 verify.py replay
+        run: |
+          status=0
+          python3 verify.py replay "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/output.txt"
+          { echo '```'; cat "$RUNNER_TEMP/output.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: verification_replay
+          path: verification_replay.json
+          if-no-files-found: warn
