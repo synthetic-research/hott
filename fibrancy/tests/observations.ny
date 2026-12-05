@@ -45,7 +45,7 @@ def pi_contr (I : Type) (P : I → Type) (c : (i : I) → Contr (P i)) (ext : De
   centre ≔ i ↦ c i .centre,
   contract ≔ f ↦ ext I P f (i ↦ c i .centre) (i ↦ c i .contract (f i)))
 
-{` Specialize the contraction to the actual observation of an arbitrary bridge of FibIso. `}
+{` Specialise the contraction to the actual observation of an arbitrary bridge of FibIso. `}
 def observed_right_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Af2 : Br isFibrant A2 Af0 Af1)

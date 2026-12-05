@@ -45,7 +45,7 @@ This proposition imposes no uniqueness of correspondence witnesses. For general 
 
 ## 3. Implications for the actual indexed proposal
 
-Specialize the source specification to terminal index types, a terminal index correspondence, constant index transitions, strict outer-equality comparison of common labels B, and arbitrary branch correspondence R carrying raw higher bisimulation β. `diagonal_bisim` supplies the label bisimulation; `ibisim` supplies the index bisimulation required by the added `b2 .R` field. Inspecting the exact `corr_𝕄_spec` child witness at ((b,c),r) gives the equality in the necessity proof of Proposition 1. Thus `forward_collision` checks:
+Specialise the source specification to terminal index types, a terminal index correspondence, constant index transitions, strict outer-equality comparison of common labels B, and arbitrary branch correspondence R carrying raw higher bisimulation β. `diagonal_bisim` supplies the label bisimulation; `ibisim` supplies the index bisimulation required by the added `b2 .R` field. Inspecting the exact `corr_𝕄_spec` child witness at ((b,c),r) gives the equality in the necessity proof of Proposition 1. Thus `forward_collision` checks:
 
     ForwardClaim → Π B C R. isBisim B C R → Unique(R).
 

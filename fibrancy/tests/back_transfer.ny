@@ -29,7 +29,7 @@ def ap_two (A B D : Type) (f : A → B → D) (a a' : A) (b b' : B)
   (p : eq A a a') (q : eq B b b') : eq D (f a b) (f a' b')
   ≔ match p, q [ rfl., rfl. ↦ rfl. ]
 
-{` Generalize the comparison by an outer path in the source witness. The recursive
+{` Generalise the comparison by an outer path in the source witness. The recursive
 call now receives the boundary change as input, rather than transporting its output. `}
 def back_compare_at (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
   (Af : isFibrant A) (h : eq (isFibrant A) (back_transfer A B e Bf) Af)
