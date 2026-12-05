@@ -1,0 +1,75 @@
+import "outer_fragment"
+import "local"
+import "contraction"
+import "bridgeiso"
+import "transfer"
+import "reverse"
+import "inverse"
+
+{` nextAt is next with a change of source endpoints along outer identity. `}
+def nextAt (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+  (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
+  (a0 : A0) (a1 : A1) (b0 : B0) (b1 : B1)
+  (p0 : eq A0 (e0 .fro b0) a0) (p1 : eq A1 (e1 .fro b1) a1)
+  : Eqv (A2 a0 a1) (B2 b0 b1)
+  ≔ match p0,p1 [ rfl.,rfl. ↦ next A0 A1 A2 B0 B1 B2 e0 e1 e2 b0 b1 ]
+
+def backTransfer (A B : Type) (e : Eqv A B) (Bf : isFibrant B) : isFibrant A ≔ [
+| .trr.p ↦ a0 ↦ e.1 .fro (Bf.2 .trr (e.0 .to a0))
+| .trl.p ↦ a1 ↦ e.0 .fro (Bf.2 .trl (e.1 .to a1))
+| .liftr.p ↦ a0 ↦ pullRight A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0
+    (Bf.2 .trr (e.0 .to a0)) (Bf.2 .liftr (e.0 .to a0))
+| .liftl.p ↦ a1 ↦ pullLeft A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a1
+    (Bf.2 .trl (e.1 .to a1)) (Bf.2 .liftl (e.1 .to a1))
+| .id.p ↦ a0 a1 ↦ backTransfer (A.2 a0 a1) (B.2 (e.0 .to a0) (e.1 .to a1))
+    (nextAt A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0 a1 (e.0 .to a0) (e.1 .to a1)
+      (e.0 .fro_to a0) (e.1 .fro_to a1)) (Bf.2 .id (e.0 .to a0) (e.1 .to a1)) ]
+
+def apTwo (A B D : Type) (f : A → B → D) (a a' : A) (b b' : B)
+  (p : eq A a a') (q : eq B b b') : eq D (f a b) (f a' b')
+  ≔ match p,q [ rfl.,rfl. ↦ rfl. ]
+
+{` Generalize the comparison by an outer path in the source witness. The recursive
+call now receives the boundary change as input, rather than transporting its output. `}
+def backCompareAt (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
+  (Af : isFibrant A) (h : eq (isFibrant A) (backTransfer A B e Bf) Af)
+  : FibIso A B e Af Bf ≔ match h [ rfl. ↦ [
+| .trr.p ↦ a0 ↦ e.1 .to_fro (Bf.2 .trr (e.0 .to a0))
+| .trl.p ↦ a1 ↦ e.0 .to_fro (Bf.2 .trl (e.1 .to a1))
+| .liftr.p ↦ a0 ↦ pullRightCompare A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0
+    (Bf.2 .trr (e.0 .to a0)) (Bf.2 .liftr (e.0 .to a0))
+| .liftl.p ↦ a1 ↦ pullLeftCompare A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a1
+    (Bf.2 .trl (e.1 .to a1)) (Bf.2 .liftl (e.1 .to a1))
+| .id.p ↦ b0 b1 ↦
+    let a0 ≔ e.0 .fro b0 in let a1 ≔ e.1 .fro b1 in
+    let X ≔ A.2 a0 a1 in let Y ≔ B.2 b0 b1 in
+    let D ≔ isFibrant X in
+    let F0 ≔ Fiber B.0 A.0 (e.0 .fro) a0 in
+    let F1 ≔ Fiber B.1 A.1 (e.1 .fro) a1 in
+    let H : F0 → F1 → D ≔ z0 z1 ↦ backTransfer X (B.2 (z0 .fst) (z1 .fst))
+      (nextAt A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0 a1 (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd))
+      (Bf.2 .id (z0 .fst) (z1 .fst)) in
+    let c0 ≔ eqvFiber B.0 A.0 (inverseEqv A.0 B.0 e.0) a0 in
+    let c1 ≔ eqvFiber B.1 A.1 (inverseEqv A.1 B.1 e.1) a1 in
+    let z0 : F0 ≔ (b0,rfl.) in let z1 : F1 ≔ (b1,rfl.) in
+    let E ≔ next A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1 in
+    let p ≔ apTwo F0 F1 D H z0 (c0 .center) z1 (c1 .center) (c0 .contract z0) (c1 .contract z1) in
+    backCompareAt X Y E (Bf.2 .id b0 b1) (H (c0 .center) (c1 .center)) p ] ]
+
+def backCompare (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
+  : FibIso A B e (backTransfer A B e Bf) Bf
+  ≔ backCompareAt A B e Bf (backTransfer A B e Bf) rfl.
+
+
+{` The four ordinary fields of the desired bisimulation; deliberately not its higher field. `}
+def FibLifts (A B : Type) (e : Eqv A B) : Type ≔ sig (
+  trr : isFibrant A → isFibrant B,
+  liftr : (Af : isFibrant A) → FibIso A B e Af (trr Af),
+  trl : isFibrant B → isFibrant A,
+  liftl : (Bf : isFibrant B) → FibIso A B e (trl Bf) Bf )
+
+def fibLifts (A B : Type) (e : Eqv A B) : FibLifts A B e ≔ (
+  trr ≔ transfer A B e,
+  liftr ≔ transferCompare A B e,
+  trl ≔ backTransfer A B e,
+  liftl ≔ backCompare A B e )

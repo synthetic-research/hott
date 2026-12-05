@@ -1,0 +1,66 @@
+import "outer_fragment"
+import "local"
+import "contraction"
+import "transfer"
+import "uniformlocal"
+
+{` An inner contraction, independent of the chosen fibrancy witness. `}
+def InnerContr (A : Type) : Type ≔ sig (center : A, contract : (a : A) → Br A a center)
+
+def totalInner (A : Type) (t : Total A) : InnerContr A ≔ (
+  center ≔ t .center, contract ≔ a ↦ (rel t .id a (t .center)) .center)
+
+def totalFibrant (A : Type) (t : Total A) : isFibrant A ≔ [
+| .trr.p ↦ a ↦ t.1 .center
+| .trl.p ↦ a ↦ t.0 .center
+| .liftr.p ↦ a ↦ (t.2 .id a (t.1 .center)) .center
+| .liftl.p ↦ a ↦ (t.2 .id (t.0 .center) a) .center
+| .id.p ↦ a b ↦ totalFibrant (A.2 a b) (t.2 .id a b)]
+
+{` A supplied lift and the chosen backward lift have inner-identified sources. `}
+def liftSource (A0 A1 : Type) (A2 : Br Type A0 A1)
+  (f0 : isFibrant A0) (f1 : isFibrant A1) (f2 : Br isFibrant A2 f0 f1)
+  (a0 : A0) (a1 : A1) (p : A2 a0 a1)
+  : Br A0 a0 (f2 .trl a1) ≔
+    rel f2 .id.2 p (f2 .liftl a1) .trl (rel a1)
+
+def innerContrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
+  (f0 : isFibrant A0) (f1 : isFibrant A1) (f2 : Br isFibrant A2 f0 f1)
+  (c0 : InnerContr A0) (c1 : InnerContr A1) (c2 : Br InnerContr A2 c0 c1)
+  (a0 : A0) (a1 : A1) : InnerContr (A2 a0 a1) ≔
+  let P : A0 → A1 → Type ≔ a b ↦ A2 a b in
+  let F : (a : A0) (b : A1) → isFibrant (P a b) ≔ a b ↦ f2 .id a b in
+  let p0 ≔ c0 .contract a0 in let p1 ≔ c1 .contract a1 in
+  let D ≔ rel P p0 p1 in let Df ≔ rel F p0 p1 in
+  (center ≔ Df .trl (c2 .center),
+   contract ≔ u ↦ liftSource (A2 a0 a1) (A2 (c0 .center) (c1 .center)) D
+     (f2 .id a0 a1) (f2 .id (c0 .center) (c1 .center)) Df
+     u (c2 .center) (sym (c2 .contract u)))
+
+def innerTotal (A : Type) (f : isFibrant A) (c : InnerContr A) : Total A ≔ [
+| .center ↦ c .center
+| .id.p ↦ a b ↦ innerTotal (A.2 a b) (f.2 .id a b)
+    (innerContrBridge A.0 A.1 A.2 f.0 f.1 f.2 c.0 c.1 c.2 a b)]
+
+{` Groupoid operations of the fibrant inner layer, written using the
+   transport methods of a parametrically varying identity family. `}
+def innerConcat (A : Type) (f : isFibrant A) (x y z : A)
+  (p : Br A x y) (q : Br A y z) : Br A x z ≔
+  let F : (v : A) → isFibrant (Br A x v) ≔ v ↦ (rel f) .id x v in
+  rel F q .trr p
+
+def innerInverse (A : Type) (f : isFibrant A) (x y : A)
+  (p : Br A x y) : Br A y x ≔
+  let F : (v : A) → isFibrant (Br A v x) ≔ v ↦ (rel f) .id v x in
+  rel F p .trr (rel x)
+
+{` Observational retractions preserve Total if the target is fibrant.
+   There is no outer inverse law on the underlying representations. `}
+def totalInnerRetract (A B : Type) (f : A → B) (g : B → A)
+  (h : (b : B) → Br B (f (g b)) b)
+  (t : Total A) (Bf : isFibrant B) : Total B ≔
+  let c ≔ totalInner A t in
+  innerTotal B Bf (
+    center ≔ f (c .center),
+    contract ≔ b ↦ innerConcat B Bf b (f (g b)) (f (c .center))
+      (innerInverse B Bf (f (g b)) b (h b)) (rel f (c .contract (g b))))

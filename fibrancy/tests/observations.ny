@@ -1,0 +1,71 @@
+import "outer_fragment"
+import "local"
+import "contraction"
+import "bridgeiso"
+import "transfer"
+
+{` A local transport-and-lift observation is a dependent pair. The comparison
+   records an outer path of its first component and a dependent outer path
+   of its second component. No UIP is used. `}
+def ObsFiber (X : Type) (P : X → Type) (x : X) (u : P x) : Type ≔
+  Pair (Pair X P) (z ↦ Pair (eq X x (z .fst)) (p ↦ eqd X P x (z .fst) p u (z .snd)))
+
+def obsContractPath (X : Type) (P : X → Type) (x y : X) (u : P x) (v : P y)
+  (p : eq X x y) (q : eqd X P x y p u v)
+  : eq (ObsFiber X P x u) ((y,v),(p,q)) ((x,u),(rfl.,rfl.))
+  ≔ match p,q [ rfl.,rfl. ↦ rfl. ]
+
+def obsContract (X : Type) (P : X → Type) (x : X) (u : P x)
+  : Contr (ObsFiber X P x u) ≔ (
+  center ≔ ((x,u),(rfl.,rfl.)),
+  contract ≔ z ↦ obsContractPath X P x (z .fst .fst) u (z .fst .snd) (z .snd .fst) (z .snd .snd))
+
+{` The exact forward local observation of FibIso, in its bridge dimension. `}
+def localRight (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+  (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
+  (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Af2 : Br isFibrant A2 Af0 Af1)
+  (a : A0)
+  : Contr (ObsFiber B1 (b ↦ B2 (e0 .to a) b) (e1 .to (Af2 .trr a)) (e2 .to (Af2 .liftr a)))
+  ≔ obsContract B1 (b ↦ B2 (e0 .to a) b) (e1 .to (Af2 .trr a)) (e2 .to (Af2 .liftr a))
+
+def localLeft (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+  (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
+  (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Af2 : Br isFibrant A2 Af0 Af1)
+  (a : A1)
+  : Contr (ObsFiber B0 (b ↦ B2 b (e1 .to a)) (e0 .to (Af2 .trl a)) (e2 .to (Af2 .liftl a)))
+  ≔ obsContract B0 (b ↦ B2 b (e1 .to a)) (e0 .to (Af2 .trl a)) (e2 .to (Af2 .liftl a))
+
+{` Pointwise contraction assembles into outer contraction of a function space
+   with an explicit dependent function extensionality parameter. `}
+def DepFunext : Type ≔ (I : Type) (P : I → Type) (f g : (i : I) → P i)
+  → ((i : I) → eq (P i) (f i) (g i)) → eq ((i : I) → P i) f g
+
+def piContr (I : Type) (P : I → Type) (c : (i : I) → Contr (P i)) (ext : DepFunext)
+  : Contr ((i : I) → P i) ≔ (
+  center ≔ i ↦ c i .center,
+  contract ≔ f ↦ ext I P f (i ↦ c i .center) (i ↦ c i .contract (f i)))
+
+{` Specialize the contraction to the actual observation of an arbitrary bridge of FibIso. `}
+def observedRightPath (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+  (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
+  (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Af2 : Br isFibrant A2 Af0 Af1)
+  (Bf0 : isFibrant B0) (Bf1 : isFibrant B1) (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1) (a : A0)
+  : eq (ObsFiber B1 (b ↦ B2 (e0 .to a) b) (e1 .to (Af2 .trr a)) (e2 .to (Af2 .liftr a)))
+      ((Bf2 .trr (e0 .to a),Bf2 .liftr (e0 .to a)),(w2 .trr a,w2 .liftr a))
+      ((e1 .to (Af2 .trr a),e2 .to (Af2 .liftr a)),(rfl.,rfl.))
+  ≔ (localRight A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a) .contract
+      ((Bf2 .trr (e0 .to a),Bf2 .liftr (e0 .to a)),(w2 .trr a,w2 .liftr a))
+
+def observedLeftPath (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+  (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
+  (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Af2 : Br isFibrant A2 Af0 Af1)
+  (Bf0 : isFibrant B0) (Bf1 : isFibrant B1) (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1) (a : A1)
+  : eq (ObsFiber B0 (b ↦ B2 b (e1 .to a)) (e0 .to (Af2 .trl a)) (e2 .to (Af2 .liftl a)))
+      ((Bf2 .trl (e1 .to a),Bf2 .liftl (e1 .to a)),(w2 .trl a,w2 .liftl a))
+      ((e0 .to (Af2 .trl a),e2 .to (Af2 .liftl a)),(rfl.,rfl.))
+  ≔ (localLeft A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a) .contract
+      ((Bf2 .trl (e1 .to a),Bf2 .liftl (e1 .to a)),(w2 .trl a,w2 .liftl a))

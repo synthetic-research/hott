@@ -1,0 +1,23 @@
+{
+  "cubical": {
+    "repo": "agda/cubical",
+    "sha": "23fc07ba1939a2782d256e2aa6f6f04d414ea0d8",
+    "ci_run": 47417226582,
+    "ci_job": 145336053597,
+    "agda_version": "2.8.0",
+    "custom_probes": "unexecuted"
+  },
+  "narya": {
+    "repo": "gwaithimirdain/narya",
+    "sha": "900e3a04910c3abcc1fd84d68b1f447d6572acdb",
+    "ci_run": 47229636239,
+    "ci_job": 144692996355,
+    "artifact_id": 15786391998,
+    "artifact_sha256": "0007b7d132138a432dd6e3032e08503dc62287ed53ed63c1522c783a08a3b4f9",
+    "binary_sha256": "aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d"
+  },
+  "fibrancy": {
+    "repo": "gwaithimirdain/fibrancy",
+    "sha": "df1f9252820a218fca2dc90ac1dfc955e24c6689"
+  }
+}

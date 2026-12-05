@@ -1,0 +1,19 @@
+import "outer_fragment"
+import "local"
+import "contraction"
+import "bridgeiso"
+import "uniformlocal"
+
+{` Hereditary inhabitance is preserved by a proof-relevant outer retraction.
+   The homotopy is a supplied term, not an axiom or function extensionality. `}
+def totalRetract (A B : Type) (f : A → B) (g : B → A)
+  (h : (b : B) → eq B (f (g b)) b) (t : Total A) : Total B ≔ [
+| .center ↦ f (t .center)
+| .id.p ↦ b0 b1 ↦
+    let a0 ≔ g.0 b0 in let a1 ≔ g.1 b1 in
+    let X ≔ A.2 a0 a1 in let Y ≔ B.2 b0 b1 in
+    let F : X → Y ≔ u ↦ tr2 B.0 B.1 B.2 (f.0 a0) b0 (f.1 a1) b1 (h.0 b0) (h.1 b1) (f.2 u) in
+    let G : Y → X ≔ v ↦ g.2 v in
+    totalRetract X Y F G
+      (v ↦ graphBridge B.0 B.1 B.2 (f.0 a0) b0 (f.1 a1) b1 (h.0 b0) (h.1 b1) (f.2 (g.2 v)) v (h.2 v))
+      (t.2 .id a0 a1)]
