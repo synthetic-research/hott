@@ -12,16 +12,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Check out the exact PR head
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
-          persist-credentials: false
-      - name: Verify checked-out revision
+      - name: Check out the exact revision (SHA-1 or SHA-256 Git)
         env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          GIT_TERMINAL_PROMPT: "0"
+        shell: bash
         run: |
           set -euo pipefail
+          case "${#EXPECTED_HEAD}" in
+            40) algorithm=sha1 ;;
+            64) algorithm=sha256 ;;
+            *) echo "Unexpected Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$algorithm"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.$GITHUB_SERVER_URL/.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "$SOURCE_REF"
+          git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
       - name: Download and authenticate the archived compiler
         env:
