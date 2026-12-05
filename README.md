@@ -22,13 +22,23 @@ The cumulative source suite in fibrancy incorporates checkpoints VII–XV. The n
 Use Narya directly. For day-to-day work, build it natively at the pinned revision 900e3a04 by following Narya's [instructions for compiling from source](https://narya.readthedocs.io/en/latest/installation.html) (OCaml 5.3 with opam and dune); `narya -version` should then name that commit. Run it from a suite's tests directory with the file's flag set from [tests.json](tests.json), for example:
 
     cd fibrancy/tests
-    narya -parametric -direction p,rel,Br -no-reformat inner_criterion.ny
+    narya -parametric -direction p,rel,Br inner_criterion.ny
 
-The flag set `hott` means no flags, `parametric` is `-parametric -direction p,rel,Br`, and `modal` adds `-discrete-spatial`. Keep `-no-reformat` unless you want Narya to rewrite the file in its own layout.
+The flag set `hott` means no flags, `parametric` is `-parametric -direction p,rel,Br`, and `modal` adds `-discrete-spatial`. Narya also rewrites each file named on its command line in its own layout, the one this repository uses (see [Layout](#layout)), unless the file has errors. It keeps the previous text as `<file>.bak.N`, which Git ignores. Pass `-no-reformat` to keep the file as it is.
 
 Narya saves each file it checks as a compiled `.nyo` file, which Git ignores, and reuses it while the file and its imports are unchanged, so rechecking after an edit is fast. Its cache does not distinguish mode theories, though: a file compiled with `-discrete-spatial` is reused in a session without it, and the other way round, even where it would not typecheck. In obstruction/tests, where modal and non-modal files share imports, run the modal files with `-source-only -no-write-compiled` so that they neither read nor leave compiled files. The two commands below never use the cache.
 
 To add a file, list it in tests.json with its flag set. An expected rejection also names its probe constant, the error code, and text the error must contain.
+
+## Layout
+
+The Narya sources are in the layout of Narya's own formatter at the pinned revision. Narya fits lines into 75 columns where it can; neither the width nor the indentation can be changed. To lay out every file listed in tests.json, each with its flag set, run
+
+    python3 verify.py format /absolute/path/to/narya
+
+With `--check` it changes nothing, and fails with a short diff of each file that is not in that layout. Narya does not rewrite a file it rejects, so the expected rejections keep their own layout. Another Narya revision may lay code out differently, so `format`, like `check`, refuses one unless you pass `--any-revision`. The commit that first applied the layout is listed in .git-blame-ignore-revs, which GitHub's blame view skips; `git config blame.ignoreRevsFile .git-blame-ignore-revs` makes `git blame` skip it too.
+
+The Python files follow [ruff](https://docs.astral.sh/ruff/)'s linter and formatter, with the settings in ruff.toml: run `ruff check` and `ruff format`.
 
 ## Checking the current sources
 
