@@ -13,52 +13,94 @@ import "direction_fill"
 import "back_direction_fill"
 
 {` Rotate before selecting the distinguished direction. These are
-   projected successors, not a reconstruction of the full filler. `}
-def ForwardRotatedProjection (k n : Dim) (r : (boundary_n (suc. n) ForwardFamily) .base) : Type ≔
-  ForwardProjection n (rotations k n ForwardFamily .base r)
+projected successors, not a reconstruction of the full filler. `}
+def ForwardRotatedProjection (k n : Dim)
+  (r : (boundary_n (suc. n) ForwardFamily) .base)
+  : Type
+  ≔ ForwardProjection n (rotations k n ForwardFamily .base r)
 
-def BackwardRotatedProjection (k n : Dim) (r : (boundary_n (suc. n) BackwardFamily) .base) : Type ≔
-  BackwardProjection n (rotations k n BackwardFamily .base r)
+def BackwardRotatedProjection (k n : Dim)
+  (r : (boundary_n (suc. n) BackwardFamily) .base)
+  : Type
+  ≔ BackwardProjection n (rotations k n BackwardFamily .base r)
 
-def forward_rotated_projection (k n : Dim) (r : (boundary_n (suc. n) ForwardFamily) .base)
-  (z : (boundary_n (suc. n) ForwardFamily) .fibre r) : ForwardRotatedProjection k n r ≔
-  let u ≔ rotations k n ForwardFamily in forward_projection n (u .base r) (u .fibre r .fro z)
+def forward_rotated_projection (k n : Dim)
+  (r : (boundary_n (suc. n) ForwardFamily) .base)
+  (z : (boundary_n (suc. n) ForwardFamily) .fibre r)
+  : ForwardRotatedProjection k n r
+  ≔
+  let u ≔ rotations k n ForwardFamily in
+  forward_projection n (u .base r) (u .fibre r .fro z)
 
-def backward_rotated_projection (k n : Dim) (r : (boundary_n (suc. n) BackwardFamily) .base)
-  (z : (boundary_n (suc. n) BackwardFamily) .fibre r) : BackwardRotatedProjection k n r ≔
-  let u ≔ rotations k n BackwardFamily in backward_projection n (u .base r) (u .fibre r .fro z)
+def backward_rotated_projection (k n : Dim)
+  (r : (boundary_n (suc. n) BackwardFamily) .base)
+  (z : (boundary_n (suc. n) BackwardFamily) .fibre r)
+  : BackwardRotatedProjection k n r
+  ≔
+  let u ≔ rotations k n BackwardFamily in
+  backward_projection n (u .base r) (u .fibre r .fro z)
 
 def forward_rotated_successor (k n : Dim) (f : FillAt n ForwardFamily)
-  (r : (boundary_n (suc. n) ForwardFamily) .base) : ForwardRotatedProjection k n r ≔
-  forward_projected_successor n f (rotations k n ForwardFamily .base r)
+  (r : (boundary_n (suc. n) ForwardFamily) .base)
+  : ForwardRotatedProjection k n r
+  ≔ forward_projected_successor n f (rotations k n ForwardFamily .base r)
 
 def backward_rotated_successor (k n : Dim) (f : FillAt n BackwardFamily)
-  (r : (boundary_n (suc. n) BackwardFamily) .base) : BackwardRotatedProjection k n r ≔
-  backward_projected_successor n f (rotations k n BackwardFamily .base r)
+  (r : (boundary_n (suc. n) BackwardFamily) .base)
+  : BackwardRotatedProjection k n r
+  ≔ backward_projected_successor n f (rotations k n BackwardFamily .base r)
 
-def projection_forward_square (r : BoundaryBase (boundary_family ForwardFamily)) : SquareState ≔ (
-  r0 ≔ forward_step_relative (r .s0), r1 ≔ forward_step_relative (r .s1),
-  r2 ≔ rel forward_step_relative (r .s2), z0 ≔ r .z0, z1 ≔ r .z1)
+def projection_forward_square
+  (r : BoundaryBase (boundary_family ForwardFamily))
+  : SquareState
+  ≔ (
+  r0 ≔ forward_step_relative (r .s0),
+  r1 ≔ forward_step_relative (r .s1),
+  r2 ≔ rel forward_step_relative (r .s2),
+  z0 ≔ r .z0,
+  z1 ≔ r .z1)
 
-def projection_backward_square (r : BoundaryBase (boundary_family BackwardFamily)) : BackSquareState ≔ (
-  r0 ≔ backward_step_relative (r .s0), r1 ≔ backward_step_relative (r .s1),
-  r2 ≔ rel backward_step_relative (r .s2), z0 ≔ r .z0, z1 ≔ r .z1)
+def projection_backward_square
+  (r : BoundaryBase (boundary_family BackwardFamily))
+  : BackSquareState
+  ≔ (
+  r0 ≔ backward_step_relative (r .s0),
+  r1 ≔ backward_step_relative (r .s1),
+  r2 ≔ rel backward_step_relative (r .s2),
+  z0 ≔ r .z0,
+  z1 ≔ r .z1)
 
 {` At dimension two, both projection types recover the original
-   directional package types by conversion. No equality between the
-   chosen fillers of the old and new algorithms is asserted. `}
-def forward_square_projection_type (q : BoundaryBase (boundary_family ForwardFamily))
+directional package types by conversion. No equality between the
+chosen fillers of the old and new algorithms is asserted. `}
+def forward_square_projection_type
+  (q : BoundaryBase (boundary_family ForwardFamily))
   : eq Type (ForwardProjection (suc. zero.) q)
-    (let r ≔ projection_forward_square q in Br Step (r .r2) (encode_step (r .r0) (r .z0)) (encode_step (r .r1) (r .z1))) ≔ rfl.
+      (let r ≔ projection_forward_square q in
+       Br Step (r .r2) (encode_step (r .r0) (r .z0))
+         (encode_step (r .r1) (r .z1)))
+  ≔ rfl.
 
-def backward_square_projection_type (q : BoundaryBase (boundary_family BackwardFamily))
+def backward_square_projection_type
+  (q : BoundaryBase (boundary_family BackwardFamily))
   : eq Type (BackwardProjection (suc. zero.) q)
-    (let r ≔ projection_backward_square q in Br BackStep (r .r2) (encode_back (r .r0) (r .z0)) (encode_back (r .r1) (r .z1))) ≔ rfl.
+      (let r ≔ projection_backward_square q in
+       Br BackStep (r .r2) (encode_back (r .r0) (r .z0))
+         (encode_back (r .r1) (r .z1)))
+  ≔ rfl.
 
-def forward_square_rotated_type (q : BoundaryBase (boundary_family ForwardFamily))
+def forward_square_rotated_type
+  (q : BoundaryBase (boundary_family ForwardFamily))
   : eq Type (ForwardRotatedProjection (suc. zero.) (suc. zero.) q)
-    (let r ≔ swap_square (projection_forward_square q) in Br Step (r .r2) (encode_step (r .r0) (r .z0)) (encode_step (r .r1) (r .z1))) ≔ rfl.
+      (let r ≔ swap_square (projection_forward_square q) in
+       Br Step (r .r2) (encode_step (r .r0) (r .z0))
+         (encode_step (r .r1) (r .z1)))
+  ≔ rfl.
 
-def backward_square_rotated_type (q : BoundaryBase (boundary_family BackwardFamily))
+def backward_square_rotated_type
+  (q : BoundaryBase (boundary_family BackwardFamily))
   : eq Type (BackwardRotatedProjection (suc. zero.) (suc. zero.) q)
-    (let r ≔ back_swap_square (projection_backward_square q) in Br BackStep (r .r2) (encode_back (r .r0) (r .z0)) (encode_back (r .r1) (r .z1))) ≔ rfl.
+      (let r ≔ back_swap_square (projection_backward_square q) in
+       Br BackStep (r .r2) (encode_back (r .r0) (r .z0))
+         (encode_back (r .r1) (r .z1)))
+  ≔ rfl.

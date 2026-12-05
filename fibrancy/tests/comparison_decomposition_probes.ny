@@ -11,34 +11,60 @@ import "fresh_first_factor"
 import "comparison_decomposition"
 
 {` The code has the original FibIso boundary type, with the prescribed
-   second witnesses, at both concrete regression depths. No historical
-   choice of a canonical first filler is needed. `}
-def forward_bridge_code (r : BoundaryBase ForwardFamily) (v : ForwardFirstAt (suc. zero.) r) : Type ≔
-  Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v (r .z0 .snd) (r .z1 .snd)
+second witnesses, at both concrete regression depths. No historical
+choice of a canonical first filler is needed. `}
+def forward_bridge_code (r : BoundaryBase ForwardFamily)
+  (v : ForwardFirstAt (suc. zero.) r)
+  : Type
+  ≔ Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v (r .z0 .snd)
+      (r .z1 .snd)
 
-def backward_bridge_code (r : BoundaryBase BackwardFamily) (v : BackFirstAt (suc. zero.) r) : Type ≔
-  Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) v (r .s2 .Bf) (r .z0 .snd) (r .z1 .snd)
+def backward_bridge_code (r : BoundaryBase BackwardFamily)
+  (v : BackFirstAt (suc. zero.) r)
+  : Type
+  ≔ Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) v (r .s2 .Bf) (r .z0 .snd)
+      (r .z1 .snd)
 
-def forward_bridge_code_law (r : BoundaryBase ForwardFamily) (v : ForwardFirstAt (suc. zero.) r)
-  : eq Type (ForwardCodeAt (suc. zero.) r v) (forward_bridge_code r v) ≔ rfl.
+def forward_bridge_code_law (r : BoundaryBase ForwardFamily)
+  (v : ForwardFirstAt (suc. zero.) r)
+  : eq Type (ForwardCodeAt (suc. zero.) r v) (forward_bridge_code r v)
+  ≔ rfl.
 
-def backward_bridge_code_law (r : BoundaryBase BackwardFamily) (v : BackFirstAt (suc. zero.) r)
-  : eq Type (BackwardCodeAt (suc. zero.) r v) (backward_bridge_code r v) ≔ rfl.
+def backward_bridge_code_law (r : BoundaryBase BackwardFamily)
+  (v : BackFirstAt (suc. zero.) r)
+  : eq Type (BackwardCodeAt (suc. zero.) r v) (backward_bridge_code r v)
+  ≔ rfl.
 
-def forward_square_code_law (r : BoundaryBase (boundary_family ForwardFamily)) (v : ForwardFirstAt (suc. (suc. zero.)) r)
+def forward_square_code_law
+  (r : BoundaryBase (boundary_family ForwardFamily))
+  (v : ForwardFirstAt (suc. (suc. zero.)) r)
   : eq Type (ForwardCodeAt (suc. (suc. zero.)) r v)
-    (rel forward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd)) ≔ rfl.
+      (rel forward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd))
+  ≔ rfl.
 
-def backward_square_code_law (r : BoundaryBase (boundary_family BackwardFamily)) (v : BackFirstAt (suc. (suc. zero.)) r)
+def backward_square_code_law
+  (r : BoundaryBase (boundary_family BackwardFamily))
+  (v : BackFirstAt (suc. (suc. zero.)) r)
   : eq Type (BackwardCodeAt (suc. (suc. zero.)) r v)
-    (rel backward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd)) ≔ rfl.
+      (rel backward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd))
+  ≔ rfl.
 
 {` The forward map of each decomposition really projects the actual
-   witness into its two components at the square depth. `}
-def forward_square_unpack_law (r : BoundaryBase (boundary_family ForwardFamily)) (z : BoundaryFibre (boundary_family ForwardFamily) r)
-  : eq (Pair (ForwardFirstAt (suc. (suc. zero.)) r) (ForwardCodeAt (suc. (suc. zero.)) r))
-    (forward_unpack (suc. (suc. zero.)) r .to z) (z .fst, z .snd) ≔ rfl.
+witness into its two components at the square depth. `}
+def forward_square_unpack_law
+  (r : BoundaryBase (boundary_family ForwardFamily))
+  (z : BoundaryFibre (boundary_family ForwardFamily) r)
+  : eq
+      (Pair (ForwardFirstAt (suc. (suc. zero.)) r)
+         (ForwardCodeAt (suc. (suc. zero.)) r))
+      (forward_unpack (suc. (suc. zero.)) r .to z) (z .fst, z .snd)
+  ≔ rfl.
 
-def backward_square_unpack_law (r : BoundaryBase (boundary_family BackwardFamily)) (z : BoundaryFibre (boundary_family BackwardFamily) r)
-  : eq (Pair (BackFirstAt (suc. (suc. zero.)) r) (BackwardCodeAt (suc. (suc. zero.)) r))
-    (backward_unpack (suc. (suc. zero.)) r .to z) (z .fst, z .snd) ≔ rfl.
+def backward_square_unpack_law
+  (r : BoundaryBase (boundary_family BackwardFamily))
+  (z : BoundaryFibre (boundary_family BackwardFamily) r)
+  : eq
+      (Pair (BackFirstAt (suc. (suc. zero.)) r)
+         (BackwardCodeAt (suc. (suc. zero.)) r))
+      (backward_unpack (suc. (suc. zero.)) r .to z) (z .fst, z .snd)
+  ≔ rfl.
