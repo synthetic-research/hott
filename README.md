@@ -36,7 +36,7 @@ The Narya sources are in the layout of Narya's own formatter at the pinned revis
 
     python3 verify.py format /absolute/path/to/narya
 
-With `--check` it changes nothing, and fails with a short diff of each file that is not in that layout. Narya does not rewrite a file it rejects, so the expected rejections keep their own layout. Another Narya revision may lay code out differently, so `format`, like `check`, refuses one unless you pass `--any-revision`. The commit that first applied the layout is listed in .git-blame-ignore-revs, which GitHub's blame view skips; `git config blame.ignoreRevsFile .git-blame-ignore-revs` makes `git blame` skip it too.
+With `--check` it changes nothing, and fails with a short diff of each file that is not in that layout. Narya does not rewrite a file it rejects, so the expected rejections keep their own layout. Another Narya revision may lay code out differently, so `format`, like `check`, refuses one unless you pass `--any-revision`.
 
 The Python files follow [ruff](https://docs.astral.sh/ruff/)'s linter and formatter, with the settings in ruff.toml: run `ruff check` and `ruff format`.
 

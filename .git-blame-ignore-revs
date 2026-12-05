@@ -1,5 +1,0 @@
-# Commits that change only layout, which git blame can skip
-# (git config blame.ignoreRevsFile .git-blame-ignore-revs).
-
-# Lay out the sources with Narya's formatter
-13fc5e9c0cd02098635b9d4e90c444c01150ccd780e79e999637438cc6f6f6d9
