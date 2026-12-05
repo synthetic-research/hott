@@ -15,7 +15,7 @@ def bridge_back_eq (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 c0 : A0) (a1 c1 : A1)
   : eq (A2 a0 a1) a2 (bridge_back A0 A1 A2 a0 c0 a1 c1 p0 p1 c2)
   ≔ match p2 [ rfl. ⤇ rfl. ]
 
-def contrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
+def contr_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   (c0 : Contr A0) (c1 : Contr A1) (c2 : Br Contr A2 c0 c1)
   (a0 : A0) (a1 : A1) : Contr (A2 a0 a1)
   ≔ (centre ≔ bridge_back A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
@@ -23,9 +23,9 @@ def contrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
      contract ≔ p ↦ bridge_back_eq A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
       (c0 .contract a0) (c1 .contract a1) p (c2 .centre) (c2 .contract p))
 
-def totalContr (A : Type) (c : Contr A) : Total A ≔ [
+def total_contr (A : Type) (c : Contr A) : Total A ≔ [
 | .centre ↦ c .centre
-| .id.p ↦ a b ↦ totalContr (A.2 a b) (contrBridge A.0 A.1 A.2 c.0 c.1 c.2 a b) ]
+| .id.p ↦ a b ↦ total_contr (A.2 a b) (contr_bridge A.0 A.1 A.2 c.0 c.1 c.2 a b) ]
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B
 | x .liftr : (a : A) → R a (x .trr a)
@@ -34,13 +34,13 @@ def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .id.p : (a0 : A.0) (b0 : B.0) (r0 : R.0 a0 b0) (a1 : A.1) (b1 : B.1)
     (r1 : R.1 a1 b1) → isBisim (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1) ]
 
-def allBisim (A B : Type) (R : A → B → Type) (ta : Total A) (tb : Total B)
+def all_bisim (A B : Type) (R : A → B → Type) (ta : Total A) (tb : Total B)
   (tr : (a : A) (b : B) → Total (R a b)) : isBisim A B R ≔ [
 | .trr ↦ a ↦ tb .centre
 | .liftr ↦ a ↦ tr a (tb .centre) .centre
 | .trl ↦ b ↦ ta .centre
 | .liftl ↦ b ↦ tr (ta .centre) b .centre
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦
-  allBisim (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
+  all_bisim (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
     (ta.2 .id a0 a1) (tb.2 .id b0 b1) (a2 b2 ↦ tr.2 a2 b2 .id r0 r1) ]
 

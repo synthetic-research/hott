@@ -13,12 +13,12 @@ def k1 : K ≔ (unsharp ≔ f.)
 def link (x y : K) : Br K x y ≔ ()
 echo k0
 echo k1
-def totalUnit : Total Unit ≔ totalContr Unit ((), x ↦ rfl.)
-def totalK : Total K ≔ [
+def total_unit : Total Unit ≔ total_contr Unit ((), x ↦ rfl.)
+def total_k : Total K ≔ [
 | .centre ↦ k0
-| .id.p ↦ a b ↦ totalContr (Br K a b) ((), x ↦ rfl.) ]
+| .id.p ↦ a b ↦ total_contr (Br K a b) ((), x ↦ rfl.) ]
 def R : K → Unit → Type ≔ a b ↦ Unit
-def counterBisim : isBisim K Unit R ≔ allBisim K Unit R totalK totalUnit (a b ↦ totalUnit)
+def counter_bisim : isBisim K Unit R ≔ all_bisim K Unit R total_k total_unit (a b ↦ total_unit)
 def sharp_ap (x y :♭| K) (p :♭| eq K x y) : eq Bool ((x :♭| _) .unsharp) ((y :♭| _) .unsharp)
   ≔ match p [ rfl. ↦ rfl. ]
 def Tag : Bool → Type ≔ [ t. ↦ Unit | f. ↦ Empty ]
@@ -32,12 +32,12 @@ def no_crisp_lift (lift :♭| (x : Tree K K) → Pair (Tree K Unit) (y ↦ Compa
 def no_crisp_generic
   (lift :♭| (B C : Type) (S : B → C → Type) → isBisim B C S →
       (x : Tree B B) → Pair (Tree B C) (y ↦ Compare B C S x y))
-  : Empty ≔ no_crisp_lift (lift K Unit R counterBisim)
+  : Empty ≔ no_crisp_lift (lift K Unit R counter_bisim)
 
-def labelBisim : isBisim K K (a b ↦ eq K b a) ≔ diagonalBisim K
+def label_bisim : isBisim K K (a b ↦ eq K b a) ≔ diagonal_bisim K
 
 def no_crisp_componentwise
   (lift :♭| (B C : Type) (S : B → C → Type) →
       isBisim B B (a b ↦ eq B b a) → isBisim B C S →
       (x : Tree B B) → Pair (Tree B C) (y ↦ Compare B C S x y))
-  : Empty ≔ no_crisp_lift (lift K Unit R labelBisim counterBisim)
+  : Empty ≔ no_crisp_lift (lift K Unit R label_bisim counter_bisim)

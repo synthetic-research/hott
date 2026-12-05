@@ -14,7 +14,7 @@ def bridge_back_eq (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 c0 : A0) (a1 c1 : A1)
   : eq (A2 a0 a1) a2 (bridge_back A0 A1 A2 a0 c0 a1 c1 p0 p1 c2)
   ≔ match p2 [ rfl. ⤇ rfl. ]
 
-def contrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
+def contr_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   (c0 : Contr A0) (c1 : Contr A1) (c2 : Br Contr A2 c0 c1)
   (a0 : A0) (a1 : A1) : Contr (A2 a0 a1)
   ≔ (centre ≔ bridge_back A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
@@ -22,14 +22,14 @@ def contrBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
      contract ≔ p ↦ bridge_back_eq A0 A1 A2 a0 (c0 .centre) a1 (c1 .centre)
       (c0 .contract a0) (c1 .contract a1) p (c2 .centre) (c2 .contract p))
 
-def contrPairBridge (A0 A1 : Type) (A2 : Br Type A0 A1)
+def contr_pair_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   (B0 : A0 → Type) (B1 : A1 → Type)
   (B2 : Br ((X ↦ X → Type) : Type → Type) A2 B0 B1)
   (c0 : Contr (Pair A0 B0)) (c1 : Contr (Pair A1 B1))
   (c2 : Br Contr (rel Pair A2 B2) c0 c1)
   (a0 : A0) (a1 : A1) (b0 : B0 a0) (b1 : B1 a1)
   : Contr (Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1))
-  ≔ let c ≔ contrBridge (Pair A0 B0) (Pair A1 B1) (rel Pair A2 B2) c0 c1 c2 (a0,b0) (a1,b1) in
+  ≔ let c ≔ contr_bridge (Pair A0 B0) (Pair A1 B1) (rel Pair A2 B2) c0 c1 c2 (a0,b0) (a1,b1) in
     let D ≔ Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1) in
     let E ≔ rel Pair A2 B2 (a0,b0) (a1,b1) in
     let f : E → D ≔ z ↦ (z .fst,z .snd) in

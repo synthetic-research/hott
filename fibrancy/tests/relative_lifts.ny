@@ -14,12 +14,12 @@ def RelativeLifts (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   trl : Br isFibrant B2 Bf0 Bf1 → Br isFibrant A2 Af0 Af1,
   liftl : (Bf2 : Br isFibrant B2 Bf0 Bf1) → Br FibIso A2 B2 e2 (trl Bf2) Bf2 w0 w1)
 
-def relativeLifts (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
+def relative_lifts (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (Af0 : isFibrant A0) (Af1 : isFibrant A1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   : RelativeLifts A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Bf0 Bf1 w0 w1 ≔ (
-  trr ≔ Af2 ↦ directForward A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1,
-  liftr ≔ Af2 ↦ directForwardLift A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1,
-  trl ≔ Bf2 ↦ directBackward A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Bf0 Bf1 Bf2 w0 w1,
-  liftl ≔ Bf2 ↦ directBackwardLift A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Bf0 Bf1 Bf2 w0 w1)
+  trr ≔ Af2 ↦ direct_forward A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1,
+  liftr ≔ Af2 ↦ direct_forward_lift A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1,
+  trl ≔ Bf2 ↦ direct_backward A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Bf0 Bf1 Bf2 w0 w1,
+  liftl ≔ Bf2 ↦ direct_backward_lift A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Bf0 Bf1 Bf2 w0 w1)

@@ -1,3 +1,3 @@
 import "outer_fragment"
 import "fibre_step"
-def badForwardEta (r : RelativeState) (z : RelativeFibre r) : eq (RelativeFibre r) (decodeStep r (encodeStep r z)) z ≔ rfl.
+def bad_forward_eta (r : RelativeState) (z : RelativeFibre r) : eq (RelativeFibre r) (decode_step r (encode_step r z)) z ≔ rfl.

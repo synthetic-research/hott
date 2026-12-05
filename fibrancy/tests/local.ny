@@ -12,7 +12,7 @@ def eqd (A : Type) (P : A → Type) (a a' : A) (p : eq A a a') (u : P a) (v : P 
 
 {` Dependent conjugation. This compares a lift at a with the lift at a' corrected along e.
    No assumption of fibrancy is used. `}
-def compareLift (A B C : Type) (f : A → B) (t : A → C)
+def compare_lift (A B C : Type) (f : A → B) (t : A → C)
   (R : B → C → Type) (H : (a : A) → R (f a) (t a))
   (a' a : A) (p : eq A a' a) (e : eq B (f a') (f a))
   (coh : eq (eq B (f a') (f a)) (outer.ap A B f a' a p) e)

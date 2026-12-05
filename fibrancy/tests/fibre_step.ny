@@ -19,50 +19,50 @@ def RelativeState : Type ≔ sig (
 
 def RelativeFibre (r : RelativeState) : Type ≔ Br ForwardFibre (r .s2) (r .z0) (r .z1)
 
-def specRight (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) : LocalSpec ≔
-  rightSpec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af)
-def specLeft (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) : LocalSpec ≔
-  leftSpec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af)
+def spec_right (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) : LocalSpec ≔
+  right_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af)
+def spec_left (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) : LocalSpec ≔
+  left_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af)
 
-def actualRight (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
-  (z2 : Br ForwardFibre s2 z0 z1) : Actual (specRight s0 s1 s2) ≔ (
+def actual_right (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
+  (z2 : Br ForwardFibre s2 z0 z1) : Actual (spec_right s0 s1 s2) ≔ (
     obs ≔ b ↦ (z2 .fst .trr b,z2 .fst .liftr b), wit ≔ a ↦ (z2 .snd .trr a,z2 .snd .liftr a))
-def actualLeft (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
-  (z2 : Br ForwardFibre s2 z0 z1) : Actual (specLeft s0 s1 s2) ≔ (
+def actual_left (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
+  (z2 : Br ForwardFibre s2 z0 z1) : Actual (spec_left s0 s1 s2) ≔ (
     obs ≔ b ↦ (z2 .fst .trl b,z2 .fst .liftl b), wit ≔ a ↦ (z2 .snd .trl a,z2 .snd .liftl a))
 
-def longRight (r : RelativeState) : LocalSpec ≔ specRight (r .s0) (r .s1) (r .s2)
-def longLeft (r : RelativeState) : LocalSpec ≔ specLeft (r .s0) (r .s1) (r .s2)
+def long_right (r : RelativeState) : LocalSpec ≔ spec_right (r .s0) (r .s1) (r .s2)
+def long_left (r : RelativeState) : LocalSpec ≔ spec_left (r .s0) (r .s1) (r .s2)
 
-def childState (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (b0 : s0 .B) (b1 : s1 .B) : ForwardState ≔ (
+def child_state (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (b0 : s0 .B) (b1 : s1 .B) : ForwardState ≔ (
   A ≔ s2 .A (s0 .e .fro b0) (s1 .e .fro b1), B ≔ s2 .B b0 b1,
   e ≔ next (s0 .A) (s1 .A) (s2 .A) (s0 .B) (s1 .B) (s2 .B) (s0 .e) (s1 .e) (s2 .e) b0 b1,
   Af ≔ s2 .Af .id (s0 .e .fro b0) (s1 .e .fro b1))
 
-def childAt (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
-  (z2 : Br ForwardFibre s2 z0 z1) (b0 : s0 .B) (b1 : s1 .B) : ForwardFibre (childState s0 s1 s2 b0 b1) ≔ (
+def child_at (s0 s1 : ForwardState) (s2 : Br ForwardState s0 s1) (z0 : ForwardFibre s0) (z1 : ForwardFibre s1)
+  (z2 : Br ForwardFibre s2 z0 z1) (b0 : s0 .B) (b1 : s1 .B) : ForwardFibre (child_state s0 s1 s2 b0 b1) ≔ (
     z2 .fst .id b0 b1, z2 .snd .id b0 b1)
 
-def longChild (r : RelativeState) (b : Pair (r .s0 .B) (b0 ↦ r .s1 .B)) : ForwardState ≔
-  childState (r .s0) (r .s1) (r .s2) (b .fst) (b .snd)
+def long_child (r : RelativeState) (b : Pair (r .s0 .B) (b0 ↦ r .s1 .B)) : ForwardState ≔
+  child_state (r .s0) (r .s1) (r .s2) (b .fst) (b .snd)
 
 {` Only the five projectable longitudinal methods occur at dimension one.
    Their higher actions are not extra ordinary projections. `}
 def Step (r : RelativeState) : Type ≔ sig (
-  lr : Actual (longRight r), ll : Actual (longLeft r),
-  li : (b : Pair (r .s0 .B) (b0 ↦ r .s1 .B)) → ForwardFibre (longChild r b))
+  lr : Actual (long_right r), ll : Actual (long_left r),
+  li : (b : Pair (r .s0 .B) (b0 ↦ r .s1 .B)) → ForwardFibre (long_child r b))
 
-def encodeStep (r : RelativeState) (z : RelativeFibre r) : Step r ≔ (
-  lr ≔ actualRight (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z,
-  ll ≔ actualLeft (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z,
-  li ≔ b ↦ childAt (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z (b .fst) (b .snd))
+def encode_step (r : RelativeState) (z : RelativeFibre r) : Step r ≔ (
+  lr ≔ actual_right (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z,
+  ll ≔ actual_left (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z,
+  li ≔ b ↦ child_at (r .s0) (r .s1) (r .s2) (r .z0) (r .z1) z (b .fst) (b .snd))
 
 def canonical (r : RelativeState) : RelativeFibre r ≔
   let s0 ≔ r .s0 in let s1 ≔ r .s1 in let s2 ≔ r .s2 in let z0 ≔ r .z0 in let z1 ≔ r .z1 in
-  (directForward (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af) (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd),
-   directForwardLift (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af) (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd))
+  (direct_forward (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af) (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd),
+   direct_forward_lift (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Af) (s1 .Af) (s2 .Af) (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd))
 
-def decodeFst (r : RelativeState) (u : Step r) : Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst) ≔ [
+def decode_fst (r : RelativeState) (u : Step r) : Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst) ≔ [
 | .trr.1 ↦ b ↦ u .lr .obs b .fst
 | .trl.1 ↦ b ↦ u .ll .obs b .fst
 | .liftr.1 ↦ b ↦ u .lr .obs b .snd
@@ -75,7 +75,7 @@ def decodeFst (r : RelativeState) (u : Step r) : Br isFibrant (r .s2 .B) (r .z0 
 | .id.p ⤇ b c ⤇ sym ((rel canonical r.2) .fst) .id.1 b.2 c.2
 ]
 
-def decodeSnd (r : RelativeState) (u : Step r) : Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) (decodeFst r u) (r .z0 .snd) (r .z1 .snd) ≔ [
+def decode_snd (r : RelativeState) (u : Step r) : Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) (decode_fst r u) (r .z0 .snd) (r .z1 .snd) ≔ [
 | .trr.1 ↦ a ↦ u .lr .wit a .fst
 | .trl.1 ↦ a ↦ u .ll .wit a .fst
 | .liftr.1 ↦ a ↦ u .lr .wit a .snd
@@ -88,23 +88,23 @@ def decodeSnd (r : RelativeState) (u : Step r) : Br FibIso (r .s2 .A) (r .s2 .B)
 | .id.p ⤇ b c ⤇ sym ((rel canonical r.2) .snd) .id.1 b.2 c.2
 ]
 
-def decodeStep (r : RelativeState) (u : Step r) : RelativeFibre r ≔ (decodeFst r u,decodeSnd r u)
+def decode_step (r : RelativeState) (u : Step r) : RelativeFibre r ≔ (decode_fst r u,decode_snd r u)
 
-def stepRound (r : RelativeState) (u : Step r) : eq (Step r) (encodeStep r (decodeStep r u)) u ≔ rfl.
+def step_round (r : RelativeState) (u : Step r) : eq (Step r) (encode_step r (decode_step r u)) u ≔ rfl.
 
 {` The two nonrecursive packages are hereditarily inhabited.  The only
    remaining input to this one-step assembly is Total of every child. `}
 def ChildInput (r : RelativeState) : Type ≔ Pair (r .s0 .B) (b0 ↦ r .s1 .B)
-def ChildFamily (r : RelativeState) (b : ChildInput r) : Type ≔ ForwardFibre (longChild r b)
-def StepCode (r : RelativeState) : Type ≔ Pair (Actual (longRight r)) (x ↦ Pair (Actual (longLeft r)) (y ↦ Pi (ChildInput r) (ChildFamily r)))
-def stepCodeEqv (r : RelativeState) : Eqv (StepCode r) (Step r) ≔ (
+def ChildFamily (r : RelativeState) (b : ChildInput r) : Type ≔ ForwardFibre (long_child r b)
+def StepCode (r : RelativeState) : Type ≔ Pair (Actual (long_right r)) (x ↦ Pair (Actual (long_left r)) (y ↦ Pi (ChildInput r) (ChildFamily r)))
+def step_code_eqv (r : RelativeState) : Eqv (StepCode r) (Step r) ≔ (
   to ≔ u ↦ (lr ≔ u .fst, ll ≔ u .snd .fst, li ≔ u .snd .snd),
   fro ≔ v ↦ (v .lr,(v .ll,v .li)),
   fro_to ≔ u ↦ rfl., to_fro ≔ v ↦ rfl., to_fro_to ≔ u ↦ rfl.)
 
-def totalStep (r : RelativeState) (c : (b : ChildInput r) → Total (ChildFamily r b)) : Total (Step r) ≔
-  totalTransfer (StepCode r) (Step r) (stepCodeEqv r)
-    (totalSigma (Actual (longRight r)) (x ↦ Pair (Actual (longLeft r)) (y ↦ Pi (ChildInput r) (ChildFamily r)))
-      (totalActual (longRight r))
-      (x ↦ totalSigma (Actual (longLeft r)) (y ↦ Pi (ChildInput r) (ChildFamily r))
-        (totalActual (longLeft r)) (y ↦ totalPi (ChildInput r) (ChildFamily r) c)))
+def total_step (r : RelativeState) (c : (b : ChildInput r) → Total (ChildFamily r b)) : Total (Step r) ≔
+  total_transfer (StepCode r) (Step r) (step_code_eqv r)
+    (total_sigma (Actual (long_right r)) (x ↦ Pair (Actual (long_left r)) (y ↦ Pi (ChildInput r) (ChildFamily r)))
+      (total_actual (long_right r))
+      (x ↦ total_sigma (Actual (long_left r)) (y ↦ Pi (ChildInput r) (ChildFamily r))
+        (total_actual (long_left r)) (y ↦ total_pi (ChildInput r) (ChildFamily r) c)))
