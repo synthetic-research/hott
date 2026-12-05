@@ -1,0 +1,82 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push to a pull request supersedes its older runs; every run on main completes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install ruff
+        run: python3 -m pip install ruff==0.17.6
+
+      # Each check runs even if an earlier one failed, so that one run reports them all.
+      - name: ruff check
+        run: ruff check --output-format=github .
+
+      - name: ruff format
+        if: ${{ !cancelled() }}
+        run: ruff format --diff .
+
+      - id: narya
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/pinned-narya
+
+      - name: Narya's layout
+        if: ${{ !cancelled() && steps.narya.outcome == 'success' }}
+        run: python3 verify.py format --check "$NARYA"
+
+  verify:
+    name: ${{ matrix.command }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        command: [check, replay]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # replay unpacks the checkpoint-xv-import tag
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - uses: ./.github/actions/pinned-narya
+
+      - name: python3 verify.py ${{ matrix.command }}
+        run: |
+          status=0
+          python3 verify.py ${{ matrix.command }} "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/output.txt"
+          { echo '```'; cat "$RUNNER_TEMP/output.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: verification_${{ matrix.command }}
+          path: verification_${{ matrix.command }}.json
+          if-no-files-found: warn

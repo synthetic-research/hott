@@ -56,6 +56,16 @@ This checks every file listed in tests.json from source: one Narya process for e
    This reruns every case of the four archived reports with the exact executable they record, against the sources at the checkpoint-xv-import tag, which must still name commit 0209179, unpacked into a temporary directory. A case passes only if it reproduces its archived outcome: every declaration the archived log reports is defined again, an accepted file reports no errors, holes or axioms, and an expected conversion error is the single error, in the probe file itself, with the expected text. Use `--suite native`, `obstruction`, `fibrancy` or `square` for one archived report. The report goes to verification_replay.json and is written when the run stops; its `complete` and `passed` fields record whether every selected case ran and matched. The runner downloads nothing and never changes the archived reports.
 3. The Agda probes have independent instructions in agda/README.md; do not interpret an unexecuted probe as a rejection.
 
+## Continuous integration
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs three jobs on every pull request and every push to main, on GitHub's x86-64 Linux runners with the pinned static executable from the checkpoint-xv-import release:
+
+- lint: ruff's linter and formatter, and `python3 verify.py format --check`;
+- check: `python3 verify.py check`;
+- replay: `python3 verify.py replay`.
+
+The check and replay reports are kept as artifacts of the run.
+
 ## Open research obligations
 
 - Reverse arbitrary square and dimension-uniform assembly of the complete comparison fibres; an external family of finite-dimensional fillers does not itself yield an internal Total witness.
