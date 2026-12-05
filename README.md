@@ -58,12 +58,12 @@ This checks every file listed in tests.json from source: one Narya process for e
 
 ## Continuous integration
 
-Both workflows run on GitHub's x86-64 Linux runners with the pinned static executable from the checkpoint-xv-import release. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs two jobs on every pull request and every push to main:
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs two jobs on every pull request and every push to main, on GitHub's x86-64 Linux runners with the pinned static executable from the checkpoint-xv-import release:
 
 - lint: ruff's linter and formatter, and `python3 verify.py format --check`;
-- check: `python3 verify.py check`.
+- check: `python3 verify.py check`, keeping its report as an artifact of the run.
 
-[.github/workflows/replay.yml](.github/workflows/replay.yml) runs `python3 verify.py replay` only when verify.py, pins.json or the replay workflow's own files change. Replay reads the sources and the archived reports from the checkpoint-xv-import tag, so no other change can alter its result. It can also be run at any time from the repository's Actions tab. The check and replay reports are kept as artifacts of the run.
+CI does not replay the archived runs. Replay reads the sources and the archived reports from the checkpoint-xv-import tag, so only a change to verify.py can change its result: after changing verify.py, run `python3 verify.py replay` by hand.
 
 ## Open research obligations
 
