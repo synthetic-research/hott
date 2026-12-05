@@ -94,6 +94,11 @@
       "fresh_reverse_alignment.ny": {"flags": "parametric"},
       "parameter_factor.ny": {"flags": "parametric"},
       "parameter_selection.ny": {"flags": "parametric"},
+      "comparison_decomposition.ny": {"flags": "parametric"},
+      "comparison_decomposition_probes.ny": {"flags": "parametric"},
+      "comparison_requests.ny": {"flags": "parametric"},
+      "dependent_boundary.ny": {"flags": "parametric"},
+      "dependent_sections.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }

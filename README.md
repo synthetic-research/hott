@@ -94,3 +94,7 @@ See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square
 ## Checkpoint XX continuation
 
 [Checkpoint XX](fibrancy/CHECKPOINT-XX.md) integrates fixed-A contractible dependent selections with the actual fresh parameter grid, proves internal factorisation of decorated maps through parameter changes, and constructs the reverse first-component path request. The full dependent comparison assembler and its productivity remain open.
+
+## Checkpoint XXI continuation
+
+[Checkpoint XXI](fibrancy/CHECKPOINT-XXI.md) proves the internal dependent-sum decomposition of the full forward and reverse comparison boundary fibres over their actual first projections, identifies the dependent comparison code with the fibre of that projection, and connects the reverse fresh path requests to the exact second-component type. The first and dependent comparison sections, variable-dimensional higher-codata assembly and independent productivity remain open.
