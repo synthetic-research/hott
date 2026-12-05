@@ -164,3 +164,27 @@ H by recursive square assembly. In particular, it does not assert that
 H exists, that a supplied comparison has the required boundary, or that
 transport of a recursive output is productive. Both the candidate and
 its predecessor still need pinned Narya checking.
+
+## Continuation: child-square boundary construction
+
+back_cross_child.ny defines a candidate BackChoice family over the
+witness-independent BackSpecState. Each element consists of an A-input,
+a B-input, and both inverse-image paths. Its higher actions retain the
+compatibility paths. back_choice_value uses id_compare_at on the actual
+prescribed endpoint witnesses. back_choice_side_fill restricts an actual
+side square by applying the parametric action of back_choice_value;
+it does not replace that side by a canonical filler.
+
+back_cross_child_at takes the full nine-cell square of compatible
+choices and constructs a BackSquareState, using each of the four
+prescribed side witnesses. The type does not require the missing
+recursive square filler. Required and selected input choices are
+expressed by maps whose higher actions give coherent square inputs.
+The two A-projection conversion probes are included.
+
+The remaining bridge is to map the contractible BackPickSquare data
+into these choices over a fixed A-square, and verify that the induced
+observation-square codomain is independent of the choice. Only then can
+the fresh recursive clauses be supplied by recursion at that boundary
+and the comparison be transported. Productivity must be treated
+separately. None of these new declarations has been checked yet.
