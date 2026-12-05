@@ -82,6 +82,13 @@
       "product_boundary.ny": {"flags": "parametric"},
       "projection_axes.ny": {"flags": "parametric"},
       "split_sections.ny": {"flags": "parametric"},
+      "boundary_decoration.ny": {"flags": "parametric"},
+      "fresh_boundary.ny": {"flags": "parametric"},
+      "fresh_child_probes.ny": {"flags": "parametric"},
+      "fresh_child_uniform.ny": {"flags": "parametric"},
+      "fresh_local_probes.ny": {"flags": "parametric"},
+      "fresh_local_uniform.ny": {"flags": "parametric"},
+      "fresh_root_probe.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }

@@ -86,3 +86,7 @@ See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square
 ## Checkpoint XVIII continuation
 
 [Checkpoint XVIII](fibrancy/CHECKPOINT-XVIII.md) establishes internal dimension-uniform projected successors for the forward and reverse comparison families, via boundary representations, split-section filling, product closure and axis rotation. The full successor assembly with its fresh observations and independent productivity remain open; this is not yet unconditional higher bisimulation.
+
+## Checkpoint XIX continuation
+
+[Checkpoint XIX](fibrancy/CHECKPOINT-XIX.md) internalises fresh-direction boundary interchange, local packages and compatible parameterised recursive child-state transitions at arbitrary internal depth. The joint Root counterexample rules out generic outer reconstruction even from both square projections. Variable-depth dependent reverse alignment and full higher-codata assembly remain open.
