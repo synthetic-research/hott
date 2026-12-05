@@ -49,7 +49,7 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 28 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 41 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 44 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 16 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 105 modules are registered for verification; none was discarded.
+All 108 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -142,6 +142,8 @@ All 105 modules are registered for verification; none was discarded.
 
 - [Cancellation coherence](comparison/cancellation_coherence.ny), [recursive code observations](comparison/code_observations.ny), and [endpoint-code replacement](comparison/code_boundary_rebase.ny): full dependent proof-pair cancellation triangles, recursive cancellation and unit laws, and reconstruction of a relative comparison with new prescribed endpoint codes over the original mathematical bridge. Forward and backward relative composition restore the independently prescribed codes given compatible relative identity-comparison data.
 - [Full-fibre code patches](comparison/relative_code_patch.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/code_patch_probes.ny) verify present method and child conversions, actual unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
+
+- [Fibrancy bridge patch](comparison/fibrancy_bridge_patch.ny) constructs a replacement bridge and its relative identity code with the prescribed endpoint identity comparisons, in both orientations. [Full endpoint replacement](comparison/endpoint_patch.ny) applies this to the actual forward and reverse fibres without an independent relative identity-code input, retaining all ten present methods of the first and comparison components. [Endpoint patch tower](comparison/endpoint_patch_tower.ny) proves preservation of the entire longitudinal Step projection map at arbitrary additional boundary depth. These constructions hold over fixed mathematical states and an existing relative witness; the replacement first bridge is chosen. They do not construct transport along varying mathematical states or arbitrary independent higher face substitutions.
 
 ## Verification and history
 

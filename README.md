@@ -22,6 +22,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXVII](research/checkpoints/CHECKPOINT-XXVII.md) constructs recursive cancellation and unit laws for comparison codes using observation-wise equality, and replaces the prescribed endpoint codes of an actual relative comparison while keeping the full bridge of mathematical data fixed. Relative composition with cancellation now restores the original independently prescribed codes when the required relative identity comparison is supplied. The first-projection maps are preserved through arbitrary additional boundary axes. Existence of the requisite identity comparisons for the actual Total input slices remains open.
 
+[Checkpoint XXVIII](research/checkpoints/CHECKPOINT-XXVIII.md) constructs the new relative fibrancy bridge and its compatible identity comparison together, starting from an existing bridge and the two endpoint identity comparisons over fixed mathematical states. This eliminates the independent relative identity-code input of XXVII for that case. Both full comparison endpoint replacements retain every present observation, with the entire longitudinal Step projection preserved through arbitrary additional boundary axes. The new relative first bridge is chosen, not independently prescribed; the additional boundary data must belong to the patch domain. Transport along the actual Total input slices can change the underlying comparison states, and remains unresolved.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |

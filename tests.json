@@ -134,6 +134,9 @@
       "comparison/code_boundary_rebase.ny": {"flags": "parametric"},
       "comparison/relative_code_patch.ny": {"flags": "parametric"},
       "tests/code_patch_probes.ny": {"flags": "parametric"},
+      "comparison/fibrancy_bridge_patch.ny": {"flags": "parametric"},
+      "comparison/endpoint_patch.ny": {"flags": "parametric"},
+      "comparison/endpoint_patch_tower.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }
