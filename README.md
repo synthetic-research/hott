@@ -98,3 +98,7 @@ See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square
 ## Checkpoint XXI continuation
 
 [Checkpoint XXI](fibrancy/CHECKPOINT-XXI.md) proves the internal dependent-sum decomposition of the full forward and reverse comparison boundary fibres over their actual first projections, identifies the dependent comparison code with the fibre of that projection, and connects the reverse fresh path requests to the exact second-component type. The first and dependent comparison sections, variable-dimensional higher-codata assembly and independent productivity remain open.
+
+## Checkpoint XXII continuation
+
+[Checkpoint XXII](fibrancy/CHECKPOINT-XXII.md) constructs a fixed-signature higher fibrancy interpreter and an exact one-sided lift criterion for the actual forward and reverse comparison towers. Uniform one-sided lifts remain an open input; the interpreter does not prove unconditional higher bisimulation. A negative control rejects judgmental eta of the full method-forwarding comatch.

@@ -99,6 +99,11 @@
       "comparison_requests.ny": {"flags": "parametric"},
       "dependent_boundary.ny": {"flags": "parametric"},
       "dependent_sections.ny": {"flags": "parametric"},
+      "closed_lift_presentation.ny": {"flags": "parametric"},
+      "diagonal_lifts.ny": {"flags": "parametric"},
+      "lift_presentation_examples.ny": {"flags": "parametric"},
+      "negative_fib_copy_eta.ny": {"flags": "parametric", "rejects": {"probe": "fib_copy_eta", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
+      "tower_lifts.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }
