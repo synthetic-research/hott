@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""Check the current Narya sources, or replay the archived runs on their snapshot.
+"""Check the current Narya sources, replay the archived runs on their snapshot, or lay
+the sources out with Narya's own formatter.
 
   check   Check every file listed in tests.json from source with a build of the
           pinned Narya revision: one process per suite and flag set, and one per
           expected rejection.
   replay  Rerun each case of the archived reports with the exact archived binary,
           against the tagged snapshot of the sources they ran on.
+  format  Run Narya's formatter over a copy of every listed file Narya accepts, and
+          write back the files whose layout changes; with --check, only list them.
 
-Neither uses Narya's compiled-file cache, and neither writes into the repository
-except for its own report.
+None of them uses Narya's compiled-file cache. check and replay write nothing into the
+repository except their reports; format rewrites only the sources it reformats.
 """
 
 import argparse
+import difflib
 import hashlib
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -361,11 +366,16 @@ def check_rejected(binary, suite, flag_set, args, name, rejects, timeout, report
     record_test(report, suite, name, flag_set, "reject", run, found)
 
 
-def check(args, report, refuse):
-    flag_sets, suites = load_manifest(refuse)
-    if args.suite != "all" and args.suite not in suites:
-        refuse(f"no suite {args.suite} in {MANIFEST.name}; choose from {', '.join(suites)} or all")
-    selected = list(suites) if args.suite == "all" else [args.suite]
+def select_suites(name, suites, refuse):
+    """The suites that a --suite argument names."""
+    if name != "all" and name not in suites:
+        refuse(f"no suite {name} in {MANIFEST.name}; choose from {', '.join(suites)} or all")
+    return list(suites) if name == "all" else [name]
+
+
+def pinned_compiler(args, report, refuse):
+    """The given Narya, refused if it reports a revision other than the pinned one, unless
+    --any-revision; the report records both revisions and whether they agree."""
     try:
         pinned = json.loads(PINS.read_text(encoding="utf-8"))["narya"]["sha"]
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -380,6 +390,22 @@ def check(args, report, refuse):
             f"this Narya reports revision {revision or 'unknown'}, not the pinned "
             f"{pinned[:8]}; pass --any-revision for a compatibility run"
         )
+    return binary
+
+
+def accepted_groups(entries):
+    """The files expected to succeed, grouped by flag set."""
+    groups = {}
+    for name in sorted(entries):
+        if "rejects" not in entries[name]:
+            groups.setdefault(entries[name]["flags"], []).append(name)
+    return groups
+
+
+def check(args, report, refuse):
+    flag_sets, suites = load_manifest(refuse)
+    selected = select_suites(args.suite, suites, refuse)
+    binary = pinned_compiler(args, report, refuse)
     report["manifest_sha256"] = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
     for suite in selected:
         tests_dir = ROOT / suite / "tests"
@@ -392,11 +418,7 @@ def check(args, report, refuse):
     report["git"] = git_state([MANIFEST.name, *(f"{suite}/tests" for suite in selected)])
     for suite in selected:
         entries = suites[suite]
-        groups = {}
-        for name in sorted(entries):
-            if "rejects" not in entries[name]:
-                groups.setdefault(entries[name]["flags"], []).append(name)
-        for flag_set, names in groups.items():
+        for flag_set, names in accepted_groups(entries).items():
             check_accepted(
                 binary,
                 suite,
@@ -419,6 +441,66 @@ def check(args, report, refuse):
                     args.timeout,
                     report,
                 )
+
+
+# format -----------------------------------------------------------------------------
+
+# Narya reformats each file named on its command line that it accepts, in place.
+FORMAT_FLAGS = ["-source-only", "-no-write-compiled"]
+DIFF_LINES = 40
+
+
+def format_sources(args, refuse):
+    """Lay the listed sources out with Narya's formatter; return the exit status."""
+    flag_sets, suites = load_manifest(refuse)
+    selected = select_suites(args.suite, suites, refuse)
+    binary = pinned_compiler(args, {}, refuse)
+    changed, total = [], 0
+    with tempfile.TemporaryDirectory(prefix="hott-format-") as temporary:
+        for suite in selected:
+            tests_dir = ROOT / suite / "tests"
+            copy = Path(temporary) / suite
+            shutil.copytree(tests_dir, copy, ignore=shutil.ignore_patterns("*.nyo", "*.bak.*"))
+            # Narya leaves a file it stops on as it is, so the expected rejections keep
+            # their own layout.
+            for flag_set, names in accepted_groups(suites[suite]).items():
+                exit_code, _, error, _ = run_narya(
+                    binary, [*flag_sets[flag_set], *FORMAT_FLAGS, *names], copy, args.timeout
+                )
+                if exit_code != 0:
+                    refuse(
+                        f"Narya did not accept the {flag_set} files of {suite} "
+                        f"({error or f'exit {exit_code}'}), so it formats none of them; "
+                        "verify.py check shows why"
+                    )
+                for name in names:
+                    total += 1
+                    before, after = (tests_dir / name).read_bytes(), (copy / name).read_bytes()
+                    if after != before:
+                        changed.append((f"{suite}/tests/{name}", tests_dir / name, before, after))
+    if not args.check:
+        for _, path, _, after in changed:
+            path.write_bytes(after)
+        print(f"format: {len(changed)} of {total} files reformatted")
+        return 0
+    for label, _, before, after in changed:
+        diff = list(
+            difflib.unified_diff(
+                before.decode("utf-8", "replace").splitlines(keepends=True),
+                after.decode("utf-8", "replace").splitlines(keepends=True),
+                label,
+                f"{label} (Narya's layout)",
+                n=1,
+            )
+        )
+        sys.stdout.writelines(
+            line if line.endswith("\n") else line + "\n" for line in diff[:DIFF_LINES]
+        )
+        if len(diff) > DIFF_LINES:
+            print(f"... and {len(diff) - DIFF_LINES} more lines of difference")
+    advice = "; python3 verify.py format <narya> lays them out" if changed else ""
+    print(f"format: {len(changed)} of {total} files are not in Narya's layout{advice}")
+    return 1 if changed else 0
 
 
 # replay -----------------------------------------------------------------------------
@@ -619,7 +701,22 @@ def main():
         "--snapshot", default=DEFAULT_SNAPSHOT, help="the tag of the sources the archived runs used"
     )
     replay_parser.add_argument("--output", type=Path, default=ROOT / "verification_replay.json")
-    for sub in (check_parser, replay_parser):
+    format_parser = commands.add_parser(
+        "format", help="lay out the listed sources with Narya's own formatter"
+    )
+    format_parser.add_argument("binary", type=Path)
+    format_parser.add_argument(
+        "--check",
+        action="store_true",
+        help="change nothing; list the files not in Narya's layout, and fail if there are any",
+    )
+    format_parser.add_argument("--suite", default="all", help="a suite in tests.json, or all")
+    format_parser.add_argument(
+        "--any-revision",
+        action="store_true",
+        help="accept another Narya revision, whose formatter may lay code out differently",
+    )
+    for sub in (check_parser, replay_parser, format_parser):
         sub.add_argument(
             "--timeout",
             type=int,
@@ -627,6 +724,8 @@ def main():
             help="seconds allowed for each Narya process (default 1800)",
         )
     args = parser.parse_args()
+    if args.command == "format":
+        return format_sources(args, parser.error)
     output = args.output.resolve()
     protected = {
         MANIFEST.resolve(),
