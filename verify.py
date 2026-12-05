@@ -244,34 +244,33 @@ def load_manifest(refuse):
         for suite, files in suites.items():
             for name, entry in files.items():
                 if entry["flags"] not in flag_sets:
-                    raise ValueError(f"{suite}/tests/{name} names no flag set {entry['flags']!r}")
+                    raise ValueError(f"{suite}/{name} names no flag set {entry['flags']!r}")
                 rejects = entry.get("rejects")
                 if rejects is not None and not (
                     isinstance(rejects["probe"], str)
                     and isinstance(rejects["error"], str)
                     and all(isinstance(m, str) for m in rejects["markers"])
                 ):
-                    raise ValueError(f"{suite}/tests/{name} has a malformed rejects entry")
+                    raise ValueError(f"{suite}/{name} has a malformed rejects entry")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         refuse(f"cannot use {MANIFEST.name}: {type(exc).__name__}: {exc}")
-    unknown = sorted({path.parent.parent.name for path in ROOT.glob("*/tests/*.ny")} - set(suites))
-    if unknown:
-        refuse(f"{MANIFEST.name} has no suite for " + ", ".join(f"{d}/tests" for d in unknown))
-    for suite, files in suites.items():
-        present = {path.name for path in (ROOT / suite / "tests").glob("*.ny")}
-        unlisted = sorted(present - set(files))
-        if unlisted:
-            refuse(
-                f"not in {MANIFEST.name}: "
-                + ", ".join(f"{suite}/tests/{n}" for n in unlisted)
-                + "; list each file with its flag set"
-            )
-        missing = sorted(set(files) - present)
-        if missing:
-            refuse(
-                f"in {MANIFEST.name} but missing: "
-                + ", ".join(f"{suite}/tests/{n}" for n in missing)
-            )
+    # Manifest names are POSIX paths relative to each suite root. Discover
+    # recursively, including theory modules outside tests/; no source may
+    # disappear from the checked development merely by moving directories.
+    expected = {f"{suite}/{name}" for suite, files in suites.items() for name in files}
+    present = {
+        path.relative_to(ROOT).as_posix()
+        for path in ROOT.rglob("*.ny")
+        if path.is_file() and ".git" not in path.relative_to(ROOT).parts
+    }
+    unlisted = sorted(present - expected)
+    if unlisted:
+        refuse(
+            f"not in {MANIFEST.name}: " + ", ".join(unlisted) + "; list each file with its flag set"
+        )
+    missing = sorted(expected - present)
+    if missing:
+        refuse(f"in {MANIFEST.name} but missing: " + ", ".join(missing))
     return flag_sets, suites
 
 
@@ -326,7 +325,7 @@ def record_test(report, suite, name, flag_set, expect, run, found):
 
 def check_accepted(binary, suite, flag_set, args, names, timeout, report):
     """Files expected to succeed: all in one process, and one each if that fails."""
-    tests_dir = ROOT / suite / "tests"
+    tests_dir = ROOT / suite
     outcome = run_narya(binary, [*args, *names], tests_dir, timeout)
     run = record_run(report, suite, args, names, outcome)
     found = [outcome[2]] if outcome[2] else []
@@ -350,7 +349,7 @@ def check_accepted(binary, suite, flag_set, args, names, timeout, report):
 
 def check_rejected(binary, suite, flag_set, args, name, rejects, timeout, report):
     """A file expected to fail with one particular error, in a process of its own."""
-    tests_dir = ROOT / suite / "tests"
+    tests_dir = ROOT / suite
     outcome = run_narya(binary, [*args, name], tests_dir, timeout)
     run = record_run(report, suite, args, [name], outcome)
     found = [outcome[2]] if outcome[2] else []
@@ -408,14 +407,14 @@ def check(args, report, refuse):
     binary = pinned_compiler(args, report, refuse)
     report["manifest_sha256"] = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
     for suite in selected:
-        tests_dir = ROOT / suite / "tests"
+        tests_dir = ROOT / suite
         digests = scan(tests_dir, sorted(suites[suite]), refuse)
-        report["files"].update({f"{suite}/tests/{n}": d for n, d in digests.items()})
+        report["files"].update({f"{suite}/{n}": d for n, d in digests.items()})
         for name, entry in sorted(suites[suite].items()):
             blob = entry.get("upstream_blob")
             if blob and git_blob_sha1((tests_dir / name).read_bytes()) != blob:
-                refuse(f"{suite}/tests/{name} differs from its upstream copy (Git blob {blob})")
-    report["git"] = git_state([MANIFEST.name, *(f"{suite}/tests" for suite in selected)])
+                refuse(f"{suite}/{name} differs from its upstream copy (Git blob {blob})")
+    report["git"] = git_state([MANIFEST.name, *selected])
     for suite in selected:
         entries = suites[suite]
         for flag_set, names in accepted_groups(entries).items():
@@ -458,7 +457,7 @@ def format_sources(args, refuse):
     changed, total = [], 0
     with tempfile.TemporaryDirectory(prefix="hott-format-") as temporary:
         for suite in selected:
-            tests_dir = ROOT / suite / "tests"
+            tests_dir = ROOT / suite
             copy = Path(temporary) / suite
             shutil.copytree(tests_dir, copy, ignore=shutil.ignore_patterns("*.nyo", "*.bak.*"))
             # Narya leaves a file it stops on as it is, so the expected rejections keep
@@ -477,7 +476,7 @@ def format_sources(args, refuse):
                     total += 1
                     before, after = (tests_dir / name).read_bytes(), (copy / name).read_bytes()
                     if after != before:
-                        changed.append((f"{suite}/tests/{name}", tests_dir / name, before, after))
+                        changed.append((f"{suite}/{name}", tests_dir / name, before, after))
     if not args.check:
         for _, path, _, after in changed:
             path.write_bytes(after)
@@ -735,6 +734,7 @@ def main():
     }
     if (
         output in protected
+        or (output.is_relative_to(ROOT) and output.suffix == ".ny")
         or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}
         or same_file(output, args.binary)
         or tracked(output)

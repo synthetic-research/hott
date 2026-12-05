@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      reproduction_bundle:
+        description: "Include pinned compiler and sources (private repositories only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,12 +58,32 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Replay uses the exact archived tag; retain its history.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
 
       - uses: ./.github/actions/pinned-narya
+
+      # Opt-in local reproduction only; never distribute a compiler bundle
+      # from a public repository, or on routine pull-request/push CI.
+      - name: Package private reproduction inputs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
+        run: |
+          tar -czf "$RUNNER_TEMP/narya-iteration-bundle.tar.gz" -C "$GITHUB_WORKSPACE" \
+            fibrancy native obstruction tests.json pins.json verify.py \
+            -C "$(dirname "$NARYA")" "$(basename "$NARYA")"
+
+      - name: Upload private reproduction inputs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: narya-iteration-bundle
+          path: ${{ runner.temp }}/narya-iteration-bundle.tar.gz
+          if-no-files-found: error
+          retention-days: 1
 
       - name: python3 verify.py check
         run: |
@@ -74,3 +99,21 @@ jobs:
           name: verification_check
           path: verification_check.json
           if-no-files-found: warn
+
+      - name: Replay archived snapshot when the verifier changes
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- verify.py; then
+            echo "Verifier unchanged; archived replay not needed."
+          else
+            python3 verify.py replay "$NARYA"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('verification_replay.json') != '' }}
+        with:
+          name: verification_replay
+          path: verification_replay.json
+          if-no-files-found: error

@@ -1,6 +1,6 @@
-import "outer_fragment"
-import "bridge_iso"
-import "transfer"
+import "../foundations/outer_fragment"
+import "../foundations/bridge_iso"
+import "../foundations/transfer"
 
 {` Negative conversion control: arbitrary target boundaries cannot simply be
    replaced by the transfer-selected boundaries. This is not a no-go theorem. `}
