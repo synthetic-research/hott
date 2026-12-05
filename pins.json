@@ -14,7 +14,21 @@
     "ci_job": 144692996355,
     "artifact_id": 15786391998,
     "artifact_sha256": "0007b7d132138a432dd6e3032e08503dc62287ed53ed63c1522c783a08a3b4f9",
-    "binary_sha256": "aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d"
+    "binary_sha256": "aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d",
+    "artifact_status": "expired; checked 2026-12-05",
+    "release_tarball": {
+      "name": "narya-900e3a0-20261203-linux-x86_64-static.tar.gz",
+      "sha256": "1a0e91f88244fc3cfacd5a4a34aa5bf7ccf3254cb1f808192efd21f420d10479",
+      "member": "narya-900e3a0-20261203/narya",
+      "retrieved": "2026-12-05",
+      "retrieved_from": "https://gwaithimirdain.github.io/narya/releases/narya-master-static.tar.gz",
+      "mirror": "https://github.com/synthetic-research/hott/releases/tag/checkpoint-xv-import"
+    },
+    "source_tarball": {
+      "name": "narya-900e3a04-source.tar.gz",
+      "sha256": "a8ae89f5c72ded9a8db076628d4dc303aa3ad5bc89faac801603e7ccfdb5c7b5",
+      "mirror": "https://github.com/synthetic-research/hott/releases/tag/checkpoint-xv-import"
+    }
   },
   "fibrancy": {
     "repo": "gwaithimirdain/fibrancy",

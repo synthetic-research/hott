@@ -19,7 +19,7 @@ The cumulative source suite in fibrancy incorporates checkpoints VII–XV. The n
 
 ## Reproduction
 
-1. Obtain the pinned Narya Linux x86-64 static executable from [upstream CI run 47229636239](https://github.com/gwaithimirdain/narya/actions/runs/47229636239), artifact ID 15786391998 (github-pages). The historical artifact archive SHA-256 is 0007b7d132138a432dd6e3032e08503dc62287ed53ed63c1522c783a08a3b4f9. The ZIP contains artifact.tar, which contains releases/narya-master-static.tar.gz; extract narya-900e3a0-20261203/narya. Artifact availability may change. The executable SHA-256 must match aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d. The binary and archive are not bundled.
+1. Obtain the pinned Narya Linux x86-64 static executable, revision 900e3a04. It was built by [upstream CI run 47229636239](https://github.com/gwaithimirdain/narya/actions/runs/47229636239), whose artifact (ID 15786391998, archive SHA-256 0007b7d132138a432dd6e3032e08503dc62287ed53ed63c1522c783a08a3b4f9) has since expired. The same release tarball, retrieved from Narya's site on 2026-12-05, is attached to this repository's [checkpoint-xv-import release](https://github.com/synthetic-research/hott/releases/tag/checkpoint-xv-import) together with Narya's source at that revision. Extract narya-900e3a0-20261203/narya from narya-900e3a0-20261203-linux-x86_64-static.tar.gz (SHA-256 1a0e91f88244fc3cfacd5a4a34aa5bf7ccf3254cb1f808192efd21f420d10479). The executable SHA-256 must match aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d. On machines other than x86-64 Linux it needs emulation.
 2. From the repository root run:
 
        python3 verify.py /absolute/path/to/narya
