@@ -1,0 +1,139 @@
+# Checkpoint XVI — reverse directional assembly (candidate)
+
+Status: **unexecuted research continuation**, based on PR #1 head
+`5508a9e9991f849e0889715bafb59bb745fb91e6374cb062a63ffe09d5038efc`.
+No archived report or inherited source was changed. The two new files are
+registered in tests.json for nonmodal parametric current-source checking.
+No new checker acceptance, productivity, consistency, or universe fibrancy
+is claimed.
+
+## Mathematical distinction
+
+The forward step has a single child input type indexing both components.
+In the reverse step, write X = BackAInput(r), Y = BackBInput(r), and
+g = back_input_eqv(r).to : Y -> X. A child section consists of
+
+    obs : (a : X) -> BackChildObs(r,a)
+    wit : (b : Y) -> BackChildCode(r,b,obs(g(b))).
+
+The reverse square cannot be obtained by replacing ForwardState with
+BackState in the forward child construction: the observations need values
+at arbitrary a, but FibIso compares at b and its inverse image g(b).
+The definition of FibIso itself retains this asymmetry, even after
+inverting the equivalence. No definitional involutivity of inverse_eqv is
+assumed.
+
+## Candidate result 1: nonrecursive directions
+
+back_direction_fill.ny adapts the boundary reorientation in direction_fill.ny
+to BackRelativeState and BackRelative. The two LocalSpec families are
+back_right and back_left. Their bridge fillers use total_actual_bridge_by_rel;
+their cross-square fillers use square_actual and preserve all four supplied
+observation edges. This does not require a Total witness for BackFibre.
+
+The actual dependent square type is BackSquareType(q), not the product
+of its directional observations. In particular, it is not justified to
+recover a square from those observations by a generic outer eta law.
+
+## Candidate result 2: projectable child bridge
+
+back_child_fill.ny proposes a direct bridge of BackChildSection over
+arbitrary r0, r1, r2 and arbitrary endpoint witnesses z0, z1.
+
+For each coordinate of the child input, use the existing Selection type
+(selections.ny). At fixed A-boundary a0, a1, a2, this type records a
+compatible B-boundary and inverse-image paths. selection_contr proves
+contractibility; selected_boundary chooses the image under e.to, while
+required_boundary at a = e.fro(b) uses b and reflexivity. selection_path
+connects the two.
+
+Given selections u and v for the two input coordinates, form a child
+BackRelativeState with:
+
+* child A determined by the fixed A-input;
+* child B determined by the selected B-input;
+* child equivalence next_at, with the two explicit inverse-image paths;
+* endpoint observations obtained from z0.fst.id and z1.fst.id;
+* endpoint comparisons obtained via id_compare_at, at precisely those
+  paths, not newly chosen canonical endpoint witnesses.
+
+Applying back_canonical to this child state gives a pair of a fibrancy
+bridge and a comparison bridge. Denote its first component by H(u,v).
+The target type D of H does not depend on the choice of B-boundary.
+
+Define obs using the selected image boundaries. At a supplied B-input,
+define the comparison first with required boundaries; its type is then
+the expected BackChildCode at H(required). By ap_two on the two
+selection_path proofs, obtain
+
+    H(required) =_outer H(selected).
+
+Transport the comparison witness along this path in the dependent
+BackChildCode family. This is a local path arising from contractible
+inverse-image choices, not an outer equality between arbitrary fibrancy
+witnesses. In particular, it does not assume BackEta, FibreEta, or a
+Total witness for the whole child fibre.
+
+back_step_bridge_fill, back_first_step, back_second_step assemble the
+result with the two nonrecursive packages. The candidate is concrete
+Narya source without new axioms or holes; elaboration and the claimed
+definitional identifications still require execution. In particular
+check the reductions of back_input_eqv.to on bridges, next_at at
+reflexivity, and the exact dependent transport family P.
+
+## Remaining fresh-direction recursive square
+
+The new files do not define fill_back_square. Each component has
+15 methods as in square15.ny. The present-direction packages propose
+the inputs for the two groups of five projectable clauses. The
+fresh-direction trr, trl, liftr, liftl have local cross-square packages.
+The two fresh-direction id clauses still need a compatible child-square
+assembly, with the second dependent on the first.
+
+The next experiment is to generalise the contractible selection argument
+to a square of child input boundaries. Fix the A-input square. For each
+coordinate, consider compatible B data and paths from e.fro(B) to A at
+all vertices, edges and the square. Use the parametric action of
+eqv_fibre for inverse_eqv and contr_bridge to prove contractibility
+of the complete selected-boundary type; retain all four side witnesses
+when constructing a BackSquareState. The required and selected inputs
+must be connected within that type. Use the resulting path to reconcile
+the witness indexed by B with the observation indexed by A.
+
+A successful construction must explicitly compare its boundary
+projections against the original side sections; an arbitrary choice of
+new canonical side fillers is not a valid replacement. In particular,
+no argument here establishes that recursive calls below outer.tr or
+inside ap_two are productive. The fresh recursive clauses may require
+carrying the chosen boundary and path in the recursive state, analogous
+to direct_backward_lift_at. A compiler-accepted recursive definition
+alone will not settle this metatheoretic question.
+
+Do not claim an internal Total or higher bisimulation from finitely
+many externally constructed squares.
+
+## Reproduction
+
+From the branch root with the pinned Narya executable:
+
+    python3 verify.py check /absolute/path/to/narya --suite fibrancy
+
+For a first local iteration:
+
+    cd fibrancy/tests
+    narya -parametric -direction p,rel,Br -no-reformat -source-only -no-write-compiled back_child_fill.ny
+
+The pinned compiler was unavailable in the environment used to author
+this continuation (no executable installed, and the upstream download
+could not resolve DNS). The new files have not been run. The current
+source check is separate from the historical replay at the import tag;
+do not overwrite or reinterpret the XV reports.
+
+## Source anchors
+
+* backward_step.ny: BackChildSection, encode_back, back_canonical.
+* direct_back.ny: the existing bridge-level selected/required-boundary
+  construction and the dependent transport in direct_backward_lift_at.
+* selections.ny: Selection, selection_contr, selection_path.
+* uniform_local.ny: total_actual_bridge_by_rel, square_actual.
+* square15.ny: forward arbitrary-boundary assembly; not a reverse theorem.
