@@ -104,6 +104,10 @@
       "examples/lift_presentation_examples.ny": {"flags": "parametric"},
       "tests/negative_fib_copy_eta.ny": {"flags": "parametric", "rejects": {"probe": "fib_copy_eta", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
       "comparison/tower_lifts.ny": {"flags": "parametric"},
+      "boundary/section_lifts.ny": {"flags": "parametric"},
+      "comparison/forward_step_lifts.ny": {"flags": "parametric"},
+      "obstructions/section_lift_obstruction.ny": {"flags": "parametric"},
+      "tests/section_lift_probes.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

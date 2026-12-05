@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 19 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 28 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 20 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 29 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
-| [obstructions](obstructions/) | Proven nonmodal higher-codata reconstruction obstructions | 2 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 10 |
+| [obstructions](obstructions/) | Proven nonmodal reconstruction and section-lifting obstructions | 3 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 11 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 75 modules are checked; none was discarded.
+All 79 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -81,6 +81,17 @@ All 75 modules are checked; none was discarded.
   outer left inverse to the specified forgetful projection; not specialised
   eta refutations. [Method forwarding control](tests/negative_fib_copy_eta.ny)
   rejects judgmental eta, not propositional eta.
+
+- [One-sided section lifting](boundary/section_lifts.ny) and
+  [forward Step lifting](comparison/forward_step_lifts.ny): a constructive
+  restricted extension at arbitrary internal depth, using the prescribed
+  source section and contractible related-input slices. Only the already
+  unconditional Actual packages use next-depth fillers; comparison lifts
+  are supplied at the same depth. The full comparison bridge is still open.
+- [Section-lift obstruction](obstructions/section_lift_obstruction.ny):
+  pointwise two-way lifts and a pointwise section do not imply even a
+  right lift of ordinary or split sections along arbitrary input relations.
+  This does not refute the specialised comparison lifting problem.
 
 ## Verification and history
 

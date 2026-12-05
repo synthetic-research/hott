@@ -12,6 +12,8 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 **Current research target:** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a prescribed witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into actual fibrancy witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
 
+The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.md) extends the actual forward projected Step at variable depth using same-depth comparison lifts when the complete related-input slices are outer-contractible. A checked counterexample rules out generic closure of one-sided lifts under arbitrary dependent section formation, even with an inhabited constant pointwise family and identity input equivalences. The unrestricted comparison lift problem remains open.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
