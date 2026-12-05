@@ -39,8 +39,9 @@ def higher_backward_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type
    Only the exact two boundary paths are needed for this one-dimensional lift. `}
 def ForwardPair (A B : Type) (e : Eqv A B) (a : isFibrant A) : Type ≔
   Pair (isFibrant B) (b ↦ FibIso A B e a b)
+
 def forward_centre (A B : Type) (e : Eqv A B) (a : isFibrant A) : ForwardPair A B e a ≔
-  (transfer A B e a,transfer_compare A B e a)
+  (transfer A B e a, transfer_compare A B e a)
 
 def higher_forward_pair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -53,12 +54,13 @@ def higher_forward_pair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type 
   ≔ let w ≔ bridge_back (ForwardPair A0 B0 e0 a0) (ForwardPair A1 B1 e1 a1)
       (rel ForwardPair A2 B2 e2 a2) z0 (forward_centre A0 B0 e0 a0) z1 (forward_centre A1 B1 e1 a1)
       p0 p1 (rel forward_centre A2 B2 e2 a2) in
-    (w .fst,w .snd)
+    (w .fst, w .snd)
 
 def BackwardPair (A B : Type) (e : Eqv A B) (b : isFibrant B) : Type ≔
   Pair (isFibrant A) (a ↦ FibIso A B e a b)
+
 def backward_centre (A B : Type) (e : Eqv A B) (b : isFibrant B) : BackwardPair A B e b ≔
-  (back_transfer A B e b,back_compare A B e b)
+  (back_transfer A B e b, back_compare A B e b)
 
 def higher_backward_pair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -71,4 +73,4 @@ def higher_backward_pair (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type
   ≔ let w ≔ bridge_back (BackwardPair A0 B0 e0 b0) (BackwardPair A1 B1 e1 b1)
       (rel BackwardPair A2 B2 e2 b2) z0 (backward_centre A0 B0 e0 b0) z1 (backward_centre A1 B1 e1 b1)
       p0 p1 (rel backward_centre A2 B2 e2 b2) in
-    (w .fst,w .snd)
+    (w .fst, w .snd)

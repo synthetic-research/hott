@@ -10,7 +10,9 @@ the sum and product type constructors and imported isBisim. One deviation:
 unused. That only adds a hypothesis to Claim and ForwardClaim, so the upstream
 signature implies ours and every consequence of them below applies to it. `}
 def Σ ≔ Pair
+
 def prod (A B : Type) : Type ≔ sig ( fst : A, snd : B )
+
 notation(2) A "×" B ≔ prod A B
 
 def 𝕄_spec : Type ≔ sig (
@@ -77,23 +79,31 @@ def Claim : Type ≔ (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1)
 def ForwardClaim : Type ≔ (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1)
   (sb : 𝕄_spec_isBisim s0 s1 s2) (r0 : s0 .R) (r1 : s1 .R)
   (r2 : s2 .R r0 r1) (x : 𝕄 s0 r0) →
-  Pair (𝕄 s1 r1) (y ↦ 𝕄 (corr_𝕄_spec s0 s1 s2) (r0,r1,r2,x,y))
+  Pair (𝕄 s1 r1) (y ↦ 𝕄 (corr_𝕄_spec s0 s1 s2) (r0, r1, r2, x, y))
+
 def forget_claim (claim : Claim) : ForwardClaim ≔ s0 s1 s2 sb r0 r1 r2 x ↦
-  let beta ≔ claim s0 s1 s2 sb r0 r1 r2 in (beta .trr x,beta .liftr x)
+  let beta ≔ claim s0 s1 s2 sb r0 r1 r2 in (beta .trr x, beta .liftr x)
 
 def I : Type ≔ sig ()
+
 def total_i : Total I ≔ total_contr I ((), z ↦ rfl.)
+
 def ibisim : isBisim I I (a b ↦ I) ≔ all_bisim I I (a b ↦ I) total_i total_i (a b ↦ total_i)
+
 def plain (A B : Type) : 𝕄_spec ≔ (R ≔ I, A ≔ _ ↦ A, B ≔ _ _ ↦ B, k ≔ _ _ _ ↦ ())
+
 def plain_corr (B C : Type) (S : B → C → Type) : 𝕄_spec_corr (plain B B) (plain B C) ≔ (
   R ≔ _ _ ↦ I, A ≔ _ _ _ a b ↦ eq B b a, B ≔ _ _ _ _ _ _ b c ↦ S b c,
   k ≔ _ _ _ _ _ _ _ _ _ ↦ ())
+
 def plain_bisim (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   : 𝕄_spec_isBisim (plain B B) (plain B C) (plain_corr B C S) ≔ (
   R ≔ ibisim, A ≔ _ _ _ ↦ diagonal_bisim B, B ≔ _ _ _ _ _ _ ↦ sb)
+
 def constant_m (B : Type) (b : B) : 𝕄 (plain B B) () ≔ [
 | .recv ↦ b
 | .send ↦ c ↦ constant_m B b ]
+
 def expose_m (B : Type) (b : B) : 𝕄 (plain B B) () ≔ [
 | .recv ↦ b
 | .send ↦ c ↦ constant_m B c ]
@@ -102,7 +112,8 @@ def forward_collision (claim : ForwardClaim) (B C : Type) (S : B → C → Type)
   (b b' : B) (c : C) (r : S b c) (r' : S b' c) : eq B b b' ≔
   let z ≔ claim (plain B B) (plain B C) (plain_corr B C S) (plain_bisim B C S sb) () () () (expose_m B b) in
   branch_collision B C S (d ↦ z .fst .send d .recv)
-    (u v q ↦ z .snd .send ((u,v),q) .recv) b b' c r r'
+    (u v q ↦ z .snd .send ((u, v), q) .recv) b b' c r r'
+
 def indexed_collision (claim : Claim) (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   (b b' : B) (c : C) (r : S b c) (r' : S b' c) : eq B b b' ≔
   forward_collision (forget_claim claim) B C S sb b b' c r r'
@@ -111,9 +122,11 @@ def indexed_collision (claim : Claim) (B C : Type) (S : B → C → Type) (sb : 
 def right_corr_diag (B C : Type) (S : B → C → Type) : 𝕄_spec_corr (plain C B) (plain C C) ≔ (
   R ≔ _ _ ↦ I, A ≔ _ _ _ a b ↦ eq C b a, B ≔ _ _ _ _ _ _ b c ↦ S b c,
   k ≔ _ _ _ _ _ _ _ _ _ ↦ ())
+
 def right_bisim (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   : 𝕄_spec_isBisim (plain C B) (plain C C) (right_corr_diag B C S) ≔ (
   R ≔ ibisim, A ≔ _ _ _ ↦ diagonal_bisim C, B ≔ _ _ _ _ _ _ ↦ sb)
+
 def indexed_collision_right (claim : Claim) (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   (b : B) (c c' : C) (r : S b c) (r' : S b c') : eq C c c' ≔
   let beta ≔ claim (plain C B) (plain C C) (right_corr_diag B C S) (right_bisim B C S sb) () () () in
@@ -121,17 +134,19 @@ def indexed_collision_right (claim : Claim) (B C : Type) (S : B → C → Type) 
   let x ≔ beta .trl y in
   let w ≔ beta .liftl y in
   branch_collision C B (u v ↦ S v u) (d ↦ x .send d .recv)
-    (u v q ↦ eq.inv C u (x .send v .recv) (w .send ((v,u),q) .recv)) c c' b r r'
+    (u v q ↦ eq.inv C u (x .send v .recv) (w .send ((v, u), q) .recv)) c c' b r r'
 
 def OuterInverse (B C : Type) (f : B → C) (g : C → B) : Type ≔ sig (
   gf : (b : B) → eq B (g (f b)) b,
   fg : (c : C) → eq C (f (g c)) c )
+
 def collapse_bisim (claim : Claim) (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   : OuterInverse B C (sb .trr) (sb .trl) ≔ (
   gf ≔ b ↦ indexed_collision claim B C S sb (sb .trl (sb .trr b)) b (sb .trr b)
       (sb .liftl (sb .trr b)) (sb .liftr b),
   fg ≔ c ↦ indexed_collision_right claim B C S sb (sb .trl c) (sb .trr (sb .trl c)) c
       (sb .liftr (sb .trl c)) (sb .liftl c))
+
 def collapse_total (claim : Claim) (A : Type) (ta : Total A) : Contr A ≔
   let beta ≔ all_bisim A I (a b ↦ I) ta total_i (a b ↦ total_i) in
   (centre ≔ ta .centre, contract ≔ a ↦ indexed_collision claim A I (a b ↦ I) beta a (ta .centre) () () ())

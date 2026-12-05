@@ -45,8 +45,8 @@ def weak_bridge_spec (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActua
     let P0 ≔ s0 .Code (a .fst .fst) in let P1 ≔ s1 .Code (a .fst .snd) in let P2 ≔ s2 .Code (a .snd) in
     let x0 ≔ v0 .obs (s0 .e .to (a .fst .fst)) in let x1 ≔ v1 .obs (s1 .e .to (a .fst .snd)) in
     let p0 ≔ v0 .wit (a .fst .fst) in let p1 ≔ v1 .wit (a .fst .snd) in
-    total_transfer (rel Pair X2 P2 (x0,p0) (x1,p1)) (Pair (X2 x0 x1) (x2 ↦ P2 x2 p0 p1))
-      (pair_bridge_eqv X0 X1 X2 P0 P1 P2 x0 x1 p0 p1) ((s2 .c (a .snd)) .id (x0,p0) (x1,p1)))
+    total_transfer (rel Pair X2 P2 (x0, p0) (x1, p1)) (Pair (X2 x0 x1) (x2 ↦ P2 x2 p0 p1))
+      (pair_bridge_eqv X0 X1 X2 P0 P1 P2 x0 x1 p0 p1) ((s2 .c (a .snd)) .id (x0, p0) (x1, p1)))
 
 def pack_weak (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActual s0) (v1 : WeakActual s1)
   (v2 : Br WeakActual s2 v0 v1) : WeakActual (weak_bridge_spec s0 s1 s2 v0 v1) ≔ (
@@ -54,7 +54,7 @@ def pack_weak (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActual s0) (
 
 def unpack_weak (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActual s0) (v1 : WeakActual s1)
   (u : WeakActual (weak_bridge_spec s0 s1 s2 v0 v1)) : Br WeakActual s2 v0 v1 ≔ (
-    obs ≔ b ⤇ u .obs ((b.0,b.1),b.2), wit ≔ a ⤇ u .wit ((a.0,a.1),a.2))
+    obs ≔ b ⤇ u .obs ((b.0, b.1), b.2), wit ≔ a ⤇ u .wit ((a.0, a.1), a.2))
 
 def weak_bridge_eqv (s0 s1 : WeakSpec) (s2 : Br WeakSpec s0 s1) (v0 : WeakActual s0) (v1 : WeakActual s1)
   : Eqv (WeakActual (weak_bridge_spec s0 s1 s2 v0 v1)) (Br WeakActual s2 v0 v1) ≔ (

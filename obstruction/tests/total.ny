@@ -1,6 +1,7 @@
 import "outer_fragment"
 
 def Contr (A : Type) : Type ≔ sig ( centre : A, contract : (a : A) → eq A a centre )
+
 def Total (A : Type) : Type ≔ codata [
 | x .centre : A
 | x .id.p : (a0 : A.0) (a1 : A.1) → Total (A.2 a0 a1) ]
@@ -26,6 +27,7 @@ def contr_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
 def total_contr (A : Type) (c : Contr A) : Total A ≔ [
 | .centre ↦ c .centre
 | .id.p ↦ a b ↦ total_contr (A.2 a b) (contr_bridge A.0 A.1 A.2 c.0 c.1 c.2 a b) ]
+
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B
 | x .liftr : (a : A) → R a (x .trr a)

@@ -27,13 +27,13 @@ def selection_contr (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B
 def selected_boundary (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1) : Selection A0 A1 B0 B1 A2 B2 e0 e1 e2 a0 a1 a2 ≔
-  ((e0 .to a0,e0 .fro_to a0),((e1 .to a1,e1 .fro_to a1),(e2 .to a2,e2 .fro_to a2)))
+  ((e0 .to a0, e0 .fro_to a0), ((e1 .to a1, e1 .fro_to a1), (e2 .to a2, e2 .fro_to a2)))
 
 def required_boundary (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
   (b0 : B0) (b1 : B1) (b2 : B2 b0 b1)
   : Selection A0 A1 B0 B1 A2 B2 e0 e1 e2 (e0 .fro b0) (e1 .fro b1) (e2 .fro b2)
-  ≔ ((b0,rfl.),((b1,rfl.),(b2,rfl.)))
+  ≔ ((b0, rfl.), ((b1, rfl.), (b2, rfl.)))
 
 def selection_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)

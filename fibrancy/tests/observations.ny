@@ -12,12 +12,12 @@ def ObsFibre (X : Type) (P : X → Type) (x : X) (u : P x) : Type ≔
 
 def obs_contract_path (X : Type) (P : X → Type) (x y : X) (u : P x) (v : P y)
   (p : eq X x y) (q : eqd X P x y p u v)
-  : eq (ObsFibre X P x u) ((y,v),(p,q)) ((x,u),(rfl.,rfl.))
-  ≔ match p,q [ rfl.,rfl. ↦ rfl. ]
+  : eq (ObsFibre X P x u) ((y, v), (p, q)) ((x, u), (rfl., rfl.))
+  ≔ match p, q [ rfl., rfl. ↦ rfl. ]
 
 def obs_contract (X : Type) (P : X → Type) (x : X) (u : P x)
   : Contr (ObsFibre X P x u) ≔ (
-  centre ≔ ((x,u),(rfl.,rfl.)),
+  centre ≔ ((x, u), (rfl., rfl.)),
   contract ≔ z ↦ obs_contract_path X P x (z .fst .fst) u (z .fst .snd) (z .snd .fst) (z .snd .snd))
 
 {` The exact forward local observation of FibIso, in its bridge dimension. `}
@@ -53,10 +53,10 @@ def observed_right_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type 
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1) (a : A0)
   : eq (ObsFibre B1 (b ↦ B2 (e0 .to a) b) (e1 .to (Af2 .trr a)) (e2 .to (Af2 .liftr a)))
-      ((Bf2 .trr (e0 .to a),Bf2 .liftr (e0 .to a)),(w2 .trr a,w2 .liftr a))
-      ((e1 .to (Af2 .trr a),e2 .to (Af2 .liftr a)),(rfl.,rfl.))
+      ((Bf2 .trr (e0 .to a), Bf2 .liftr (e0 .to a)), (w2 .trr a, w2 .liftr a))
+      ((e1 .to (Af2 .trr a), e2 .to (Af2 .liftr a)), (rfl., rfl.))
   ≔ (local_right A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a) .contract
-      ((Bf2 .trr (e0 .to a),Bf2 .liftr (e0 .to a)),(w2 .trr a,w2 .liftr a))
+      ((Bf2 .trr (e0 .to a), Bf2 .liftr (e0 .to a)), (w2 .trr a, w2 .liftr a))
 
 def observed_left_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -65,7 +65,7 @@ def observed_left_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1)
   (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1) (a : A1)
   : eq (ObsFibre B0 (b ↦ B2 b (e1 .to a)) (e0 .to (Af2 .trl a)) (e2 .to (Af2 .liftl a)))
-      ((Bf2 .trl (e1 .to a),Bf2 .liftl (e1 .to a)),(w2 .trl a,w2 .liftl a))
-      ((e0 .to (Af2 .trl a),e2 .to (Af2 .liftl a)),(rfl.,rfl.))
+      ((Bf2 .trl (e1 .to a), Bf2 .liftl (e1 .to a)), (w2 .trl a, w2 .liftl a))
+      ((e0 .to (Af2 .trl a), e2 .to (Af2 .liftl a)), (rfl., rfl.))
   ≔ (local_left A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a) .contract
-      ((Bf2 .trl (e1 .to a),Bf2 .liftl (e1 .to a)),(w2 .trl a,w2 .liftl a))
+      ((Bf2 .trl (e1 .to a), Bf2 .liftl (e1 .to a)), (w2 .trl a, w2 .liftl a))

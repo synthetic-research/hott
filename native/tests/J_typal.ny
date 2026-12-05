@@ -1,4 +1,5 @@
 import "J_core"
+
 def Sq (A : Type) (x00 x01 : A) (x02 : Id A x00 x01) (x10 x11 : A)
   (x12 : Id A x10 x11) (x20 : Id A x00 x10) (x21 : Id A x01 x11)
   : Type

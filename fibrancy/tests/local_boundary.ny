@@ -9,13 +9,14 @@ import "observations"
 def RightObsFibre (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
   ObsFibre B (b ↦ Br B (e .to a) b) (e .to ((rel Af) .trr a))
     ((rel e) .to ((rel Af) .liftr a))
+
 def right_contr (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   : Contr (RightObsFibre A B e Af a) ≔
   local_right A A B B (rel A) (rel B) e e (rel e) Af Af (rel Af) a
 
 def right_actual (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A) : RightObsFibre A B e Af a ≔
-  (((rel Bf) .trr (e .to a),(rel Bf) .liftr (e .to a)),((rel w) .trr a,(rel w) .liftr a))
+  (((rel Bf) .trr (e .to a), (rel Bf) .liftr (e .to a)), ((rel w) .trr a, (rel w) .liftr a))
 
 def right_square (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -35,13 +36,14 @@ def right_square (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
 def LeftObsFibre (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A) : Type ≔
   ObsFibre B (b ↦ Br B b (e .to a)) (e .to ((rel Af) .trl a))
     ((rel e) .to ((rel Af) .liftl a))
+
 def left_contr (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   : Contr (LeftObsFibre A B e Af a) ≔
   local_left A A B B (rel A) (rel B) e e (rel e) Af Af (rel Af) a
 
 def left_actual (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A) : LeftObsFibre A B e Af a ≔
-  (((rel Bf) .trl (e .to a),(rel Bf) .liftl (e .to a)),((rel w) .trl a,(rel w) .liftl a))
+  (((rel Bf) .trl (e .to a), (rel Bf) .liftl (e .to a)), ((rel w) .trl a, (rel w) .liftl a))
 
 def left_square (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -60,11 +62,14 @@ def left_square (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
 {` At a fixed input, compare the *whole* target observation to the
    canonical transferred observation, using paths of the ObsFibre. `}
 def RightPair (B : Type) (b : B) : Type ≔ Pair B (y ↦ Br B b y)
+
 def LeftPair (B : Type) (b : B) : Type ≔ Pair B (y ↦ Br B y b)
+
 def right_pair (B : Type) (Bf : isFibrant B) (b : B) : RightPair B b ≔
-  ((rel Bf) .trr b,(rel Bf) .liftr b)
+  ((rel Bf) .trr b, (rel Bf) .liftr b)
+
 def left_pair (B : Type) (Bf : isFibrant B) (b : B) : LeftPair B b ≔
-  ((rel Bf) .trl b,(rel Bf) .liftl b)
+  ((rel Bf) .trl b, (rel Bf) .liftl b)
 
 def right_tuple_path (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
@@ -151,7 +156,7 @@ def image_coherence (A B : Type) (f : A → B) (P : B → Type) (H : (a : A) →
   (a' a : A) (p : eq A a' a) (q : eq B (f a') (f a))
   (h : eq (eq B (f a') (f a)) (outer.ap A B f a' a p) q)
   : eq (P (f a)) (outer.tr B P (f a') (f a) q (H a')) (H a)
-  ≔ match h,p [ rfl.,rfl. ↦ rfl. ]
+  ≔ match h, p [ rfl., rfl. ↦ rfl. ]
 
 def bridge_back_natural (F0 F1 D0 D1 : Type) (F2 : Br Type F0 F1) (D2 : Br Type D0 D1)
   (h0 : F0 → D0) (h1 : F1 → D1)
@@ -161,14 +166,14 @@ def bridge_back_natural (F0 F1 D0 D1 : Type) (F2 : Br Type F0 F1) (D2 : Br Type 
     (h2 (bridge_back F0 F1 F2 u0 v0 u1 v1 p0 p1 v2))
     (bridge_back D0 D1 D2 (h0 u0) (h0 v0) (h1 u1) (h1 v1)
       (outer.ap F0 D0 h0 u0 v0 p0) (outer.ap F1 D1 h1 u1 v1 p1) (h2 v2))
-  ≔ match p0,p1 [ rfl.,rfl. ↦ rfl. ]
+  ≔ match p0, p1 [ rfl., rfl. ↦ rfl. ]
 
 def bridge_back_repath (D0 D1 : Type) (D2 : Br Type D0 D1)
   (u0 v0 : D0) (u1 v1 : D1) (p0 q0 : eq D0 u0 v0) (p1 q1 : eq D1 u1 v1)
   (h0 : eq (eq D0 u0 v0) p0 q0) (h1 : eq (eq D1 u1 v1) p1 q1) (v2 : D2 v0 v1)
   : eq (D2 u0 u1) (bridge_back D0 D1 D2 u0 v0 u1 v1 p0 p1 v2)
       (bridge_back D0 D1 D2 u0 v0 u1 v1 q0 q1 v2)
-  ≔ match h0,h1 [ rfl.,rfl. ↦ rfl. ]
+  ≔ match h0, h1 [ rfl., rfl. ↦ rfl. ]
 
 def right_image_law (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   (w : FibIso A B e Af Bf) (a : A)
@@ -313,11 +318,11 @@ def right_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
   : (rel RightCode A2 B2 e2 Af2 a2
       (right_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2)))
-      ((rel w0) .trr a0,(rel w0) .liftr a0)
-      ((rel w1) .trr a1,(rel w1) .liftr a1)
+      ((rel w0) .trr a0, (rel w0) .liftr a0)
+      ((rel w1) .trr a1, (rel w1) .liftr a1)
   ≔ let X ≔ Br RightPair B2 (e2 .to a2) (right_pair B0 Bf0 (e0 .to a0)) (right_pair B1 Bf1 (e1 .to a1)) in
     let P : X → Type ≔ z ↦ (rel RightCode A2 B2 e2 Af2 a2 z)
-        ((rel w0) .trr a0,(rel w0) .liftr a0) ((rel w1) .trr a1,(rel w1) .liftr a1) in
+        ((rel w0) .trr a0, (rel w0) .liftr a0) ((rel w1) .trr a1, (rel w1) .liftr a1) in
     let u ≔ right_full_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 a0 a1 a2 in
     outer.tr X P (u .fst)
       (right_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2))
@@ -338,11 +343,11 @@ def left_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B
   (a0 : A0) (a1 : A1) (a2 : A2 a0 a1)
   : (rel LeftCode A2 B2 e2 Af2 a2
       (left_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2)))
-      ((rel w0) .trl a0,(rel w0) .liftl a0)
-      ((rel w1) .trl a1,(rel w1) .liftl a1)
+      ((rel w0) .trl a0, (rel w0) .liftl a0)
+      ((rel w1) .trl a1, (rel w1) .liftl a1)
   ≔ let X ≔ Br LeftPair B2 (e2 .to a2) (left_pair B0 Bf0 (e0 .to a0)) (left_pair B1 Bf1 (e1 .to a1)) in
     let P : X → Type ≔ z ↦ (rel LeftCode A2 B2 e2 Af2 a2 z)
-        ((rel w0) .trl a0,(rel w0) .liftl a0) ((rel w1) .trl a1,(rel w1) .liftl a1) in
+        ((rel w0) .trl a0, (rel w0) .liftl a0) ((rel w1) .trl a1, (rel w1) .liftl a1) in
     let u ≔ left_full_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 a0 a1 a2 in
     outer.tr X P (u .fst)
       (left_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1 (e0 .to a0) (e1 .to a1) (e2 .to a2))

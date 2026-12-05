@@ -2,16 +2,23 @@ import "outer_fragment"
 import "local"
 
 def Unit : Type ≔ sig ()
+
 def Empty : Type ≔ data []
+
 def Gel (A B : Type) (R : A → B → Type) : Br Type A B ≔ sig (x .ungel : R x.0 x.1)
 
 def Root : Type ≔ codata [ x .root.p : Type ]
+
 def r : Root ≔ [ .root.p ↦ Unit ]
+
 def Edge : Type ≔ Br Root r r
 
 def root_encode (e : Edge) : Type ≔ e .root
+
 def root_decode (A : Type) : Edge ≔ [ .root.1 ↦ A | .root.p ↦ rel Unit ]
+
 def root_round (A : Type) : eq Type (root_encode (root_decode A)) A ≔ rfl.
+
 def e : Edge ≔ root_decode Unit
 
 def p : Br Edge e e ≔ [
@@ -20,6 +27,7 @@ def p : Br Edge e e ≔ [
 | .root.p ↦ Unit⁽ᵖᵖ⁾]
 
 def root_rebuild (x : Edge) : Edge ≔ root_decode (root_encode x)
+
 def rebuilt_cross : eq (Br Type Unit Unit) ((rel root_rebuild p) .root.2) (rel Unit) ≔ rfl.
 
 def original_cross : eq (Br Type Unit Unit) (p .root.2) (Gel Unit Unit (a b ↦ Empty)) ≔ rfl.

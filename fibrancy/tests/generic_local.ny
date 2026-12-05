@@ -17,8 +17,10 @@ def Actual (s : LocalSpec) : Type ≔ sig (
   wit : (a : s .A) → s .Code a (obs (s .e .to a)))
 
 def Tuple (s : LocalSpec) (a : s .A) : Type ≔ Pair (s .O (s .e .to a)) (s .Code a)
-def actual_tuple (s : LocalSpec) (v : Actual s) (a : s .A) : Tuple s a ≔ (v .obs (s .e .to a),v .wit a)
-def selected_tuple (s : LocalSpec) (a : s .A) : Tuple s a ≔ (s .selected (s .e .to a),s .witness a)
+
+def actual_tuple (s : LocalSpec) (v : Actual s) (a : s .A) : Tuple s a ≔ (v .obs (s .e .to a), v .wit a)
+
+def selected_tuple (s : LocalSpec) (a : s .A) : Tuple s a ≔ (s .selected (s .e .to a), s .witness a)
 
 def tuple_path (s : LocalSpec) (v : Actual s) (a : s .A)
   : eq (Tuple s a) (actual_tuple s v a) (selected_tuple s a)

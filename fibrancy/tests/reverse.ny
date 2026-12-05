@@ -14,7 +14,7 @@ def align_right (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (h : Br eq B2 (F x0 x1 u) v (outer.ap A0 B0 f0 x0 y0 p) q)
   : eqd B1 (b ↦ B2 (f0 y0) b) (f1 x1) y1 q
       (F y0 x1 (outer.tr A0 (a ↦ A2 a x1) x0 y0 p u)) v
-  ≔ match p,q [ rfl.,rfl. ↦ graph_bridge B0 B1 B2 (f0 x0) (f0 x0) (f1 x1) (f1 x1) rfl. rfl. (F x0 x1 u) v h ]
+  ≔ match p, q [ rfl., rfl. ↦ graph_bridge B0 B1 B2 (f0 x0) (f0 x0) (f1 x1) (f1 x1) rfl. rfl. (F x0 x1 u) v h ]
 
 def pull_right (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)
@@ -50,7 +50,7 @@ def align_left (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (h : Br eq B2 (F x0 x1 u) v q (outer.ap A1 B1 f1 x1 y1 p))
   : eqd B0 (b ↦ B2 b (f1 y1)) (f0 x0) y0 q
       (F x0 y1 (outer.tr A1 (a ↦ A2 x0 a) x1 y1 p u)) v
-  ≔ match p,q [ rfl.,rfl. ↦ graph_bridge B0 B1 B2 (f0 x0) (f0 x0) (f1 x1) (f1 x1) rfl. rfl. (F x0 x1 u) v h ]
+  ≔ match p, q [ rfl., rfl. ↦ graph_bridge B0 B1 B2 (f0 x0) (f0 x0) (f1 x1) (f1 x1) rfl. rfl. (F x0 x1 u) v h ]
 
 def pull_left (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1) (B2 : Br Type B0 B1)
   (e0 : Eqv A0 B0) (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1)

@@ -12,11 +12,11 @@ def contr_pair_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
   (c2 : Br Contr (rel Pair A2 B2) c0 c1)
   (a0 : A0) (a1 : A1) (b0 : B0 a0) (b1 : B1 a1)
   : Contr (Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1))
-  ≔ let c ≔ contr_bridge (Pair A0 B0) (Pair A1 B1) (rel Pair A2 B2) c0 c1 c2 (a0,b0) (a1,b1) in
+  ≔ let c ≔ contr_bridge (Pair A0 B0) (Pair A1 B1) (rel Pair A2 B2) c0 c1 c2 (a0, b0) (a1, b1) in
     let D ≔ Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1) in
-    let E ≔ rel Pair A2 B2 (a0,b0) (a1,b1) in
-    let f : E → D ≔ z ↦ (z .fst,z .snd) in
-    let g : D → E ≔ z ↦ (z .fst,z .snd) in
+    let E ≔ rel Pair A2 B2 (a0, b0) (a1, b1) in
+    let f : E → D ≔ z ↦ (z .fst, z .snd) in
+    let g : D → E ≔ z ↦ (z .fst, z .snd) in
     (centre ≔ f (c .centre), contract ≔ z ↦ ap E D f (g z) (c .centre) (c .contract (g z)))
 
 def Outer11 (A B : Type) (R : A → B → Type) : Type ≔ sig (
@@ -45,13 +45,16 @@ def bisim_outer11 (A B : Type) (R : A → B → Type) (e : Outer11 A B R)
    (outer11_bridge A.0 A.1 A.2 B.0 B.1 B.2 R.0 R.1 R.2 e.0 e.1 e.2 a0 b0 r0 a1 b1 r1) ]
 
 def singleton_to (A : Type) (a b : A) (p : eq A b a)
-  : eq (Pair A (x ↦ eq A x a)) (b,p) (a,rfl.)
+  : eq (Pair A (x ↦ eq A x a)) (b, p) (a, rfl.)
   ≔ match p [ rfl. ↦ rfl. ]
+
 def singleton_from (A : Type) (b a : A) (p : eq A b a)
-  : eq (Pair A (x ↦ eq A b x)) (a,p) (b,rfl.)
+  : eq (Pair A (x ↦ eq A b x)) (a, p) (b, rfl.)
   ≔ match p [ rfl. ↦ rfl. ]
+
 def diagonal11 (A : Type) : Outer11 A A (a b ↦ eq A b a) ≔ (
-  cr ≔ a ↦ ((a,rfl.), z ↦ singleton_to A a (z .fst) (z .snd)),
-  cl ≔ b ↦ ((b,rfl.), z ↦ singleton_from A b (z .fst) (z .snd)))
+  cr ≔ a ↦ ((a, rfl.), z ↦ singleton_to A a (z .fst) (z .snd)),
+  cl ≔ b ↦ ((b, rfl.), z ↦ singleton_from A b (z .fst) (z .snd)))
+
 def diagonal_bisim (A : Type) : isBisim A A (a b ↦ eq A b a)
   ≔ bisim_outer11 A A (a b ↦ eq A b a) (diagonal11 A)

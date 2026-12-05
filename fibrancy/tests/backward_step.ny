@@ -16,19 +16,25 @@ import "retract_total"
 import "eta_assembly"
 
 def BackState : Type ≔ sig (A : Type, B : Type, e : Eqv A B, Bf : isFibrant B)
+
 def BackFibre (s : BackState) : Type ≔ Pair (isFibrant (s .A)) (a ↦ FibIso (s .A) (s .B) (s .e) a (s .Bf))
+
 def BackRelativeState : Type ≔ sig (s0 : BackState, s1 : BackState, s2 : Br BackState s0 s1, z0 : BackFibre s0, z1 : BackFibre s1)
+
 def BackRelative (r : BackRelativeState) : Type ≔ Br BackFibre (r .s2) (r .z0) (r .z1)
 
 def back_right (r : BackRelativeState) : LocalSpec ≔
   let s0 ≔ r .s0 in let s1 ≔ r .s1 in let s2 ≔ r .s2 in
   reverse_right_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Bf) (s1 .Bf) (s2 .Bf)
+
 def back_left (r : BackRelativeState) : LocalSpec ≔
   let s0 ≔ r .s0 in let s1 ≔ r .s1 in let s2 ≔ r .s2 in
   reverse_left_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e) (s1 .e) (s2 .e) (s0 .Bf) (s1 .Bf) (s2 .Bf)
 
 def BackAInput (r : BackRelativeState) : Type ≔ Pair (r .s0 .A) (a ↦ r .s1 .A)
+
 def BackBInput (r : BackRelativeState) : Type ≔ Pair (r .s0 .B) (b ↦ r .s1 .B)
+
 def back_input_eqv (r : BackRelativeState) : Eqv (BackBInput r) (BackAInput r) ≔
   sigma_eqv (r .s0 .B) (r .s0 .A) (b ↦ r .s1 .B) (a ↦ r .s1 .A)
     (inverse_eqv (r .s0 .A) (r .s0 .B) (r .s0 .e)) (b ↦ inverse_eqv (r .s1 .A) (r .s1 .B) (r .s1 .e))
@@ -40,6 +46,7 @@ def back_child (r : BackRelativeState) (b : BackBInput r) : BackState ≔
   Bf ≔ s2 .Bf .id b0 b1)
 
 def BackChildObs (r : BackRelativeState) (a : BackAInput r) : Type ≔ isFibrant (r .s2 .A (a .fst) (a .snd))
+
 def BackChildCode (r : BackRelativeState) (b : BackBInput r) (o : BackChildObs r (back_input_eqv r .to b)) : Type ≔
   let s ≔ back_child r b in FibIso (s .A) (s .B) (s .e) o (s .Bf)
 
@@ -53,7 +60,7 @@ def back_child_spec (r : BackRelativeState) (c : (b : BackBInput r) → Total (B
 
 def child_section_eqv (r : BackRelativeState) (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
   : Eqv (WeakActual (back_child_spec r c)) (BackChildSection r) ≔ (
-    to ≔ u ↦ (obs ≔ u .obs,wit ≔ u .wit), fro ≔ v ↦ (obs ≔ v .obs,wit ≔ v .wit),
+    to ≔ u ↦ (obs ≔ u .obs, wit ≔ u .wit), fro ≔ v ↦ (obs ≔ v .obs, wit ≔ v .wit),
     fro_to ≔ u ↦ rfl., to_fro ≔ v ↦ rfl., to_fro_to ≔ u ↦ rfl.)
 
 def total_child_section (r : BackRelativeState) (c : (b : BackBInput r) → Total (BackFibre (back_child r b))) : Total (BackChildSection r) ≔
@@ -62,8 +69,8 @@ def total_child_section (r : BackRelativeState) (c : (b : BackBInput r) → Tota
 def BackStep (r : BackRelativeState) : Type ≔ sig (lr : Actual (back_right r), ll : Actual (back_left r), child : BackChildSection r)
 
 def encode_back (r : BackRelativeState) (z : BackRelative r) : BackStep r ≔ (
-  lr ≔ (obs ≔ a ↦ (z .fst .trr a,z .fst .liftr a), wit ≔ a ↦ (z .snd .trr a,z .snd .liftr a)),
-  ll ≔ (obs ≔ a ↦ (z .fst .trl a,z .fst .liftl a), wit ≔ a ↦ (z .snd .trl a,z .snd .liftl a)),
+  lr ≔ (obs ≔ a ↦ (z .fst .trr a, z .fst .liftr a), wit ≔ a ↦ (z .snd .trr a, z .snd .liftr a)),
+  ll ≔ (obs ≔ a ↦ (z .fst .trl a, z .fst .liftl a), wit ≔ a ↦ (z .snd .trl a, z .snd .liftl a)),
   child ≔ (obs ≔ a ↦ z .fst .id (a .fst) (a .snd), wit ≔ b ↦ z .snd .id (b .fst) (b .snd)))
 
 def back_canonical (r : BackRelativeState) : BackRelative r ≔
@@ -76,7 +83,7 @@ def decode_back_fst (r : BackRelativeState) (u : BackStep r) : Br isFibrant (r .
 | .trl.1 ↦ a ↦ u .ll .obs a .fst
 | .liftr.1 ↦ a ↦ u .lr .obs a .snd
 | .liftl.1 ↦ a ↦ u .ll .obs a .snd
-| .id.1 ↦ a c ↦ u .child .obs (a,c)
+| .id.1 ↦ a c ↦ u .child .obs (a, c)
 | .trr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .trr.1 a.2
 | .trl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .trl.1 a.2
 | .liftr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .liftr.1 a.2
@@ -88,21 +95,24 @@ def decode_back_snd (r : BackRelativeState) (u : BackStep r) : Br FibIso (r .s2 
 | .trl.1 ↦ a ↦ u .ll .wit a .fst
 | .liftr.1 ↦ a ↦ u .lr .wit a .snd
 | .liftl.1 ↦ a ↦ u .ll .wit a .snd
-| .id.1 ↦ b c ↦ u .child .wit (b,c)
+| .id.1 ↦ b c ↦ u .child .wit (b, c)
 | .trr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .trr.1 a.2
 | .trl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .trl.1 a.2
 | .liftr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .liftr.1 a.2
 | .liftl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .liftl.1 a.2
 | .id.p ⤇ b c ⤇ sym ((rel back_canonical r.2) .snd) .id.1 b.2 c.2]
 
-def decode_back (r : BackRelativeState) (u : BackStep r) : BackRelative r ≔ (decode_back_fst r u,decode_back_snd r u)
+def decode_back (r : BackRelativeState) (u : BackStep r) : BackRelative r ≔ (decode_back_fst r u, decode_back_snd r u)
+
 def back_round (r : BackRelativeState) (u : BackStep r) : eq (BackStep r) (encode_back r (decode_back r u)) u ≔ rfl.
 
 def BackStepCode (r : BackRelativeState) : Type ≔ Pair (Actual (back_right r)) (x ↦ Pair (Actual (back_left r)) (y ↦ BackChildSection r))
+
 def back_step_code_eqv (r : BackRelativeState) : Eqv (BackStepCode r) (BackStep r) ≔ (
-  to ≔ u ↦ (lr ≔ u .fst,ll ≔ u .snd .fst,child ≔ u .snd .snd),
-  fro ≔ v ↦ (v .lr,(v .ll,v .child)),
-  fro_to ≔ u ↦ rfl.,to_fro ≔ v ↦ rfl.,to_fro_to ≔ u ↦ rfl.)
+  to ≔ u ↦ (lr ≔ u .fst, ll ≔ u .snd .fst, child ≔ u .snd .snd),
+  fro ≔ v ↦ (v .lr, (v .ll, v .child)),
+  fro_to ≔ u ↦ rfl., to_fro ≔ v ↦ rfl., to_fro_to ≔ u ↦ rfl.)
+
 def total_back_step (r : BackRelativeState) (c : (b : BackBInput r) → Total (BackFibre (back_child r b))) : Total (BackStep r) ≔
   total_transfer (BackStepCode r) (BackStep r) (back_step_code_eqv r)
     (total_sigma (Actual (back_right r)) (x ↦ Pair (Actual (back_left r)) (y ↦ BackChildSection r))
@@ -119,14 +129,16 @@ def total_back_relative (r : BackRelativeState) (eta : BackEta) (c : (b : BackBI
 
 {` Conditional nested corecursion, with the same productivity caveat as the forward theorem. `}
 def total_backward_assuming_eta (eta : BackEta) (s : BackState) : Total (BackFibre s) ≔ [
-| .centre ↦ (back_transfer (s .A) (s .B) (s .e) (s .Bf),back_compare (s .A) (s .B) (s .e) (s .Bf))
+| .centre ↦ (back_transfer (s .A) (s .B) (s .e) (s .Bf), back_compare (s .A) (s .B) (s .e) (s .Bf))
 | .id.p ↦ z0 z1 ↦
-    let r : BackRelativeState ≔ (s0 ≔ s.0,s1 ≔ s.1,s2 ≔ s.2,z0 ≔ z0,z1 ≔ z1) in
+    let r : BackRelativeState ≔ (s0 ≔ s.0, s1 ≔ s.1, s2 ≔ s.2, z0 ≔ z0, z1 ≔ z1) in
     total_back_relative r eta.0 (b ↦ total_backward_assuming_eta eta.0 (back_child r b))]
 
 import "outer_criterion"
+
 def fib_total11_assuming_eta (eta : FibreEta) (beta : BackEta) (A B : Type) (e : Eqv A B) : FibTotal11 A B e ≔ (
-  cr ≔ Af ↦ total_forward_assuming_eta eta (A ≔ A,B ≔ B,e ≔ e,Af ≔ Af),
-  cl ≔ Bf ↦ total_backward_assuming_eta beta (A ≔ A,B ≔ B,e ≔ e,Bf ≔ Bf))
+  cr ≔ Af ↦ total_forward_assuming_eta eta (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af),
+  cl ≔ Bf ↦ total_backward_assuming_eta beta (A ≔ A, B ≔ B, e ≔ e, Bf ≔ Bf))
+
 def fib_bisim_assuming_eta (eta : FibreEta) (beta : BackEta) (A B : Type) (e : Eqv A B)
   : isBisim (isFibrant A) (isFibrant B) (FibIso A B e) ≔ fib_bisim_from_total A B e (fib_total11_assuming_eta eta beta A B e)

@@ -3,6 +3,7 @@ import "outer_fragment"
 import "contraction"
 import "transfer"
 import "back_transfer"
+
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B
 | x .liftr : (a : A) → R a (x .trr a)
@@ -35,7 +36,6 @@ def bisim_outer11 (A B : Type) (R : A → B → Type) (e : Outer11 A B R)
 | .id.p ↦ a0 b0 r0 a1 b1 r1 ↦
   bisim_outer11 (A.2 a0 a1) (B.2 b0 b1) (a2 b2 ↦ R.2 a2 b2 r0 r1)
    (outer11_bridge A.0 A.1 A.2 B.0 B.1 B.2 R.0 R.1 R.2 e.0 e.1 e.2 a0 b0 r0 a1 b1 r1) ]
-
 
 {` Sufficient condition for the exact higher field, not a proof of the condition. `}
 def FibOuter11 (A B : Type) (e : Eqv A B) : Type ≔

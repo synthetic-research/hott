@@ -9,11 +9,11 @@ def PairCode (X : Type) (P : X → Type) (u v : Pair X P) : Type ≔
   Pair (eq X (u .fst) (v .fst)) (p ↦ eqd X P (u .fst) (v .fst) p (u .snd) (v .snd))
 
 def pair_encode (X : Type) (P : X → Type) (u v : Pair X P) (p : eq (Pair X P) u v)
-  : PairCode X P u v ≔ match p [ rfl. ↦ (rfl.,rfl.) ]
+  : PairCode X P u v ≔ match p [ rfl. ↦ (rfl., rfl.) ]
 
 def pair_decode_at (X : Type) (P : X → Type) (x y : X) (u : P x) (v : P y) (p : eq X x y)
-  (q : eqd X P x y p u v) : eq (Pair X P) (x,u) (y,v)
-  ≔ match p,q [ rfl.,rfl. ↦ rfl. ]
+  (q : eqd X P x y p u v) : eq (Pair X P) (x, u) (y, v)
+  ≔ match p, q [ rfl., rfl. ↦ rfl. ]
 
 def pair_decode (X : Type) (P : X → Type) (u v : Pair X P) (p : eq X (u .fst) (v .fst))
   (q : eqd X P (u .fst) (v .fst) p (u .snd) (v .snd)) : eq (Pair X P) u v
@@ -24,8 +24,8 @@ def pair_round (X : Type) (P : X → Type) (u v : Pair X P) (p : eq (Pair X P) u
   ≔ match p [ rfl. ↦ rfl. ]
 
 def fibre_round (D X : Type) (P : X → Type) (f : D → Pair X P) (v : Pair X P) (z : Fibre D (Pair X P) f v)
-  : eq (Fibre D (Pair X P) f v) (z .fst,pair_decode X P (f (z .fst)) v (pair_encode X P (f (z .fst)) v (z .snd) .fst) (pair_encode X P (f (z .fst)) v (z .snd) .snd)) z
-  ≔ outer.ap (eq (Pair X P) (f (z .fst)) v) (Fibre D (Pair X P) f v) (p ↦ (z .fst,p))
+  : eq (Fibre D (Pair X P) f v) (z .fst, pair_decode X P (f (z .fst)) v (pair_encode X P (f (z .fst)) v (z .snd) .fst) (pair_encode X P (f (z .fst)) v (z .snd) .snd)) z
+  ≔ outer.ap (eq (Pair X P) (f (z .fst)) v) (Fibre D (Pair X P) f v) (p ↦ (z .fst, p))
     (pair_decode X P (f (z .fst)) v (pair_encode X P (f (z .fst)) v (z .snd) .fst) (pair_encode X P (f (z .fst)) v (z .snd) .snd)) (z .snd)
     (pair_round X P (f (z .fst)) v (z .snd))
 
@@ -75,8 +75,8 @@ def pack_actual (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1) (v0 : Actual s0) (
 
 def unpack_actual (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1) (v0 : Actual s0) (v1 : Actual s1)
   (u : Actual (bridge_spec s0 s1 s2 v0 v1)) : Br Actual s2 v0 v1 ≔ (
-    obs ≔ b ⤇ u .obs ((b.0,b.1),b.2),
-    wit ≔ a ⤇ u .wit ((a.0,a.1),a.2))
+    obs ≔ b ⤇ u .obs ((b.0, b.1), b.2),
+    wit ≔ a ⤇ u .wit ((a.0, a.1), a.2))
 
 def actual_bridge_eqv (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1) (v0 : Actual s0) (v1 : Actual s1)
   : Eqv (Actual (bridge_spec s0 s1 s2 v0 v1)) (Br Actual s2 v0 v1) ≔ (
@@ -91,10 +91,10 @@ def compose_eqv (A B C : Type) (e : Eqv A B) (d : Eqv B C) : Eqv A C
       let P : X → Type ≔ z ↦ Fibre A B (e .to) (z .fst) in
       let Y ≔ Pair X P in let Z ≔ Fibre A C f c in
       retract_contr Y Z
-        (z ↦ (z .snd .fst,eq.cat C (f (z .snd .fst)) (d .to (z .fst .fst)) c
+        (z ↦ (z .snd .fst, eq.cat C (f (z .snd .fst)) (d .to (z .fst .fst)) c
           (outer.ap B C (d .to) (e .to (z .snd .fst)) (z .fst .fst) (z .snd .snd)) (z .fst .snd)))
-        (z ↦ ((e .to (z .fst),z .snd),(z .fst,rfl.)))
-        (z ↦ outer.ap (eq C (f (z .fst)) c) Z (p ↦ (z .fst,p))
+        (z ↦ ((e .to (z .fst), z .snd), (z .fst, rfl.)))
+        (z ↦ outer.ap (eq C (f (z .fst)) c) Z (p ↦ (z .fst, p))
           (eq.cat C (f (z .fst)) (f (z .fst)) c rfl. (z .snd)) (z .snd)
           (cat_left C (f (z .fst)) c (z .snd)))
         (sigma_contr X P (eqv_fibre B C d c) (z ↦ eqv_fibre A B e (z .fst))))

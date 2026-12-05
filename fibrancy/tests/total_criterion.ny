@@ -17,8 +17,8 @@ def pair_bridge_eqv (A0 A1 : Type) (A2 : Br Type A0 A1)
   (B0 : A0 → Type) (B1 : A1 → Type)
   (B2 : Br ((X ↦ X → Type) : Type → Type) A2 B0 B1)
   (a0 : A0) (a1 : A1) (b0 : B0 a0) (b1 : B1 a1)
-  : Eqv (rel Pair A2 B2 (a0,b0) (a1,b1)) (Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1))
-  ≔ (to ≔ z ↦ (z .fst,z .snd), fro ≔ z ↦ (z .fst,z .snd),
+  : Eqv (rel Pair A2 B2 (a0, b0) (a1, b1)) (Pair (A2 a0 a1) (a2 ↦ B2 a2 b0 b1))
+  ≔ (to ≔ z ↦ (z .fst, z .snd), fro ≔ z ↦ (z .fst, z .snd),
     fro_to ≔ z ↦ rfl., to_fro ≔ z ↦ rfl., to_fro_to ≔ z ↦ rfl.)
 
 def Total11 (A B : Type) (R : A → B → Type) : Type ≔ sig (
@@ -32,15 +32,15 @@ def total11_bridge (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type) (B2 : Br T
   (a0 : A0) (b0 : B0) (r0 : R0 a0 b0) (a1 : A1) (b1 : B1) (r1 : R1 a1 b1)
   : Total11 (A2 a0 a1) (B2 b0 b1) (a2 b2 ↦ R2 a2 b2 r0 r1) ≔ (
     cr ≔ a2 ↦ total_transfer
-      (rel Pair B2 (R2 a2) (b0,r0) (b1,r1))
+      (rel Pair B2 (R2 a2) (b0, r0) (b1, r1))
       (Pair (B2 b0 b1) (b2 ↦ R2 a2 b2 r0 r1))
       (pair_bridge_eqv B0 B1 B2 (R0 a0) (R1 a1) (R2 a2) b0 b1 r0 r1)
-      ((e2 .cr a2) .id (b0,r0) (b1,r1)),
+      ((e2 .cr a2) .id (b0, r0) (b1, r1)),
     cl ≔ b2 ↦ let P2 : Br ((X ↦ X → Type) : Type → Type) A2 (a ↦ R0 a b0) (a ↦ R1 a b1) ≔ a2 ⤇ R2 a2 b2 in total_transfer
-      (rel Pair A2 P2 (a0,r0) (a1,r1))
+      (rel Pair A2 P2 (a0, r0) (a1, r1))
       (Pair (A2 a0 a1) (a2 ↦ R2 a2 b2 r0 r1))
       (pair_bridge_eqv A0 A1 A2 (a ↦ R0 a b0) (a ↦ R1 a b1) P2 a0 a1 r0 r1)
-      ((e2 .cl b2) .id (a0,r0) (a1,r1)))
+      ((e2 .cl b2) .id (a0, r0) (a1, r1)))
 
 def bisim_total11 (A B : Type) (R : A → B → Type) (t : Total11 A B R) : isBisim A B R ≔ [
 | .trr ↦ a ↦ t .cr a .centre .fst
@@ -56,11 +56,12 @@ def bisim_total11 (A B : Type) (R : A → B → Type) (t : Total11 A B R) : isBi
 import "inverse"
 
 def RightFibre (A B : Type) (R : A → B → Type) (a : A) : Type ≔ Pair B (b ↦ R a b)
+
 def LeftFibre (A B : Type) (R : A → B → Type) (b : B) : Type ≔ Pair A (a ↦ R a b)
 
 def total_right_over (A B : Type) (R : A → B → Type) (t : isBisim A B R) (a : A)
   (X : Type) (e : Eqv (RightFibre A B R a) X) : Total X ≔ [
-| .centre ↦ e .to (t .trr a,t .liftr a)
+| .centre ↦ e .to (t .trr a, t .liftr a)
 | .id.p ↦ x0 x1 ↦
     let z0 ≔ e.0 .fro x0 in let z1 ≔ e.1 .fro x1 in
     let a0 ≔ a.0 in let a1 ≔ a.1 in let a2 ≔ a.2 in
@@ -76,7 +77,7 @@ def total_right_over (A B : Type) (R : A → B → Type) (t : isBisim A B R) (a 
 
 def total_left_over (A B : Type) (R : A → B → Type) (t : isBisim A B R) (b : B)
   (X : Type) (e : Eqv (LeftFibre A B R b) X) : Total X ≔ [
-| .centre ↦ e .to (t .trl b,t .liftl b)
+| .centre ↦ e .to (t .trl b, t .liftl b)
 | .id.p ↦ x0 x1 ↦
     let z0 ≔ e.0 .fro x0 in let z1 ≔ e.1 .fro x1 in
     let b0 ≔ b.0 in let b1 ≔ b.1 in let b2 ≔ b.2 in

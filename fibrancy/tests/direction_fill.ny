@@ -59,33 +59,48 @@ def second_step (q : SquareState) : Br Step ((swap_square q) .r2)
    distinguished square fillers. Reorient its faces into the third axis. `}
 def face_y0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ (
   r0 ≔ q0 .r0, r1 ≔ q1 .r0, r2 ≔ q2 .r0, z0 ≔ q0 .z0, z1 ≔ q1 .z0)
+
 def face_y1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ (
   r0 ≔ q0 .r1, r1 ≔ q1 .r1, r2 ≔ q2 .r1, z0 ≔ q0 .z1, z1 ≔ q1 .z1)
+
 def face_x0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔
   face_y0 (swap_square q0) (swap_square q1) (rel swap_square q2)
+
 def face_x1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔
   face_y1 (swap_square q0) (swap_square q1) (rel swap_square q2)
 
 def side_y0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (face_y0 q0 q1 q2) ≔ q2 .z0
+
 def side_y1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (face_y1 q0 q1 q2) ≔ q2 .z1
+
 def side_x0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (face_x0 q0 q1 q2) ≔ q2 .r2 .z0
+
 def side_x1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (face_x1 q0 q1 q2) ≔ q2 .r2 .z1
 
 def cross_y0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ swap_square (face_y0 q0 q1 q2)
+
 def cross_y1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ swap_square (face_y1 q0 q1 q2)
+
 def cross_x0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ swap_square (face_x0 q0 q1 q2)
+
 def cross_x1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareState ≔ swap_square (face_x1 q0 q1 q2)
 
 def cross_side_y0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (cross_y0 q0 q1 q2) ≔ sym (side_y0 q0 q1 q2)
+
 def cross_side_y1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (cross_y1 q0 q1 q2) ≔ sym (side_y1 q0 q1 q2)
+
 def cross_side_x0 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (cross_x0 q0 q1 q2) ≔ sym (side_x0 q0 q1 q2)
+
 def cross_side_x1 (q0 q1 : SquareState) (q2 : Br SquareState q0 q1) : SquareType (cross_x1 q0 q1 q2) ≔ sym (side_x1 q0 q1 q2)
 
 {` Specs do not depend on the fibre endpoints, so we can compute the
    third-direction specification without the missing square fillers. `}
 def SpecState : Type ≔ sig (s0 : ForwardState, s1 : ForwardState, s2 : Br ForwardState s0 s1)
+
 def forget_boundary (r : RelativeState) : SpecState ≔ (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2)
+
 def right_at (p : SpecState) : LocalSpec ≔ spec_right (p .s0) (p .s1) (p .s2)
+
 def left_at (p : SpecState) : LocalSpec ≔ spec_left (p .s0) (p .s1) (p .s2)
 
 def cross_params (q0 q1 : SquareState) (q2 : Br SquareState q0 q1)

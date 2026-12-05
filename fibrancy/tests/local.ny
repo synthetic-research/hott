@@ -1,10 +1,13 @@
 import "outer_fragment"
 
 section outer ≔
+
   def ap (A B : Type) (f : A → B) (a a' : A) (p : eq A a a') : eq B (f a) (f a')
     ≔ match p [ rfl. ↦ rfl. ]
+
   def tr (A : Type) (P : A → Type) (a a' : A) (p : eq A a a') (u : P a) : P a'
     ≔ match p [ rfl. ↦ u ]
+
 end
 
 def eqd (A : Type) (P : A → Type) (a a' : A) (p : eq A a a') (u : P a) (v : P a') : Type
