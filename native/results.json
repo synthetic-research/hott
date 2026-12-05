@@ -1,0 +1,91 @@
+{
+  "binary_sha256": "aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d",
+  "source_git_blob_sha1": "a68d84a798abf8af02cb0293c75e7966858a3d8e",
+  "compiler_version": "Narya development version -- built from commit 900e3a04 on 2026-12-03\n",
+  "tests": [
+    {
+      "file": "native_beta.ny",
+      "mode": [],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "elapsed_seconds": 0.1164,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/univalence.ny\n\n ￫ info[I0000]\n ￮ constant Σ defined\n\n ￫ info[I0000]\n ￮ constant isContr defined\n\n ￫ info[I0000]\n ￮ constant iscontr_idfrom defined\n\n ￫ info[I0000]\n ￮ constant is11 defined\n\n ￫ info[I0000]\n ￮ constant is11_Id defined\n\n ￫ info[I0000]\n ￮ constant bisim_of_11 defined\n\n ￫ info[I0000]\n ￮ constant univalence defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/univalence.ny (source)\n\n ￫ info[I0000]\n ￮ constant generic_beta defined\n\n"
+    },
+    {
+      "file": "native_beta_reverse.ny",
+      "mode": [],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "elapsed_seconds": 0.1291,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/univalence.ny\n\n ￫ info[I0000]\n ￮ constant Σ defined\n\n ￫ info[I0000]\n ￮ constant isContr defined\n\n ￫ info[I0000]\n ￮ constant iscontr_idfrom defined\n\n ￫ info[I0000]\n ￮ constant is11 defined\n\n ￫ info[I0000]\n ￮ constant is11_Id defined\n\n ￫ info[I0000]\n ￮ constant bisim_of_11 defined\n\n ￫ info[I0000]\n ￮ constant univalence defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/univalence.ny (source)\n\n ￫ info[I0000]\n ￮ constant generic_beta_reverse defined\n\n"
+    },
+    {
+      "file": "bad_beta.ny",
+      "mode": [],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matched": true,
+      "elapsed_seconds": 0.0827,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/univalence.ny\n\n ￫ info[I0000]\n ￮ constant Σ defined\n\n ￫ info[I0000]\n ￮ constant isContr defined\n\n ￫ info[I0000]\n ￮ constant iscontr_idfrom defined\n\n ￫ info[I0000]\n ￮ constant is11 defined\n\n ￫ info[I0000]\n ￮ constant is11_Id defined\n\n ￫ info[I0000]\n ￮ constant bisim_of_11 defined\n\n ￫ info[I0000]\n ￮ constant univalence defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/univalence.ny (source)\n\n ￫ error[E0401]\n ￭ /mnt/data/hott-checkpoint-3/tests/bad_beta.ny\n 5 |   ≔ refl b\n   ^ term synthesized type\n       Id B b b\n     but is being checked against type\n       Id B (f a) b\n     unequal head variables:\n       b\n     does not equal\n       f\n\n"
+    },
+    {
+      "file": "J_strict.ny",
+      "mode": [],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matched": true,
+      "elapsed_seconds": 0.0132,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/J_core.ny\n\n ￫ info[I0000]\n ￮ constant J defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/J_core.ny (source)\n\n ￫ error[E0401]\n ￭ /mnt/data/hott-checkpoint-3/tests/J_strict.ny\n 4 |   ≔ refl pa\n   ^ term synthesized type\n       Id P (refl a) a⁽ᵉᵉ⁾ pa pa\n     but is being checked against type\n       Id P (refl a) a⁽ᵉᵉ⁾ pa\n         (Id P (A⁽ᵉᵉ⁾ (refl a) (refl a) .trr (refl a))\n              (sym (A⁽ᵉᵉ⁾ (refl a) (refl a) .liftr (refl a)))\n          .trr pa)\n     unequal head variables:\n       pa\n     does not equal\n       Id P\n\n"
+    },
+    {
+      "file": "J_typal.ny",
+      "mode": [],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "elapsed_seconds": 0.0238,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/J_core.ny\n\n ￫ info[I0000]\n ￮ constant J defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/J_core.ny (source)\n\n ￫ info[I0000]\n ￮ constant Sq defined\n\n ￫ info[I0000]\n ￮ constant Jβ defined\n\n"
+    },
+    {
+      "file": "branch_collision.ny",
+      "mode": [
+        "-parametric",
+        "-direction",
+        "p,rel,Br"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "elapsed_seconds": 0.0108,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/outer_fragment.ny\n\n ￫ info[I0007]\n ￮ section eq opened\n\n ￫ info[I0000]\n ￮ constant eq defined\n\n ￫ info[I0000]\n ￮ constant cat defined\n\n ￫ info[I0000]\n ￮ constant inv defined\n\n ￫ info[I0008]\n ￮ section eq closed\n\n ￫ info[I0000]\n ￮ constant eq defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/outer_fragment.ny (source)\n\n ￫ info[I0000]\n ￮ constant branch_collision defined\n\n"
+    },
+    {
+      "file": "tree_collision.ny",
+      "mode": [
+        "-parametric",
+        "-direction",
+        "p,rel,Br"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "elapsed_seconds": 0.0175,
+      "stdout": "",
+      "stderr": " ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/branch_collision.ny\n\n ￫ info[I0003]\n ￮ loading file: /mnt/data/hott-checkpoint-3/tests/outer_fragment.ny\n\n ￫ info[I0007]\n ￮ section eq opened\n\n ￫ info[I0000]\n ￮ constant eq defined\n\n ￫ info[I0000]\n ￮ constant cat defined\n\n ￫ info[I0000]\n ￮ constant inv defined\n\n ￫ info[I0008]\n ￮ section eq closed\n\n ￫ info[I0000]\n ￮ constant eq defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/outer_fragment.ny (source)\n\n ￫ info[I0000]\n ￮ constant branch_collision defined\n\n ￫ info[I0004]\n ￮ file loaded: /mnt/data/hott-checkpoint-3/tests/branch_collision.ny (source)\n\n ￫ info[I0000]\n ￮ constant Pair defined\n\n ￫ info[I0000]\n ￮ constant Tree defined\n\n ￫ info[I0000]\n ￮ constant constant_tree defined\n\n ￫ info[I0000]\n ￮ constant expose defined\n\n ￫ info[I0000]\n ￮ constant Compare defined\n\n ￫ info[I0000]\n ￮ constant tree_collision defined\n\n"
+    }
+  ],
+  "limitations": [
+    "Narya acceptance is not a consistency/productivity theorem.",
+    "Agda not executed; upstream run contained no downloadable artifacts.",
+    "Outer equality fragment transcribed from pinned bookhott.ny; not whole fibrancy repository.",
+    "Tree theorem is conditional and specialized; not full higher-bisimulation countermodel."
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.nyo
+*.ny.bak.*
+*.agdai
+verification_*.json
