@@ -10,18 +10,19 @@
 Neither uses Narya's compiled-file cache, and neither writes into the repository
 except for its own report.
 """
+
 import argparse
 import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "tests.json"
@@ -54,7 +55,7 @@ SNAPSHOTS = {
 VERSION = re.compile(r"built from commit (\S+)")
 # A Narya diagnostic is a " ￫ severity[CODE]" line followed by " ￮ message" or by
 # " ￭ file" and a source excerpt. File paths only ever appear inside the body.
-HEADER = re.compile(r"^ ￫ (\w+)\[(\w+)\][ \t]*$", re.M)
+HEADER = re.compile(r"^ ￫ (\w+)\[(\w+)\][ \t]*$", re.MULTILINE)
 DEFINED = re.compile(r" ￮ constant (.+) defined(?:, containing \d+ holes?)?")
 # Axiom assumed, hole, open holes, file contains open holes.
 HOLE_OR_AXIOM = {"I0001", "I3003", "W3000", "E3002"}
@@ -67,7 +68,7 @@ def code_only(source):
     """Drop Narya comments (` to end of line, nested {` `}) and string literals."""
     out, i, depth = [], 0, 0
     while i < len(source):
-        pair = source[i:i + 2]
+        pair = source[i : i + 2]
         if depth:  # inside a block comment, which may nest
             if pair in ("{`", "`}"):
                 depth += 1 if pair == "{`" else -1
@@ -96,8 +97,7 @@ def diagnostics(log):
     """Split a Narya log into (severity, code, body) triples."""
     heads = list(HEADER.finditer(log))
     ends = [head.start() for head in heads[1:]] + [len(log)]
-    return [(head[1], head[2], log[head.end():end].strip("\n"))
-            for head, end in zip(heads, ends)]
+    return [(head[1], head[2], log[head.end() : end].strip("\n")) for head, end in zip(heads, ends)]
 
 
 def defined(diags):
@@ -122,9 +122,14 @@ def location(body):
 
 
 def hole_or_axiom(diags):
-    return ["hole or axiom reported"] if any(
-        code in HOLE_OR_AXIOM or (code == "I0000" and HOLES.search(body.split("\n", 1)[0]))
-        for _, code, body in diags) else []
+    return (
+        ["hole or axiom reported"]
+        if any(
+            code in HOLE_OR_AXIOM or (code == "I0000" and HOLES.search(body.split("\n", 1)[0]))
+            for _, code, body in diags
+        )
+        else []
+    )
 
 
 def accept_problems(exit_code, diags):
@@ -173,12 +178,22 @@ def run_narya(binary, args, cwd, timeout):
     """Run Narya once: (exit code or None, output, why it did not run or None, seconds)."""
     start = time.monotonic()
     try:
-        proc = subprocess.run([str(binary), *args], cwd=cwd, capture_output=True,
-                              encoding="utf-8", errors="replace", timeout=timeout)
+        proc = subprocess.run(
+            [str(binary), *args],
+            cwd=cwd,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
         result = proc.returncode, proc.stdout + proc.stderr, None
     except subprocess.TimeoutExpired as exc:
-        result = (None, as_text(exc.stdout) + as_text(exc.stderr),
-                  f"timed out after {timeout} seconds")
+        result = (
+            None,
+            as_text(exc.stdout) + as_text(exc.stderr),
+            f"timed out after {timeout} seconds",
+        )
     except OSError as exc:
         result = None, "", str(exc)
     return (*result, round(time.monotonic() - start, 2))
@@ -215,6 +230,7 @@ def scan(tests_dir, names, refuse):
 
 # check ------------------------------------------------------------------------------
 
+
 def load_manifest(refuse):
     """tests.json: the flag sets, and each suite's files with their flags and expectations."""
     try:
@@ -226,8 +242,10 @@ def load_manifest(refuse):
                     raise ValueError(f"{suite}/tests/{name} names no flag set {entry['flags']!r}")
                 rejects = entry.get("rejects")
                 if rejects is not None and not (
-                        isinstance(rejects["probe"], str) and isinstance(rejects["error"], str)
-                        and all(isinstance(m, str) for m in rejects["markers"])):
+                    isinstance(rejects["probe"], str)
+                    and isinstance(rejects["error"], str)
+                    and all(isinstance(m, str) for m in rejects["markers"])
+                ):
                     raise ValueError(f"{suite}/tests/{name} has a malformed rejects entry")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         refuse(f"cannot use {MANIFEST.name}: {type(exc).__name__}: {exc}")
@@ -238,23 +256,33 @@ def load_manifest(refuse):
         present = {path.name for path in (ROOT / suite / "tests").glob("*.ny")}
         unlisted = sorted(present - set(files))
         if unlisted:
-            refuse(f"not in {MANIFEST.name}: " + ", ".join(f"{suite}/tests/{n}" for n in unlisted)
-                   + "; list each file with its flag set")
+            refuse(
+                f"not in {MANIFEST.name}: "
+                + ", ".join(f"{suite}/tests/{n}" for n in unlisted)
+                + "; list each file with its flag set"
+            )
         missing = sorted(set(files) - present)
         if missing:
-            refuse(f"in {MANIFEST.name} but missing: "
-                   + ", ".join(f"{suite}/tests/{n}" for n in missing))
+            refuse(
+                f"in {MANIFEST.name} but missing: "
+                + ", ".join(f"{suite}/tests/{n}" for n in missing)
+            )
     return flag_sets, suites
 
 
 def git_state(paths):
     """The checkout's commit, and which of `paths` differ from it; None outside Git."""
     try:
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                                text=True, check=True).stdout.strip()
-        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all",
-                                 "--", *paths], cwd=ROOT, capture_output=True, text=True,
-                                check=True).stdout
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=all", "--", *paths],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
     except (OSError, subprocess.CalledProcessError):
         return None
     return {"commit": commit, "uncommitted": [line[3:] for line in status.splitlines()]}
@@ -262,14 +290,32 @@ def git_state(paths):
 
 def record_run(report, suite, args, files, outcome):
     exit_code, log, error, seconds = outcome
-    report["runs"].append({"suite": suite, "args": args, "files": files, "exit": exit_code,
-                           "error": error, "seconds": seconds, "log": log})
+    report["runs"].append(
+        {
+            "suite": suite,
+            "args": args,
+            "files": files,
+            "exit": exit_code,
+            "error": error,
+            "seconds": seconds,
+            "log": log,
+        }
+    )
     return len(report["runs"]) - 1
 
 
 def record_test(report, suite, name, flag_set, expect, run, found):
-    report["tests"].append({"suite": suite, "file": name, "flags": flag_set, "expect": expect,
-                            "run": run, "passed": not found, "problems": found})
+    report["tests"].append(
+        {
+            "suite": suite,
+            "file": name,
+            "flags": flag_set,
+            "expect": expect,
+            "run": run,
+            "passed": not found,
+            "problems": found,
+        }
+    )
     print("check", suite, name, "FAIL: " + "; ".join(found) if found else "PASS", flush=True)
 
 
@@ -284,8 +330,11 @@ def check_accepted(binary, suite, flag_set, args, names, timeout, report):
         for name in names:
             record_test(report, suite, name, flag_set, "accept", run, found)
         return
-    print(f"check {suite}: {len(names)} {flag_set} files together: {'; '.join(found)}; "
-          "checking each alone", flush=True)
+    print(
+        f"check {suite}: {len(names)} {flag_set} files together: {'; '.join(found)}; "
+        "checking each alone",
+        flush=True,
+    )
     for name in names:
         outcome = run_narya(binary, [*args, name], tests_dir, timeout)
         run = record_run(report, suite, args, [name], outcome)
@@ -300,8 +349,15 @@ def check_rejected(binary, suite, flag_set, args, name, rejects, timeout, report
     outcome = run_narya(binary, [*args, name], tests_dir, timeout)
     run = record_run(report, suite, args, [name], outcome)
     found = [outcome[2]] if outcome[2] else []
-    found += reject_problems(name, tests_dir, rejects["probe"], rejects["error"],
-                             rejects["markers"], outcome[0], diagnostics(outcome[1]))
+    found += reject_problems(
+        name,
+        tests_dir,
+        rejects["probe"],
+        rejects["error"],
+        rejects["markers"],
+        outcome[0],
+        diagnostics(outcome[1]),
+    )
     record_test(report, suite, name, flag_set, "reject", run, found)
 
 
@@ -320,8 +376,10 @@ def check(args, report, refuse):
     reference = bool(revision) and len(revision) >= 7 and pinned.startswith(revision)
     report.update(pinned_revision=pinned, revision=revision, reference=reference)
     if not reference and not args.any_revision:
-        refuse(f"this Narya reports revision {revision or 'unknown'}, not the pinned "
-               f"{pinned[:8]}; pass --any-revision for a compatibility run")
+        refuse(
+            f"this Narya reports revision {revision or 'unknown'}, not the pinned "
+            f"{pinned[:8]}; pass --any-revision for a compatibility run"
+        )
     report["manifest_sha256"] = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
     for suite in selected:
         tests_dir = ROOT / suite / "tests"
@@ -339,16 +397,32 @@ def check(args, report, refuse):
             if "rejects" not in entries[name]:
                 groups.setdefault(entries[name]["flags"], []).append(name)
         for flag_set, names in groups.items():
-            check_accepted(binary, suite, flag_set, [*flag_sets[flag_set], *SOURCE_FLAGS],
-                           names, args.timeout, report)
+            check_accepted(
+                binary,
+                suite,
+                flag_set,
+                [*flag_sets[flag_set], *SOURCE_FLAGS],
+                names,
+                args.timeout,
+                report,
+            )
         for name in sorted(entries):
             if "rejects" in entries[name]:
                 flag_set = entries[name]["flags"]
-                check_rejected(binary, suite, flag_set, [*flag_sets[flag_set], *SOURCE_FLAGS],
-                               name, entries[name]["rejects"], args.timeout, report)
+                check_rejected(
+                    binary,
+                    suite,
+                    flag_set,
+                    [*flag_sets[flag_set], *SOURCE_FLAGS],
+                    name,
+                    entries[name]["rejects"],
+                    args.timeout,
+                    report,
+                )
 
 
 # replay -----------------------------------------------------------------------------
+
 
 def same_file(path, other):
     """Whether two paths name one file, through symbolic or hard links."""
@@ -361,8 +435,15 @@ def same_file(path, other):
 def tracked(path):
     """Whether Git tracks this path in the repository."""
     try:
-        return subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)], cwd=ROOT,
-                              capture_output=True).returncode == 0
+        return (
+            subprocess.run(
+                ["git", "ls-files", "--error-unmatch", "--", str(path)],
+                cwd=ROOT,
+                capture_output=True,
+                check=False,
+            ).returncode
+            == 0
+        )
     except OSError:
         return False
 
@@ -371,16 +452,24 @@ def extract_snapshot(tag, expected, directories, into, refuse):
     """Unpack the snapshot's suite directories, once its tag is shown to name the expected
     commit; return that commit."""
     try:
-        commit = subprocess.run(["git", "rev-parse", "--verify", "--quiet",
-                                 f"refs/tags/{tag}^{{commit}}"], cwd=ROOT, capture_output=True,
-                                text=True, check=True).stdout.strip()
+        commit = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         refuse(f"the {tag} tag is not available here; fetch it with: git fetch origin tag {tag}")
     if commit != expected:
         refuse(f"the {tag} tag names commit {commit}, not the recorded snapshot {expected}")
     try:
-        archive = subprocess.run(["git", "archive", "--format=tar", commit, *directories],
-                                 cwd=ROOT, capture_output=True, check=True).stdout
+        archive = subprocess.run(
+            ["git", "archive", "--format=tar", commit, *directories],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
+        ).stdout
     except (OSError, subprocess.CalledProcessError):
         refuse(f"could not unpack commit {commit} of the {tag} tag")
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -402,12 +491,15 @@ def load_cases(tree, snapshot, selected, digest, refuse):
             expected_exit = 1 if reject else 0
             outcome = "conversion rejection" if reject else "acceptance"
             label = test.get("expected", test.get("expected_exit", expected_exit))
-            consistent = (test.get("exit", test.get("actual_exit")) == expected_exit
-                          and test.get("matched_expected", test.get("matched")) is True
-                          and label in (expected_exit, outcome))
+            consistent = (
+                test.get("exit", test.get("actual_exit")) == expected_exit
+                and test.get("matched_expected", test.get("matched")) is True
+                and label in (expected_exit, outcome)
+            )
             if not consistent:
-                refuse(f"archived {suite} entry {test['file']} does not record "
-                       f"the expected {outcome}")
+                refuse(
+                    f"archived {suite} entry {test['file']} does not record the expected {outcome}"
+                )
             cases.append((suite, directory, test, reject, expected_exit))
     return baselines, cases
 
@@ -431,17 +523,19 @@ def replay(args, report, refuse):
     if snapshot is None:
         refuse(f"no replay table for snapshot {args.snapshot}; known: {', '.join(SNAPSHOTS)}")
     if args.suite != "all" and args.suite not in snapshot["suites"]:
-        refuse(f"no suite {args.suite} in {args.snapshot}; choose from "
-               f"{', '.join(snapshot['suites'])} or all")
+        refuse(
+            f"no suite {args.suite} in {args.snapshot}; choose from "
+            f"{', '.join(snapshot['suites'])} or all"
+        )
     binary, _ = compiler(args.binary, report, args.timeout, refuse)
     report["snapshot"] = args.snapshot
     directories = sorted({directory for directory, _ in snapshot["suites"].values()})
     with tempfile.TemporaryDirectory(prefix="hott-replay-") as temporary:
         tree = Path(temporary)
-        report["snapshot_commit"] = extract_snapshot(args.snapshot, snapshot["commit"],
-                                                     directories, tree, refuse)
-        baselines, cases = load_cases(tree, snapshot, args.suite, report["compiler_sha256"],
-                                      refuse)
+        report["snapshot_commit"] = extract_snapshot(
+            args.snapshot, snapshot["commit"], directories, tree, refuse
+        )
+        baselines, cases = load_cases(tree, snapshot, args.suite, report["compiler_sha256"], refuse)
         for directory in sorted({case[1] for case in cases}):
             tests_dir = tree / directory / "tests"
             scan(tests_dir, sorted(path.name for path in tests_dir.glob("*.ny")), refuse)
@@ -452,21 +546,37 @@ def replay(args, report, refuse):
             tests_dir = tree / directory / "tests"
             flags = test.get("flags", SOURCE_FLAGS + test.get("mode", []))
             original_log = test.get("log", test.get("stdout", "") + test.get("stderr", ""))
-            exit_code, log, error, seconds = run_narya(binary, [*flags, test["file"]],
-                                                       tests_dir, args.timeout)
-            found = replay_problems(test["file"], tests_dir, reject, exit_code, log,
-                                    original_log)
+            exit_code, log, error, seconds = run_narya(
+                binary, [*flags, test["file"]], tests_dir, args.timeout
+            )
+            found = replay_problems(test["file"], tests_dir, reject, exit_code, log, original_log)
             if error:
                 found.insert(0, error)
-            report["tests"].append({"suite": suite, "file": test["file"], "flags": flags,
-                                    "expected_exit": expected_exit, "exit": exit_code,
-                                    "passed": not found, "error": error, "seconds": seconds,
-                                    "problems": found, "log": log})
-            print("replay", suite, test["file"], "FAIL: " + "; ".join(found) if found else "PASS",
-                  flush=True)
+            report["tests"].append(
+                {
+                    "suite": suite,
+                    "file": test["file"],
+                    "flags": flags,
+                    "expected_exit": expected_exit,
+                    "exit": exit_code,
+                    "passed": not found,
+                    "error": error,
+                    "seconds": seconds,
+                    "problems": found,
+                    "log": log,
+                }
+            )
+            print(
+                "replay",
+                suite,
+                test["file"],
+                "FAIL: " + "; ".join(found) if found else "PASS",
+                flush=True,
+            )
 
 
 # main -------------------------------------------------------------------------------
+
 
 def write_report(output, report):
     """Replace the report in one step, so nobody reads a half-written file."""
@@ -482,45 +592,82 @@ def write_report(output, report):
 
 def main():
     sys.stdout.reconfigure(errors="backslashreplace")
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     check_parser = commands.add_parser(
-        "check", help="check the current sources with a build of the pinned Narya revision")
+        "check", help="check the current sources with a build of the pinned Narya revision"
+    )
     check_parser.add_argument("binary", type=Path)
     check_parser.add_argument("--suite", default="all", help="a suite in tests.json, or all")
-    check_parser.add_argument("--any-revision", action="store_true",
-                              help="accept another Narya revision; the report then records a "
-                                   "compatibility run, not reference verification")
+    check_parser.add_argument(
+        "--any-revision",
+        action="store_true",
+        help="accept another Narya revision; the report then records a "
+        "compatibility run, not reference verification",
+    )
     check_parser.add_argument("--output", type=Path, default=ROOT / "verification_check.json")
     replay_parser = commands.add_parser(
-        "replay", help="rerun the archived reports with the archived binary on their snapshot")
+        "replay", help="rerun the archived reports with the archived binary on their snapshot"
+    )
     replay_parser.add_argument("binary", type=Path)
-    replay_parser.add_argument("--suite", default="all",
-                               help="native, obstruction, fibrancy, square, or all")
-    replay_parser.add_argument("--snapshot", default=DEFAULT_SNAPSHOT,
-                               help="the tag of the sources the archived runs used")
+    replay_parser.add_argument(
+        "--suite", default="all", help="native, obstruction, fibrancy, square, or all"
+    )
+    replay_parser.add_argument(
+        "--snapshot", default=DEFAULT_SNAPSHOT, help="the tag of the sources the archived runs used"
+    )
     replay_parser.add_argument("--output", type=Path, default=ROOT / "verification_replay.json")
     for sub in (check_parser, replay_parser):
-        sub.add_argument("--timeout", type=int, default=1800,
-                         help="seconds allowed for each Narya process (default 1800)")
+        sub.add_argument(
+            "--timeout",
+            type=int,
+            default=1800,
+            help="seconds allowed for each Narya process (default 1800)",
+        )
     args = parser.parse_args()
     output = args.output.resolve()
-    protected = {MANIFEST.resolve(), PINS.resolve(), Path(__file__).resolve(),
-                 *(path.resolve() for path in ROOT.glob("*/*results.json"))}
-    if (output in protected or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}
-            or same_file(output, args.binary) or tracked(output)):
-        parser.error("output must not overwrite the Narya executable, tests.json, pins.json, "
-                     "an archived report, a test source or any other file Git tracks")
+    protected = {
+        MANIFEST.resolve(),
+        PINS.resolve(),
+        Path(__file__).resolve(),
+        *(path.resolve() for path in ROOT.glob("*/*results.json")),
+    }
+    if (
+        output in protected
+        or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}
+        or same_file(output, args.binary)
+        or tracked(output)
+    ):
+        parser.error(
+            "output must not overwrite the Narya executable, tests.json, pins.json, "
+            "an archived report, a test source or any other file Git tracks"
+        )
     if output.is_dir():
         parser.error("output must be a file, not a directory")
     if output.is_file():
         output.unlink()  # an earlier run's report must not pass for this run's
-    report = {"mode": args.command, "suite": args.suite, "complete": False, "passed": False,
-              "error": None, "compiler_sha256": None, "version": None}
+    report = {
+        "mode": args.command,
+        "suite": args.suite,
+        "complete": False,
+        "passed": False,
+        "error": None,
+        "compiler_sha256": None,
+        "version": None,
+    }
     if args.command == "check":
-        report.update(pinned_revision=None, revision=None, reference=None,
-                      manifest_sha256=None, git=None, files={}, runs=[], tests=[])
+        report.update(
+            pinned_revision=None,
+            revision=None,
+            reference=None,
+            manifest_sha256=None,
+            git=None,
+            files={},
+            runs=[],
+            tests=[],
+        )
     else:
         report.update(snapshot=None, snapshot_commit=None, tests=[])
 
@@ -537,13 +684,20 @@ def main():
         write_report(output, report)
     passed = sum(t["passed"] for t in report["tests"])
     if args.command == "check":
-        kind = ("the pinned revision" if report["reference"]
-                else "a compatibility run, not the pinned revision")
-        print(f"check: {passed} of {len(tests)} files as expected, Narya "
-              f"{report['revision']} ({kind}); report {output}")
+        kind = (
+            "the pinned revision"
+            if report["reference"]
+            else "a compatibility run, not the pinned revision"
+        )
+        print(
+            f"check: {passed} of {len(tests)} files as expected, Narya "
+            f"{report['revision']} ({kind}); report {output}"
+        )
     else:
-        print(f"replay: {passed} of {len(tests)} archived cases reproduced on "
-              f"{report['snapshot']}; report {output}")
+        print(
+            f"replay: {passed} of {len(tests)} archived cases reproduced on "
+            f"{report['snapshot']}; report {output}"
+        )
     return 0 if report["passed"] else 1
 
 

@@ -4,3 +4,4 @@ __pycache__/
 *.ny.bak.*
 *.agdai
 verification_*.json
+.ruff_cache/
