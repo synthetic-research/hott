@@ -76,6 +76,12 @@
       "reverse_selection_uniform.ny": {"flags": "parametric"},
       "total_presentation.ny": {"flags": "parametric"},
       "uniform_selection.ny": {"flags": "parametric"},
+      "boundary_axes.ny": {"flags": "parametric"},
+      "boundary_rep.ny": {"flags": "parametric"},
+      "comparison_steps_uniform.ny": {"flags": "parametric"},
+      "product_boundary.ny": {"flags": "parametric"},
+      "projection_axes.ny": {"flags": "parametric"},
+      "split_sections.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }

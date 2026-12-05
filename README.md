@@ -82,3 +82,7 @@ The branch is a research snapshot, not a proposed upstream contribution or a pub
 ## Checkpoint XVII continuation
 
 See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square and [checkpoint XVII](fibrancy/CHECKPOINT-XVII.md) for the internal boundary tower, uniform reverse selection and exact equivalence of provability between the specialised higher bisimulation and a dimension-indexed filler interface. The latter interface is not yet inhabited unconditionally. The pinned Narya reference workflow checks the current registered sources; compiler acceptance is not an independent metatheory certificate.
+
+## Checkpoint XVIII continuation
+
+[Checkpoint XVIII](fibrancy/CHECKPOINT-XVIII.md) establishes internal dimension-uniform projected successors for the forward and reverse comparison families, via boundary representations, split-section filling, product closure and axis rotation. The full successor assembly with its fresh observations and independent productivity remain open; this is not yet unconditional higher bisimulation.
