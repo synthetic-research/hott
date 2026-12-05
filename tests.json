@@ -1,0 +1,70 @@
+{
+  "flag_sets": {
+    "hott": [],
+    "parametric": ["-parametric", "-direction", "p,rel,Br"],
+    "modal": ["-parametric", "-direction", "p,rel,Br", "-discrete-spatial"]
+  },
+  "suites": {
+    "native": {
+      "bad_beta.ny": {"flags": "hott", "rejects": {"probe": "bad_beta", "error": "E0401", "markers": ["unequal head variables", "does not equal"]}},
+      "branch_collision.ny": {"flags": "parametric"},
+      "J_core.ny": {"flags": "hott"},
+      "J_strict.ny": {"flags": "hott", "rejects": {"probe": "J_strict", "error": "E0401", "markers": ["unequal head variables", "does not equal"]}},
+      "J_typal.ny": {"flags": "hott"},
+      "native_beta.ny": {"flags": "hott"},
+      "native_beta_reverse.ny": {"flags": "hott"},
+      "outer_fragment.ny": {"flags": "parametric"},
+      "tree_collision.ny": {"flags": "parametric"},
+      "univalence.ny": {"flags": "hott", "upstream": "gwaithimirdain/narya test/black/hott.t/univalence.ny", "upstream_blob": "a68d84a798abf8af02cb0293c75e7966858a3d8e"}
+    },
+    "obstruction": {
+      "branch_collision.ny": {"flags": "parametric"},
+      "indexed.ny": {"flags": "parametric"},
+      "indexed_modal.ny": {"flags": "modal"},
+      "modal.ny": {"flags": "modal"},
+      "negative.ny": {"flags": "modal", "rejects": {"probe": "bad", "error": "E0401", "markers": ["unequal constructors", "does not equal"]}},
+      "outer11.ny": {"flags": "parametric"},
+      "outer_fragment.ny": {"flags": "parametric"},
+      "repair.ny": {"flags": "parametric"},
+      "total.ny": {"flags": "parametric"},
+      "tree_collision.ny": {"flags": "parametric"}
+    },
+    "fibrancy": {
+      "back_transfer.ny": {"flags": "parametric"},
+      "backward_step.ny": {"flags": "parametric"},
+      "bridge_iso.ny": {"flags": "parametric"},
+      "contraction.ny": {"flags": "parametric"},
+      "direct_back.ny": {"flags": "parametric"},
+      "direct_bridge.ny": {"flags": "parametric"},
+      "direction_fill.ny": {"flags": "parametric"},
+      "eta_assembly.ny": {"flags": "parametric"},
+      "fibre_step.ny": {"flags": "parametric"},
+      "generic_local.ny": {"flags": "parametric"},
+      "higher.ny": {"flags": "parametric"},
+      "inner_contract.ny": {"flags": "parametric"},
+      "inner_criterion.ny": {"flags": "parametric"},
+      "inverse.ny": {"flags": "parametric"},
+      "local.ny": {"flags": "parametric"},
+      "local_boundary.ny": {"flags": "parametric"},
+      "long_spec.ny": {"flags": "parametric"},
+      "negative_back_eta.ny": {"flags": "parametric", "rejects": {"probe": "back_fibre_round", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
+      "negative_boundary.ny": {"flags": "parametric", "rejects": {"probe": "wrong_boundary", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
+      "negative_eta.ny": {"flags": "parametric", "rejects": {"probe": "bad_forward_eta", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
+      "observations.ny": {"flags": "parametric"},
+      "outer_criterion.ny": {"flags": "parametric"},
+      "outer_fragment.ny": {"flags": "parametric"},
+      "relative_lifts.ny": {"flags": "parametric"},
+      "retract_total.ny": {"flags": "parametric"},
+      "reverse.ny": {"flags": "parametric"},
+      "reverse_obs.ny": {"flags": "parametric"},
+      "root_eta.ny": {"flags": "parametric"},
+      "selections.ny": {"flags": "parametric"},
+      "square15.ny": {"flags": "parametric"},
+      "total_assembly.ny": {"flags": "parametric"},
+      "total_criterion.ny": {"flags": "parametric"},
+      "transfer.ny": {"flags": "parametric"},
+      "uniform_local.ny": {"flags": "parametric"},
+      "weak_local.ny": {"flags": "parametric"}
+    }
+  }
+}

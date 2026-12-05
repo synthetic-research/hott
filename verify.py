@@ -1,192 +1,55 @@
 #!/usr/bin/env python3
-"""Replay the archived Narya test cases without overwriting their evidence."""
+"""Check the current Narya sources, or replay the archived runs on their snapshot.
+
+  check   Check every file listed in tests.json from source with a build of the
+          pinned Narya revision: one process per suite and flag set, and one per
+          expected rejection.
+  replay  Rerun each case of the archived reports with the exact archived binary,
+          against the tagged snapshot of the sources they ran on.
+
+Neither uses Narya's compiled-file cache, and neither writes into the repository
+except for its own report.
+"""
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parent
-PIN = "aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d"
-UNIVALENCE_BLOB = "a68d84a798abf8af02cb0293c75e7966858a3d8e"
-MANIFEST = "SHA256SUMS"
-SUITES = {
-    "native": ("native", "results.json"),
-    "obstruction": ("obstruction", "results.json"),
-    "fibrancy": ("fibrancy", "checkpoint14_results.json"),
-    "square": ("fibrancy", "results.json"),
+MANIFEST = ROOT / "tests.json"
+PINS = ROOT / "pins.json"
+# Check every file from source, and write nothing next to the sources.
+SOURCE_FLAGS = ["-no-reformat", "-source-only", "-no-write-compiled", "-v"]
+DEFAULT_SNAPSHOT = "checkpoint-xv-import"
+# Each tagged snapshot's archived reports and expected rejections, under the names they
+# ran with: the probe constant, and text its E0401 conversion error must contain.
+SNAPSHOTS = {
+    "checkpoint-xv-import": {
+        "suites": {
+            "native": ("native", "results.json"),
+            "obstruction": ("obstruction", "results.json"),
+            "fibrancy": ("fibrancy", "checkpoint14-results.json"),
+            "square": ("fibrancy", "results.json"),
+        },
+        "rejects": {
+            "bad_beta.ny": ("bad_beta", ("unequal head variables", "does not equal")),
+            "J_strict.ny": ("J_strict", ("unequal head variables", "does not equal")),
+            "negative.ny": ("bad", ("unequal constructors", "does not equal")),
+            "negative_boundary.ny": ("wrongBoundary", ("unequal head terms", "does not equal")),
+            "negative_eta.ny": ("badForwardEta", ("unequal head terms", "does not equal")),
+            "negative_back_eta.ny": ("backFiberRound", ("unequal head terms", "does not equal")),
+        },
+    },
 }
-# Expected conversion rejections: the probe's constant and text its E0401 must contain.
-NEGATIVE = {
-    "bad_beta.ny": ("bad_beta", ("unequal head variables", "does not equal")),
-    "J_strict.ny": ("J_strict", ("unequal head variables", "does not equal")),
-    "negative.ny": ("bad", ("unequal constructors", "does not equal")),
-    "negative_boundary.ny": ("wrong_boundary", ("unequal head terms", "does not equal")),
-    "negative_eta.ny": ("bad_forward_eta", ("unequal head terms", "does not equal")),
-    "negative_back_eta.ny": ("back_fibre_round", ("unequal head terms", "does not equal")),
-}
-# Names changed after the archived runs: snake_case file and term names, PascalCase
-# type families and UK spelling (fibre, centre). The archives keep the names they
-# ran with; replays use these maps.
-RENAMED_FILES = {
-    "backtransfer.ny": "back_transfer.ny", "backwardstep.ny": "backward_step.ny",
-    "bridgeiso.ny": "bridge_iso.ny", "directback.ny": "direct_back.ny",
-    "directbridge.ny": "direct_bridge.ny", "directionfill.ny": "direction_fill.ny",
-    "etaassembly.ny": "eta_assembly.ny", "fiberstep.ny": "fibre_step.ny",
-    "genericlocal.ny": "generic_local.ny", "innercontract.ny": "inner_contract.ny",
-    "innercriterion.ny": "inner_criterion.ny", "localboundary.ny": "local_boundary.ny",
-    "longspec.ny": "long_spec.ny", "outercriterion.ny": "outer_criterion.ny",
-    "relativelifts.ny": "relative_lifts.ny", "retracttotal.ny": "retract_total.ny",
-    "reverseobs.ny": "reverse_obs.ny", "rooteta.ny": "root_eta.ny",
-    "totalassembly.ny": "total_assembly.ny", "totalcriterion.ny": "total_criterion.ny",
-    "uniformlocal.ny": "uniform_local.ny", "weaklocal.ny": "weak_local.ny",
-}
-RENAMED_CONSTANTS = {
-    "actualBridgeEqv": "actual_bridge_eqv", "actualLeft": "actual_left",
-    "actualRight": "actual_right", "actualTuple": "actual_tuple", "alignLeft": "align_left",
-    "alignRight": "align_right", "allBisim": "all_bisim", "apComp": "ap_comp",
-    "apInject": "ap_inject", "apTwo": "ap_two", "backCanonical": "back_canonical",
-    "backChild": "back_child", "backChildCode": "BackChildCode", "backChildObs": "BackChildObs",
-    "backChildSpec": "back_child_spec", "backCompare": "back_compare",
-    "backCompareAt": "back_compare_at", "BackFiber": "BackFibre",
-    "backFiberRound": "back_fibre_round", "backInputEqv": "back_input_eqv",
-    "backLeft": "back_left", "backRight": "back_right", "backRound": "back_round",
-    "backStepCodeEqv": "back_step_code_eqv", "backTransfer": "back_transfer",
-    "backwardCenter": "backward_centre", "backwardInner": "backward_inner",
-    "badForwardEta": "bad_forward_eta", "bisimOuter11": "bisim_outer11",
-    "bisimTotal11": "bisim_total11", "bridgeBackNatural": "bridge_back_natural",
-    "bridgeBackRepath": "bridge_back_repath", "bridgeSpec": "bridge_spec",
-    "cancelLeft": "cancel_left", "cancelRight": "cancel_right", "centerPair": "centre_pair",
-    "childAt": "child_at", "childSectionEqv": "child_section_eqv",
-    "childSideFill": "child_side_fill", "childSideState": "child_side_state",
-    "childState": "child_state", "chooseActual": "choose_actual",
-    "chooseCoherence": "choose_coherence", "chooseObs": "choose_obs", "chooseWit": "choose_wit",
-    "collapseBisim": "collapse_bisim", "collapseTotal": "collapse_total",
-    "compareLift": "compare_lift", "composeEqv": "compose_eqv", "constantM": "constant_m",
-    "contrBridge": "contr_bridge", "contrPairBridge": "contr_pair_bridge",
-    "counterBisim": "counter_bisim", "crossChild": "cross_child",
-    "crossLeftFill": "cross_left_fill", "crossParams": "cross_params",
-    "crossRightFill": "cross_right_fill", "crossSideX0": "cross_side_x0",
-    "crossSideX1": "cross_side_x1", "crossSideY0": "cross_side_y0",
-    "crossSideY1": "cross_side_y1", "crossX0": "cross_x0", "crossX1": "cross_x1",
-    "crossY0": "cross_y0", "crossY1": "cross_y1", "decodeBack": "decode_back",
-    "decodeBackFst": "decode_back_fst", "decodeBackSnd": "decode_back_snd",
-    "decodeFst": "decode_fst", "decodeSnd": "decode_snd", "decodeStep": "decode_step",
-    "diagonalBisim": "diagonal_bisim", "directBackward": "direct_backward",
-    "directBackwardLift": "direct_backward_lift",
-    "directBackwardLiftAt": "direct_backward_lift_at", "directForward": "direct_forward",
-    "directForwardLift": "direct_forward_lift", "encodeBack": "encode_back",
-    "encodeStep": "encode_step", "eqvFiber": "eqv_fibre", "eqvFiberProof": "eqv_fibre_proof",
-    "exposeM": "expose_m", "faceX0": "face_x0", "faceX1": "face_x1", "faceY0": "face_y0",
-    "faceY1": "face_y1", "fibBisimAssumingEta": "fib_bisim_assuming_eta",
-    "fibBisimFrom11": "fib_bisim_from11",
-    "fibBisimFromFiberFibrancy": "fib_bisim_from_fibre_fibrancy",
-    "fibBisimFromTotal": "fib_bisim_from_total", "fibBisimWithLifts": "fib_bisim_with_lifts",
-    "Fiber": "Fibre", "FiberEta": "FibreEta",
-    "fiberFibrancyFromFibBisim": "fibre_fibrancy_from_fib_bisim",
-    "fiberFibrancyFromFibTotal": "fibre_fibrancy_from_fib_total", "fiberRound": "fibre_round",
-    "FibFiberFibrancy": "FibFibreFibrancy", "fibLifts": "fib_lifts",
-    "fibTotal11AssumingEta": "fib_total11_assuming_eta",
-    "fibTotalFromBisim": "fib_total_from_bisim",
-    "fibTotalFromFiberFibrancy": "fib_total_from_fibre_fibrancy", "fillSquare": "fill_square",
-    "fillSquareFst": "fill_square_fst", "fillSquareSnd": "fill_square_snd",
-    "firstDirectionLaw": "first_direction_law", "firstStep": "first_step",
-    "forgetBoundary": "forget_boundary", "forgetClaim": "forget_claim",
-    "forwardCenter": "forward_centre", "ForwardFiber": "ForwardFibre",
-    "forwardInner": "forward_inner", "fromFiber": "from_fibre", "fullCross": "full_cross",
-    "graphBridge": "graph_bridge", "graphPair": "graph_pair", "graphRound": "graph_round",
-    "graphToSupport": "graph_to_support", "graphTriangle": "graph_triangle",
-    "graphUnbridge": "graph_unbridge", "higherBackward": "higher_backward",
-    "higherBackwardLift": "higher_backward_lift", "higherBackwardPair": "higher_backward_pair",
-    "higherForward": "higher_forward", "higherForwardLift": "higher_forward_lift",
-    "higherForwardPair": "higher_forward_pair", "idCompareAt": "id_compare_at",
-    "idEqv": "id_eqv", "imageCoherence": "image_coherence", "innerConcat": "inner_concat",
-    "innerContrBridge": "inner_contr_bridge", "innerInverse": "inner_inverse",
-    "innerTotal": "inner_total", "inputEqv": "input_eqv", "inverseEqv": "inverse_eqv",
-    "labelBisim": "label_bisim", "leftActual": "left_actual", "leftActualAt": "left_actual_at",
-    "leftAt": "left_at", "leftCode": "LeftCode", "leftContr": "left_contr",
-    "leftCross": "left_cross", "leftCrossCoherence": "left_cross_coherence",
-    "leftCrossLift": "left_cross_lift", "leftEdge": "left_edge", "LeftFiber": "LeftFibre",
-    "leftFiber": "LeftObsFibre", "leftFullCross": "left_full_cross",
-    "leftImageLaw": "left_image_law", "leftPair": "left_pair", "leftPath": "left_path",
-    "leftPathAtImage": "left_path_at_image", "leftSpec": "left_spec",
-    "leftSquare": "left_square", "leftTuplePath": "left_tuple_path",
-    "liftSource": "lift_source", "localCoherence": "local_coherence",
-    "localCross": "local_cross", "localCrossLift": "local_cross_lift",
-    "localLeft": "local_left", "localRight": "local_right", "longChild": "long_child",
-    "longChildFill": "long_child_fill", "longLeft": "long_left",
-    "longLeftFill": "long_left_fill", "longRight": "long_right",
-    "longRightFill": "long_right_fill", "nextAt": "next_at", "nextInterface": "next_interface",
-    "noOuterLeftInverse": "no_outer_left_inverse", "noRootEta": "no_root_eta",
-    "obsAtImage": "obs_at_image", "obsContract": "obs_contract",
-    "obsContractPath": "obs_contract_path", "observedLeftPath": "observed_left_path",
-    "observedRightPath": "observed_right_path", "ObsFiber": "ObsFibre",
-    "originalCross": "original_cross", "outer11Bridge": "outer11_bridge",
-    "overFiber": "over_fibre", "packActual": "pack_actual", "packWeak": "pack_weak",
-    "pairBridgeEqv": "pair_bridge_eqv", "pairCode": "PairCode", "pairDecode": "pair_decode",
-    "pairDecodeAt": "pair_decode_at", "pairEncode": "pair_encode", "pairRound": "pair_round",
-    "pathAt": "path_at", "pathAtImage": "path_at_image", "pathImageLaw": "path_image_law",
-    "pGood": "p_good", "piBridgeEqv": "pi_bridge_eqv", "piContr": "pi_contr",
-    "plainBisim": "plain_bisim", "plainCorr": "plain_corr", "pointEqv": "point_eqv",
-    "projectCrossEq": "project_cross_eq", "pullLeft": "pull_left",
-    "pullLeftCompare": "pull_left_compare", "pullRight": "pull_right",
-    "pullRightCompare": "pull_right_compare", "rebuiltCross": "rebuilt_cross",
-    "reindexLift": "reindex_lift", "reindexTree": "reindex_tree",
-    "RelativeFiber": "RelativeFibre", "relativeLifts": "relative_lifts",
-    "requiredBoundary": "required_boundary", "retractContr": "retract_contr",
-    "reverseBisim": "reverse_bisim", "ReverseFiber": "ReverseFibre",
-    "reverseFiberContr": "reverse_fibre_contr", "reverseLeftActual": "reverse_left_actual",
-    "reverseLeftSpec": "reverse_left_spec", "reverseRightActual": "reverse_right_actual",
-    "reverseRightSpec": "reverse_right_spec", "reverseTriangle": "reverse_triangle",
-    "rightActual": "right_actual", "rightActualAt": "right_actual_at", "rightAt": "right_at",
-    "rightBisim": "right_bisim", "rightCode": "RightCode", "rightContr": "right_contr",
-    "rightCorrDiag": "right_corr_diag", "rightCross": "right_cross",
-    "rightCrossCoherence": "right_cross_coherence", "rightCrossLift": "right_cross_lift",
-    "rightEdge": "right_edge", "RightFiber": "RightFibre", "rightFiber": "RightObsFibre",
-    "rightFullCross": "right_full_cross", "rightImageLaw": "right_image_law",
-    "rightPair": "right_pair", "rightPath": "right_path",
-    "rightPathAtImage": "right_path_at_image", "rightSpec": "right_spec",
-    "rightSquare": "right_square", "rightTuplePath": "right_tuple_path",
-    "rootDecode": "root_decode", "rootEncode": "root_encode", "rootRebuild": "root_rebuild",
-    "rootRound": "root_round", "sameEncoded": "same_encoded",
-    "secondDirectionLaw": "second_direction_law", "secondStep": "second_step",
-    "selectedActual": "selected_actual", "selectedBoundary": "selected_boundary",
-    "selectedTuple": "selected_tuple", "selectionContr": "selection_contr",
-    "selectionPath": "selection_path", "sideX0": "side_x0", "sideX1": "side_x1",
-    "sideY0": "side_y0", "sideY1": "side_y1", "sigmaContr": "sigma_contr",
-    "sigmaEqv": "sigma_eqv", "sigmaPath": "sigma_path", "specChild": "spec_child",
-    "specLeft": "spec_left", "specRight": "spec_right", "squareActual": "square_actual",
-    "squareSwap": "square_swap", "squareType": "SquareType",
-    "stepBridgeFill": "step_bridge_fill", "stepCodeEqv": "step_code_eqv",
-    "stepRound": "step_round", "sufficientSelected": "sufficient_selected",
-    "supportToGraph": "support_to_graph", "swapSquare": "swap_square",
-    "swapTwice": "swap_twice", "total11Bridge": "total11_bridge",
-    "total11FromBisim": "total11_from_bisim", "totalActual": "total_actual",
-    "totalActualBridge": "total_actual_bridge",
-    "totalActualBridgeByRel": "total_actual_bridge_by_rel",
-    "totalActualOver": "total_actual_over", "totalBackRelative": "total_back_relative",
-    "totalBackStep": "total_back_step",
-    "totalBackStepFromRelative": "total_back_step_from_relative",
-    "totalBackwardAssumingEta": "total_backward_assuming_eta",
-    "totalChildSection": "total_child_section", "totalContr": "total_contr",
-    "totalFibrant": "total_fibrant", "totalForwardAssumingEta": "total_forward_assuming_eta",
-    "totalI": "total_i", "totalInner": "total_inner",
-    "totalInnerRetract": "total_inner_retract", "totalK": "total_k",
-    "totalLeftOver": "total_left_over", "totalPi": "total_pi", "totalPiOver": "total_pi_over",
-    "totalRelativeFromChildren": "total_relative_from_children",
-    "totalRelativeFromStep": "total_relative_from_step", "totalRetract": "total_retract",
-    "totalRightOver": "total_right_over", "totalSigma": "total_sigma",
-    "totalSigmaOver": "total_sigma_over", "totalStep": "total_step",
-    "totalStepFromRelative": "total_step_from_relative", "totalTransfer": "total_transfer",
-    "totalUnit": "total_unit", "totalWeak": "total_weak", "totalWeakOver": "total_weak_over",
-    "transferCompare": "transfer_compare", "tuplePath": "tuple_path",
-    "unpackActual": "unpack_actual", "unpackWeak": "unpack_weak",
-    "weakBridgeEqv": "weak_bridge_eqv", "weakBridgeSpec": "weak_bridge_spec",
-}
-BASE_FLAGS = ["-no-reformat", "-source-only", "-no-write-compiled", "-v"]
+VERSION = re.compile(r"built from commit (\S+)")
 # A Narya diagnostic is a " ￫ severity[CODE]" line followed by " ￮ message" or by
 # " ￭ file" and a source excerpt. File paths only ever appear inside the body.
 HEADER = re.compile(r"^ ￫ (\w+)\[(\w+)\][ \t]*$", re.M)
@@ -245,101 +108,56 @@ def defined(diags):
     return names
 
 
-def problems(file, tests_dir, negative, exit_code, log, original_log):
-    """Reasons a replay does not reproduce its archived run; empty if it does."""
-    found = []
-    diags = diagnostics(log)
-    names = defined(diags)
-    archived = {RENAMED_CONSTANTS.get(n, n) for n in defined(diagnostics(original_log))}
-    if not archived:
-        found.append("archived log reports no declarations")
-    missing = sorted(archived - names)
-    if missing:
-        found.append(f"{len(missing)} archived declarations not defined, e.g. {missing[0]}")
-    if any(code in HOLE_OR_AXIOM or (code == "I0000" and HOLES.search(body.split("\n", 1)[0]))
-           for _, code, body in diags):
-        found.append("hole or axiom reported")
-    errors = [(code, body) for severity, code, body in diags if severity in ("error", "bug")]
-    if not negative:
-        if exit_code != 0:
-            found.append(f"exit {exit_code}, expected 0")
-        if errors:
-            found.append(f"{len(errors)} errors reported, expected none")
-        return found
-    name, markers = NEGATIVE[file]
+def errors(diags):
+    """The error diagnostics, as (code, body) pairs."""
+    return [(code, body) for severity, code, body in diags if severity in ("error", "bug")]
+
+
+def location(body):
+    """The file an error diagnostic points at, if it names one."""
+    first = body.split("\n", 1)[0]
+    return first[3:] if first.startswith(" ￭ ") else None
+
+
+def hole_or_axiom(diags):
+    return ["hole or axiom reported"] if any(
+        code in HOLE_OR_AXIOM or (code == "I0000" and HOLES.search(body.split("\n", 1)[0]))
+        for _, code, body in diags) else []
+
+
+def accept_problems(exit_code, diags):
+    """Reasons a run expected to succeed did not; empty if it did."""
+    found = hole_or_axiom(diags)
+    if exit_code != 0:
+        found.append(f"exit {exit_code}, expected 0")
+    errs = errors(diags)
+    if errs:
+        places = sorted({Path(location(body) or "?").name for _, body in errs})
+        found.append(f"{len(errs)} errors reported, expected none (in {', '.join(places)})")
+    return found
+
+
+def reject_problems(file, tests_dir, probe, code, markers, exit_code, diags):
+    """Reasons a run expected to fail with one particular error did not."""
+    found = hole_or_axiom(diags)
     if exit_code != 1:
         found.append(f"exit {exit_code}, expected 1")
-    if name in names:
-        found.append(f"probe constant {name} was defined")
-    if len(errors) != 1:
-        found.append(f"{len(errors)} errors reported, expected exactly one")
+    if probe in defined(diags):
+        found.append(f"probe constant {probe} was defined")
+    errs = errors(diags)
+    if len(errs) != 1:
+        found.append(f"{len(errs)} errors reported, expected exactly one")
         return found
-    code, body = errors[0]
-    first = body.split("\n", 1)[0]
-    where = first[3:] if first.startswith(" ￭ ") else None
-    if code != "E0401":
-        found.append(f"error {code}, expected E0401")
+    got, body = errs[0]
+    where = location(body)
+    if got != code:
+        found.append(f"error {got}, expected {code}")
     if where is None or (tests_dir / where).resolve() != (tests_dir / file).resolve():
         found.append(f"error reported in {where}, expected {file}")
     absent = [marker for marker in markers if marker not in body]
     if absent:
         found.append(f"error lacks {absent}")
     return found
-
-
-def check_sources(refuse):
-    """Check sources and archives against SHA256SUMS; return the manifest's digest."""
-    if not (ROOT / MANIFEST).is_file():
-        refuse(f"{MANIFEST} is missing")
-    manifest = (ROOT / MANIFEST).read_bytes()
-    pinned = {}
-    for number, line in enumerate(manifest.decode("utf-8").splitlines(), 1):
-        match = re.fullmatch(r"([0-9a-f]{64}) [ *](.+)", line)
-        if not match:
-            refuse(f"{MANIFEST} line {number} is not '<sha256>  <path>'")
-        pinned[match[2]] = match[1]
-    directories = sorted({d for d, _ in SUITES.values()})
-    sources = {path.relative_to(ROOT).as_posix()
-               for d in directories for path in (ROOT / d / "tests").glob("*.ny")}
-    archives = {f"{d}/{f}" for d, f in SUITES.values()}
-    unlisted = sorted((sources | archives) - set(pinned))
-    if unlisted:
-        refuse(f"not listed in {MANIFEST}: {', '.join(unlisted)}")
-    for name, digest in sorted(pinned.items()):
-        path = ROOT / name
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            refuse(f"{name} differs from {MANIFEST}")
-    source = (ROOT / "native/tests/univalence.ny").read_bytes()
-    if hashlib.sha1(b"blob %d\0" % len(source) + source).hexdigest() != UNIVALENCE_BLOB:
-        refuse("upstream univalence source differs from the pinned blob")
-    for name in sorted(sources):
-        if FORBIDDEN.search(code_only((ROOT / name).read_text(encoding="utf-8"))):
-            refuse(f"axiom or hole marker in {ROOT / name}")
-    return hashlib.sha256(manifest).hexdigest()
-
-
-def load_cases(selected, digest, refuse):
-    """Archived test entries to replay, each checked against its expected outcome."""
-    cases = []
-    for suite in SUITES if selected == "all" else [selected]:
-        directory, archive = SUITES[suite]
-        baseline = json.loads((ROOT / directory / archive).read_text(encoding="utf-8"))
-        if baseline.get("compiler_sha256", baseline.get("binary_sha256")) != digest:
-            refuse(f"archived report compiler mismatch: {suite}")
-        for test in baseline["tests"]:
-            file = RENAMED_FILES.get(test["file"], test["file"])
-            negative = file in NEGATIVE
-            expected_exit = 1 if negative else 0
-            outcome = "conversion rejection" if negative else "acceptance"
-            label = test.get("expected", test.get("expected_exit", expected_exit))
-            consistent = (test.get("exit", test.get("actual_exit")) == expected_exit
-                          and test.get("matched_expected", test.get("matched")) is True
-                          and label in (expected_exit, outcome))
-            if not consistent:
-                refuse(f"archived {suite} entry {test['file']} does not record "
-                       f"the expected {outcome}")
-            cases.append((suite, directory, file, test, negative, expected_exit))
-    return cases
 
 
 def as_text(output):
@@ -349,41 +167,280 @@ def as_text(output):
     return output or ""
 
 
-def replay(args, report, refuse):
-    binary = args.binary.resolve()
-    digest = hashlib.sha256(binary.read_bytes()).hexdigest()
-    if digest != PIN:
-        refuse("compiler SHA-256 differs from the recorded executable")
-    report["compiler_sha256"] = digest
-    version = subprocess.run([str(binary), "-version"], capture_output=True, encoding="utf-8",
-                             errors="replace", check=True, timeout=args.timeout)
-    report["version"] = version.stdout + version.stderr
-    report["manifest_sha256"] = check_sources(refuse)
-    cases = load_cases(args.suite, digest, refuse)
-    for suite, directory, file, test, negative, expected_exit in cases:
-        tests_dir = ROOT / directory / "tests"
-        flags = test.get("flags", BASE_FLAGS + test.get("mode", []))
-        original_log = test.get("log", test.get("stdout", "") + test.get("stderr", ""))
-        error = None
-        try:
-            proc = subprocess.run([str(binary), *flags, file], cwd=tests_dir,
-                                  capture_output=True, encoding="utf-8", errors="replace",
-                                  timeout=args.timeout)
-            log, exit_code = proc.stdout + proc.stderr, proc.returncode
-        except subprocess.TimeoutExpired as exc:
-            log = as_text(exc.stdout) + as_text(exc.stderr)
-            exit_code, error = None, f"timed out after {args.timeout} seconds"
-        except OSError as exc:
-            log, exit_code, error = "", None, str(exc)
-        found = problems(file, tests_dir, negative, exit_code, log, original_log)
-        if error:
-            found.insert(0, error)
-        report["tests"].append({"suite": suite, "file": file, "archived_file": test["file"],
-                                "flags": flags, "expected_exit": expected_exit, "exit": exit_code,
-                                "matched_expected": not found, "error": error,
-                                "problems": found, "log": log})
-        print(suite, file, "FAIL: " + "; ".join(found) if found else "PASS", flush=True)
+def run_narya(binary, args, cwd, timeout):
+    """Run Narya once: (exit code or None, output, why it did not run or None, seconds)."""
+    start = time.monotonic()
+    try:
+        proc = subprocess.run([str(binary), *args], cwd=cwd, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=timeout)
+        result = proc.returncode, proc.stdout + proc.stderr, None
+    except subprocess.TimeoutExpired as exc:
+        result = (None, as_text(exc.stdout) + as_text(exc.stderr),
+                  f"timed out after {timeout} seconds")
+    except OSError as exc:
+        result = None, "", str(exc)
+    return (*result, round(time.monotonic() - start, 2))
 
+
+def compiler(path, report, timeout, refuse):
+    """Record the executable's SHA-256 and version; return the executable and version."""
+    binary = path.resolve()
+    if not binary.is_file():
+        refuse(f"no Narya executable at {path}")
+    report["compiler_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
+    exit_code, version, error, _ = run_narya(binary, ["-version"], ROOT, timeout)
+    report["version"] = version
+    if exit_code != 0:
+        refuse(f"{path} -version failed: {error or version.strip() or f'exit {exit_code}'}")
+    return binary, version
+
+
+def git_blob_sha1(data):
+    """The SHA-1 Git blob name of some bytes, as upstream repositories record it."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def scan(tests_dir, names, refuse):
+    """Refuse axioms and holes in the sources; return each file's SHA-256."""
+    digests = {}
+    for name in names:
+        data = (tests_dir / name).read_bytes()
+        if FORBIDDEN.search(code_only(data.decode("utf-8", "replace"))):
+            refuse(f"axiom or hole marker in {tests_dir / name}")
+        digests[name] = hashlib.sha256(data).hexdigest()
+    return digests
+
+
+# check ------------------------------------------------------------------------------
+
+def load_manifest(refuse):
+    """tests.json: the flag sets, and each suite's files with their flags and expectations."""
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        flag_sets, suites = manifest["flag_sets"], manifest["suites"]
+        for suite, files in suites.items():
+            for name, entry in files.items():
+                if entry["flags"] not in flag_sets:
+                    raise ValueError(f"{suite}/tests/{name} names no flag set {entry['flags']!r}")
+                rejects = entry.get("rejects")
+                if rejects is not None and not (
+                        isinstance(rejects["probe"], str) and isinstance(rejects["error"], str)
+                        and all(isinstance(m, str) for m in rejects["markers"])):
+                    raise ValueError(f"{suite}/tests/{name} has a malformed rejects entry")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        refuse(f"cannot use {MANIFEST.name}: {type(exc).__name__}: {exc}")
+    unknown = sorted({path.parent.parent.name for path in ROOT.glob("*/tests/*.ny")} - set(suites))
+    if unknown:
+        refuse(f"{MANIFEST.name} has no suite for " + ", ".join(f"{d}/tests" for d in unknown))
+    for suite, files in suites.items():
+        present = {path.name for path in (ROOT / suite / "tests").glob("*.ny")}
+        unlisted = sorted(present - set(files))
+        if unlisted:
+            refuse(f"not in {MANIFEST.name}: " + ", ".join(f"{suite}/tests/{n}" for n in unlisted)
+                   + "; list each file with its flag set")
+        missing = sorted(set(files) - present)
+        if missing:
+            refuse(f"in {MANIFEST.name} but missing: "
+                   + ", ".join(f"{suite}/tests/{n}" for n in missing))
+    return flag_sets, suites
+
+
+def git_state(paths):
+    """The checkout's commit, and which of `paths` differ from it; None outside Git."""
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                text=True, check=True).stdout.strip()
+        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all",
+                                 "--", *paths], cwd=ROOT, capture_output=True, text=True,
+                                check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {"commit": commit, "uncommitted": [line[3:] for line in status.splitlines()]}
+
+
+def record_run(report, suite, args, files, outcome):
+    exit_code, log, error, seconds = outcome
+    report["runs"].append({"suite": suite, "args": args, "files": files, "exit": exit_code,
+                           "error": error, "seconds": seconds, "log": log})
+    return len(report["runs"]) - 1
+
+
+def record_test(report, suite, name, flag_set, expect, run, found):
+    report["tests"].append({"suite": suite, "file": name, "flags": flag_set, "expect": expect,
+                            "run": run, "passed": not found, "problems": found})
+    print("check", suite, name, "FAIL: " + "; ".join(found) if found else "PASS", flush=True)
+
+
+def check_accepted(binary, suite, flag_set, args, names, timeout, report):
+    """Files expected to succeed: all in one process, and one each if that fails."""
+    tests_dir = ROOT / suite / "tests"
+    outcome = run_narya(binary, [*args, *names], tests_dir, timeout)
+    run = record_run(report, suite, args, names, outcome)
+    found = [outcome[2]] if outcome[2] else []
+    found += accept_problems(outcome[0], diagnostics(outcome[1]))
+    if not found or len(names) == 1:
+        for name in names:
+            record_test(report, suite, name, flag_set, "accept", run, found)
+        return
+    print(f"check {suite}: {len(names)} {flag_set} files together: {'; '.join(found)}; "
+          "checking each alone", flush=True)
+    for name in names:
+        outcome = run_narya(binary, [*args, name], tests_dir, timeout)
+        run = record_run(report, suite, args, [name], outcome)
+        alone = [outcome[2]] if outcome[2] else []
+        alone += accept_problems(outcome[0], diagnostics(outcome[1]))
+        record_test(report, suite, name, flag_set, "accept", run, alone)
+
+
+def check_rejected(binary, suite, flag_set, args, name, rejects, timeout, report):
+    """A file expected to fail with one particular error, in a process of its own."""
+    tests_dir = ROOT / suite / "tests"
+    outcome = run_narya(binary, [*args, name], tests_dir, timeout)
+    run = record_run(report, suite, args, [name], outcome)
+    found = [outcome[2]] if outcome[2] else []
+    found += reject_problems(name, tests_dir, rejects["probe"], rejects["error"],
+                             rejects["markers"], outcome[0], diagnostics(outcome[1]))
+    record_test(report, suite, name, flag_set, "reject", run, found)
+
+
+def check(args, report, refuse):
+    flag_sets, suites = load_manifest(refuse)
+    if args.suite != "all" and args.suite not in suites:
+        refuse(f"no suite {args.suite} in {MANIFEST.name}; choose from {', '.join(suites)} or all")
+    selected = list(suites) if args.suite == "all" else [args.suite]
+    try:
+        pinned = json.loads(PINS.read_text(encoding="utf-8"))["narya"]["sha"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        refuse(f"cannot read the pinned Narya revision from {PINS.name}: {exc}")
+    binary, version = compiler(args.binary, report, args.timeout, refuse)
+    match = VERSION.search(version)
+    revision = match[1] if match else None
+    reference = bool(revision) and len(revision) >= 7 and pinned.startswith(revision)
+    report.update(pinned_revision=pinned, revision=revision, reference=reference)
+    if not reference and not args.any_revision:
+        refuse(f"this Narya reports revision {revision or 'unknown'}, not the pinned "
+               f"{pinned[:8]}; pass --any-revision for a compatibility run")
+    report["manifest_sha256"] = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
+    for suite in selected:
+        tests_dir = ROOT / suite / "tests"
+        digests = scan(tests_dir, sorted(suites[suite]), refuse)
+        report["files"].update({f"{suite}/tests/{n}": d for n, d in digests.items()})
+        for name, entry in sorted(suites[suite].items()):
+            blob = entry.get("upstream_blob")
+            if blob and git_blob_sha1((tests_dir / name).read_bytes()) != blob:
+                refuse(f"{suite}/tests/{name} differs from its upstream copy (Git blob {blob})")
+    report["git"] = git_state([MANIFEST.name, *(f"{suite}/tests" for suite in selected)])
+    for suite in selected:
+        entries = suites[suite]
+        groups = {}
+        for name in sorted(entries):
+            if "rejects" not in entries[name]:
+                groups.setdefault(entries[name]["flags"], []).append(name)
+        for flag_set, names in groups.items():
+            check_accepted(binary, suite, flag_set, [*flag_sets[flag_set], *SOURCE_FLAGS],
+                           names, args.timeout, report)
+        for name in sorted(entries):
+            if "rejects" in entries[name]:
+                flag_set = entries[name]["flags"]
+                check_rejected(binary, suite, flag_set, [*flag_sets[flag_set], *SOURCE_FLAGS],
+                               name, entries[name]["rejects"], args.timeout, report)
+
+
+# replay -----------------------------------------------------------------------------
+
+def extract_snapshot(tag, directories, into, refuse):
+    """Unpack the tagged snapshot's suite directories; return the snapshot's commit."""
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--verify", "--quiet",
+                                 f"refs/tags/{tag}^{{commit}}"], cwd=ROOT, capture_output=True,
+                                text=True, check=True).stdout.strip()
+        archive = subprocess.run(["git", "archive", "--format=tar", commit, *directories],
+                                 cwd=ROOT, capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        refuse(f"the {tag} tag is not available here; fetch it with: git fetch origin tag {tag}")
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(into, filter="data")
+    return commit
+
+
+def load_cases(tree, snapshot, selected, digest, refuse):
+    """The archived reports, and their cases, each checked against its expected outcome."""
+    baselines, cases = {}, []
+    for suite in snapshot["suites"] if selected == "all" else [selected]:
+        directory, archive = snapshot["suites"][suite]
+        baseline = json.loads((tree / directory / archive).read_text(encoding="utf-8"))
+        if baseline.get("compiler_sha256", baseline.get("binary_sha256")) != digest:
+            refuse(f"this executable is not the one recorded in {directory}/{archive}")
+        baselines[suite] = baseline
+        for test in baseline["tests"]:
+            reject = snapshot["rejects"].get(test["file"])
+            expected_exit = 1 if reject else 0
+            outcome = "conversion rejection" if reject else "acceptance"
+            label = test.get("expected", test.get("expected_exit", expected_exit))
+            consistent = (test.get("exit", test.get("actual_exit")) == expected_exit
+                          and test.get("matched_expected", test.get("matched")) is True
+                          and label in (expected_exit, outcome))
+            if not consistent:
+                refuse(f"archived {suite} entry {test['file']} does not record "
+                       f"the expected {outcome}")
+            cases.append((suite, directory, test, reject, expected_exit))
+    return baselines, cases
+
+
+def replay_problems(file, tests_dir, reject, exit_code, log, original_log):
+    """Reasons a replay does not reproduce its archived run; empty if it does."""
+    diags = diagnostics(log)
+    archived = defined(diagnostics(original_log))
+    found = [] if archived else ["archived log reports no declarations"]
+    missing = sorted(archived - defined(diags))
+    if missing:
+        found.append(f"{len(missing)} archived declarations not defined, e.g. {missing[0]}")
+    if reject is None:
+        return found + accept_problems(exit_code, diags)
+    probe, markers = reject
+    return found + reject_problems(file, tests_dir, probe, "E0401", markers, exit_code, diags)
+
+
+def replay(args, report, refuse):
+    snapshot = SNAPSHOTS.get(args.snapshot)
+    if snapshot is None:
+        refuse(f"no replay table for snapshot {args.snapshot}; known: {', '.join(SNAPSHOTS)}")
+    if args.suite != "all" and args.suite not in snapshot["suites"]:
+        refuse(f"no suite {args.suite} in {args.snapshot}; choose from "
+               f"{', '.join(snapshot['suites'])} or all")
+    binary, _ = compiler(args.binary, report, args.timeout, refuse)
+    report["snapshot"] = args.snapshot
+    directories = sorted({directory for directory, _ in snapshot["suites"].values()})
+    with tempfile.TemporaryDirectory(prefix="hott-replay-") as temporary:
+        tree = Path(temporary)
+        report["snapshot_commit"] = extract_snapshot(args.snapshot, directories, tree, refuse)
+        baselines, cases = load_cases(tree, snapshot, args.suite, report["compiler_sha256"],
+                                      refuse)
+        for directory in sorted({case[1] for case in cases}):
+            tests_dir = tree / directory / "tests"
+            scan(tests_dir, sorted(path.name for path in tests_dir.glob("*.ny")), refuse)
+        blob = baselines.get("native", {}).get("source_git_blob_sha1")
+        if blob and git_blob_sha1((tree / "native/tests/univalence.ny").read_bytes()) != blob:
+            refuse("the snapshot's native/tests/univalence.ny is not the archived source blob")
+        for suite, directory, test, reject, expected_exit in cases:
+            tests_dir = tree / directory / "tests"
+            flags = test.get("flags", SOURCE_FLAGS + test.get("mode", []))
+            original_log = test.get("log", test.get("stdout", "") + test.get("stderr", ""))
+            exit_code, log, error, seconds = run_narya(binary, [*flags, test["file"]],
+                                                       tests_dir, args.timeout)
+            found = replay_problems(test["file"], tests_dir, reject, exit_code, log,
+                                    original_log)
+            if error:
+                found.insert(0, error)
+            report["tests"].append({"suite": suite, "file": test["file"], "flags": flags,
+                                    "expected_exit": expected_exit, "exit": exit_code,
+                                    "passed": not found, "error": error, "seconds": seconds,
+                                    "problems": found, "log": log})
+            print("replay", suite, test["file"], "FAIL: " + "; ".join(found) if found else "PASS",
+                  flush=True)
+
+
+# main -------------------------------------------------------------------------------
 
 def write_report(output, report):
     """Replace the report in one step, so nobody reads a half-written file."""
@@ -399,35 +456,67 @@ def write_report(output, report):
 
 def main():
     sys.stdout.reconfigure(errors="backslashreplace")
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("binary", type=Path)
-    parser.add_argument("--suite", choices=["all", *SUITES], default="all")
-    parser.add_argument("--output", type=Path, default=ROOT / "verification_run.json")
-    parser.add_argument("--timeout", type=int, default=120)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    check_parser = commands.add_parser(
+        "check", help="check the current sources with a build of the pinned Narya revision")
+    check_parser.add_argument("binary", type=Path)
+    check_parser.add_argument("--suite", default="all", help="a suite in tests.json, or all")
+    check_parser.add_argument("--any-revision", action="store_true",
+                              help="accept another Narya revision; the report then records a "
+                                   "compatibility run, not reference verification")
+    check_parser.add_argument("--output", type=Path, default=ROOT / "verification_check.json")
+    replay_parser = commands.add_parser(
+        "replay", help="rerun the archived reports with the archived binary on their snapshot")
+    replay_parser.add_argument("binary", type=Path)
+    replay_parser.add_argument("--suite", default="all",
+                               help="native, obstruction, fibrancy, square, or all")
+    replay_parser.add_argument("--snapshot", default=DEFAULT_SNAPSHOT,
+                               help="the tag of the sources the archived runs used")
+    replay_parser.add_argument("--output", type=Path, default=ROOT / "verification_replay.json")
+    for sub in (check_parser, replay_parser):
+        sub.add_argument("--timeout", type=int, default=1800,
+                         help="seconds allowed for each Narya process (default 1800)")
     args = parser.parse_args()
     output = args.output.resolve()
-    if (output in {(ROOT / d / f).resolve() for d, f in SUITES.values()}
-            or output == (ROOT / MANIFEST).resolve()
-            or output.parent in {(ROOT / d / "tests").resolve() for d, _ in SUITES.values()}):
-        parser.error("output must not overwrite an archived report, SHA256SUMS or a test source")
+    protected = {MANIFEST.resolve(), PINS.resolve(), Path(__file__).resolve(),
+                 *(path.resolve() for path in ROOT.glob("*/*results.json"))}
+    if output in protected or output.parent in {p.resolve() for p in ROOT.glob("*/tests")}:
+        parser.error("output must not overwrite tests.json, pins.json, an archived report "
+                     "or a test source")
     if output.is_dir():
         parser.error("output must be a file, not a directory")
     if output.is_file():
         output.unlink()  # an earlier run's report must not pass for this run's
-    report = {"suite": args.suite, "complete": False, "passed": False, "error": None,
-              "compiler_sha256": None, "version": None, "manifest_sha256": None, "tests": []}
+    report = {"mode": args.command, "suite": args.suite, "complete": False, "passed": False,
+              "error": None, "compiler_sha256": None, "version": None}
+    if args.command == "check":
+        report.update(pinned_revision=None, revision=None, reference=None,
+                      manifest_sha256=None, git=None, files={}, runs=[], tests=[])
+    else:
+        report.update(snapshot=None, snapshot_commit=None, tests=[])
 
     def refuse(message):
         report["error"] = message
         parser.error(message)
 
     try:
-        replay(args, report, refuse)
+        (check if args.command == "check" else replay)(args, report, refuse)
         report["complete"] = True
     finally:
-        report["passed"] = (report["complete"] and bool(report["tests"])
-                            and all(t["matched_expected"] for t in report["tests"]))
+        tests = report["tests"]
+        report["passed"] = report["complete"] and bool(tests) and all(t["passed"] for t in tests)
         write_report(output, report)
+    passed = sum(t["passed"] for t in report["tests"])
+    if args.command == "check":
+        kind = ("the pinned revision" if report["reference"]
+                else "a compatibility run, not the pinned revision")
+        print(f"check: {passed} of {len(tests)} files as expected, Narya "
+              f"{report['revision']} ({kind}); report {output}")
+    else:
+        print(f"replay: {passed} of {len(tests)} archived cases reproduced on "
+              f"{report['snapshot']}; report {output}")
     return 0 if report["passed"] else 1
 
 

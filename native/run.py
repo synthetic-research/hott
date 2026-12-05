@@ -3,4 +3,4 @@
 from pathlib import Path
 import subprocess
 import sys
-raise SystemExit(subprocess.call([sys.executable, str(Path(__file__).resolve().parents[1] / "verify.py"), *sys.argv[1:], "--suite", "native"]))
+raise SystemExit(subprocess.call([sys.executable, str(Path(__file__).resolve().parents[1] / "verify.py"), "replay", *sys.argv[1:], "--suite", "native"]))

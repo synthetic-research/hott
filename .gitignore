@@ -3,4 +3,4 @@ __pycache__/
 *.nyo
 *.ny.bak.*
 *.agdai
-verification_run.json
+verification_*.json
