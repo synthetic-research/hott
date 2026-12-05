@@ -32,6 +32,7 @@
     "fibrancy": {
       "back_child_fill.ny": {"flags": "parametric"},
       "back_direction_fill.ny": {"flags": "parametric"},
+      "back_square_selection.ny": {"flags": "parametric"},
       "back_transfer.ny": {"flags": "parametric"},
       "backward_step.ny": {"flags": "parametric"},
       "bridge_iso.ny": {"flags": "parametric"},

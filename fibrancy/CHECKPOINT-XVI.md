@@ -137,3 +137,30 @@ do not overwrite or reinterpret the XV reports.
 * selections.ny: Selection, selection_contr, selection_path.
 * uniform_local.ny: total_actual_bridge_by_rel, square_actual.
 * square15.ny: forward arbitrary-boundary assembly; not a reverse theorem.
+
+## Continuation: coherent square of selections
+
+back_square_selection.ny is a new, unexecuted candidate for the selection
+lemma needed by the fresh recursive clauses. For an A-boundary p, define
+S(p) = BackPickAt(p). For a bridge p2 between p0 and p1, use the full type
+
+    sum (u : S(p0)), sum (v : S(p1)), Br S(p2,u,v).
+
+The last component is the dependent bridge of the entire Selection
+package; it shares corners and records the transverse edges and interior.
+It is not a product of independent choices for each edge. The existing
+selection_contr yields contraction of each S(p); its parametric action
+supplies a bridge between the contractions. contr_bridge supplies
+contraction of the last component at arbitrary u,v, and two applications
+of sigma_contr contract the full square-selection type. This argument
+needs neither fibre eta law. The candidate required and selected square
+values are constructed using the parametric actions of the corresponding
+one-dimensional maps. back_required_selected_path joins them inside the
+full square-selection type. back_square_selection_transport states the
+resulting dependent transport for any observation H with fixed codomain.
+
+This isolates the path construction from the still-open construction of
+H by recursive square assembly. In particular, it does not assert that
+H exists, that a supplied comparison has the required boundary, or that
+transport of a recursive output is productive. Both the candidate and
+its predecessor still need pinned Narya checking.
