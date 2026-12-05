@@ -188,3 +188,27 @@ observation-square codomain is independent of the choice. Only then can
 the fresh recursive clauses be supplied by recursion at that boundary
 and the comparison be transported. Productivity must be treated
 separately. None of these new declarations has been checked yet.
+
+## Continuation: fixed-A square selections mapped into child states
+
+back_cross_selection.ny implements a direct combined version of the
+selection argument, so that the two coordinates are handled together
+rather than requiring an additional equivalence between two separately
+packed grids. At each cell the A-input is fixed by BackChoiceParam.
+BackChoiceFibre is the product of the two outer fibres of the inverse
+maps. Contractibility of these fibres follows from eqv_fibre. Iterating
+the dependent row construction with contr_bridge and sigma_contr yields
+a contractible BackChoiceGrid. Its nine cells map to BackChoice by the
+parametric actions of back_choice_from_fibre.
+
+BackCrossA and BackCrossB describe the actual reoriented input square
+for back_cross_child_at; back_cross_inverse fixes the A-square induced
+by a prescribed B-square. back_cross_selection_child maps compatible
+selection data to a full child state with the original side witnesses.
+back_cross_selection_required and back_cross_selection_selected use
+reflexivity at the prescribed B cells and image choices, respectively.
+back_cross_selection_path gives their candidate outer path with the
+A-square fixed. The first square-filler component must still be shown
+to inhabit a fixed codomain across this path, and the dependent second
+component must be transported in its exact family. No recursive filler
+or productivity theorem is asserted. The declarations are unexecuted.
