@@ -134,7 +134,7 @@ def back_cross_row2 (q0 q1 : BackSquareState) (q2 : Br BackSquareState q0 q1)
   : Br BackChoiceRowParam (back_cross_row0 q0 q1 q2 a) (back_cross_row1 q0 q1 q2 a) ≔ (
   p0 ≔ (spec ≔ rel back_forget_boundary ((back_cross_x0 q0 q1 q2) .r2), a ≔ a .a20),
   p1 ≔ (spec ≔ rel back_forget_boundary ((back_cross_x1 q0 q1 q2) .r2), a ≔ a .a21),
-  p2 ≔ (spec ≔ back_cross_params q0 q1 q2, a ≔ a .a22))
+  p2 ≔ (spec ≔ sym (back_cross_params q0 q1 q2), a ≔ sym (a .a22)))
 
 def BackCrossSelection (q0 q1 : BackSquareState) (q2 : Br BackSquareState q0 q1)
   (a : BackCrossA q0 q1 q2) : Type ≔
@@ -165,7 +165,7 @@ def back_cross_selection_child (q0 q1 : BackSquareState) (q2 : Br BackSquareStat
     (rel back_choice_from_fibre (r1 .p2) (g .snd .fst .snd .snd))
     (rel back_choice_from_fibre (r2 .p0) (g .snd .snd .fst))
     (rel back_choice_from_fibre (r2 .p1) (g .snd .snd .snd .fst))
-    (back_choice_from_fibre⁽ᵖᵖ⁾ (r2 .p2) (g .snd .snd .snd .snd))
+    (sym (back_choice_from_fibre⁽ᵖᵖ⁾ (r2 .p2) (g .snd .snd .snd .snd)))
 
 {` Required selections use reflexivity, with exactly the prescribed B
    data. Taking the higher action of this point map keeps the whole
@@ -179,7 +179,7 @@ def back_cross_selection_required (q0 q1 : BackSquareState) (q2 : Br BackSquareS
   : BackCrossSelection q0 q1 q2 (back_cross_inverse q0 q1 q2 b) ≔
   (((back_choice_fibre_required (back_forget_boundary ((back_cross_y0 q0 q1 q2) .r0)) (b .b00)), ((back_choice_fibre_required (back_forget_boundary ((back_cross_y0 q0 q1 q2) .r1)) (b .b01)), (rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_y0 q0 q1 q2) .r2)) (b .b02)))),
     (((back_choice_fibre_required (back_forget_boundary ((back_cross_y1 q0 q1 q2) .r0)) (b .b10)), ((back_choice_fibre_required (back_forget_boundary ((back_cross_y1 q0 q1 q2) .r1)) (b .b11)), (rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_y1 q0 q1 q2) .r2)) (b .b12)))),
-     ((rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_x0 q0 q1 q2) .r2)) (b .b20)), ((rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_x1 q0 q1 q2) .r2)) (b .b21)), (back_choice_fibre_required⁽ᵖᵖ⁾ (back_cross_params q0 q1 q2) (b .b22))))))
+     ((rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_x0 q0 q1 q2) .r2)) (b .b20)), ((rel back_choice_fibre_required (rel back_forget_boundary ((back_cross_x1 q0 q1 q2) .r2)) (b .b21)), (sym (back_choice_fibre_required⁽ᵖᵖ⁾ (back_cross_params q0 q1 q2) (b .b22)))))))
 
 def back_cross_selection_path (q0 q1 : BackSquareState) (q2 : Br BackSquareState q0 q1)
   (b : BackCrossB q0 q1 q2)

@@ -1,3 +1,4 @@
+import "local"
 import "outer_fragment"
 import "contraction"
 import "reverse_obs"
@@ -16,8 +17,8 @@ def BackPickAt (p : BackPickBoundary) : Type ≔
   BackPick (p .s0) (p .s1) (p .s2) (p .a0) (p .a1) (p .a2)
 
 def back_pick_contr_at (p : BackPickBoundary) : Contr (BackPickAt p) ≔
-  selection_contr (p .s0 .A) (p .s1 .A) (p .s2 .A)
-    (p .s0 .B) (p .s1 .B) (p .s2 .B)
+  selection_contr (p .s0 .A) (p .s1 .A) (p .s0 .B) (p .s1 .B)
+    (p .s2 .A) (p .s2 .B)
     (p .s0 .e) (p .s1 .e) (p .s2 .e)
     (p .a0) (p .a1) (p .a2)
 

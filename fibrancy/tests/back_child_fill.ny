@@ -1,3 +1,4 @@
+import "local"
 import "outer_fragment"
 import "contraction"
 import "bridge_iso"
@@ -112,7 +113,7 @@ def back_child_section_fill (r0 r1 : BackRelativeState) (r2 : Br BackRelativeSta
       let P : D → Type ≔ d ↦ rel BackChildCode r2 b.2 d
         ((encode_back r0 z0) .child .wit b.0) ((encode_back r1 z1) .child .wit b.1) in
       outer.tr D P (H u v) (H u' v') p
-        (back_canonical (back_selected_relative r0 r1 r2 z0 z1 a0 a1 a2 u v)) .snd)
+        ((back_canonical (back_selected_relative r0 r1 r2 z0 z1 a0 a1 a2 u v)) .snd))
 
 {` All five projectable observations for one direction, including the
    dependent child, are now expressed as one candidate step package. `}
