@@ -89,6 +89,11 @@
       "fresh_local_probes.ny": {"flags": "parametric"},
       "fresh_local_uniform.ny": {"flags": "parametric"},
       "fresh_root_probe.ny": {"flags": "parametric"},
+      "fresh_alignment_probes.ny": {"flags": "parametric"},
+      "fresh_first_factor.ny": {"flags": "parametric"},
+      "fresh_reverse_alignment.ny": {"flags": "parametric"},
+      "parameter_factor.ny": {"flags": "parametric"},
+      "parameter_selection.ny": {"flags": "parametric"},
       "weak_local.ny": {"flags": "parametric"}
     }
   }

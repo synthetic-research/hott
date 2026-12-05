@@ -90,3 +90,7 @@ See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square
 ## Checkpoint XIX continuation
 
 [Checkpoint XIX](fibrancy/CHECKPOINT-XIX.md) internalises fresh-direction boundary interchange, local packages and compatible parameterised recursive child-state transitions at arbitrary internal depth. The joint Root counterexample rules out generic outer reconstruction even from both square projections. Variable-depth dependent reverse alignment and full higher-codata assembly remain open.
+
+## Checkpoint XX continuation
+
+[Checkpoint XX](fibrancy/CHECKPOINT-XX.md) integrates fixed-A contractible dependent selections with the actual fresh parameter grid, proves internal factorisation of decorated maps through parameter changes, and constructs the reverse first-component path request. The full dependent comparison assembler and its productivity remain open.
