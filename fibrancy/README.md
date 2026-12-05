@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 26 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 32 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 28 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 34 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
-| [obstructions](obstructions/) | Proven nonmodal reconstruction and section-lifting obstructions | 3 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 12 |
+| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 13 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 89 modules are registered for verification; none was discarded.
+All 95 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -112,6 +112,20 @@ All 89 modules are registered for verification; none was discarded.
   extensionality. Deriving the necessary relative-output transport
   from ordinary same-depth lifts, and assembling the full comparison
   codata, remain open.
+
+- [Fixed-opposite transport](boundary/relative_rebase.ny) and
+  [split reconstruction](boundary/split_rebase.ny): the restricted
+  relative witness transport suffices for the actual
+  [forward](comparison/forward_step_rebase.ny) and
+  [reverse](comparison/backward_step_rebase.ny) projected Step extensions
+  given ordinary same-depth comparison lifts. At depth zero the
+  existing bridge fillers suffice for both, without the square fillers.
+- [Fixed-transport obstruction](obstructions/fixed_transport_obstruction.ny):
+  a family with ordinary two-way lifts, defined using weak fibrancy,
+  admits neither generic full fixed-opposite relative lifts nor even
+  arbitrary fixed-opposite witness transport. Its counterexamples do
+  not establish impossibility for the specialised comparison fibres or
+  for only the bridges induced by their Total input slices.
 
 ## Verification and history
 

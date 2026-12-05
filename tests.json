@@ -118,6 +118,12 @@
       "comparison/forward_step_fibrant.ny": {"flags": "parametric"},
       "comparison/backward_step_fibrant.ny": {"flags": "parametric"},
       "tests/fibrant_section_probes.ny": {"flags": "parametric"},
+      "boundary/relative_rebase.ny": {"flags": "parametric"},
+      "boundary/split_rebase.ny": {"flags": "parametric"},
+      "comparison/forward_step_rebase.ny": {"flags": "parametric"},
+      "comparison/backward_step_rebase.ny": {"flags": "parametric"},
+      "obstructions/fixed_transport_obstruction.ny": {"flags": "parametric"},
+      "tests/fixed_transport_probes.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

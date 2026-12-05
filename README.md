@@ -16,6 +16,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXIV](research/checkpoints/CHECKPOINT-XXIV.md) constructs hereditary inhabitance of the complete slices of a fibrant relation, and fixed-signature dependent sum and function fibrancy. The actual forward projected Step input slices are hereditarily inhabited at every internal dimension without comparison lifts. Same-depth lifts yield coherent choice squares; full forward and reverse projected Step lifts without the outer-contractibility restriction are constructed under the stronger hypothesis of full pointwise comparison-fibre fibrancy. The remaining task is to obtain the required relative-output transport from the weaker ordinary comparison lift data or the specialised comparison structure.
 
+[Checkpoint XXV](research/checkpoints/CHECKPOINT-XXV.md) isolates transport of the relative witness with one endpoint state and value fixed. Both projected Step extensions now use ordinary same-depth lifts plus this restricted transport, not full output fibrancy; at depth zero the existing bridge fillers supply the transport without importing the square fillers. A weak-fibrancy family gives a nonmodal counterexample to deriving even the transport-only interface from ordinary lifts in general. This does not refute the specialised comparison construction or the narrower operation on bridges arising from the actual Total input slices.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
