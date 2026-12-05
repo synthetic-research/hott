@@ -1,0 +1,20 @@
+name: Pinned Narya
+description: >-
+  Download the Narya executable recorded in pins.json from the release that mirrors it,
+  check the SHA-256 of the tarball and of the executable, and set NARYA to its path.
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch the pinned Narya executable
+      shell: bash
+      run: |
+        read -r mirror name tarball_sha256 member binary_sha256 < <(python3 -I -c 'import json, sys; n = json.load(open(sys.argv[1], encoding="utf-8"))["narya"]; t = n["release_tarball"]; print(t["mirror"], t["name"], t["sha256"], t["member"], n["binary_sha256"])' "$GITHUB_WORKSPACE/pins.json")
+        # The mirror is the release page; its assets are under releases/download.
+        url="${mirror/\/releases\/tag\//\/releases\/download\/}/$name"
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 -o "$name" "$url"
+        echo "$tarball_sha256  $name" | sha256sum -c -
+        tar -xzf "$name" "$member"
+        echo "$binary_sha256  $member" | sha256sum -c -
+        echo "NARYA=$RUNNER_TEMP/$member" >> "$GITHUB_ENV"
