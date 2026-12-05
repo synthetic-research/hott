@@ -1,17 +1,103 @@
-# Computational HoTT — Verification checkpoint XV
+# Higher fibrancy: mathematical development
 
-## Results
+## Principal argument and open construction
 
-1. `direction_fill.ny` constructs the observation packages for the two present directions of an arbitrary forward square. `cross_right_fill` and `cross_left_fill` fill the new-direction observation squares from the four supplied side faces of a cube of `SquareState`s. `cross_child` packages the complete selected recursive input boundary into another `SquareState`.
-2. `square15.ny` constructs `fill_square : (q : SquareState) -> SquareType q`. Here `SquareType q` is the type of fillers of the forward comparison fibre over an arbitrary square of `ForwardState`s, with all four compatible edge witnesses specified. Both the fibrancy and FibIso components are supplied, including all 15 comatch clauses each. The two projectable direction groups are constructed using lower-dimensional child fillers and hereditarily inhabited local observation packages. The fresh-direction recursive identity clause calls the same square construction on `cross_child`. `first_direction_law` and `second_direction_law` verify that the projections of the result reproduce the corresponding selected packages by reflexivity. No outer eta, function extensionality, or global contraction hypothesis is used by these declarations.
-3. `root_eta.ny` gives an independent nonmodal counterexample to a generic outer eta principle for a projection that forgets higher directions. The higher codatatype `Root` has one intrinsic 1-dimensional method returning `Type`. Fix its canonical point `r` with constant Unit observation, and put `Edge = Br Root r r`. The encoder `root_encode : Edge -> Type` selects its one projectable method. `root_decode` is a strict right inverse. Nevertheless `no_outer_left_inverse` proves that **any** map `d : Type -> Edge` with a pointwise outer left-inverse law for `root_encode` gives `Empty`. Two squares over `e = root_decode Unit` agree in direction 1 but disagree in direction 2 (the constant unit bridge vs Gel Unit Unit Empty). Applying the parametric action of the hypothetical outer inverse law to both squares, then projecting the related equality with `project_cross_eq`, equates these distinct universe bridges. Outer transport produces an inhabitant of Empty. This is an internal derivation in the pinned compiler, not merely a failed reflexivity test. It does not refute the particular `FibreEta` or `BackEta` of checkpoint XIII.
+For an equivalence e : Eqv A B, the goal is the specialised higher
+bisimulation between isFibrant A and isFibrant B with relation FibIso A B e.
+The checked current criterion is mutual derivability, not an unconditional proof:
 
-## Reproduction
+    diagonal_comparison_bisim : ComparisonDiagonalLifts -> FibBisimulation
+    diagonal_comparison_from_bisim : FibBisimulation -> ComparisonDiagonalLifts
 
-Use the pinned Narya binary (revision 900e3a04, SHA-256 aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d), built by upstream CI run https://github.com/gwaithimirdain/narya/actions/runs/47229636239. That run's artifact has expired; the root README says where to obtain the binary now. The checkpoint XV run executed the three new tests and two inherited negative controls in nonmodal parametric mode. All five matched expected outcomes on this run: three accepted, two conversion rejections. `results.json` is the archived report of that run. From the repository root, `python3 verify.py replay /absolute/path/to/narya --suite square` replays it without changing it; `python3 fibrancy/run_new.py /absolute/path/to/narya` does the same. `checkpoint14_results.json` preserves the previous report; `run.py` is the inherited regression runner, not rerun in full in checkpoint XV. The focused tests compile their transitive dependencies from source. A temporary inspection file with holes is excluded. The final source suite was scanned for axiom declarations and hole markers. No upstream files were modified.
+For either comparison family G, let S_n and F_n be the base and fibre of
+boundary_n(n,G). For every internal dimension n, arbitrary base bridge
+p : Br S_n s0 s1 and prescribed a : F_n(s0), the right operation returns
+a pair (b : F_n(s1), w : rel F_n p a b); the left operation is dual.
+The opposite witness is chosen, but every supplied face is retained.
+The still-open obligation is to construct these operations uniformly.
+Do not use the conditional lifts_from_two_depths as a circular induction.
 
-## Mathematical next step and limits
+### Reading path
 
-This result suggests a dimension-indexed construction scheme, not yet an internal `Total` witness or a proven general syntax transformation. At dimension n, fill each present direction's (n-1)-dimensional local observation package using `Total(Actual)` and fill its recursive child using the (n-1)-dimensional comparison-fibre construction. For the fresh-direction comatch clauses, the other 2n faces supply the boundary of an n-dimensional observation package; fill that package using `Total(Actual)`. In the recursive fresh-direction identity clause use the n-dimensional comparison-fibre constructor again on the child boundary. This is a candidate induction on dimension combined with guarded recursion within a fixed dimension. It must be justified against the complete higher-dimensional syntax, substitutions, symmetries and productivity. The n=2 instance is checked here; arbitrary n and the reverse square are not. A family of external constructions, even if validated at every finite n, is not by itself an internal hereditary inhabitance witness.
+1. [Outer equality and equivalence](foundations/outer_fragment.ny),
+   [bridge equivalence](foundations/bridge_iso.ny), and
+   [fibrancy and comparison](foundations/transfer.ny).
+2. [Hereditary inhabitance](boundary/uniform_local.ny),
+   [inner contraction](foundations/inner_contract.ny),
+   [full fibre criterion](comparison/inner_criterion.ny), and
+   [Total criterion](comparison/total_criterion.ny).
+3. [Boundary tower](boundary/boundary_tower.ny) and
+   [comparison tower](comparison/comparison_tower.ny): arbitrary prescribed
+   relative fibres are represented at successor depth, with dimension
+   bridges handled by constructor induction.
+4. [Fixed-signature interpreter](boundary/closed_lift_presentation.ny):
+   right.p, left.p, next.p yield actual isFibrant through five fixed clauses,
+   carrying the full relative representation in the recursive state.
+5. [Tower lifts](comparison/tower_lifts.ny) and
+   [diagonal lifts](comparison/diagonal_lifts.ny): common-index one-sided
+   lift operations suffice for the original specialised higher bisimulation,
+   and the converse follows via the all-dimensional fillers.
 
-The original specialised higher bisimulation, the two specialised outer eta laws, and universe fibrancy remain unresolved. Compiler acceptance does not independently certify consistency, universe stratification or productivity. No claim of publication novelty or comparative Agda execution. Relevant documentation: https://narya.readthedocs.io/en/latest/higher-types.html and https://narya.readthedocs.io/en/latest/codata-types.html (current docs, not pinned revision). Relevant original source: https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny .
+This is a conceptual reading path. The exact transitive imports are recorded
+in [DEPENDENCIES.md](DEPENDENCIES.md); the closure has 35 modules including
+the entry point, of which eight were introduced in PR #3. Reachability does
+not establish logical minimality.
+
+## Subject-based layout
+
+| Directory | Content | Modules |
+| --- | --- | ---: |
+| [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 19 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 28 |
+| [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
+| [obstructions](obstructions/) | Proven nonmodal higher-codata reconstruction obstructions | 2 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 10 |
+
+These are subjects, not enforced architectural layers: imports follow actual
+mathematical dependencies. An alternative construction is not an unsuccessful
+experiment merely because it lies outside the current principal import closure.
+All 75 modules are checked; none was discarded.
+
+## Supporting results
+
+- [Forward square](examples/square15.ny) and
+  [reverse square](examples/back_square_fill.ny): arbitrary compatible
+  prescribed faces, both complete components and directional conversion laws.
+- [Uniform selection](boundary/uniform_selection.ny) and
+  [reverse selection](comparison/reverse_selection_uniform.ny): full compatible
+  inverse-image choice grids with contraction.
+- [Projected successors](comparison/comparison_steps_uniform.ny),
+  [fresh nonrecursive observations](comparison/fresh_local_uniform.ny),
+  [fresh child transitions](comparison/fresh_child_uniform.ny), and
+  [reverse alignment](comparison/fresh_first_factor.ny): internal constructions
+  supporting an alternative assembler, not joint realisation or full filling.
+- [Dependent decomposition](comparison/comparison_decomposition.ny) and
+  [comparison requests](comparison/comparison_requests.ny): actual full
+  comparison fibres are equivalent to dependent pairs over their first
+  observations; the reverse path-aware comparison interface is conditional.
+- [Root obstruction](obstructions/root_eta.ny) and
+  [joint projection obstruction](obstructions/fresh_root_probe.ny): no generic
+  outer left inverse to the specified forgetful projection; not specialised
+  eta refutations. [Method forwarding control](tests/negative_fib_copy_eta.ny)
+  rejects judgmental eta, not propositional eta.
+
+## Verification and history
+
+From the repository root run:
+
+    python3 verify.py check /absolute/path/to/narya --suite fibrancy
+    python3 verify.py format --check /absolute/path/to/narya --suite fibrancy
+
+Use the pinned revision in pins.json and nonmodal parametric mode. Every
+source is registered by its path relative to the suite root in tests.json.
+Accepted and rejected source files are checked against their actual
+expectations. Historical checkpoint notes are in
+[research/checkpoints](../research/checkpoints/README.md). The archived JSON
+reports remain here with unchanged bytes; replay uses the original tagged
+snapshot, not the relocated source paths. The historical runner wrappers
+still call that replay.
+
+No independent productivity, positivity, consistency, stratification or
+universe fibrancy theorem is claimed. See the root README for all open
+research obligations.

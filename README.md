@@ -1,34 +1,41 @@
 # Computational HoTT research
 
-This repository preserves the experimental results of the computational HoTT / higher observational type theory investigation through verification checkpoint XV. It is a research development, not a completed proof assistant, an upstream patch, or a new consistency theorem.
+A formal investigation of computational univalent dependent type theory, with higher observational type theory (HOTT/Narya) as a candidate. This is a research development, not a completed proof assistant, a proof of consistency, or a claim that a particular geometric model is the final foundation.
 
-Our motivating question is whether a computational foundation for univalent dependent type theory can provide sufficiently strong computation and a usable mathematical proof environment. HOTT/Narya is an investigated candidate; neither it nor any particular geometric model is assumed to be the final answer.
+## Principal mathematical result
 
-## Results and status
+The [fibrancy development](fibrancy/README.md) establishes **mutual derivability** between the internal one-sided comparison lifting criterion and the specialised higher bisimulation statement:
 
-| Location | Result | Evidence |
-| --- | --- | --- |
-| [native](native/README.md) | Generic forward and backward univalence transport computes judgmentally in the tested native HOTT construction. Generic strict J beta for the tested derived eliminator is rejected; typal beta is accepted. | Checkpoint III: five positive and two expected negative invocations. |
-| [obstruction](obstruction/TECHNICAL-NOTE.md) | Universal indexed M-type comparison forces outer uniqueness and inverse transport; the forward-only principle has a crisp modal refutation. Restricted strict-label tree lifting has a necessary and sufficient criterion given selected branches. | Checkpoint VI: six positive and one expected negative invocation. |
-| [fibrancy](fibrancy/README.md) | Forward/reverse specialised transfer, arbitrary relative bridge fillers, dimension-uniform local sections, Total characterisation and exact fibre-fibrancy criterion. Conditional complete comparison via explicit outer retraction laws. | Checkpoint XIV: 27 positive and three expected negative invocations. |
-| [fibrancy/tests/square15.ny](fibrancy/tests/square15.ny) | Complete forward square at arbitrary compatible prescribed boundaries, with two directional conversion laws. | Checkpoint XV: focused report. |
-| [fibrancy/tests/root_eta.ny](fibrancy/tests/root_eta.ny) | Internal nonmodal refutation of any outer left inverse for a specific higher-codata projection. This is not a refutation of the specialised fibrancy eta laws. | Checkpoint XV: focused report. |
-| [agda](agda/README.md) | Cubical Agda typal, generic strict and closed strict computation probes. | Prepared but **not independently executed**. |
+    ComparisonDiagonalLifts  <=>  FibBisimulation
 
-The cumulative source suite in fibrancy incorporates checkpoints VII–XV. The native and obstruction suites are separate because their modes and definitions differ. Four original JSON execution reports are retained; the XV focused run has three positive and two negative cases, including two repeated negative probes. File and declaration names were normalised after these runs: snake_case for file names and terms (constructions and proofs alike), PascalCase for types and type families, and UK spelling such as fibre and centre. Names that mirror upstream definitions keep their upstream spelling (isFibrant, isBisim, isContr, eq). The reports keep the names they ran with, as does the checkpoint-xv-import tag: it marks the imported snapshot, which `verify.py replay` runs them on. These are invocation counts, not counts of independent mathematical theorems. Inherited candidate comments refer to the earlier stage of the work and are superseded by the actual reports. Source fragments and historical reports are preserved for reproducibility, not as a claim that every exploratory intermediate was independently checked.
+Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_lifts.ny). This is not an equivalence of witness types and neither type has an unconditional inhabitant established here.
+
+**Current research target:** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a prescribed witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into actual fibrancy witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
+
+## Established results and available theory
+
+| Development | Checked result and scope |
+| --- | --- |
+| [Native computation](native/README.md) | Generic forward and backward univalence transport compute judgmentally in the tested native HOTT construction; the tested derived J has typal beta but not the proposed generic strict beta. |
+| [Indexed M-type obstruction](obstruction/TECHNICAL-NOTE.md) | The universal comparison forces outer uniqueness and inverse transport; a crisp modal counterexample refutes the forward-only principle. Restricted strict-label lifting has a criterion with selected branches. |
+| [Fibrancy](fibrancy/README.md) | Specialised transfer, complete arbitrary-boundary forward and reverse bridge and square fillers, hereditary inhabitance of local packages, exact fibre-fibrancy and internal all-dimensional filling criteria, and the fixed-signature one-sided lift criterion. |
+| [Higher-codata obstructions](fibrancy/obstructions/) | Internal nonmodal refutations of a generic outer left inverse for particular forgetful projections, including the joint square projections. These do not refute the specialised eta laws or an assembler retaining fresh observations. |
+| [Cubical Agda probes](agda/README.md) | Prepared but not independently executed. |
+
+The primary argument and its source-level dependencies are described in [fibrancy/README.md](fibrancy/README.md). Supporting theory and alternative approaches remain in the library even when they are not imported by the principal criterion. [Historical checkpoints](research/checkpoints/README.md) preserve the research chronology; archived reports and their tagged replay snapshot remain unchanged. Invocation counts are not counts of independent mathematical theorems.
 
 ## Working on the proofs
 
-Use Narya directly. For day-to-day work, build it natively at the pinned revision 900e3a04 by following Narya's [instructions for compiling from source](https://narya.readthedocs.io/en/latest/installation.html) (OCaml 5.3 with opam and dune); `narya -version` should then name that commit. Run it from a suite's tests directory with the file's flag set from [tests.json](tests.json), for example:
+Use Narya directly. For day-to-day work, build it natively at the pinned revision 900e3a04 by following Narya's [instructions for compiling from source](https://narya.readthedocs.io/en/latest/installation.html) (OCaml 5.3 with opam and dune); `narya -version` should then name that commit. Run it from the suite root with the file's flag set from [tests.json](tests.json), for example:
 
-    cd fibrancy/tests
-    narya -parametric -direction p,rel,Br inner_criterion.ny
+    cd fibrancy
+    narya -parametric -direction p,rel,Br -source-only -no-write-compiled comparison/diagonal_lifts.ny
 
 The flag set `hott` means no flags, `parametric` is `-parametric -direction p,rel,Br`, and `modal` adds `-discrete-spatial`. Narya also rewrites each file named on its command line in its own layout, the one this repository uses (see [Layout](#layout)), unless the file has errors. It keeps the previous text as `<file>.bak.N`, which Git ignores. Pass `-no-reformat` to keep the file as it is.
 
 Narya saves each file it checks as a compiled `.nyo` file, which Git ignores, and reuses it while the file and its imports are unchanged, so rechecking after an edit is fast. Its cache does not distinguish mode theories, though: a file compiled with `-discrete-spatial` is reused in a session without it, and the other way round, even where it would not typecheck. In obstruction/tests, where modal and non-modal files share imports, run the modal files with `-source-only -no-write-compiled` so that they neither read nor leave compiled files. The two commands below never use the cache.
 
-To add a file, list it in tests.json with its flag set. An expected rejection also names its probe constant, the error code, and text the error must contain.
+To add a file, list its path relative to the suite root in tests.json with its flag set. All `.ny` files anywhere in the repository must be registered. An expected rejection also names its probe constant, the error code, and text the error must contain.
 
 ## Layout
 
@@ -63,42 +70,20 @@ This checks every file listed in tests.json from source: one Narya process for e
 - lint: ruff's linter and formatter, and `python3 verify.py format --check`;
 - check: `python3 verify.py check`, keeping its report as an artifact of the run.
 
+The single standard CI workflow replaces the earlier duplicate reference workflow. Its manual dispatch offers an opt-in, one-day reproduction bundle containing the pinned executable and sources **only when the repository is private**. No such bundle is uploaded on routine runs or from this public repository. The existing mirrored release and its provenance are unchanged; this does not resolve public redistribution licensing questions.
+
 CI does not replay the archived runs. Replay reads the sources and the archived reports from the checkpoint-xv-import tag, so only a change to verify.py can change its result: after changing verify.py, run `python3 verify.py replay` by hand.
 
 ## Open research obligations
 
-- Reverse arbitrary square and dimension-uniform assembly of the complete comparison fibres; an external family of finite-dimensional fillers does not itself yield an internal Total witness.
-- Unconditional specialised higher bisimulation and bridge-fibrancy representation comparison; internal universe fibrancy remains open. Neither FibreEta nor BackEta is proved or refuted for its specialised fibre.
-- Nonmodal refutation or a justified interpretation into the modal extension for the exact indexed M-type theorem.
-- Independent metatheory: productivity, positivity, consistency, stratified universes, and the relevant soundness of higher codatatypes. Narya's acceptance is an elaboration/type-checking result, not an independent certificate of these properties.
-- Execute Cubical Agda, compare other computational benchmarks, and establish publication novelty.
+- Construct uniform one-sided lifts without assuming next-depth full fillers. The earlier dimension-indexed projected, fresh and dependent assembly results are potential ingredients, not a proof of this target.
+- Unconditional specialised higher bisimulation, bridge-fibrancy representation comparison, and universe fibrancy. Neither specialised FibreEta nor BackEta is proved or refuted.
+- Nonmodal refutation or justified modal interpretation of the exact indexed M-type theorem.
+- Independent productivity, positivity, consistency, stratified universes, and soundness of higher codatatypes. Pinned compiler acceptance is not an independent metatheory certificate.
+- Execute the Cubical Agda probes, compare computational benchmarks, and establish publication novelty.
 
 ## Provenance
 
-Exact revisions and CI identifiers are in [pins.json](pins.json). Native univalence and J declarations are derived from [Narya's pinned HOTT tests](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb/test/black/hott.t). The outer equality fragment and specialised comparison signatures originate in [Shulman's fibrancy development](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); the exact original indexed comparison is in bisim.ny. The remaining source is our standalone reconstruction; no upstream repository has been modified.
+Exact revisions and CI identifiers are in [pins.json](pins.json). Native univalence and J declarations are derived from [Narya's pinned HOTT tests](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb/test/black/hott.t). The outer equality fragment and specialised comparison signatures originate in [Shulman's fibrancy development](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); the exact original indexed comparison is in bisim.ny. The remaining source is our standalone reconstruction. No upstream repository has been modified.
 
-The branch is a research snapshot, not a proposed upstream contribution or a publication-priority claim.
-
-## Checkpoint XVII continuation
-
-See [checkpoint XVI](fibrancy/CHECKPOINT-XVI.md) for the complete reverse square and [checkpoint XVII](fibrancy/CHECKPOINT-XVII.md) for the internal boundary tower, uniform reverse selection and exact equivalence of provability between the specialised higher bisimulation and a dimension-indexed filler interface. The latter interface is not yet inhabited unconditionally. The pinned Narya reference workflow checks the current registered sources; compiler acceptance is not an independent metatheory certificate.
-
-## Checkpoint XVIII continuation
-
-[Checkpoint XVIII](fibrancy/CHECKPOINT-XVIII.md) establishes internal dimension-uniform projected successors for the forward and reverse comparison families, via boundary representations, split-section filling, product closure and axis rotation. The full successor assembly with its fresh observations and independent productivity remain open; this is not yet unconditional higher bisimulation.
-
-## Checkpoint XIX continuation
-
-[Checkpoint XIX](fibrancy/CHECKPOINT-XIX.md) internalises fresh-direction boundary interchange, local packages and compatible parameterised recursive child-state transitions at arbitrary internal depth. The joint Root counterexample rules out generic outer reconstruction even from both square projections. Variable-depth dependent reverse alignment and full higher-codata assembly remain open.
-
-## Checkpoint XX continuation
-
-[Checkpoint XX](fibrancy/CHECKPOINT-XX.md) integrates fixed-A contractible dependent selections with the actual fresh parameter grid, proves internal factorisation of decorated maps through parameter changes, and constructs the reverse first-component path request. The full dependent comparison assembler and its productivity remain open.
-
-## Checkpoint XXI continuation
-
-[Checkpoint XXI](fibrancy/CHECKPOINT-XXI.md) proves the internal dependent-sum decomposition of the full forward and reverse comparison boundary fibres over their actual first projections, identifies the dependent comparison code with the fibre of that projection, and connects the reverse fresh path requests to the exact second-component type. The first and dependent comparison sections, variable-dimensional higher-codata assembly and independent productivity remain open.
-
-## Checkpoint XXII continuation
-
-[Checkpoint XXII](fibrancy/CHECKPOINT-XXII.md) constructs a fixed-signature higher fibrancy interpreter and an exact one-sided lift criterion for the actual forward and reverse comparison towers. Uniform one-sided lifts remain an open input; the interpreter does not prove unconditional higher bisimulation. A negative control rejects judgmental eta of the full method-forwarding comatch.
+The tagged checkpoint-xv-import snapshot retains the original names and sources on which the archived reports ran. Current source names use snake_case for files and terms, PascalCase for types and type families, and UK spelling such as fibre and centre; upstream names are retained where appropriate. The development is not a publication-priority claim.

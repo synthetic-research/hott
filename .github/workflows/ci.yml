@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      reproduction_bundle:
+        description: "Include pinned compiler and sources (private repositories only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,6 +64,24 @@ jobs:
           python-version: "3.14"
 
       - uses: ./.github/actions/pinned-narya
+
+      # Opt-in local reproduction only; never distribute a compiler bundle
+      # from a public repository, or on routine pull-request/push CI.
+      - name: Package private reproduction inputs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
+        run: |
+          tar -czf "$RUNNER_TEMP/narya-iteration-bundle.tar.gz" -C "$GITHUB_WORKSPACE" \
+            fibrancy native obstruction tests.json pins.json verify.py \
+            -C "$(dirname "$NARYA")" "$(basename "$NARYA")"
+
+      - name: Upload private reproduction inputs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: narya-iteration-bundle
+          path: ${{ runner.temp }}/narya-iteration-bundle.tar.gz
+          if-no-files-found: error
+          retention-days: 1
 
       - name: python3 verify.py check
         run: |

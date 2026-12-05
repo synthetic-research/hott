@@ -1,5 +1,5 @@
-import "outer_fragment"
-import "transfer"
+import "../foundations/outer_fragment"
+import "../foundations/transfer"
 
 {` Full fixed-signature forwarding is well typed. The equality below
    is not a judgmental codata eta law in the pinned compiler. `}
