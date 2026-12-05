@@ -266,9 +266,7 @@ def load_manifest(refuse):
     unlisted = sorted(present - expected)
     if unlisted:
         refuse(
-            f"not in {MANIFEST.name}: "
-            + ", ".join(unlisted)
-            + "; list each file with its flag set"
+            f"not in {MANIFEST.name}: " + ", ".join(unlisted) + "; list each file with its flag set"
         )
     missing = sorted(expected - present)
     if missing:

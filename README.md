@@ -72,7 +72,7 @@ This checks every file listed in tests.json from source: one Narya process for e
 
 The single standard CI workflow replaces the earlier duplicate reference workflow. Its manual dispatch offers an opt-in, one-day reproduction bundle containing the pinned executable and sources **only when the repository is private**. No such bundle is uploaded on routine runs or from this public repository. The existing mirrored release and its provenance are unchanged; this does not resolve public redistribution licensing questions.
 
-CI does not replay the archived runs. Replay reads the sources and the archived reports from the checkpoint-xv-import tag, so only a change to verify.py can change its result: after changing verify.py, run `python3 verify.py replay` by hand.
+On pull requests that change `verify.py`, the check job also replays the archived runs and preserves the replay report. Replay reads the sources and archived reports from the checkpoint-xv-import tag, independently of the current directory layout. It can also be run locally as described above.
 
 ## Open research obligations
 

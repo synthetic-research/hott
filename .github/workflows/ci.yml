@@ -58,6 +58,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Replay uses the exact archived tag; retain its history.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -97,3 +99,21 @@ jobs:
           name: verification_check
           path: verification_check.json
           if-no-files-found: warn
+
+      - name: Replay archived snapshot when the verifier changes
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- verify.py; then
+            echo "Verifier unchanged; archived replay not needed."
+          else
+            python3 verify.py replay "$NARYA"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('verification_replay.json') != '' }}
+        with:
+          name: verification_replay
+          path: verification_replay.json
+          if-no-files-found: error
