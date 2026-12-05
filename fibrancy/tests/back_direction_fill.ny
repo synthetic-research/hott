@@ -6,7 +6,7 @@ import "backward_step"
 import "direction_fill"
 
 {` Checkpoint XVI candidate: reverse observation packages, not a complete
-   square. This file has not yet been executed with Narya. `}
+   square. Checked with pinned Narya in checkpoint XVI. `}
 
 def back_long_right_fill (r0 r1 : BackRelativeState) (r2 : Br BackRelativeState r0 r1)
   (z0 : BackRelative r0) (z1 : BackRelative r1)

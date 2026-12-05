@@ -34,6 +34,7 @@
       "back_cross_child.ny": {"flags": "parametric"},
       "back_cross_selection.ny": {"flags": "parametric"},
       "back_direction_fill.ny": {"flags": "parametric"},
+      "back_square_fill.ny": {"flags": "parametric"},
       "back_square_selection.ny": {"flags": "parametric"},
       "back_transfer.ny": {"flags": "parametric"},
       "backward_step.ny": {"flags": "parametric"},

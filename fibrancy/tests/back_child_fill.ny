@@ -12,7 +12,7 @@ import "selections"
 
 {` Candidate direct construction of the reverse child-section bridge.
    It uses contractible choices of inverse-image boundary data, not BackEta
-   or Total of the entire reverse fibre. Not yet executed with Narya. `}
+   or Total of the entire reverse fibre. Checked with pinned Narya in checkpoint XVI. `}
 
 def back_child_at (r : BackRelativeState) (a : BackAInput r) (b : BackBInput r)
   (p : eq (r .s0 .A) (r .s0 .e .fro (b .fst)) (a .fst))

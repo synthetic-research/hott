@@ -7,7 +7,7 @@ import "selections"
 import "back_child_fill"
 
 {` A compatible square of inverse-image selections, not four unrelated
-   edge selections. This candidate requires compiler verification. `}
+   edge selections. Checked with pinned Narya in checkpoint XVI. `}
 
 def BackPickBoundary : Type ≔ sig (
   s0 : BackState, s1 : BackState, s2 : Br BackState s0 s1,

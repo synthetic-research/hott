@@ -10,7 +10,7 @@ import "back_square_selection"
 
 {` Compatible choices on an input square are sufficient to build the
    child square state with the original four supplied side witnesses.
-   This is a boundary construction, not a recursive filler. Unexecuted. `}
+   This is a boundary construction, not a recursive filler. Checked in XVI. `}
 
 def BackChoice (p : BackSpecState) : Type ≔ sig (
   a : Pair (p .s0 .A) (x ↦ p .s1 .A),

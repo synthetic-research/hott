@@ -8,7 +8,7 @@ import "back_direction_fill"
 import "back_cross_child"
 
 {` Fixed-A selections at each cell. Unlike BackChoice, the A-input is
-   a parameter, not part of the freely varying selection. Unexecuted. `}
+   a parameter, not part of the freely varying selection. Checked in XVI. `}
 
 def BackChoiceParam : Type ≔ sig (spec : BackSpecState, a : BackSpecAInput spec)
 

@@ -212,3 +212,51 @@ A-square fixed. The first square-filler component must still be shown
 to inhabit a fixed codomain across this path, and the dependent second
 component must be transported in its exact family. No recursive filler
 or productivity theorem is asserted. The declarations are unexecuted.
+
+## Verified result: arbitrary reverse square
+
+The pinned Narya executable was obtained via the private Actions
+reproduction artifact and checked locally against the binary SHA-256
+`aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d`.
+It reports commit 900e3a04, built 2026-12-03. After explicit import,
+argument-order, projection-parenthesis and interior-axis corrections,
+all five precursor modules were accepted in a source-only check.
+The earlier failure reports and candidate-status statements above are
+historical, not the current elaboration status.
+
+The complete reverse square is now defined in back_square_fill.ny:
+
+    fill_back_square : (q : BackSquareState) -> BackSquareType q
+
+It accepts arbitrary compatible four-edge boundaries. Both dependent
+components contain all 15 comatch clauses. The two existing-direction
+child clauses supply explicit boundary arguments to the higher
+applications of the child section. The fresh observation clause selects
+compatible B data over the entire fixed A-square and recurses on the
+resulting child square. For the comparison, the required grid and the
+selected grid live in the same contractible selection type U. The
+codomain D of the recursive first component is independent of g : U
+by conversion (not an outer eta assumption). Thus the map H(g) given
+by that first component carries the selection path to
+H(required) = H(selected). fill_back_square_snd_at takes that path as
+part of its state and eliminates it before its comatch. Its recursive
+clause directly calls itself at the required child state with the
+selected first component and the path. No recursive comparison is
+wrapped in an outer transport. This follows the method used in
+ direct_backward_lift_at, now for the entire square.
+
+Both directional laws, back_first_direction_law and
+back_second_direction_law, are accepted with rfl.; they constrain
+all projected BackStep fields, including the child section.
+The local command
+
+    narya -parametric -direction p,rel,Br -no-reformat -source-only -no-write-compiled -v back_square_fill.ny
+
+exited 0. These are checker results with no new axioms or holes,
+not an independent productivity, positivity, universe-stratification,
+or consistency proof. Full dimension-uniform assembly and the internal
+Total witnesses for the forward and reverse comparison fibres remain
+open. The next mathematical question is whether the two-dimensional
+pattern can be made uniform internally without relying on an outer
+eta principle; merely repeating higher-dimensional external comatches
+is not an internal hereditary inhabitance proof.
