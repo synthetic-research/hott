@@ -1,0 +1,42 @@
+name: Narya reference check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact PR head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Download and authenticate the archived compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=narya-900e3a0-20261203-linux-x86_64-static.tar.gz
+          gh release download checkpoint-xv-import --repo "$GITHUB_REPOSITORY" --pattern "$archive" --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' '1a0e91f88244fc3cfacd5a4a34aa5bf7ccf3254cb1f808192efd21f420d10479' "$RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xOzf "$RUNNER_TEMP/$archive" narya-900e3a0-20261203/narya > "$RUNNER_TEMP/narya"
+          printf '%s  %s\n' 'aae6652d94e049bb501e440418a4253b05f6a6aa640a92da008febca4521c11d' "$RUNNER_TEMP/narya" | sha256sum --check
+          chmod 0755 "$RUNNER_TEMP/narya"
+          "$RUNNER_TEMP/narya" -version
+      - name: Check current sources
+        run: python3 verify.py check "$RUNNER_TEMP/narya" --timeout 120 --output "$RUNNER_TEMP/verification_check.json"
+      - name: Preserve check evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: narya-reference-check
+          path: ${{ runner.temp }}/verification_check.json
+          if-no-files-found: warn
+          retention-days: 30
