@@ -20,6 +20,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXVI](research/checkpoints/CHECKPOINT-XXVI.md) constructs full identity comparisons by cancelling a common source or target of actual FibIso witnesses, and rebases comparison codes by pre- and postcomposition with identity comparisons. The arbitrary-depth action preserves the specified new first witness and produces a full comparison at the composed boundary. Local proof-pair unit laws hold, but the whole-codata judgmental unit law is rejected. This does not construct fixed-opposite transport on independently prescribed comparison boundaries.
 
+[Checkpoint XXVII](research/checkpoints/CHECKPOINT-XXVII.md) constructs recursive cancellation and unit laws for comparison codes using observation-wise equality, and replaces the prescribed endpoint codes of an actual relative comparison while keeping the full bridge of mathematical data fixed. Relative composition with cancellation now restores the original independently prescribed codes when the required relative identity comparison is supplied. The first-projection maps are preserved through arbitrary additional boundary axes. Existence of the requisite identity comparisons for the actual Total input slices remains open.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |

@@ -129,6 +129,11 @@
       "comparison/rebase_tower.ny": {"flags": "parametric"},
       "tests/rebase_probes.ny": {"flags": "parametric"},
       "tests/negative_comparison_unit.ny": {"flags": "parametric", "rejects": {"probe": "bad_comparison_unit", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
+      "comparison/cancellation_coherence.ny": {"flags": "parametric"},
+      "comparison/code_observations.ny": {"flags": "parametric"},
+      "comparison/code_boundary_rebase.ny": {"flags": "parametric"},
+      "comparison/relative_code_patch.ny": {"flags": "parametric"},
+      "tests/code_patch_probes.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

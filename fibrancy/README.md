@@ -49,15 +49,15 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 28 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 37 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 41 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 15 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 16 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 100 modules are registered for verification; none was discarded.
+All 105 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -139,6 +139,9 @@ All 100 modules are registered for verification; none was discarded.
   [whole-code conversion rejection](tests/negative_comparison_unit.ny)
   distinguish pointwise proof-pair coherence from judgmental equality
   of the full higher codata. Arbitrary fixed-opposite transport remains open.
+
+- [Cancellation coherence](comparison/cancellation_coherence.ny), [recursive code observations](comparison/code_observations.ny), and [endpoint-code replacement](comparison/code_boundary_rebase.ny): full dependent proof-pair cancellation triangles, recursive cancellation and unit laws, and reconstruction of a relative comparison with new prescribed endpoint codes over the original mathematical bridge. Forward and backward relative composition restore the independently prescribed codes given compatible relative identity-comparison data.
+- [Full-fibre code patches](comparison/relative_code_patch.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/code_patch_probes.ny) verify present method and child conversions, actual unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
 
 ## Verification and history
 
