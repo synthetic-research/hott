@@ -75,3 +75,49 @@ or claim of a checked proof is made. Do not merge pending verification.
 
 Independent positivity, productivity, termination, normalisation,
 universe stratification, consistency and universe fibrancy remain open.
+
+## XXXVI-A continuation — renamed source and dependent request consumer
+
+The initial candidate's exact-head verification (47627348725) failed:
+159/160 files met their expectations. The downloaded verification report
+(artifact 15978597693) reports E0300, unbound id_eqv, at the dependent
+split. The subsequent naming/layout refactor renamed the module to
+comparison/abstract_backward_alignment.ny and id_eqv's defining module
+to comparison/backward_specs.ny. Add that explicit import rather than
+changing the equivalence or weakening a test. The refactor's own run
+47631036915 had already failed layout because the parametric sources
+were not accepted; its check was still running when this continuation
+was prepared. No inference is made about the rest of that run.
+
+The new candidate declarations make the remaining recursive interface
+explicit:
+
+- abstract_backward_actual_child evaluates the original B-input grid
+  directly, using the required pointwise choices. Its outer state
+  equality to abstract_backward_required_child follows by applying the
+  direct boundary evaluator to abstract_backward_grid_required_law.
+- AbstractBackwardCodeFill is a dependent code section at a supplied
+  canonical first section. abstract_backward_code_at eliminates the
+  prescribed first-component equality before invoking that section.
+- abstract_backward_fresh_aligned_code consumes the complete prescribed
+  first request; abstract_backward_fresh_aligned_fill packs its result
+  into the required child fibre, with an outer first-projection law.
+
+These are conditional same-dimension operations. In particular the
+code section is an explicit input, not produced from a lower-depth
+section. Path elimination is ordinary outer equality elimination, not
+evidence that the eventual corecursive call is guarded. The whole
+required state equality is outer, not judgmental. No transport of
+a newly constructed full successor, unproved inverse to the joint
+projection, or extra axiom is introduced.
+
+The decisive next obligation is unchanged: construct first and code
+sections at successor depth using native higher observations, without
+supplying those same-depth sections as hypotheses. The checked
+joint_projection_obstruction rules out a generic inverse to joint
+ordinary observations; a specialised construction must retain the
+fresh observation as well. The new request consumer is not that
+construction. No new test registration is needed because the renamed
+alignment module is already expected-accept. Typechecking/layout of
+the continuation still require exact-head CI; no local pinned
+executable was available. PR stays draft.
