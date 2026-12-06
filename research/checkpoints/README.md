@@ -41,6 +41,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXVIII-M–N: Guarded certificates and realization gap](XXXVIII-GUARDED-COVERS.md)
 - [Checkpoint XXXIX-A: Independent inner identity](XXXIX-INNER-IDENTITY.md)
   - [XXXIX-B: Higher identity and coherent reflexive contraction](XXXIX-HIGHER-IDENTITY.md)
+  - [XXXIX-C: Uniform path coalgebra and truncation barrier](XXXIX-PATH-COALGEBRA.md)
 
 ## Names
 

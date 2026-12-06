@@ -77,14 +77,24 @@ class TwoCell:
     def after(self, t):
         assert t.target == self.source
         n = self.source.source.order
-        return TwoCell(t.source, self.target, tuple((x + y) % n for x, y in zip(t.labels, self.labels, strict=True)))
+        return TwoCell(
+            t.source,
+            self.target,
+            tuple((x + y) % n for x, y in zip(t.labels, self.labels, strict=True)),
+        )
 
     def left(self, h):
         f, g = self.source, self.target
-        return TwoCell(h.after(f), h.after(g), tuple(h.arrow(i, j, x) for i, j, x in zip(f.obj, g.obj, self.labels, strict=True)))
+        return TwoCell(
+            h.after(f),
+            h.after(g),
+            tuple(h.arrow(i, j, x) for i, j, x in zip(f.obj, g.obj, self.labels, strict=True)),
+        )
 
     def right(self, h):
-        return TwoCell(self.source.after(h), self.target.after(h), tuple(self.labels[i] for i in h.obj))
+        return TwoCell(
+            self.source.after(h), self.target.after(h), tuple(self.labels[i] for i in h.obj)
+        )
 
 
 def id2(f):
@@ -96,7 +106,9 @@ def two_cells(f, g):
     if f.scale == g.scale:
         n = f.source.order
         for t in range(n):
-            yield TwoCell(f, g, tuple((t + y - x) % n for x, y in zip(f.offsets, g.offsets, strict=True)))
+            yield TwoCell(
+                f, g, tuple((t + y - x) % n for x, y in zip(f.offsets, g.offsets, strict=True))
+            )
 
 
 def adjoint_inverse(f):
