@@ -141,6 +141,11 @@
       "boundary/endpoint_axes.ny": {"flags": "parametric"},
       "boundary/endpoint_request.ny": {"flags": "parametric"},
       "comparison/endpoint_pack_comparison.ny": {"flags": "parametric"},
+      "boundary/twin_boundary.ny": {"flags": "parametric"},
+      "comparison/self_cancellation.ny": {"flags": "parametric"},
+      "comparison/relative_calibration.ny": {"flags": "parametric"},
+      "comparison/calibration_tower.ny": {"flags": "parametric"},
+      "tests/negative_self_cancellation.ny": {"flags": "parametric", "rejects": {"probe": "bad_self_cancellation", "error": "E0401", "markers": ["unequal head", "does not equal"]}},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

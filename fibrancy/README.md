@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 31 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 45 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 32 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 48 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 16 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 112 modules are registered for verification; none was discarded.
+All 117 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -158,6 +158,20 @@ All 112 modules are registered for verification; none was discarded.
   the unchanged-endpoint patch, not as the original codata values.
   Local verification of the generic modules and an adapter check with
   the historical decoder are distinguished from exact-head CI in XXIX.
+
+- [Self-cancellation](comparison/self_cancellation.ny) relates each actual
+  self-cancellation code to the identity comparison in CodeObsEq, with
+  a [negative whole-code conversion control](tests/negative_self_cancellation.ny).
+  [Relative calibration](comparison/relative_calibration.ny) constructs
+  the full relative identity comparison between the first bridges of
+  two independently supplied full comparison witnesses on the same
+  boundary, with literal identity endpoint codes and no chosen replacement
+  first bridge. [Shared-boundary packing](boundary/twin_boundary.ny) and
+  [calibration tower](comparison/calibration_tower.ny) give both first
+  projection map laws and compatible self-normalization data at arbitrary
+  depth. The arbitrary-depth calibration still has the raw cancellation
+  boundary; normalization of all prescribed faces and fixed-bridge
+  transport remain open.
 
 ## Verification and history
 

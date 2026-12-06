@@ -26,6 +26,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXIX](research/checkpoints/CHECKPOINT-XXIX.md) supplies the compatible endpoint patch input uniformly from an existing complete relative witness and independently prescribed replacement endpoint values. Complete axis and product pack/unpack maps have outer roundtrip laws; the resulting operation is expressed directly at the ordinary outermost boundary axis, recovering both exact requested endpoint states and witnesses at arbitrary internal dimension. It chooses a new base bridge. In particular the bridge-depth side laws expose the other two faces as patches with unchanged endpoint values, not necessarily the original faces. The fixed-base-bridge lifting problem remains open.
 
+[Checkpoint XXX](research/checkpoints/CHECKPOINT-XXX.md) constructs recursive observational self-cancellation laws and exact relative identity comparisons between the first bridges of two independently given full comparison witnesses on the same boundary. The latter have the literal identity comparison codes at their two endpoints, without changing either prescribed first bridge. Uniform paired-boundary packing supplies the complete calibration at arbitrary internal depth, with both first projections recovered by whole-map equalities and compatible self-normalization data on its prescribed faces. Applying this normalization to all proper faces while preserving an arbitrary prescribed base bridge remains open; the whole-code judgmental self-cancellation law is rejected.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |

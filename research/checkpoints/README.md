@@ -22,3 +22,4 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXVII](CHECKPOINT-XXVII.md)
 - [Checkpoint XXVIII](CHECKPOINT-XXVIII.md)
 - [Checkpoint XXIX](CHECKPOINT-XXIX.md)
+- [Checkpoint XXX](CHECKPOINT-XXX.md)
