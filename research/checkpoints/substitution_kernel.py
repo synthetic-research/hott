@@ -45,7 +45,13 @@ def split(alpha, k):
 def join(marked, beta, k):
     positions = dict(marked)
     it = iter(beta.outputs)
-    return Sub(beta.source + k, tuple(beta.source + 2 + positions[i] if i in positions else next(it) for i in range(len(marked) + len(beta.outputs))))
+    return Sub(
+        beta.source + k,
+        tuple(
+            beta.source + 2 + positions[i] if i in positions else next(it)
+            for i in range(len(marked) + len(beta.outputs))
+        ),
+    )
 
 
 def boundary(a, faces):
@@ -105,7 +111,16 @@ class Program:
         m = s.alpha.source - len(s.history) - 1
         assert m >= 0
         q = self.control(s.history)
-        return {v: self.bit(q, tuple(min(x, 2) for x in s.alpha.after(Sub(0, v).extend(len(s.history) + 1)).outputs), side) for v in product(range(2), repeat=m)}
+        return {
+            v: self.bit(
+                q,
+                tuple(
+                    min(x, 2) for x in s.alpha.after(Sub(0, v).extend(len(s.history) + 1)).outputs
+                ),
+                side,
+            )
+            for v in product(range(2), repeat=m)
+        }
 
 
 def certify(generated, prescribed, faces):
@@ -126,7 +141,9 @@ def certify(generated, prescribed, faces):
                     if generated.bit(g, p, side) != prescribed.bit(b, p, side):
                         return h, p, side
         for c in (0, 1):
-            todo.append((generated.transitions[g][c], prescribed.transitions[b][c], min(n, k + 1), (c, *h)))
+            todo.append(
+                (generated.transitions[g][c], prescribed.transitions[b][c], min(n, k + 1), (c, *h))
+            )
     return None
 
 
@@ -137,7 +154,14 @@ def observe(s, generated, prescribed, side):
 def example(default, bad=False):
     n = 2
     faces = ((0, 0), (1, 1))
-    tables = tuple(tuple((sum(p) + q + side) % 2 if boundary(p, faces) and not (bad and q == 4) else default for p in product(range(3), repeat=n) for side in (0, 1)) for q in range(5))
+    tables = tuple(
+        tuple(
+            (sum(p) + q + side) % 2 if boundary(p, faces) and not (bad and q == 4) else default
+            for p in product(range(3), repeat=n)
+            for side in (0, 1)
+        )
+        for q in range(5)
+    )
     return Program(tuple((min(q + 1, 4), q) for q in range(5)), tables, n)
 
 
@@ -168,7 +192,9 @@ def check():
                         crossings += not s.reused and t.reused
                         for d in range(2):
                             for gamma in maps(d, l):
-                                assert restrict(t, gamma, faces) == restrict(s, beta.after(gamma), faces)
+                                assert restrict(t, gamma, faces) == restrict(
+                                    s, beta.after(gamma), faces
+                                )
                                 composition += 1
     for k in range(3):
         for h in product(range(2), repeat=k):
@@ -180,15 +206,22 @@ def check():
                             t = restrict(s, beta.extend(1), faces)
                             for side in (0, 1):
                                 v = observe(s, generated, prescribed, side)
-                                assert observe(t, generated, prescribed, side) == {w: v[beta.after(Sub(0, w)).outputs] for w in product(range(2), repeat=l)}
+                                assert observe(t, generated, prescribed, side) == {
+                                    w: v[beta.after(Sub(0, w)).outputs]
+                                    for w in product(range(2), repeat=l)
+                                }
                                 observations += 1
                             for c in (0, 1):
-                                assert child(t, c, faces) == restrict(child(s, c, faces), beta, faces)
+                                assert child(t, c, faces) == restrict(
+                                    child(s, c, faces), beta, faces
+                                )
                                 children += 1
     assert crossings > 0
     print(f"{composition} composition, {factors} marked factorization, {crossings} mode crossings")
     print(f"{observations} observation restrictions, {children} child restrictions")
-    print(f"unbounded certificate accepted; delayed mismatch rejected at history length {len(counter[0])}")
+    print(
+        f"unbounded certificate accepted; delayed mismatch rejected at history length {len(counter[0])}"
+    )
 
 
 if __name__ == "__main__":
