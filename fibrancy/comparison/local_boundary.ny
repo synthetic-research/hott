@@ -390,7 +390,7 @@ def left_cross_coherence (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
 
 {` The local comparison-code component, transported onto the actual
 reconstructed target observation rather than a separately chosen one. `}
-def RightCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
+def RightImageCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   (z : RightPair B (e .to a))
   : Type
   ≔ Pair (eq B (e .to ((rel Af) .trr a)) (z .fst))
@@ -404,7 +404,7 @@ def right_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1) (a0 : A0)
   (a1 : A1) (a2 : A2 a0 a1)
-  : (rel RightCode A2 B2 e2 Af2 a2
+  : (rel RightImageCode A2 B2 e2 Af2 a2
        (right_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1
           (e0 .to a0) (e1 .to a1) (e2 .to a2)))
       ((rel w0) .trr a0, (rel w0) .liftr a0)
@@ -415,7 +415,7 @@ def right_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
         (right_pair B1 Bf1 (e1 .to a1)) in
   let P : X → Type
     ≔ z ↦
-      (rel RightCode A2 B2 e2 Af2 a2 z)
+      (rel RightImageCode A2 B2 e2 Af2 a2 z)
         ((rel w0) .trr a0, (rel w0) .liftr a0)
         ((rel w1) .trr a1, (rel w1) .liftr a1) in
   let u
@@ -429,7 +429,7 @@ def right_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
 
 {` The local comparison-code component, transported onto the actual
 reconstructed target observation rather than a separately chosen one. `}
-def LeftCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
+def LeftImageCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   (z : LeftPair B (e .to a))
   : Type
   ≔ Pair (eq B (e .to ((rel Af) .trl a)) (z .fst))
@@ -443,7 +443,7 @@ def left_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (w0 : FibIso A0 B0 e0 Af0 Bf0) (w1 : FibIso A1 B1 e1 Af1 Bf1) (a0 : A0)
   (a1 : A1) (a2 : A2 a0 a1)
-  : (rel LeftCode A2 B2 e2 Af2 a2
+  : (rel LeftImageCode A2 B2 e2 Af2 a2
        (left_cross A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 w0 w1
           (e0 .to a0) (e1 .to a1) (e2 .to a2)))
       ((rel w0) .trl a0, (rel w0) .liftl a0)
@@ -454,7 +454,7 @@ def left_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
         (left_pair B1 Bf1 (e1 .to a1)) in
   let P : X → Type
     ≔ z ↦
-      (rel LeftCode A2 B2 e2 Af2 a2 z)
+      (rel LeftImageCode A2 B2 e2 Af2 a2 z)
         ((rel w0) .trl a0, (rel w0) .liftl a0)
         ((rel w1) .trl a1, (rel w1) .liftl a1) in
   let u

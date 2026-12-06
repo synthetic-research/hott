@@ -22,20 +22,20 @@ def replace_right_law (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
   (u0 : Code s0) (u1 : Code s1) (v0 : Code s0) (v1 : Code s1)
   (h0 : CodeObsEq s0 u0 v0) (h1 : CodeObsEq s1 u1 v1)
   (w : Br Code s2 u0 u1) (a : s0 .A)
-  : eq (RightCode s0 s1 s2 a)
-      (right_code s0 s1 s2 v0 v1
+  : eq (ComparisonRightObs s0 s1 s2 a)
+      (comparison_right_obs s0 s1 s2 v0 v1
          (replace_code_bridge s0 s1 s2 u0 u1 v0 v1 h0 h1 w) a)
-      (right_code s0 s1 s2 u0 u1 w a)
+      (comparison_right_obs s0 s1 s2 u0 u1 w a)
   ≔ rfl.
 
 def replace_left_law (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
   (u0 : Code s0) (u1 : Code s1) (v0 : Code s0) (v1 : Code s1)
   (h0 : CodeObsEq s0 u0 v0) (h1 : CodeObsEq s1 u1 v1)
   (w : Br Code s2 u0 u1) (a : s1 .A)
-  : eq (LeftCode s0 s1 s2 a)
-      (left_code s0 s1 s2 v0 v1
+  : eq (ComparisonLeftObs s0 s1 s2 a)
+      (comparison_left_obs s0 s1 s2 v0 v1
          (replace_code_bridge s0 s1 s2 u0 u1 v0 v1 h0 h1 w) a)
-      (left_code s0 s1 s2 u0 u1 w a)
+      (comparison_left_obs s0 s1 s2 u0 u1 w a)
   ≔ rfl.
 
 def replace_child_law (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)

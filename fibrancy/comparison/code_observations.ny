@@ -23,26 +23,28 @@ def CodeState : Type ≔ sig (
 def Code (s : CodeState) : Type
   ≔ FibIso (s .A) (s .B) (s .e) (s .Af) (s .Bf)
 
-def RightCode (s0 s1 : CodeState) (s2 : Br CodeState s0 s1) (a : s0 .A)
+def ComparisonRightObs (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
+  (a : s0 .A)
   : Type
   ≔ PairCode (s1 .B) (b ↦ s2 .B (s0 .e .to a) b)
       (s1 .e .to (s2 .Af .trr a), s2 .e .to (s2 .Af .liftr a))
       (s2 .Bf .trr (s0 .e .to a), s2 .Bf .liftr (s0 .e .to a))
 
-def LeftCode (s0 s1 : CodeState) (s2 : Br CodeState s0 s1) (a : s1 .A)
+def ComparisonLeftObs (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
+  (a : s1 .A)
   : Type
   ≔ PairCode (s0 .B) (b ↦ s2 .B b (s1 .e .to a))
       (s0 .e .to (s2 .Af .trl a), s2 .e .to (s2 .Af .liftl a))
       (s2 .Bf .trl (s1 .e .to a), s2 .Bf .liftl (s1 .e .to a))
 
-def right_code (s0 s1 : CodeState) (s2 : Br CodeState s0 s1) (u0 : Code s0)
-  (u1 : Code s1) (u2 : Br Code s2 u0 u1) (a : s0 .A)
-  : RightCode s0 s1 s2 a
+def comparison_right_obs (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
+  (u0 : Code s0) (u1 : Code s1) (u2 : Br Code s2 u0 u1) (a : s0 .A)
+  : ComparisonRightObs s0 s1 s2 a
   ≔ (u2 .trr a, u2 .liftr a)
 
-def left_code (s0 s1 : CodeState) (s2 : Br CodeState s0 s1) (u0 : Code s0)
-  (u1 : Code s1) (u2 : Br Code s2 u0 u1) (a : s1 .A)
-  : LeftCode s0 s1 s2 a
+def comparison_left_obs (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
+  (u0 : Code s0) (u1 : Code s1) (u2 : Br Code s2 u0 u1) (a : s1 .A)
+  : ComparisonLeftObs s0 s1 s2 a
   ≔ (u2 .trl a, u2 .liftl a)
 
 def code_child_state (s0 s1 : CodeState) (s2 : Br CodeState s0 s1)
@@ -62,12 +64,14 @@ It is not outer equality of the codata, or a generic extensionality axiom. `}
 def CodeObsEq (s : CodeState) (u v : Code s) : Type ≔ codata [
 | h .right.p
   : (a : s.0 .A)
-    → eq (RightCode s.0 s.1 s.2 a) (right_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-        (right_code s.0 s.1 s.2 v.0 v.1 v.2 a)
+    → eq (ComparisonRightObs s.0 s.1 s.2 a)
+        (comparison_right_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+        (comparison_right_obs s.0 s.1 s.2 v.0 v.1 v.2 a)
 | h .left.p
   : (a : s.1 .A)
-    → eq (LeftCode s.0 s.1 s.2 a) (left_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-        (left_code s.0 s.1 s.2 v.0 v.1 v.2 a)
+    → eq (ComparisonLeftObs s.0 s.1 s.2 a)
+        (comparison_left_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+        (comparison_left_obs s.0 s.1 s.2 v.0 v.1 v.2 a)
 | h .id.p
   : (b0 : s.0 .B) (b1 : s.1 .B)
     → CodeObsEq (code_child_state s.0 s.1 s.2 b0 b1) (u.2 .id b0 b1)
@@ -83,11 +87,13 @@ def code_obs_inv (s : CodeState) (u v : Code s) (h : CodeObsEq s u v)
   : CodeObsEq s v u
   ≔ [
 | .right.p ↦ a ↦
-    eq.inv (RightCode s.0 s.1 s.2 a) (right_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-      (right_code s.0 s.1 s.2 v.0 v.1 v.2 a) (h.2 .right a)
+    eq.inv (ComparisonRightObs s.0 s.1 s.2 a)
+      (comparison_right_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+      (comparison_right_obs s.0 s.1 s.2 v.0 v.1 v.2 a) (h.2 .right a)
 | .left.p ↦ a ↦
-    eq.inv (LeftCode s.0 s.1 s.2 a) (left_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-      (left_code s.0 s.1 s.2 v.0 v.1 v.2 a) (h.2 .left a)
+    eq.inv (ComparisonLeftObs s.0 s.1 s.2 a)
+      (comparison_left_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+      (comparison_left_obs s.0 s.1 s.2 v.0 v.1 v.2 a) (h.2 .left a)
 | .id.p ↦ b0 b1 ↦
     code_obs_inv (code_child_state s.0 s.1 s.2 b0 b1) (u.2 .id b0 b1)
       (v.2 .id b0 b1) (h.2 .id b0 b1)]
@@ -97,13 +103,17 @@ def code_obs_cat (s : CodeState) (u v w : Code s) (h : CodeObsEq s u v)
   : CodeObsEq s u w
   ≔ [
 | .right.p ↦ a ↦
-    eq.cat (RightCode s.0 s.1 s.2 a) (right_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-      (right_code s.0 s.1 s.2 v.0 v.1 v.2 a)
-      (right_code s.0 s.1 s.2 w.0 w.1 w.2 a) (h.2 .right a) (k.2 .right a)
+    eq.cat (ComparisonRightObs s.0 s.1 s.2 a)
+      (comparison_right_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+      (comparison_right_obs s.0 s.1 s.2 v.0 v.1 v.2 a)
+      (comparison_right_obs s.0 s.1 s.2 w.0 w.1 w.2 a) (h.2 .right a)
+      (k.2 .right a)
 | .left.p ↦ a ↦
-    eq.cat (LeftCode s.0 s.1 s.2 a) (left_code s.0 s.1 s.2 u.0 u.1 u.2 a)
-      (left_code s.0 s.1 s.2 v.0 v.1 v.2 a)
-      (left_code s.0 s.1 s.2 w.0 w.1 w.2 a) (h.2 .left a) (k.2 .left a)
+    eq.cat (ComparisonLeftObs s.0 s.1 s.2 a)
+      (comparison_left_obs s.0 s.1 s.2 u.0 u.1 u.2 a)
+      (comparison_left_obs s.0 s.1 s.2 v.0 v.1 v.2 a)
+      (comparison_left_obs s.0 s.1 s.2 w.0 w.1 w.2 a) (h.2 .left a)
+      (k.2 .left a)
 | .id.p ↦ b0 b1 ↦
     code_obs_cat (code_child_state s.0 s.1 s.2 b0 b1) (u.2 .id b0 b1)
       (v.2 .id b0 b1) (w.2 .id b0 b1) (h.2 .id b0 b1) (k.2 .id b0 b1)]
