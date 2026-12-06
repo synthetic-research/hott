@@ -16,8 +16,8 @@ def bridge_equiv_at_with (N : BridgeEquivInterface) (A0 A1 B0 B1 : Type)
   : Eqv (A2 a0 a1) (B2 b0 b1)
   ≔ match p0, p1 [ rfl., rfl. ↦ N A0 A1 A2 B0 B1 B2 e0 e1 e2 b0 b1 ]
 
-def backward_transfer_with (N : BridgeEquivInterface) (A B : Type)
-  (e : Eqv A B) (Bf : isFibrant B)
+def backward_transfer_with_bridge_equiv (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
   : isFibrant A
   ≔ [
 | .trr.p ↦ a0 ↦ e.1 .fro (Bf.2 .trr (e.0 .to a0))
@@ -29,16 +29,17 @@ def backward_transfer_with (N : BridgeEquivInterface) (A B : Type)
     pull_left A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a1
       (Bf.2 .trl (e.1 .to a1)) (Bf.2 .liftl (e.1 .to a1))
 | .id.p ↦ a0 a1 ↦
-    backward_transfer_with N.0 (A.2 a0 a1) (B.2 (e.0 .to a0) (e.1 .to a1))
+    backward_transfer_with_bridge_equiv N.0 (A.2 a0 a1)
+      (B.2 (e.0 .to a0) (e.1 .to a1))
       (bridge_equiv_at_with N.0 A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2 a0 a1
          (e.0 .to a0) (e.1 .to a1) (e.0 .fro_to a0) (e.1 .fro_to a1))
       (Bf.2 .id (e.0 .to a0) (e.1 .to a1))]
 
 {` Generalise the comparison by an outer path in the source witness. The recursive
 call now receives the boundary change as input, rather than transporting its output. `}
-def backward_comparison_with_at (N : BridgeEquivInterface) (A B : Type)
-  (e : Eqv A B) (Bf : isFibrant B) (Af : isFibrant A)
-  (h : eq (isFibrant A) (backward_transfer_with N A B e Bf) Af)
+def backward_comparison_with_bridge_equiv_at (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Bf : isFibrant B) (Af : isFibrant A)
+  (h : eq (isFibrant A) (backward_transfer_with_bridge_equiv N A B e Bf) Af)
   : FibrancyComparisonWithBridgeEquiv N A B e Af Bf
   ≔ match h [
 | rfl. ↦ [
@@ -60,7 +61,8 @@ def backward_comparison_with_at (N : BridgeEquivInterface) (A B : Type)
       let F1 ≔ Fibre B.1 A.1 (e.1 .fro) a1 in
       let H : F0 → F1 → D
         ≔ z0 z1 ↦
-          backward_transfer_with N.0 X (B.2 (z0 .fst) (z1 .fst))
+          backward_transfer_with_bridge_equiv N.0 X
+            (B.2 (z0 .fst) (z1 .fst))
             (bridge_equiv_at_with N.0 A.0 A.1 B.0 B.1 A.2 B.2 e.0 e.1 e.2
                a0 a1 (z0 .fst) (z1 .fst) (z0 .snd) (z1 .snd))
             (Bf.2 .id (z0 .fst) (z1 .fst)) in
@@ -72,13 +74,13 @@ def backward_comparison_with_at (N : BridgeEquivInterface) (A B : Type)
       let p
         ≔ ap_two F0 F1 D H z0 (c0 .centre) z1 (c1 .centre)
             (c0 .contract z0) (c1 .contract z1) in
-      backward_comparison_with_at N.0 X Y E (Bf.2 .id b0 b1)
+      backward_comparison_with_bridge_equiv_at N.0 X Y E (Bf.2 .id b0 b1)
         (H (c0 .centre) (c1 .centre)) p]]
 
-def backward_comparison_with (N : BridgeEquivInterface) (A B : Type)
-  (e : Eqv A B) (Bf : isFibrant B)
+def backward_comparison_with_bridge_equiv (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Bf : isFibrant B)
   : FibrancyComparisonWithBridgeEquiv N A B e
-      (backward_transfer_with N A B e Bf) Bf
-  ≔ backward_comparison_with_at N A B e Bf
-      (backward_transfer_with N A B e Bf) rfl.
+      (backward_transfer_with_bridge_equiv N A B e Bf) Bf
+  ≔ backward_comparison_with_bridge_equiv_at N A B e Bf
+      (backward_transfer_with_bridge_equiv N A B e Bf) rfl.
 

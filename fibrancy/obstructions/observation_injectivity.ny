@@ -10,14 +10,14 @@ import "joint_projection_obstruction"
 {` A uniform reflection of outer equality is much stronger than
 injectivity on closed vertices. Its higher action must reflect
 equality of complete relative values at fixed prescribed faces. `}
-def FibreReflects (G H : Family) (m : FamMap G H) : Type
+def FibrewiseInjective (G H : Family) (m : FamMap G H) : Type
   ≔ (s : G .base) (u v : G .fibre s) →
     eq (H .fibre (m .base s)) (m .fibre s u) (m .fibre s v)
     → eq (G .fibre s) u v
 
-def reflect_boundary (G H : Family) (m : FamMap G H)
-  (h : FibreReflects G H m)
-  : FibreReflects (boundary_family G) (boundary_family H)
+def boundary_injective (G H : Family) (m : FamMap G H)
+  (h : FibrewiseInjective G H m)
+  : FibrewiseInjective (boundary_family G) (boundary_family H)
       (map_boundary G H m)
   ≔ r u v p ↦
   let X0 ≔ G .fibre (r .s0) in
@@ -45,14 +45,14 @@ def reflect_boundary (G H : Family) (m : FamMap G H)
 {` No reflexivity computation law for h is required: the two
 possibly nontrivial endpoint loops are the same in both graph
 comparisons and cancel. This iterates on internal Dim. `}
-def reflect_n (n : Dim) (G H : Family) (m : FamMap G H)
-  (h : FibreReflects G H m)
-  : FibreReflects (boundary_n n G) (boundary_n n H) (map_n n G H m)
+def boundary_injective_n (n : Dim) (G H : Family) (m : FamMap G H)
+  (h : FibrewiseInjective G H m)
+  : FibrewiseInjective (boundary_n n G) (boundary_n n H) (map_n n G H m)
   ≔ match n [
 | zero. ↦ h
 | suc. k ↦
-    reflect_boundary (boundary_n k G) (boundary_n k H) (map_n k G H m)
-      (reflect_n k G H m h)]
+    boundary_injective (boundary_n k G) (boundary_n k H) (map_n k G H m)
+      (boundary_injective_n k G H m h)]
 
 {` The two earlier lost-observation examples can now be used
 against ANY uniform equality reflector, not just a decoder
@@ -63,33 +63,33 @@ def constant_observer (A B : Type) (f : A → B)
   : FamMap (ConstantFamily A) (ConstantFamily B)
   ≔ (base ≔ s ↦ (), fibre ≔ s a ↦ f a)
 
-def reflect_observer_bridge (A B : Type) (f : A → B)
+def observer_bridge_injective (A B : Type) (f : A → B)
   (h : (x y : A) → eq B (f x) (f y) → eq A x y) (a b : A) (u v : Br A a b)
   (p : eq (Br B (f a) (f b)) (rel f u) (rel f v))
   : eq (Br A a b) u v
-  ≔ reflect_boundary (ConstantFamily A) (ConstantFamily B)
+  ≔ boundary_injective (ConstantFamily A) (ConstantFamily B)
       (constant_observer A B f) (s ↦ h)
       (s0 ≔ (), s1 ≔ (), s2 ≔ (), z0 ≔ a, z1 ≔ b) u v p
 
-def no_root_observation_reflection
+def no_root_observation_injectivity
   (h : (x y : Edge) → eq Type (RootCode x) (RootCode y) → eq Edge x y)
   : Empty
   ≔
   let k
-    ≔ reflect_observer_bridge Edge Type RootCode h e e p_good p
+    ≔ observer_bridge_injective Edge Type RootCode h e e p_good p
         same_encoded in
   let G ≔ Br Type Unit Unit in
   let q ≔ outer.ap (Br Edge e e) G (z ↦ z .root.2) p_good p k in
   (outer.tr G (Q ↦ Q () ()) (rel Unit) (Gel Unit Unit (a b ↦ Empty)) q ())
     .ungel
 
-def no_joint_observation_reflection
+def no_joint_observation_injectivity
   (h : (x y : Square) → eq Joint (joint_encode x) (joint_encode y)
        → eq Square x y)
   : Empty
   ≔
   let k
-    ≔ reflect_observer_bridge Square Joint joint_encode h fresh_good
+    ≔ observer_bridge_injective Square Joint joint_encode h fresh_good
         fresh_good cube_good cube_bad same_joint in
   let G ≔ Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ in
   let q

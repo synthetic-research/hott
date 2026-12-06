@@ -19,7 +19,7 @@ def abstract_backward_fill2
 
 def abstract_backward_fill3
   : FillAt cube_dimension_three AbstractBackwardFamily
-  ≔ backward_abstract_cube_fill abstract_backward_fill2
+  ≔ abstract_backward_cube_fill abstract_backward_fill2
 
 def backward_cube_fill : FillAt cube_dimension_three BackwardFamily
   ≔ pull_fill_n cube_dimension_three BackwardFamily AbstractBackwardFamily

@@ -37,13 +37,13 @@ def AbstractForwardFamily : Family ≔ (
   base ≔ AbstractForwardState,
   fibre ≔ AbstractForwardFibre)
 
-def AbstractFreshInput (x : Cell AbstractForwardState) : Type
+def AbstractForwardFreshInput (x : Cell AbstractForwardState) : Type
   ≔ Pair (x .lo .B) (b ↦ x .hi .B)
 
-def abstract_child_map
+def abstract_forward_child_map
   : FamMap
       (DecoratedFamily (CompleteFamily AbstractForwardFamily)
-         AbstractFreshInput) AbstractForwardFamily
+         AbstractForwardFreshInput) AbstractForwardFamily
   ≔ (
   base ≔ s ↦
     let x ≔ s .fst in
@@ -62,7 +62,7 @@ def abstract_child_map
     z .snd .snd .fst .id (s .snd .fst) (s .snd .snd),
     z .snd .snd .snd .id (s .snd .fst) (s .snd .snd)))
 
-def abstract_cell_right
+def abstract_forward_cell_right
   : FamMap (CompleteFamily AbstractForwardFamily) CompatibleSectionFamily
   ≔ (
   base ≔ x ↦
@@ -73,7 +73,7 @@ def abstract_cell_right
     obs ≔ b ↦ (z .snd .snd .fst .trr b, z .snd .snd .fst .liftr b),
     wit ≔ a ↦ (z .snd .snd .snd .trr a, z .snd .snd .snd .liftr a)))
 
-def abstract_cell_left
+def abstract_forward_cell_left
   : FamMap (CompleteFamily AbstractForwardFamily) CompatibleSectionFamily
   ≔ (
   base ≔ x ↦

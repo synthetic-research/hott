@@ -12,8 +12,9 @@ depth zero and one, but no replacement operation can satisfy the
 outer unit law. Otherwise the unital successor produces the
 forbidden square. This is not a refutation for the comparison
 families. `}
-def no_weak_unital_replacement
-  (h : UnitalEndpointReplacement WeakHereditaryFamily)
+def no_bridge_selection_unital_replacement
+  (h : UnitalEndpointReplacement PointedBridgeSelectionFamily)
   : Empty
   ≔ no_dimension_two_fill
-      (successor_from_unital (suc. zero.) WeakHereditaryFamily h weak_fill1)
+      (successor_from_unital (suc. zero.) PointedBridgeSelectionFamily h
+         bridge_selection_fill1)

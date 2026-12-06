@@ -45,10 +45,12 @@ def abstract_present_seed (n k : Dim) (G : Family)
 def abstract_forward_present (n k : Dim)
   (f : FillAt n AbstractForwardFamily)
   (q : (boundary_n (suc. n) AbstractForwardFamily) .base)
-  : AbstractPresentData n k AbstractForwardFamily abstract_cell_right
-      abstract_cell_left AbstractFreshInput abstract_child_map q
-  ≔ abstract_present_seed n k AbstractForwardFamily abstract_cell_right
-      abstract_cell_left AbstractFreshInput abstract_child_map f q
+  : AbstractPresentData n k AbstractForwardFamily
+      abstract_forward_cell_right abstract_forward_cell_left
+      AbstractForwardFreshInput abstract_forward_child_map q
+  ≔ abstract_present_seed n k AbstractForwardFamily
+      abstract_forward_cell_right abstract_forward_cell_left
+      AbstractForwardFreshInput abstract_forward_child_map f q
 
 def abstract_backward_present (n k : Dim)
   (f : FillAt n AbstractBackwardFamily)
@@ -63,25 +65,28 @@ def abstract_backward_present (n k : Dim)
 {` The native bridge right method agrees with the seed package at
 dimension zero; this checks more than the inhabitance of its type. `}
 def abstract_forward_present_bridge_right
-  (f : FillAt zero. AbstractForwardFamily) (q : AbstractBridgeBoundary)
+  (f : FillAt zero. AbstractForwardFamily)
+  (q : AbstractForwardBridgeBoundary)
   : eq
       (PresentObservation zero. zero. AbstractForwardFamily
-         CompatibleSectionFamily abstract_cell_right q)
+         CompatibleSectionFamily abstract_forward_cell_right q)
       (abstract_forward_present zero. zero. f q .right_value)
       (present_observation_actual zero. zero. AbstractForwardFamily
-         CompatibleSectionFamily abstract_cell_right q
-         (abstract_bridge_fill f q))
+         CompatibleSectionFamily abstract_forward_cell_right q
+         (abstract_forward_bridge_fill f q))
   ≔ rfl.
 
 def abstract_forward_present_bridge_child
-  (f : FillAt zero. AbstractForwardFamily) (q : AbstractBridgeBoundary)
-  (p : DirectFreshParam zero. AbstractForwardFamily AbstractFreshInput
+  (f : FillAt zero. AbstractForwardFamily)
+  (q : AbstractForwardBridgeBoundary)
+  (p : DirectFreshParam zero. AbstractForwardFamily
+         AbstractForwardFreshInput
          (present_cell zero. zero. AbstractForwardFamily q))
   : eq
       (PresentChild zero. zero. AbstractForwardFamily AbstractForwardFamily
-         AbstractFreshInput abstract_child_map q p)
+         AbstractForwardFreshInput abstract_forward_child_map q p)
       (abstract_forward_present zero. zero. f q .child_value p)
       (present_child_actual zero. zero. AbstractForwardFamily
-         AbstractForwardFamily AbstractFreshInput abstract_child_map q p
-         (abstract_bridge_fill f q))
+         AbstractForwardFamily AbstractForwardFreshInput
+         abstract_forward_child_map q p (abstract_forward_bridge_fill f q))
   ≔ rfl.

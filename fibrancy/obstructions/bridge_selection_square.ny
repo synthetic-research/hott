@@ -13,14 +13,14 @@ def root_between (u v : Root) : Br Root u v ≔ [
 | .root.1 ↦ Unit
 | .root.p ↦ Gel (u.2 .root) (v.2 .root) (a b ↦ Unit)]
 
-def WeakHereditary (A : Type) : Type ≔ codata [
+def BridgeSelection (A : Type) : Type ≔ codata [
 | x .choose.p : (a : A.0) (b : A.1) → A.2 a b ]
 
-def wh_unit : WeakHereditary Unit ≔ [ .choose.p ↦ a b ↦ () ]
+def sel_unit : BridgeSelection Unit ≔ [ .choose.p ↦ a b ↦ () ]
 
 def RRel : Br Type Unit Unit ≔ Gel Unit Unit (a b ↦ Root)
 
-def wh_rrel : Br WeakHereditary RRel wh_unit wh_unit ≔ [
+def sel_rrel : Br BridgeSelection RRel sel_unit sel_unit ≔ [
 | .choose.1 ↦ a b ↦ (ungel ≔ r)
 | .choose.p ⤇ a b ⤇ sym (ungel ≔ root_between (a.2 .ungel) (b.2 .ungel))]
 
@@ -69,121 +69,133 @@ def connect_square (p0 q0 v0 : RRel () ()) (u0 : Br Unit () ())
          (root_between (v0 .ungel) (v1 .ungel))
          (root_between (q0 .ungel) (q1 .ungel)) (a .ok) (b .ok))
 
-def wh_rsquare
-  : WeakHereditary⁽ᵖᵖ⁾ RSquare wh_rrel wh_rrel wh_rrel (rel wh_unit)
+def sel_rsquare
+  : BridgeSelection⁽ᵖᵖ⁾ RSquare sel_rrel sel_rrel sel_rrel (rel sel_unit)
   ≔ [
 | .choose.1 ↦ a b ⤇ (ok ≔ h ↦ root_distinct (h .fst))
 | .choose.2 ↦ a b ⤇ sym (ok ≔ h ↦ root_distinct (h .snd))
 | .choose.p ⤇ a b ⤇
     (connect_square a.02 a.12 a.20 a.21 b.02 b.12 b.20 b.21 a.22 b.22)⁽³¹²⁾]
 
-def WeakHereditaryState : Type ≔ sig (
+def PointedBridgeSelectionState : Type ≔ sig (
   A : Type,
-  t : WeakHereditary A,
+  t : BridgeSelection A,
   centre : A )
 
-def WeakHereditaryFamily : Family ≔ (
-  base ≔ WeakHereditaryState,
+def PointedBridgeSelectionFamily : Family ≔ (
+  base ≔ PointedBridgeSelectionState,
   fibre ≔ s ↦ s .A)
 
-def weak_fill0 : FillAt zero. WeakHereditaryFamily ≔ s ↦ s .centre
+def bridge_selection_fill0 : FillAt zero. PointedBridgeSelectionFamily
+  ≔ s ↦ s .centre
 
-def weak_fill1 (r : BoundaryBase WeakHereditaryFamily)
-  : BoundaryFibre WeakHereditaryFamily r
+def bridge_selection_fill1 (r : BoundaryBase PointedBridgeSelectionFamily)
+  : BoundaryFibre PointedBridgeSelectionFamily r
   ≔ r .s2 .t .choose (r .z0) (r .z1)
 
-def WHUnit : WeakHereditaryState ≔ (A ≔ Unit, t ≔ wh_unit, centre ≔ ())
+def SelUnit : PointedBridgeSelectionState ≔ (
+  A ≔ Unit,
+  t ≔ sel_unit,
+  centre ≔ ())
 
-def WHRel : Br WeakHereditaryState WHUnit WHUnit ≔ (
+def SelRel : Br PointedBridgeSelectionState SelUnit SelUnit ≔ (
   A ≔ RRel,
-  t ≔ wh_rrel,
+  t ≔ sel_rrel,
   centre ≔ (ungel ≔ r))
 
-def WHSquare : WeakHereditaryState⁽ᵖᵖ⁾ WHRel WHRel WHRel (rel WHUnit) ≔ (
+def SelSquare
+  : PointedBridgeSelectionState⁽ᵖᵖ⁾ SelRel SelRel SelRel (rel SelUnit)
+  ≔ (
   A ≔ RSquare,
-  t ≔ wh_rsquare,
+  t ≔ sel_rsquare,
   centre ≔ (ok ≔ h ↦ root_distinct (h .fst)))
 
-def wh_edge : BoundaryBase WeakHereditaryFamily ≔ (
-  s0 ≔ WHUnit,
-  s1 ≔ WHUnit,
-  s2 ≔ WHRel,
+def sel_edge : BoundaryBase PointedBridgeSelectionFamily ≔ (
+  s0 ≔ SelUnit,
+  s1 ≔ SelUnit,
+  s2 ≔ SelRel,
   z0 ≔ (),
   z1 ≔ ())
 
-def wh_base_bridge : Br (BoundaryBase WeakHereditaryFamily) wh_edge wh_edge
+def sel_base_bridge
+  : Br (BoundaryBase PointedBridgeSelectionFamily) sel_edge sel_edge
   ≔ (
-  s0 ≔ WHRel,
-  s1 ≔ rel WHUnit,
-  s2 ≔ sym WHSquare,
+  s0 ≔ SelRel,
+  s1 ≔ rel SelUnit,
+  s2 ≔ sym SelSquare,
   z0 ≔ (ungel ≔ bad_root),
   z1 ≔ ())
 
-def bad_label : BoundaryFibre WeakHereditaryFamily wh_edge ≔ (
+def bad_label : BoundaryFibre PointedBridgeSelectionFamily sel_edge ≔ (
   ungel ≔ bad_root)
 
-def no_left_square (z : BoundaryFibre WeakHereditaryFamily wh_edge)
-  (w : Br (BoundaryFibre WeakHereditaryFamily) wh_base_bridge z bad_label)
+def no_left_square
+  (z : BoundaryFibre PointedBridgeSelectionFamily sel_edge)
+  (w : Br (BoundaryFibre PointedBridgeSelectionFamily) sel_base_bridge z
+         bad_label)
   : Empty
   ≔ (sym w) .ok (rfl., rfl.)
 
 {` The same prescribed base bridge admits a complete seed. The
 opposite endpoint may be changed freely, but the specified bad
 target cannot be lifted over this bridge at all. `}
-def good_label : BoundaryFibre WeakHereditaryFamily wh_edge ≔ (ungel ≔ r)
+def good_label : BoundaryFibre PointedBridgeSelectionFamily sel_edge ≔ (
+  ungel ≔ r)
 
 def seed_square
-  : Br (BoundaryFibre WeakHereditaryFamily) wh_base_bridge good_label
-      good_label
+  : Br (BoundaryFibre PointedBridgeSelectionFamily) sel_base_bridge
+      good_label good_label
   ≔ sym (ok ≔ h ↦ root_distinct (h .snd))
 
 def no_dimension_one_lifts
-  (l : LiftOps (BoundaryBase WeakHereditaryFamily)
-         (BoundaryFibre WeakHereditaryFamily))
+  (l : LiftOps (BoundaryBase PointedBridgeSelectionFamily)
+         (BoundaryFibre PointedBridgeSelectionFamily))
   : Empty
   ≔
-  let w ≔ l .left wh_edge wh_edge wh_base_bridge bad_label in
+  let w ≔ l .left sel_edge sel_edge sel_base_bridge bad_label in
   no_left_square (w .fst) (w .snd)
 
 def no_dimension_two_fill
-  (f : FillAt (suc. (suc. zero.)) WeakHereditaryFamily)
+  (f : FillAt (suc. (suc. zero.)) PointedBridgeSelectionFamily)
   : Empty
   ≔ no_left_square good_label
       (f
-         (s0 ≔ wh_edge,
-          s1 ≔ wh_edge,
-          s2 ≔ wh_base_bridge,
+         (s0 ≔ sel_edge,
+          s1 ≔ sel_edge,
+          s2 ≔ sel_base_bridge,
           z0 ≔ good_label,
           z1 ≔ bad_label))
 
 {` At depth zero endpoint replacement is unconditional over every
 prescribed bridge. Its higher action exists as for any function. `}
-def weak_replace0 (r : BoundaryBase WeakHereditaryFamily)
-  (w : BoundaryFibre WeakHereditaryFamily r)
-  (a : WeakHereditaryFamily .fibre (r .s0))
-  (b : WeakHereditaryFamily .fibre (r .s1))
-  : rel (WeakHereditaryFamily .fibre) (r .s2) a b
+def bridge_selection_replace0
+  (r : BoundaryBase PointedBridgeSelectionFamily)
+  (w : BoundaryFibre PointedBridgeSelectionFamily r)
+  (a : PointedBridgeSelectionFamily .fibre (r .s0))
+  (b : PointedBridgeSelectionFamily .fibre (r .s1))
+  : rel (PointedBridgeSelectionFamily .fibre) (r .s2) a b
   ≔ r .s2 .t .choose a b
 
 {` Even a one-sided endpoint replacement with a freely chosen
 source cannot follow from the zero-depth replacement and seed. `}
-def weak_fixed_replacement0 : FixedEndpointReplacement WeakHereditaryFamily
+def bridge_selection_fixed_replacement0
+  : FixedEndpointReplacement PointedBridgeSelectionFamily
   ≔ (
-  target ≔ r w b ↦ weak_replace0 r w (r .z0) b,
-  source ≔ r w a ↦ weak_replace0 r w a (r .z1))
+  target ≔ r w b ↦ bridge_selection_replace0 r w (r .z0) b,
+  source ≔ r w a ↦ bridge_selection_replace0 r w a (r .z1))
 
 def seed_boundary1
-  : BoundaryBase (boundary_n (suc. zero.) WeakHereditaryFamily)
+  : BoundaryBase (boundary_n (suc. zero.) PointedBridgeSelectionFamily)
   ≔ (
-  s0 ≔ wh_edge,
-  s1 ≔ wh_edge,
-  s2 ≔ wh_base_bridge,
+  s0 ≔ sel_edge,
+  s1 ≔ sel_edge,
+  s2 ≔ sel_base_bridge,
   z0 ≔ good_label,
   z1 ≔ good_label)
 
 def no_fixed_replacement1
   (h : FixedEndpointReplacement
-         (boundary_n (suc. zero.) WeakHereditaryFamily))
+         (boundary_n (suc. zero.) PointedBridgeSelectionFamily))
   : Empty
   ≔ no_left_square good_label
       (h .target seed_boundary1 seed_square bad_label)
@@ -192,11 +204,15 @@ def no_fixed_replacement1
 Even the existence of a full seed does not help. `}
 def no_seeded_left_extension
   (extend : (r
-            : BoundaryBase (boundary_n (suc. zero.) WeakHereditaryFamily)) →
-            BoundaryFibre (boundary_n (suc. zero.) WeakHereditaryFamily) r →
-            (b : BoundaryFibre WeakHereditaryFamily (r .s1))
-            → Pair (BoundaryFibre WeakHereditaryFamily (r .s0))
-                (a ↦ rel (BoundaryFibre WeakHereditaryFamily) (r .s2) a b))
+            : BoundaryBase
+                (boundary_n (suc. zero.) PointedBridgeSelectionFamily)) →
+            BoundaryFibre
+              (boundary_n (suc. zero.) PointedBridgeSelectionFamily) r →
+            (b : BoundaryFibre PointedBridgeSelectionFamily (r .s1))
+            → Pair (BoundaryFibre PointedBridgeSelectionFamily (r .s0))
+                (a ↦
+                 rel (BoundaryFibre PointedBridgeSelectionFamily) (r .s2) a
+                   b))
   : Empty
   ≔
   let w ≔ extend seed_boundary1 seed_square bad_label in
@@ -208,5 +224,7 @@ def no_generic_successor
   (h : (G : Family) → FillAt zero. G → FillAt (suc. zero.) G
        → FillAt (suc. (suc. zero.)) G)
   : Empty
-  ≔ no_dimension_two_fill (h WeakHereditaryFamily weak_fill0 weak_fill1)
+  ≔ no_dimension_two_fill
+      (h PointedBridgeSelectionFamily bridge_selection_fill0
+         bridge_selection_fill1)
 

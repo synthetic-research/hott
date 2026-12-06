@@ -41,8 +41,8 @@ def AbstractBackwardFamily : Family ≔ (
 def abstract_backward_centre (s : AbstractBackwardState)
   : AbstractBackwardFibre s
   ≔ (
-  backward_transfer_with (s .N) (s .A) (s .B) (s .e) (s .Bf),
-  backward_comparison_with (s .N) (s .A) (s .B) (s .e) (s .Bf))
+  backward_transfer_with_bridge_equiv (s .N) (s .A) (s .B) (s .e) (s .Bf),
+  backward_comparison_with_bridge_equiv (s .N) (s .A) (s .B) (s .e) (s .Bf))
 
 def abstract_backward_rep : Rep BackwardFamily AbstractBackwardFamily ≔ (
   base ≔ s ↦ (N ≔ bridge_equiv, A ≔ s .A, B ≔ s .B, e ≔ s .e, Bf ≔ s .Bf),
