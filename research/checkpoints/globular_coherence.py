@@ -2,7 +2,6 @@
 
 from itertools import count
 
-
 NAMES = count()
 BASE = ("base",)
 
@@ -34,7 +33,10 @@ def subst(t, env):
         _, p, y, q, motive, branch = t
         y1, q1 = fresh(), fresh()
         return (
-            "j", subst(p, env), y1, q1,
+            "j",
+            subst(p, env),
+            y1,
+            q1,
             subst(motive, {**env, y: var(y1), q: var(q1)}),
             subst(branch, env),
         )
@@ -206,7 +208,9 @@ def check():
     # In the one-object S3 groupoid, independent loops need not commute.
     u, v = (1, 0, 2), (0, 2, 1)
     assert tuple(u[i] for i in v) != tuple(v[i] for i in u)
-    print(f"{checked} typed associators, {beta} reflexive computations, {substitutions} reindexings")
+    print(
+        f"{checked} typed associators, {beta} reflexive computations, {substitutions} reindexings"
+    )
     print("wrong branches and invalid loop expansion rejected; S3 noncommutation retained")
 
 
