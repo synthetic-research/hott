@@ -9,6 +9,18 @@ fibrancy/boundary/total_presentation.ny	fibrancy/boundary/hereditary_presentatio
 fibrancy/boundary/twin_boundary.ny	fibrancy/boundary/fibrewise_self_product.ny	TwinFamily → FibrewiseSelfProduct
 fibrancy/boundary/uniform_local.ny	fibrancy/boundary/hereditary_inhabitance.ny	defines Hereditary
 fibrancy/boundary/weak_local.ny	fibrancy/boundary/weak_compatible_sections.ny	holds WeakSectionSpec
+fibrancy/comparison/abstract_back_alignment.ny	fibrancy/comparison/abstract_backward_alignment.ny	back → backward
+fibrancy/comparison/abstract_back_bridge.ny	fibrancy/comparison/abstract_backward_bridge.ny	back → backward
+fibrancy/comparison/abstract_back_cube.ny	fibrancy/comparison/abstract_backward_cube.ny	back → backward
+fibrancy/comparison/abstract_back_family.ny	fibrancy/comparison/abstract_backward_family.ny	back → backward
+fibrancy/comparison/abstract_back_grid.ny	fibrancy/comparison/abstract_backward_grid.ny	back → backward
+fibrancy/comparison/abstract_back_square.ny	fibrancy/comparison/abstract_backward_square.ny	back → backward
+fibrancy/comparison/abstract_back_transfer.ny	fibrancy/comparison/abstract_backward_transfer.ny	back → backward
+fibrancy/comparison/abstract_bridge.ny	fibrancy/comparison/abstract_forward_bridge.ny	forward counterpart of abstract_backward_bridge.ny
+fibrancy/comparison/abstract_cube.ny	fibrancy/comparison/abstract_forward_cube.ny	forward counterpart of abstract_backward_cube.ny
+fibrancy/comparison/abstract_next_family.ny	fibrancy/comparison/abstract_forward_family.ny	"next" retired; defines AbstractForwardFamily
+fibrancy/comparison/abstract_next_transfer.ny	fibrancy/comparison/abstract_forward_transfer.ny	"next" retired; forward counterpart of abstract_backward_transfer.ny
+fibrancy/comparison/abstract_square.ny	fibrancy/comparison/abstract_forward_square.ny	forward counterpart of abstract_backward_square.ny
 fibrancy/comparison/back_transfer.ny	fibrancy/comparison/backward_transfer.ny	back → backward
 fibrancy/comparison/backward_step.ny	fibrancy/comparison/backward.ny	core backward definitions; avoids clashing with observations.ny
 fibrancy/comparison/backward_step_fibrant.ny	fibrancy/comparison/backward_observation_fibrant.ny	Step → Observations
@@ -31,6 +43,8 @@ fibrancy/comparison/forward_step_rebase.ny	fibrancy/comparison/forward_observati
 fibrancy/comparison/fresh_reverse_alignment.ny	fibrancy/comparison/fresh_backward_alignment.ny	reverse → backward
 fibrancy/comparison/higher.ny	fibrancy/comparison/canonical_boundaries.ny	"higher" was opaque; the file's own heading
 fibrancy/comparison/long_spec.ny	fibrancy/comparison/forward_specs.ny	holds forward_right_spec/forward_left_spec
+fibrancy/comparison/native_identity_patch.ny	fibrancy/comparison/native_identity_replacement.ny	patch retired
+fibrancy/comparison/outer_unit_reduction.ny	fibrancy/comparison/replacement_unit_reduction.ny	reduces the replacement unit laws
 fibrancy/comparison/rebase_tower.ny	fibrancy/comparison/identity_action_tower.ny	action of identity comparisons on fillers
 fibrancy/comparison/relative_calibration.ny	fibrancy/comparison/relative_identity_comparison.ny	calibration → identity comparison
 fibrancy/comparison/relative_code_patch.ny	fibrancy/comparison/replacement_families.ny	holds Forward/BackwardReplacementFamily
@@ -39,6 +53,7 @@ fibrancy/comparison/reverse_obs.ny	fibrancy/comparison/backward_specs.ny	holds b
 fibrancy/comparison/reverse_selection_uniform.ny	fibrancy/comparison/backward_selection_uniform.ny	reverse → backward
 fibrancy/comparison/step_input_fibrancy.ny	fibrancy/comparison/observation_input_fibrancy.ny	Step → Observations
 fibrancy/comparison/total_criterion.ny	fibrancy/comparison/hereditary_criterion.ny	Total → Hereditary
+fibrancy/comparison/unit_reflection.ny	fibrancy/comparison/replacement_unit_injectivity.ny	reflection → injectivity, for the replacement unit laws
 fibrancy/examples/back_child_fill.ny	fibrancy/examples/backward_child_fill.ny	back → backward
 fibrancy/examples/back_cross_child.ny	fibrancy/examples/backward_cross_child.ny	back → backward
 fibrancy/examples/back_cross_selection.ny	fibrancy/examples/backward_cross_selection.ny	back → backward
@@ -52,11 +67,16 @@ fibrancy/foundations/inner_contract.ny	fibrancy/foundations/inner_contraction.ny
 fibrancy/foundations/local.ny	fibrancy/foundations/dependent_equality.ny	holds eqd and compare_lift; "local" said nothing
 fibrancy/foundations/transfer.ny	fibrancy/foundations/fibrancy_transfer.ny	holds isFibrant, forward_transfer and FibrancyComparison
 fibrancy/obstructions/fresh_root_probe.ny	fibrancy/obstructions/joint_projection_obstruction.ny	proves no_joint_outer_left_inverse
+fibrancy/obstructions/observation_reflection.ny	fibrancy/obstructions/observation_injectivity.ny	FibreReflects → FibrewiseInjective
+fibrancy/obstructions/trace_reflection.ny	fibrancy/obstructions/trace_separation.ny	TraceReflectsAt → TraceSeparatesAt
+fibrancy/obstructions/weak_hereditary_square.ny	fibrancy/obstructions/bridge_selection_square.ny	WeakHereditary → BridgeSelection
+fibrancy/obstructions/weak_total_square.ny	fibrancy/obstructions/bridge_selection_square.ny	WeakTotal → BridgeSelection
 fibrancy/tests/code_patch_probes.ny	fibrancy/tests/comparison_replacement_probes.ny	Code → Comparison; patch retired
 fibrancy/tests/comparison_tower_depths.ny	fibrancy/tests/comparison_tower_dimensions.ny	depth → dimension
 fibrancy/tests/negative_back_eta.ny	fibrancy/tests/negative_backward_eta.ny	probe bad_backward_eta
 fibrancy/tests/negative_eta.ny	fibrancy/tests/negative_forward_eta.ny	probe bad_forward_eta; parallels the backward test
 fibrancy/tests/negative_fib_copy_eta.ny	fibrancy/tests/negative_fibrancy_eta.ny	probe bad_fibrancy_eta
+fibrancy/tests/negative_native_identity_patch.ny	fibrancy/tests/negative_native_identity_replacement.ny	patch retired
 fibrancy/tests/rebase_probes.ny	fibrancy/tests/comparison_composition_probes.ny	rebase retired
 obstruction/tests/repair.ny	obstruction/tests/selected_branch_criterion.ny	"repair" said nothing about the content
 obstruction/tests/total.ny	obstruction/tests/hereditary.ny	Total → Hereditary

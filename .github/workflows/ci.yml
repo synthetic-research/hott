@@ -87,11 +87,26 @@ jobs:
 
       - name: python3 verify.py check
         run: |
+          set -o pipefail
           status=0
-          python3 verify.py check "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
-          cat "$RUNNER_TEMP/output.txt"
+          python3 verify.py check "$NARYA" 2>&1 | tee "$RUNNER_TEMP/output.txt" || status=$?
           { echo '```'; cat "$RUNNER_TEMP/output.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+      # Source-only snapshot of the exact checked Git tree for local reproduction.
+      # No compiler, credentials, build outputs or untracked files are included.
+      - name: Archive checked source tree
+        if: ${{ !cancelled() }}
+        run: git archive --format=tar.gz --output="$RUNNER_TEMP/checked-source.tar.gz" HEAD
+
+      - name: Upload checked source tree
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: checked-source
+          path: ${{ runner.temp }}/checked-source.tar.gz
+          if-no-files-found: error
+          retention-days: 1
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

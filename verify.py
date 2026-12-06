@@ -339,6 +339,8 @@ def check_accepted(binary, suite, flag_set, args, names, timeout, report):
         "checking each alone",
         flush=True,
     )
+    for code, body in errors(diagnostics(outcome[1])):
+        print(f"Narya {code}: {body}", flush=True)
     for name in names:
         outcome = run_narya(binary, [*args, name], tests_dir, timeout)
         run = record_run(report, suite, args, [name], outcome)
@@ -446,7 +448,7 @@ def check(args, report, refuse):
 
 # Narya reformats each file named on its command line that it accepts, in place.
 FORMAT_FLAGS = ["-source-only", "-no-write-compiled"]
-DIFF_LINES = 40
+DIFF_LINES = 500
 
 
 def format_sources(args, refuse):
@@ -463,10 +465,16 @@ def format_sources(args, refuse):
             # Narya leaves a file it stops on as it is, so the expected rejections keep
             # their own layout.
             for flag_set, names in accepted_groups(suites[suite]).items():
-                exit_code, _, error, _ = run_narya(
+                exit_code, output, error, _ = run_narya(
                     binary, [*flag_sets[flag_set], *FORMAT_FLAGS, *names], copy, args.timeout
                 )
                 if exit_code != 0:
+                    errs = errors(diagnostics(output))
+                    if errs:
+                        for code, body in errs:
+                            print(f"Narya {code}: {body}", file=sys.stderr, flush=True)
+                    elif output:
+                        print(output[-8000:], file=sys.stderr, flush=True)
                     refuse(
                         f"Narya did not accept the {flag_set} files of {suite} "
                         f"({error or f'exit {exit_code}'}), so it formats none of them; "

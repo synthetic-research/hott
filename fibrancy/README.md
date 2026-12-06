@@ -49,16 +49,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 32 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 48 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 36 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 66 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
-| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
+| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 117 modules are registered for verification; none was discarded.
+All 160 fibrancy source cases are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -175,6 +175,75 @@ All 117 modules are registered for verification; none was discarded.
   the raw cancellation boundary; self-comparison coherence on all prescribed
   faces and fixed-bridge transport remain open.
 
+- [Prescribed-bridge extension](boundary/prescribed_bridge.ny) and
+  [comparison specialisation](comparison/prescribed_comparison_bridge.ny):
+  a current-dimension section supplies a seed at the prescribed base bridge.
+  Local opposite-endpoint replacement permits section lifting with mere
+  chosen input-slice inhabitants. Both actual comparison families have
+  the replacement operation at dimension zero, without a full next-dimension
+  filler as an additional input. The higher operation remains open.
+- [Bridge selection square obstruction](obstructions/bridge_selection_square.ny):
+  complete global dimension-zero and dimension-one fillers, and fixed-base
+  endpoint replacement at dimension zero, do not imply even a one-sided
+  extension at dimension one, with a full seed at the prescribed bridge and
+  the opposite endpoint free. This is not an obstruction for the
+  specialised comparison families.
+
+- [Fresh endpoint grids](boundary/fresh_input_pair.ny) and
+  [actual child inputs](comparison/fresh_child_endpoints.ny):
+  mutually inverse packing of two independent complete parameter grids,
+  natural under pointwise maps. The actual backward inverse-image input
+  commutes with this packing at arbitrary dimension. These simplify
+  the fresh identity method's input; evaluation still needs the earlier
+  supplied comparison sections. The full cube attempt remains unchecked
+  (see checkpoint XXXII for the resource-bound experiment).
+
+- [Direct fresh axes](boundary/direct_fresh_axes.ny) and
+  [direct fresh parameters](boundary/direct_fresh_parameters.ny):
+  invertible whole-family axis exchange without evaluating inverse
+  equivalence witnesses, with complete fresh parameter packing.
+  [Recursive cube first](comparison/cube_recursive_first.ny) constructs
+  all twenty first-component methods from a dimension-two section, with
+  actual local providers and recursive child. [Conditional seed assembly](comparison/cube_seed_assembly.ny)
+  checks all forty methods using a supplied cube for the fresh methods.
+  The independent recursive dependent comparison component has not yet
+  completed within the local resource bound.
+
+- [Parameterised transfer](comparison/abstract_forward_transfer.ny) and
+  [comparison family](comparison/abstract_forward_family.ny): keep
+  BridgeEquivInterface as a state field, with FibrancyComparison now the
+  specialisation of FibrancyComparisonWithBridgeEquiv to the existing
+  bridge_equiv. The representation from the original forward family has
+  an identity fibre equivalence.
+  The [bridge](comparison/abstract_forward_bridge.ny),
+  [square](comparison/abstract_forward_square.ny) and
+  [cube](comparison/abstract_forward_cube.ny) each construct both full recursive
+  components. [Closed forward cube filler](comparison/abstract_forward_fill.ny)
+  supplies the lower-dimension sections and pulls the full cube back to the
+  actual original forward family. This establishes dimension three, not
+  arbitrary dimension or the backward cube. See checkpoint XXXIV for
+  local verification and the foundational regression requirement.
+
+- [Parameterised backward transfer](comparison/abstract_backward_transfer.ny),
+  [backward family](comparison/abstract_backward_family.ny) and
+  [complete inverse-image grids](comparison/abstract_backward_grid.ny):
+  construct actual backward transfer and child comparisons for an
+  arbitrary BridgeEquivInterface, retaining the fixed source input grid
+  and the outer paths in the inverse fibres. The
+  [backward bridge](comparison/abstract_backward_bridge.ny),
+  [square](comparison/abstract_backward_square.ny) and
+  [cube](comparison/abstract_backward_cube.ny) check both dependent components,
+  using the outer equality of the two first witnesses as an input to
+  the recursive comparison. [Closed backward cube filler](comparison/abstract_backward_fill.ny)
+  supplies the lower sections and specialises by the identity-fibre
+  representation to the original backward family. Both original
+  comparison families have full fillers through dimension three. No
+  arbitrary-dimensional assembly theorem is inferred.
+
+- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both actual replacement units. [Native identity replacement](comparison/native_identity_replacement.ny) checks present and fresh computations, not full outer equality.
+- [Observation injectivity](obstructions/observation_injectivity.ny) and [replacement unit injectivity](comparison/replacement_unit_injectivity.ny) give dimension-uniform injectivity and conditional unit reductions. [Local tuple agreement](comparison/local_tuple_agreement.ny) and [recursive traces](comparison/recursive_tuple_trace.ny) give equality of specified complete local evaluations; [trace separation](obstructions/trace_separation.ny) is mutually derivable with the fibres being outer subsingletons at its indicated dimension and is refuted for a generic example. The specialised units remain open.
+- The [marked-axis](../research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) and [stratified-universe](../research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) notes give external conditional semantics. [Marked dependent fields](comparison/marked_dependent_fields.ny), [corecursion equations](comparison/marked_corecursion.ny), and [outer graph equivalence](foundations/outer_graph_equivalence.ny) are checked native probes, not a complete native model or independent metatheory.
+
 ## Verification and history
 
 From the repository root run:
@@ -182,7 +251,11 @@ From the repository root run:
     python3 verify.py check /absolute/path/to/narya --suite fibrancy
     python3 verify.py format --check /absolute/path/to/narya --suite fibrancy
 
-Use the pinned revision in pins.json and nonmodal parametric mode. Every
+Use the pinned revision in pins.json and nonmodal parametric mode.
+The standard CI check job also uploads a source-only Git archive of its
+exact checked commit for one day. Its tar commit ID can be compared with
+the verification tree's commit. Obtain the compiler separately using the
+existing pins; the source archive contains no compiler binary. Every
 source is registered by its path relative to the suite root in tests.json.
 Accepted and rejected source files are checked against their actual
 expectations. Historical checkpoint notes are in

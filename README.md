@@ -14,7 +14,7 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 ## Current theory
 
-Two lines of partial results approach that target. This section states what the sources now prove; the [checkpoint notes](research/checkpoints/README.md) record how each result was reached. Paths are relative to [fibrancy/](fibrancy/README.md), and the terms are defined in the [glossary](#glossary).
+Several lines of partial results approach that target. This section states what the sources now prove; the [checkpoint notes](research/checkpoints/README.md) record how each result was reached. Paths are relative to [fibrancy/](fibrancy/README.md), and the terms are defined in the [glossary](#glossary).
 
 ### One-sided lifts of observations
 
@@ -37,13 +37,34 @@ Open: obtain fixed-endpoint transport for the comparison families from ordinary 
 
 Open: transport along the hereditarily inhabited input slices, which can change the underlying comparison states; and self-comparison coherence on all proper faces that keeps an arbitrary prescribed base bridge.
 
+### Prescribed bridges and fillers through dimension three
+
+- **Prescribed-bridge extension.** A section at any dimension provides a seed along an arbitrary prescribed base bridge ([boundary/prescribed_bridge.ny](fibrancy/boundary/prescribed_bridge.ny)); extending that seed by replacing both endpoints would suffice for a successor filler. Both comparison families have fixed-base endpoint replacement at dimension zero, and a section extends using only chosen related inputs, ordinary lifts and local endpoint replacement, without transport along varying input states ([comparison/prescribed_comparison_bridge.ny](fibrancy/comparison/prescribed_comparison_bridge.ny)).
+- **Bridge selection.** Complete lower-dimension fillers and dimension-zero endpoint replacement do not imply even next-dimension one-sided extension with the opposite witness freely chosen, despite an explicit seed at the prescribed bridge ([obstructions/bridge_selection_square.ny](fibrancy/obstructions/bridge_selection_square.ny)). This is not an obstruction for the comparison families themselves.
+- **Fresh endpoint grids.** Two independent complete fresh endpoint grids pack and unpack by mutually inverse maps, natural under pointwise maps at arbitrary internal dimension ([boundary/fresh_input_pair.ny](fibrancy/boundary/fresh_input_pair.ny)). The actual forward child inputs and backward inverse-image inputs admit this simpler representation ([comparison/fresh_child_endpoints.ny](fibrancy/comparison/fresh_child_endpoints.ny)).
+- **Forward cube.** From a dimension-two full comparison section, all twenty methods of the first fibrancy component of an arbitrary forward cube check, with unconditional fresh local providers and a recursive fresh child ([comparison/cube_recursive_first.ny](fibrancy/comparison/cube_recursive_first.ny)). Parameterising the comparison type over the bridge equivalence (`FibrancyComparisonWithBridgeEquiv`) and carrying that parameter in the mathematical state gives a complete closed forward filler at dimension three, `forward_cube_fill : FillAt cube_dimension_three ForwardFamily` ([comparison/abstract_forward_fill.ny](fibrancy/comparison/abstract_forward_fill.ny)). `FibrancyComparison` keeps its name and signature as the specialisation to `bridge_equiv`.
+- **Backward cube.** The same parameterisation, with no further foundational change, gives the complete closed backward filler `backward_cube_fill : FillAt cube_dimension_three BackwardFamily` ([comparison/abstract_backward_fill.ny](fibrancy/comparison/abstract_backward_fill.ny)). Outer path induction defines the relative child equivalence, and a contractible complete grid over fixed source inputs aligns the first component before each recursive comparison call. Both comparison families therefore have checked fillers through dimension three.
+
+### Dimension-uniform conditional reduction
+
+- **Unital endpoint replacement.** [unital_replacement.ny](fibrancy/boundary/unital_replacement.ny) proves that a full outer self-replacement unit closes under the boundary-family transformation and gives an internal successor at every `Dim`. [unital_successor.ny](fibrancy/comparison/unital_successor.ny) specialises this to the actual comparison replacement algorithms, deriving all fillers and bisimulation from `ForwardReplacementUnit` and `BackwardReplacementUnit` as explicit parameters. Neither unit is established.
+- **Native identity replacement.** [native_identity_replacement.ny](fibrancy/comparison/native_identity_replacement.ny) verifies present and fresh local computations and exact recursive fresh-child forwarding. [The full native conversion probe](fibrancy/tests/negative_native_identity_replacement.ny) is rejected. This does not refute propositional outer equality.
+
+- **Injectivity and finite traces.** [Observation injectivity](fibrancy/obstructions/observation_injectivity.ny) propagates a supplied proof of fibrewise injectivity through arbitrary relative boundaries and refutes injectivity for the generic forgetful Root and Joint observers. [Replacement unit injectivity](fibrancy/comparison/replacement_unit_injectivity.ny) relates observation η to injectivity of the observations and derives the actual replacement units from it. [Local tuple agreement](fibrancy/comparison/local_tuple_agreement.ny) and [recursive tuple traces](fibrancy/comparison/recursive_tuple_trace.ny) establish agreement for the specified complete local evaluations at arbitrary internal dimensions and finite trace lengths. [Trace separation](fibrancy/obstructions/trace_separation.ny) is mutually derivable with the fibres being outer subsingletons at the indicated dimension, and unrestricted trace separation is refuted. Neither agreement nor the generic obstruction decides the actual specialised units.
+
+Open: the specialised unit hypotheses or another unconditional dimension-uniform construction.
+
+### External semantic investigation
+
+[Checkpoint XXXVII](research/checkpoints/CHECKPOINT-XXXVII.md) concludes at XXXVII-N. The [marked-axis coalgebra note](research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) constructs an external presheaf-slice functor, its Yoneda splitting, substitution laws and final coalgebra. Terminality of the actual comparison families remains conditional on the native signature interpretation and local terminality. The [stratified-universe note](research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) gives a small-family classifier and size argument with a schematic level audit, not a checked level assignment. Narya's current unrestricted Type:Type is not modelled by this hierarchy. The checked [marked field](fibrancy/comparison/marked_dependent_fields.ny), [child](fibrancy/comparison/marked_corecursion.ny) and [outer graph](fibrancy/foundations/outer_graph_equivalence.ny) probes are specific equations, not a general soundness or productivity theorem. No semantic equality is promoted to a syntactic proof.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
 | --- | --- |
 | [Native computation](native/README.md) | Generic forward and backward univalence transport compute judgmentally in the tested native HOTT construction; the tested derived J has typal beta but not the proposed generic strict beta. |
 | [Indexed M-type obstruction](obstruction/TECHNICAL-NOTE.md) | The universal comparison forces outer uniqueness and inverse transport; a crisp modal counterexample refutes the forward-only principle. Restricted strict-label lifting has a criterion with selected branches. |
-| [Fibrancy](fibrancy/README.md) | Specialised transfer, complete arbitrary-boundary forward and backward bridge and square fillers, hereditary inhabitance of compatible-section packages, exact fibre-fibrancy and internal all-dimensional filling criteria, and the fixed-signature one-sided lift criterion. |
+| [Fibrancy](fibrancy/README.md) | Specialised transfer, complete arbitrary-boundary forward and backward fillers through dimension three, conditional dimension-uniform successor from the actual replacement units, hereditary inhabitance of compatible-section packages, exact fibre-fibrancy and internal all-dimensional filling criteria, and the fixed-signature one-sided lift criterion. |
 | [Higher-codata obstructions](fibrancy/obstructions/) | Internal nonmodal refutations of a generic outer left inverse for particular forgetful projections, including the joint square projections. These do not refute the observation η laws or an assembler retaining fresh observations. |
 | [Cubical Agda probes](agda/README.md) | Prepared but not independently executed. |
 
