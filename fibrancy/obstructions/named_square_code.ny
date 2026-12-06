@@ -6,9 +6,8 @@ import "marked_axis_probes"
 
 {` Use one shared canonical type declaration, not two
 generative occurrences of the same sig syntax. `}
-def NamedEmptySquare
-  : Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾
-  ≔ sig (x .ungel : Empty)
+def NamedEmptySquare : Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ ≔ sig (
+  x .ungel : Empty )
 
 def named_empty_fresh_square : Square ≔ [
 | .root.1 ↦ rel Unit

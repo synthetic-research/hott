@@ -29,7 +29,9 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXXIV](CHECKPOINT-XXXIV.md)
 - [Checkpoint XXXV](CHECKPOINT-XXXV.md)
 - [Checkpoint XXXVI (conditional reduction)](CHECKPOINT-XXXVI.md)
-- [Checkpoint XXXVII (in progress)](CHECKPOINT-XXXVII.md)
+- [Checkpoint XXXVII (concluded at N; conditional semantics)](CHECKPOINT-XXXVII.md)
+  - [Marked-axis coalgebra semantics](XXXVII-MARKED-AXIS-COALGEBRA.md)
+  - [Stratified type-code universe](XXXVII-STRATIFIED-UNIVERSE.md)
 
 ## Names
 

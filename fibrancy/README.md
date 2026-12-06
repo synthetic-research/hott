@@ -58,7 +58,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 140 modules are registered for verification; none was discarded.
+All 160 fibrancy source cases are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -239,6 +239,10 @@ All 140 modules are registered for verification; none was discarded.
   representation to the original backward family. Both original
   comparison families have full fillers through dimension three. No
   arbitrary-dimensional assembly theorem is inferred.
+
+- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both actual replacement units. [Native identity patch](comparison/native_identity_patch.ny) checks present and fresh computations, not full outer equality.
+- [Observation reflection](obstructions/observation_reflection.ny) and [unit reflection](comparison/unit_reflection.ny) give dimension-uniform reflection and conditional unit reductions. [Local tuple agreement](comparison/local_tuple_agreement.ny) and [recursive traces](comparison/recursive_tuple_trace.ny) give equality of specified complete local evaluations; [trace reflection](obstructions/trace_reflection.ny) is mutually derivable with outer thinness at its indicated dimension and is refuted for a generic example. The specialised units remain open.
+- The [marked-axis](../research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) and [stratified-universe](../research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) notes give external conditional semantics. [Marked dependent fields](comparison/marked_dependent_fields.ny), [corecursion equations](comparison/marked_corecursion.ny), and [outer graph equivalence](foundations/outer_graph_equivalence.ny) are checked native probes, not a complete native model or independent metatheory.
 
 ## Verification and history
 

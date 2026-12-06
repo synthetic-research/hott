@@ -10,6 +10,7 @@ import "backward"
 import "eta_assembly"
 import "endpoint_replacement"
 import "comparison_tower"
+import "observation_families"
 import "unital_successor"
 
 {` An outer left inverse is sufficient for reflection, and a
@@ -67,10 +68,6 @@ def no_root_factored_unit (P : Edge → Edge) (g : Type → Edge)
   : Empty
   ≔ no_root_observation_reflection
       (factor_reflects_from_unit Edge Type RootCode g P k u)
-
-def ForwardObservationFamily : Family ≔ (
-  base ≔ ForwardBoundary,
-  fibre ≔ ForwardObservations)
 
 def ForwardNativeFamily : Family ≔ (
   base ≔ ForwardBoundary,
@@ -130,10 +127,6 @@ def forward_patch_reflects_n (n : Dim) (h : ForwardReplacementUnit)
       (boundary_n n ForwardNativeFamily)
       (map_n n ForwardNativeFamily ForwardNativeFamily forward_patch_map)
   ≔ self_patch_reflects_n n ForwardNativeFamily forward_self_patch h
-
-def BackwardObservationFamily : Family ≔ (
-  base ≔ BackwardBoundary,
-  fibre ≔ BackwardObservations)
 
 def BackwardNativeFamily : Family ≔ (
   base ≔ BackwardBoundary,

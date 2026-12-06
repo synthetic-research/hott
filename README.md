@@ -14,7 +14,7 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 ## Current theory
 
-Three lines of partial results approach that target. This section states what the sources now prove; the [checkpoint notes](research/checkpoints/README.md) record how each result was reached. Paths are relative to [fibrancy/](fibrancy/README.md), and the terms are defined in the [glossary](#glossary).
+Several lines of partial results approach that target. This section states what the sources now prove; the [checkpoint notes](research/checkpoints/README.md) record how each result was reached. Paths are relative to [fibrancy/](fibrancy/README.md), and the terms are defined in the [glossary](#glossary).
 
 ### One-sided lifts of observations
 
@@ -50,7 +50,13 @@ Open: transport along the hereditarily inhabited input slices, which can change 
 - **Unital endpoint replacement.** [unital_replacement.ny](fibrancy/boundary/unital_replacement.ny) proves that a full outer self-replacement unit closes under the boundary-family transformation and gives an internal successor at every `Dim`. [unital_successor.ny](fibrancy/comparison/unital_successor.ny) specialises this to the actual comparison replacement algorithms, deriving all fillers and bisimulation from `ForwardReplacementUnit` and `BackwardReplacementUnit` as explicit parameters. Neither unit is established.
 - **Native identity patch.** [native_identity_patch.ny](fibrancy/comparison/native_identity_patch.ny) verifies present and fresh local computations and exact recursive fresh-child forwarding. [The full native conversion probe](fibrancy/tests/negative_native_identity_patch.ny) is rejected. This does not refute propositional outer equality.
 
-Open: the specialised unit hypotheses or another unconditional dimension-uniform construction, and independent metatheory. [Checkpoint XXXVII](research/checkpoints/CHECKPOINT-XXXVII.md) investigates extensionality and independence.
+- **Reflection and finite traces.** [Observation reflection](fibrancy/obstructions/observation_reflection.ny) propagates a supplied reflector through arbitrary relative boundaries and refutes reflection for the generic forgetful Root and Joint observers. [Unit reflection](fibrancy/comparison/unit_reflection.ny) relates observation η to equality reflection and derives the actual replacement units from it. [Local tuple agreement](fibrancy/comparison/local_tuple_agreement.ny) and [recursive tuple traces](fibrancy/comparison/recursive_tuple_trace.ny) establish agreement for the specified complete local evaluations at arbitrary internal dimensions and finite trace lengths. [Trace reflection](fibrancy/obstructions/trace_reflection.ny) is mutually derivable with outer thinness at the indicated dimension, and unrestricted trace reflection is refuted. Neither agreement nor the generic obstruction decides the actual specialised units.
+
+Open: the specialised unit hypotheses or another unconditional dimension-uniform construction.
+
+### External semantic investigation
+
+[Checkpoint XXXVII](research/checkpoints/CHECKPOINT-XXXVII.md) concludes at XXXVII-N. The [marked-axis coalgebra note](research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) constructs an external presheaf-slice functor, its Yoneda splitting, substitution laws and final coalgebra. Terminality of the actual comparison families remains conditional on the native signature interpretation and local terminality. The [stratified-universe note](research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) gives a small-family classifier and size argument with a schematic level audit, not a checked level assignment. Narya's current unrestricted Type:Type is not modelled by this hierarchy. The checked [marked field](fibrancy/comparison/marked_dependent_fields.ny), [child](fibrancy/comparison/marked_corecursion.ny) and [outer graph](fibrancy/foundations/outer_graph_equivalence.ny) probes are specific equations, not a general soundness or productivity theorem. No semantic equality is promoted to a syntactic proof.
 
 ## Established results and available theory
 
@@ -58,7 +64,7 @@ Open: the specialised unit hypotheses or another unconditional dimension-uniform
 | --- | --- |
 | [Native computation](native/README.md) | Generic forward and backward univalence transport compute judgmentally in the tested native HOTT construction; the tested derived J has typal beta but not the proposed generic strict beta. |
 | [Indexed M-type obstruction](obstruction/TECHNICAL-NOTE.md) | The universal comparison forces outer uniqueness and inverse transport; a crisp modal counterexample refutes the forward-only principle. Restricted strict-label lifting has a criterion with selected branches. |
-| [Fibrancy](fibrancy/README.md) | Specialised transfer, complete arbitrary-boundary forward and backward bridge and square fillers, hereditary inhabitance of compatible-section packages, exact fibre-fibrancy and internal all-dimensional filling criteria, and the fixed-signature one-sided lift criterion. |
+| [Fibrancy](fibrancy/README.md) | Specialised transfer, complete arbitrary-boundary forward and backward fillers through dimension three, conditional dimension-uniform successor from the actual replacement units, hereditary inhabitance of compatible-section packages, exact fibre-fibrancy and internal all-dimensional filling criteria, and the fixed-signature one-sided lift criterion. |
 | [Higher-codata obstructions](fibrancy/obstructions/) | Internal nonmodal refutations of a generic outer left inverse for particular forgetful projections, including the joint square projections. These do not refute the observation η laws or an assembler retaining fresh observations. |
 | [Cubical Agda probes](agda/README.md) | Prepared but not independently executed. |
 

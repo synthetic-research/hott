@@ -730,3 +730,51 @@ and signature-interpretation assumptions, not an internal
 proof of comparison units, syntactic normalization,
 independence or universe fibrancy. No axiom, hole or
 changed test expectation.
+
+## Conclusion — scope frozen at XXXVII-N
+
+Exact-head CI run 47644874355 at 4e15ab22 passed 180/180
+expected mathematical outcomes (169 expected accepts and
+11 expected rejections) and 49/49 archived replay cases,
+on pinned Narya 900e3a04. The formatter accepted all 169
+positive sources and reported layout differences only in
+marked_corecursion.ny, outer_graph_equivalence.ny and
+named_square_code.ny. All reported hunks are applied with
+whole-file whitespace-only checks. The named shared-code
+square computation, paired child laws and coherent graph
+equivalence/transport probes are therefore verified at
+that head. The square transport E0000 experiment remains
+an unverified reproducer in the semantic note, not a test
+expectation or a refutation of the equality.
+
+In response to the review, remove duplicate definitions
+of ForwardObservationFamily and BackwardObservationFamily
+from unit_reflection.ny and explicitly import their original
+declarations in observation_families.ny. The original
+bodies are identical. Keep native family maps and all
+theorems unchanged. No manifest change. Exact-head
+verification after this consolidation is required.
+
+The constructive result of XXXVI is a checked internal
+successor conditional on the two actual replacement units.
+XXXVII proves the reflection reductions, local tuple and
+finite trace agreement, and the generic trace-reflection
+obstruction; none inhabits those units unconditionally.
+The marked-axis and stratified-universe notes describe
+external constructions conditional on the interpretation
+of the indicated signatures, not an independent model of
+the checked native development. No proof of stratification,
+normalization, productivity, consistency, independence,
+or inner universe fibrancy is claimed. The current
+single-universe compiler does not provide such a guarantee.
+
+The research scope of this PR ends here. Further work
+belongs in separate constructive and metatheoretic
+developments: actual replacement units or a weaker
+sufficient invariant; direct external local terminality
+without appealing to checked native contractions;
+mechanically checked level stratification and the
+native interpretation; and a justified computational
+equality-coinduction rule. Prepare the anomalous transport
+reproducer for upstream separately. No upstream report
+has been submitted. No merge without owner approval.
