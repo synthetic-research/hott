@@ -1,0 +1,308 @@
+# XXXVII-H — Marked-axis coalgebra semantics
+
+Status: external categorical construction for the indicated signatures,
+conditional identification with the native fragment. Not a compiler
+verified model, not an independence or normalisation theorem.
+
+## 1. Ambient category and marked context
+
+Let C be the binary semicartesian cube category (substitutions of
+variables by constants or distinct variables, with permutations);
+write E = Set^(C^op). Use a larger ambient universe for the categories
+of elements and Kan extensions. The size of the universe classifier
+and closure of the chosen small universe are separate obligations.
+Interpret outer eq, at this stage, by diagonal equality in E,
+not by a cubical path type.
+
+For a base presheaf S, write E_S = E/S, equivalently presheaves on
+el(S). Let D:C->C add a distinguished last coordinate and send a
+substitution alpha to alpha+id_1. Let M_S = S o D^op, the presheaf
+of marked base cells. Write
+  j: el(M_S) -> el(S), (c,s) |-> (D c,s).
+On arrows j acts by D. Its pullback on presheaves j^* is
+precomposition; j_* = Ran_(j^op) is its right adjoint. This is not
+a claim that the context-shift operation is internally definable
+in Narya. It is external category theory.
+
+For X in E_S, j^*X(c,s) is the WHOLE X-cell over the marked base
+cell s, with no endpoint chosen afresh. A natural map out of
+j^*X specifies a field in a context with one distinguished
+coordinate. Its values at every unmarked context c, including
+every generalized input, are part of the map. Symmetry gives
+the field along any chosen coordinate; naturality under
+alpha+id_1 gives compatibility in the other coordinates.
+Substitutions deleting the marked axis are not in this
+marked-arrow category: the field has no projection along a
+missing axis. Degenerate marked cells are still objects
+of el(M_S), not removed. The assignment does NOT assert a
+new prescribed computation along a degeneracy of the marked
+axis. Whether native syntax imposes extra equations there,
+and how the interpretation handles those equations, must
+be checked separately.
+
+## 2. A concrete class of functors
+
+Over M_S take input presheaves I_R, I_L, I_C with projections
+q_R,q_L,q_C to M_S (equivalently projections of their element
+categories). Take local tuple families T_R over I_R and T_L
+over I_L, and a child-base map c:I_C->S. Here c maps a cell
+at unmarked dimension d to a state at dimension d, not d+1.
+In element categories it sends (d,input) to (d,c(input)).
+Write Pi_q for dependent product, equivalently the right Kan
+extension of a family along the input projection.
+
+Define on E_S:
+  L = Pi_(q_R) T_R x Pi_(q_L) T_L  (over M_S)
+  R(X) = Pi_(q_C) c^* X            (over M_S)
+  H(X) = j_* (L x R(X)).
+
+All products are in the appropriate slice. On morphisms,
+H acts by c^*, Pi_(q_C), product with the identity of L, and j_*.
+By the adjunction, a coalgebra X -> H(X) is exactly a natural
+map j^*X -> L x R(X). By dependent-product adjunction this is
+equivalently:
+- for each marked X-cell and each compatible right/left input,
+  a complete local tuple (not independently selected code);
+- for each marked X-cell and compatible child input,
+  a child X-cell over c(input).
+The tuple types and child-base map depend on the fixed S-cell
+and input, not on the marked X-cell. Morphisms of coalgebras
+are exactly the maps over S commuting with these operations.
+This specifies a genuine external category of structured
+presheaves; no appeal to induction on cube dimension.
+
+Since c^*, Pi and j_* preserve limits, H preserves limits
+of nonempty connected diagrams: product with fixed L does
+so (the limit of a nonempty connected constant L-diagram
+is L). In particular H preserves limits of inverse omega
+chains. Thus it has a final coalgebra: start from 1 in E_S
+and form the final sequence 1 <- H1 <- H^2 1 <- ... .
+Its limit Z has an isomorphism Z -> H Z because applying H
+commutes with the limit and the shifted sequence is cofinal
+for limits. Every coalgebra has a unique compatible cone
+into this sequence, obtained by successive applications of
+its structure map; this gives its unique map into Z, which
+is a coalgebra morphism by the same limit equations.
+This argument concerns the external large category; it
+does not prove small-universe closure.
+
+If T_R and T_L are terminal in their respective slices, L
+is terminal, and H preserves the terminal object. In this
+case the final coalgebra is already 1, without the omega
+construction. This establishes terminality of the proposed
+signature, not yet of a native type.
+
+## 3. Instantiate the two native signatures separately
+
+Source: fibrancy/foundations/fibrancy_transfer.ny, definitions
+isFibrant and FibrancyComparisonWithBridgeEquiv (with N fixed
+to bridge_equiv for the latter's concrete instance).
+
+First, take S to be the type classifier (universe of small
+presheaf families, with suitable size). In a marked cell
+A2 over A0,A1, take input families A0 and A1 respectively.
+The two local tuple families are
+  T_R(a0) = Sigma(a1:A1). A2(a0,a1),
+  T_L(a1) = Sigma(a0:A0). A2(a0,a1).
+The child input is (a0,a1), and c sends it to A2(a0,a1).
+These data define H_F by section 2. Its local families
+need not be terminal; finality follows by the omega
+construction in the ambient category. This is a candidate
+interpretation of the five methods of isFibrant.
+
+Second, given that interpretation K of isFibrant, take
+S = (A,B,e,Af,Bf) with Af:K(A), Bf:K(B), e an outer Eqv.
+In a marked context, the right and left input families
+are A0 and A1, respectively. The right local tuple is the
+pair of eq and eqd codes relating the actual source
+transport/lift, mapped through e, to the actual target
+transport/lift at e.to(a0). Left is analogous. These local
+types are determined by the base state (including Af,Bf),
+not by the comparison witness. The child input is (b0,b1)
+in B0 x B1, and c sends it to
+  (A2(e0.fro b0,e1.fro b1), B2(b0,b1),
+   bridge_equiv(...,b0,b1),
+   Af2.id(e0.fro b0,e1.fro b1), Bf2.id(b0,b1)).
+With an abstract N, include it in S and use its actual
+child operation, just as in the native declaration.
+This defines H_Q, again with a final coalgebra Q by
+section 2. No need to assume its local code types are
+terminal for arbitrary Af,Bf (they may be empty).
+
+These are two successive final coalgebras, not a circular
+definition of K and Q. The interpretation of the outer
+type constructors, Eqv, universe and bridge_equiv on
+which the construction depends is assumed here. The
+existence of final objects for the indicated functors
+does not check the rest of the language.
+
+## 4. Combined comparison functors
+
+Now fix a forward state S_+=(A,B,e,Af) or backward
+state S_-=(A,B,e,Bf). Let the proposed total comparison
+objects C_+ and C_- be the dependent sums in
+ForwardFibre and BackwardFibre, interpreted using K,Q.
+
+Use the following data over M_(S_±):
+- T_R, T_L are the complete local transport/lift/code
+  tuples of forward_right_spec, forward_left_spec or
+  backward_right_spec, backward_left_spec at an actual
+  source input. The unknown fibrancy transport/lift and
+  its comparison code are one dependent tuple.
+- Forward child input: (b0,b1) in B0 x B1. The child
+  state is forward_child_state (with Af2.id); the output
+  is the pair of target fibrancy child and comparison
+  child, at that same state.
+- Backward child input: BackwardChoice, namely (a,b,p0,p1)
+  with p_i:e_i.fro(b_i)=a_i. The child state is
+  backward_choice_child (with Bf2.id); the output is
+  backward_choice_value. This parameter keeps the
+  source-indexed fibrancy child and target-indexed
+  comparison child aligned.
+
+These formulas are the base/input part of the existing
+checked child maps in fresh_child_uniform.ny and
+backward_cross_child.ny. In this diagonal outer-equality
+model, e is an isomorphism of input presheaves, with inverse
+e.fro. Consequently a section of the complete forward
+local tuple family is EXACTLY the original pair of
+target-indexed observation and source-indexed code:
+precompose the observation with e.to to pack, recover
+it with e.fro to unpack. The dependent code is transported
+along the inverse laws, which are literal equalities in
+this model. The backward local tuple uses the same source
+input for both fields. The map BackwardChoice -> B0 x B1
+is an isomorphism (each inverse-image a and diagonal
+path is uniquely determined); its projection to A0 x A1
+is also an isomorphism by e. Thus the combined backward
+child section is exactly a source-indexed first child
+and a target-indexed code child with the prescribed
+dependency, not two independently chosen outputs.
+All these claims are natural in the unmarked context
+because they use maps and inverses in the presheaf slices.
+
+The four complete tuple families are terminal in their
+input slices: their checked outer contractions
+(SectionSpec.c) interpret as a section and diagonal
+equality from each element to its centre. Equivalently
+their component sets are singletons at every generalized
+input. This uses validity of the local contraction
+lemmas in the ambient interpretation. Therefore the
+combined H_+ and H_- of section 2 preserve terminal objects.
+Their final coalgebras are terminal.
+
+## 5. Why the dependent total is final, under the stated interpretation
+
+There is a more precise bridge than simply assuming that
+the sum of two final coalgebras is final.
+
+For any combined coalgebra X over S_+, forget the comparison
+code from its local tuples; unpack child data as above.
+Regarding X as an object over the unknown type B yields
+an H_F-coalgebra: the actual target-indexed transport/lift
+and child transition. By finality of K there is a unique
+operation-preserving map X -> K over B. Together with its
+original state, this determines a map X -> (A,B,e,Af,Bf)
+with Bf equal to that interpretation of the unknown
+fibrancy. The remaining codes and child transitions now
+make X a coalgebra for H_Q over this expanded state:
+the first map's coalgebra-morphism equations are precisely
+what identifies its child Bf with Bf2.id at the chosen
+inputs. Hence finality of Q gives a unique compatible map
+X -> Q over the expanded state, i.e. X -> C_+ over S_+.
+Both maps commute with all marked operations. Conversely
+the projections and local packing of C_+ provide its own
+combined coalgebra structure. Any combined morphism to C_+
+must first be the unique K-map after forgetting the code,
+then the unique Q-map over the expanded state. Therefore
+C_+ is final for H_+.
+
+The backward proof forgets the code to obtain a K-coalgebra
+over A instead. The child is recovered at each actual
+A input by the natural inverse of the BackwardChoice
+projection; the Q-code is recovered at each B input by
+the other projection. The K-morphism child equation is
+used at the aligned source input, not a fresh unrelated
+choice. The same two applications of finality prove C_-
+final for H_-. More generally these forgetful constructions
+use the map between base slices induced by the projection
+to A or B; an object over the larger base is an object
+over the smaller base by composition, and naturality of
+the child-base square gives the coalgebra on that object.
+No preservation of finality by an arbitrary dependent
+sum is asserted.
+
+This is an external categorical proof for the proposed
+marked-operation semantics. In that semantics C_± are
+terminal over S_±, so every full boundary fibre is
+a singleton, the actual replacement units hold, and
+all-dimensional comparison filling holds. Any natural
+endomorphism over S_± is the identity. This gives a
+candidate positive semantic explanation of the original
+unit, rather than a separation model.
+
+## 6. Remaining obligations and falsification tests
+
+The construction interprets the two signatures as ordinary
+coalgebras on marked-context presheaves and proves their
+external finality/terminality there. The key unproved
+identification is that these coalgebra operations and
+morphisms give exactly the intended native semantics,
+including substitution of arbitrary cube terms, the
+compiler's higher comatches and their beta rules,
+constraints on marked-axis degeneracies (if any),
+and permissible corecursion. A proof of semantics for
+the full nonmodal fragment, including the universe,
+indexed data, outer eq elimination and accepted recursive
+definitions, is not supplied by this note. A model of
+just these abstract signatures is not an independent
+consistency proof of all the checked source. Nor does
+it prove any judgmental equality or give an internal
+computational equality coinduction rule.
+
+The Root/Joint counterexamples are compatible with the
+construction: their local root field takes values in a
+universe, not a terminal tuple family. A Root signature
+has H(X)=j_*U (a constant endofunctor), so its final
+coalgebra is j_*U, not 1. Restricting to the visible
+ordinary field loses higher components of the Kan
+extension. This provides a concrete sanity check; one
+must still interpret the exact Root/Gel witnesses in
+the complete model before claiming a validated model
+of their proofs.
+
+A strong next step is to check the marked-axis semantics
+against actual upstream rules, rather than treat
+finality as an axiom of the implementation. In particular
+check the relation between the universe of higher
+codata comatches and j_*, and the computation of a
+field under sym and substitution along a marked-axis
+degeneracy. If the proposed model fails, identify that
+specific rule. If it succeeds, semantic thinness still
+does not imply syntactic derivability: the final
+coalgebra semantics may validate equations between
+nonconvertible terms. Computational equality and
+independence require additional work.
+
+## References and scope
+
+- Narya, Higher datatypes and codatatypes:
+  https://narya.readthedocs.io/en/latest/higher-types.html
+  describes one-dimensional fields, axis-indexed instances,
+  symmetry, and the context shift for higher copatterns.
+- Narya, HOTT inside parametricity:
+  https://narya.readthedocs.io/en/latest/hott.html#hott-inside-parametricity
+  gives the five-field fibrancy signature.
+- Narya, Parametricity:
+  https://narya.readthedocs.io/en/latest/parametricity.html
+  identifies semicartesian cubical sets as a semantic setting.
+- Altenkirch, Chamoun, Kaposi, Shulman, Internal parametricity,
+  without an interval, https://arxiv.org/abs/2307.06448,
+  establishes a presheaf model for that theory.
+- Kolomatskaia, Shulman, Displayed type theory and
+  semi-simplicial types, https://arxiv.org/abs/2311.18781,
+  is a relevant but distinct theory of displayed coinduction.
+
+The marked-context endofunctor and the two-stage finality
+argument here are a proposed construction in this research,
+not results attributed to these references.

@@ -466,3 +466,46 @@ The formatter accepted all 163 expected-accept sources and
 reported layout only in recursive_tuple_trace.ny. The full
 reported patch is applied here, checking whitespace only.
 XXXVII-G is still a candidate; new exact-head CI is required.
+
+## XXXVII-H — explicit marked-axis coalgebra construction
+
+The XXXVII-G formatter (run 47639801961, job 146051337959)
+reported four E0300 errors: CompatibleSectionFamily was
+not explicitly imported in trace_reflection.ny. Add
+comparison/observation_families, where it is declared.
+No proof statements or expectations changed; remaining
+typechecking and layout still need exact-head CI.
+
+New external note [XXXVII-MARKED-AXIS-COALGEBRA.md](XXXVII-MARKED-AXIS-COALGEBRA.md)
+specifies an actual endofunctor on the presheaf slice:
+H(X) = j_*(L x Pi_q c^*X), with j adding a marked axis.
+Its coalgebras are natural families of local tuples and
+child operations at all generalized contexts. The
+functor preserves inverse omega limits, hence admits
+a final coalgebra in the ambient category. It preserves
+the terminal object when the local tuple types are
+terminal. Instantiate first the ordinary fibrancy
+signature K and then comparison Q over fixed Af,Bf;
+combine the signatures over fixed Af or Bf and show
+finality of their dependent total by two successive
+uses of finality (forget code, interpret the unknown
+fibrancy, then interpret code over the resulting state).
+This is more precise than assuming a dependent sum of
+final objects is final. In the diagonal outer-equality
+presheaf interpretation, forward input coverage and
+backward paired-child coverage use the actual input
+isomorphisms. The checked local contractions make
+the combined local tuples terminal, so the proposed
+combined coalgebras are terminal.
+
+The result is conditional on the stated marked-operation
+interpretation and validity of the input maps and
+local contractions. The identification with Narya's
+native higher codata/comatch semantics, especially
+marked-axis degeneracies, arbitrary substitutions,
+universe size and accepted corecursion, is not proved.
+It is not a model of all of Narya, an independence
+result, or an internal proof of the units. The note
+explains precisely where a semantic validation must
+now concentrate. No new axiom, proof hole or test
+expectation; 174 cases unchanged.
