@@ -37,6 +37,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXVIII-B–C: Relative observation requests](XXXVIII-RELATIVE-OBSERVATION-REQUESTS.md)
   - [XXXVIII-D–J: Relative guarded decoder](XXXVIII-RELATIVE-GUARDED-DECODER.md)
   - [XXXVIII-K: Restricted substitution kernel](XXXVIII-SUBSTITUTION-KERNEL.md)
+  - [XXXVIII-L: Dependent local covers](XXXVIII-DEPENDENT-LOCAL-COVERS.md)
 
 ## Names
 
