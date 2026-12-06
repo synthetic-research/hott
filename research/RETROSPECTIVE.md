@@ -1,6 +1,6 @@
 # Retrospective of the computational HoTT investigation
 
-Draft of 6 December 2026, incomplete: part 1 is written and parts 2 to 4 are outlined. It authorises no research.
+Draft of 6 December 2026. Parts 1, 2 and 4 are written, and part 3 is deferred. It authorises no research, and its decision awaits the owner's answer to the question in part 2.
 
 This retrospective covers the whole investigation and ends with a decision on whether and how to continue, as the [research protocol](PROTOCOL.md) requires. It starts by comparing our target with what the authors of higher observational type theory (HOTT) have built themselves, because that comparison decides whether the target is worth pursuing at all.
 
@@ -51,41 +51,61 @@ Our target, `ComparisonDiagonalLifts`, is equivalent to `ComparisonBisimulation`
 - **What the evidence supports.** The strong-fibrancy construction is a candidate internal interpretation of HOTT, conditional on the ambient theory and the four stated axioms. Narya accepting it does not establish consistency, stratification or computational soundness; Narya has `Type : Type`.
 - **We missed it.** The strong-fibrancy files are at the very revision our [obstruction note](../obstruction/TECHNICAL-NOTE.md) cites. This repository never mentions them, or `univalence_ee`.
 
-### 1.5 What this means for the decision
+### 1.5 What this means
+
+Our own conclusions from the sources above:
+
+- **Strong fibrancy is a model, not a route to computation.** Its README describes it as a model. As written, its universe transport one level up is stuck on the axioms. Making those axioms compute would itself need transport in the universe, which is the operation being defined. As far as we can see, that is circular.
+- **Transport in the universe is the open problem.** Univalence itself is handled: by glue in native HOTT, and for bridges and squares in parametric mode. No source we have checked moves a correspondence along a square, let alone along higher cubes uniformly in dimension. Our work, the authors' weak-fibrancy file and their strong route all stop there.
+- **The axioms carry computation in this proof.** `Gel_η`, `ua_contract` and `sfib_prop` feed the universe's higher transports. Whether another implementation can avoid them is the open problem again.
+- **The main obstacle** to a computational HOTT is making transport and lifting in the universe compute uniformly in every dimension.
 
 The review that proposed this retrospective listed three outcomes:
 
-1. **The authors have a promising mechanism we overlooked.** Partly. Strong fibrancy avoids our obligation and gives a fibrant universe in a model. But it takes its higher structure from a univalent outer layer and conflicts with our semantics, and as written its universe transport is stuck on the axioms.
-2. **Our remaining problem matches theirs, and we have a plausible strategy for it.** No. Our problem is related to the authors' unfinished weak-fibrancy work, but we have no strategy for it beyond conditional reductions.
-3. **Neither.** Then the investigation would be suspended.
+1. The authors have a promising mechanism we overlooked.
+2. Our problem matches theirs, and we have a plausible strategy for it.
+3. Neither, and the investigation is suspended.
 
-Interim conclusion, to be confirmed in part 4: `ComparisonDiagonalLifts` is paused as the research target, and no new target is proposed. Removing the four axioms is not a target either, because we do not know whether native HOTT needs that. The next step is to learn how the authors intend the universe to compute natively, by asking them. Contacting them needs the owner's approval. Candidate questions:
+The first holds only for a model, not for computation. The second does not hold. `ComparisonDiagonalLifts` stays paused, and no new target is proposed. Only the authors could tell us whether unpublished work exists, and that matters only if the investigation resumes.
 
-- Is strong fibrancy meant only as an internal model, or also as the route to native HOTT's universe operations?
-- How should transport in the universe compute natively, in particular when a correspondence is moved along a square? In `sfib_universe.ny` the centre for that operation depends on the axioms.
-- Do any of the four axioms need computational content natively?
-- What do they regard as the main obstacle to completing HOTT?
+## 2. What "definitive" means
 
-## 2. What "definitive" means (to write)
+The investigation set out to find a definitive computational foundation of homotopy type theory without saying what would count. We separate three kinds of requirement:
 
-Separate the essential requirements from the rest:
+| Requirement | Kind |
+| --- | --- |
+| Univalence that computes | Essential |
+| Canonicity | Essential |
+| Decidable type checking | Essential |
+| Higher identity types that are not truncated | Essential |
+| A consistent universe hierarchy | Essential |
+| No primitive interval or chosen cube shapes | The original preference; the owner decides whether it is essential |
+| Few primitives, elegance, a practical implementation | Desirable |
 
-- **Essential:** computational univalence, canonicity, decidable type checking, non-truncated higher identity types and a consistent universe hierarchy.
-- **Original preference:** no primitive interval or chosen cube shapes.
-- **Desirable:** few primitives, elegance and a practical implementation.
+We score theories and their implementations separately. Narya, for instance, has `Type : Type`, which HOTT as a theory need not have.
 
-Score theories and their implementations separately. For example, Narya today has `Type : Type`.
+- **Cubical type theories come closest.** Univalence is provable and computes ([Cohen, Coquand, Huber and Mörtberg][cchm]), and canonicity holds ([Huber][huber]). For the cartesian variant with univalent universes, normalisation is proved, so judgemental equality is decidable ([Sterling and Angiuli][sa]). These results are for different variants. Cubical Agda is a practical implementation. Cubical type theories fail only the original preference: the interval and cube shapes are primitive.
+- **HOTT meets the original preference.** It has no interval, and its identity types are defined by observation. The parametric theory beneath it has a presheaf model and canonicity ([Altenkirch, Chamoun, Kaposi and Shulman][acks]), but that theory has no fibrancy or univalence. For HOTT itself, univalence computes for glue types, but transport in the universe is open (part 1), and no source we have checked proves canonicity or decidable type checking.
 
-## 3. Phase by phase (to write)
+## 3. Phase by phase (deferred)
 
-For each phase, record the positive hypothesis, what was established, why it stopped, and whether it gave an advantage over an existing theory. The review's list of phases is still to be checked against the checkpoint notes:
+The decision below does not depend on this part. If the investigation resumes, record for each phase its hypothesis, what it established, why it stopped and whether it gave an advantage over an existing theory. The review's list of phases still has to be checked against the checkpoint notes:
 
 - stellar resolution;
 - native higher codata;
 - observation machines (XXXVIII);
 - the independent groupoid calculus and restriction-invertible families (XXXIX).
 
-## 4. Decision (to write)
+## 4. Decision
+
+Both answers to the open question in part 2 stop the research work. They differ in what we conclude.
+
+- **If "no primitive interval" is a preference,** the cubical type theories already meet the essential requirements, so the investigation's question is answered. HOTT's remaining advantage does not justify an open problem without a strategy. The investigation closes, and this repository stays as a record.
+- **If it is essential,** HOTT is the only candidate we know of, and its crux is open: transport in the universe, uniformly in dimension. We have no strategy for it, and none appears in the sources we checked. The investigation is suspended. It resumes only with a positive hypothesis about the universe that passes the [research protocol](PROTOCOL.md), or when progress on it is published.
+
+In either case `ComparisonDiagonalLifts` stays paused, no numbered checkpoints are added, and nothing else should depend on this research. Asking the HOTT authors about unpublished work is worthwhile only if the investigation resumes.
+
+**Owner's decision:** to be recorded here.
 
 [narya]: https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb
 [hott-doc]: https://github.com/gwaithimirdain/narya/blob/900e3a04910c3abcc1fd84d68b1f447d6572acdb/docs/source/hott.rst
@@ -98,3 +118,7 @@ For each phase, record the positive hypothesis, what was established, why it sto
 [isf]: https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/isstrongfibrant.ny
 [sfu]: https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/sfib_universe.ny
 [sfa]: https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/sfib_axioms.ny
+[cchm]: https://arxiv.org/abs/1611.02108
+[huber]: https://arxiv.org/abs/1607.04156
+[sa]: https://arxiv.org/abs/2101.11479
+[acks]: https://arxiv.org/abs/2307.06448
