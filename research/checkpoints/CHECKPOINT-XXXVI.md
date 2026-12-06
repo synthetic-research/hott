@@ -381,3 +381,44 @@ not be superseded in turn before its first error has been recovered.
 Pinned Narya is unavailable in the authoring runtime (upstream
 download inaccessible), so the new one-sided declarations and
 all outstanding candidates still require CI. No manifest change.
+
+## XXXVI-G — repair the reported outer-unit elaboration failures
+
+The diagnostic improvement in XXXVI-F worked. Run 47634856638,
+layout job 146035563795, reports seven errors, all in
+comparison/outer_unit_reduction.ny, before the full per-file
+check completes. They are E0401 at the two identity-patch
+reductions (matching does not substitute the fixed left
+endpoint), E1200 at unit_pair_path (eqd not exposed as a
+datatype at the projected pair arguments), and two E0401
+reports for each specialised full-unit assembly (Pair^p is
+not definitionally Pair). These are actual compiler errors,
+not evidence against any outer unit hypothesis.
+
+Repair the two identity-patch reductions by two ordinary
+congruences and concatenation, with the same equality hypotheses
+and conclusion. Replace the duplicate pair equality proof by
+the existing checked pair_decode from hereditary_inhabitance.
+At each specialised full-unit assembly construct an ordinary
+dependent pair from the native first/code projections; apply
+pair_decode there and outer.ap of the explicit native packing
+map. The original full native equality remains the result.
+No outer eta for codata is introduced; the pack is the actual
+record constructor, not a decoder of projected native methods.
+
+The two generic paired self-patch lemmas in
+replacement_fresh_unit.ny use the same left-endpoint pattern
+as the reported reductions, so proactively replace them by
+congruence and concatenation as well. The final reflexive-code
+patch reduces to the original related pair by the existing
+definition. The four nondegenerate specialised probes remain
+unchanged. The formatter stopped at outer_unit_reduction;
+absence of further diagnostics does not certify those probes
+or the new one-sided declarations.
+
+The new commit leaves every expected outcome and the compiler
+pin unchanged. It supersedes the diagnostic run after extracting
+its first errors. Exact-head CI remains necessary, including
+canonical layout and the verifier replay. No new mathematical
+hypothesis, specialised unit, or all-dimensional comparison
+filler is claimed.

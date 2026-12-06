@@ -3,6 +3,7 @@ import "../foundations/dependent_equality"
 import "../foundations/contraction"
 import "../foundations/bridge_equivalence"
 import "../foundations/fibrancy_transfer"
+import "../boundary/hereditary_inhabitance"
 import "backward_specs"
 import "identity_comparison"
 import "comparison_observations"
@@ -43,7 +44,17 @@ def identity_patch_reduce (A0 A1 : Type) (A2 : Br Type A0 A1)
   : eq (Br isFibrant A2 f0 f1)
       (replace_fibrancy_endpoints A0 A1 A2 f0 f1 f0 f1 k0 k1 w)
       (identity_patch A0 A1 A2 f0 f1 w)
-  ≔ match h0, h1 [ rfl., rfl. ↦ rfl. ]
+  ≔
+  let X ≔ IdentityCode A0 f0 in
+  let Y ≔ IdentityCode A1 f1 in
+  let Z ≔ Br isFibrant A2 f0 f1 in
+  let i0 ≔ comparison_refl A0 f0 in
+  let i1 ≔ comparison_refl A1 f1 in
+  let F : X → Y → Z ≔ a b ↦
+    replace_fibrancy_endpoints A0 A1 A2 f0 f1 f0 f1 a b w in
+  eq.cat Z (F k0 k1) (F i0 k1) (F i0 i1)
+    (outer.ap X Z (a ↦ F a k1) k0 i0 h0)
+    (outer.ap Y Z (F i0) k1 i1 h1)
 
 def identity_patch_reversed (A0 A1 : Type) (A2 : Br Type A0 A1)
   (f0 : isFibrant A0) (f1 : isFibrant A1)
@@ -61,7 +72,17 @@ def identity_patch_reduce_reversed (A0 A1 : Type) (A2 : Br Type A0 A1)
   : eq (Br isFibrant A2 f0 f1)
       (replace_fibrancy_endpoints_reversed A0 A1 A2 f0 f1 f0 f1 k0 k1 w)
       (identity_patch_reversed A0 A1 A2 f0 f1 w)
-  ≔ match h0, h1 [ rfl., rfl. ↦ rfl. ]
+  ≔
+  let X ≔ IdentityCode A0 f0 in
+  let Y ≔ IdentityCode A1 f1 in
+  let Z ≔ Br isFibrant A2 f0 f1 in
+  let i0 ≔ comparison_refl A0 f0 in
+  let i1 ≔ comparison_refl A1 f1 in
+  let F : X → Y → Z ≔ a b ↦
+    replace_fibrancy_endpoints_reversed A0 A1 A2 f0 f1 f0 f1 a b w in
+  eq.cat Z (F k0 k1) (F i0 k1) (F i0 i1)
+    (outer.ap X Z (a ↦ F a k1) k0 i0 h0)
+    (outer.ap Y Z (F i0) k1 i1 h1)
 
 {` A native bridge-level forwarding law. It is not the judgmental
 codata eta rejected by negative_fibrancy_eta. The two orientations
@@ -84,7 +105,7 @@ def unit_pair_path (X : Type) (P : X → Type) (u v : Pair X P)
   (p : eq X (u .fst) (v .fst))
   (q : eqd X P (u .fst) (v .fst) p (u .snd) (v .snd))
   : eq (Pair X P) u v
-  ≔ match p, q [ rfl., rfl. ↦ rfl. ]
+  ≔ pair_decode X P u v p q
 
 def ForwardUnitFirst (r : ForwardBoundary) : Type
   ≔ Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst)
@@ -135,8 +156,15 @@ def ForwardCodeUnit (p : ForwardFirstUnit) : Type
 def forward_full_unit_from_parts (p : ForwardFirstUnit)
   (q : ForwardCodeUnit p) : ForwardReplacementUnit
   ≔ r w ↦
-    unit_pair_path (ForwardUnitFirst r) (ForwardUnitCode r)
-      (forward_replace r w (r .z0) (r .z1)) w (p r w) (q r w)
+    let X ≔ ForwardUnitFirst r in
+    let P ≔ ForwardUnitCode r in
+    let D ≔ Pair X P in
+    let E ≔ ForwardBoundaryFibre r in
+    let u : D ≔ (forward_replace_first r w (r .z0) (r .z1),
+                 forward_replace_comparison r w (r .z0) (r .z1)) in
+    let v : D ≔ (w .fst, w .snd) in
+    let pack : D → E ≔ z ↦ (z .fst, z .snd) in
+    outer.ap D E pack u v (unit_pair_path X P u v (p r w) (q r w))
 
 def BackwardUnitFirst (r : BackwardBoundary) : Type
   ≔ Br isFibrant (r .s2 .A) (r .z0 .fst) (r .z1 .fst)
@@ -187,6 +215,13 @@ def BackwardCodeUnit (p : BackwardFirstUnit) : Type
 def backward_full_unit_from_parts (p : BackwardFirstUnit)
   (q : BackwardCodeUnit p) : BackwardReplacementUnit
   ≔ r w ↦
-    unit_pair_path (BackwardUnitFirst r) (BackwardUnitCode r)
-      (backward_replace r w (r .z0) (r .z1)) w (p r w) (q r w)
+    let X ≔ BackwardUnitFirst r in
+    let P ≔ BackwardUnitCode r in
+    let D ≔ Pair X P in
+    let E ≔ BackwardBoundaryFibre r in
+    let u : D ≔ (backward_replace_first r w (r .z0) (r .z1),
+                 backward_replace_comparison r w (r .z0) (r .z1)) in
+    let v : D ≔ (w .fst, w .snd) in
+    let pack : D → E ≔ z ↦ (z .fst, z .snd) in
+    outer.ap D E pack u v (unit_pair_path X P u v (p r w) (q r w))
 
