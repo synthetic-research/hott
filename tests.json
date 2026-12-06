@@ -146,6 +146,9 @@
       "comparison/relative_calibration.ny": {"flags": "parametric"},
       "comparison/calibration_tower.ny": {"flags": "parametric"},
       "tests/negative_self_cancellation.ny": {"flags": "parametric", "rejects": {"probe": "bad_self_cancellation", "error": "E0401", "markers": ["unequal head", "does not equal"]}},
+      "boundary/prescribed_bridge.ny": {"flags": "parametric"},
+      "comparison/prescribed_comparison_bridge.ny": {"flags": "parametric"},
+      "obstructions/weak_total_square.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

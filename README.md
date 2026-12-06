@@ -28,6 +28,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXX](research/checkpoints/CHECKPOINT-XXX.md) constructs recursive observational self-cancellation laws and exact relative identity comparisons between the first bridges of two independently given full comparison witnesses on the same boundary. The latter have the literal identity comparison codes at their two endpoints, without changing either prescribed first bridge. Uniform paired-boundary packing supplies the complete calibration at arbitrary internal depth, with both first projections recovered by whole-map equalities and compatible self-normalization data on its prescribed faces. Applying this normalization to all proper faces while preserving an arbitrary prescribed base bridge remains open; the whole-code judgmental self-cancellation law is rejected.
 
+[Checkpoint XXXI](research/checkpoints/CHECKPOINT-XXXI.md) constructs fixed-base endpoint replacement for the actual comparison families at depth zero and a section extension algorithm using only chosen related inputs, ordinary lifts and local endpoint replacement, without transport along varying input states. A section at any depth provides a seed along an arbitrary prescribed base bridge; extending that seed by replacing both endpoints would suffice for a successor filler. A new internal obstruction shows that complete lower-depth fillers and depth-zero endpoint replacement do not imply even next-depth one-sided extension with the opposite witness freely chosen, despite an explicit seed at the prescribed bridge. The specialised higher extension remains open.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |

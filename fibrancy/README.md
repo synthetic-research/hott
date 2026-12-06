@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 32 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 48 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 33 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 49 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
-| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
+| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 117 modules are registered for verification; none was discarded.
+All 120 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -173,6 +173,20 @@ All 117 modules are registered for verification; none was discarded.
   boundary; normalization of all prescribed faces and fixed-bridge
   transport remain open.
 
+- [Prescribed-bridge extension](boundary/prescribed_bridge.ny) and
+  [comparison specialisation](comparison/prescribed_comparison_bridge.ny):
+  a current-depth section supplies a seed at the prescribed base bridge.
+  Local opposite-endpoint replacement permits section lifting with mere
+  chosen input-slice inhabitants. Both actual comparison families have
+  the replacement operation at depth zero, without a full next-depth
+  filler as an additional input. The higher operation remains open.
+- [Weak total square obstruction](obstructions/weak_total_square.ny):
+  complete global depth-zero and depth-one fillers, and fixed-base
+  endpoint replacement at depth zero, do not imply even a one-sided
+  extension at depth one, with a full seed at the prescribed bridge and
+  the opposite endpoint free. This is not an obstruction for the
+  specialised comparison families.
+
 ## Verification and history
 
 From the repository root run:
@@ -180,7 +194,11 @@ From the repository root run:
     python3 verify.py check /absolute/path/to/narya --suite fibrancy
     python3 verify.py format --check /absolute/path/to/narya --suite fibrancy
 
-Use the pinned revision in pins.json and nonmodal parametric mode. Every
+Use the pinned revision in pins.json and nonmodal parametric mode.
+The standard CI check job also uploads a source-only Git archive of its
+exact checked commit for one day. Its tar commit ID can be compared with
+the verification tree's commit. Obtain the compiler separately using the
+existing pins; the source archive contains no compiler binary. Every
 source is registered by its path relative to the suite root in tests.json.
 Accepted and rejected source files are checked against their actual
 expectations. Historical checkpoint notes are in
