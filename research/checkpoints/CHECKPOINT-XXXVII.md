@@ -123,3 +123,63 @@ coinduction rule. Separate a proof of C from a proof of U.
 Do not claim nonderivability, independence, or consistency
 from the toy model or failed conversion probes. No new axioms,
 holes or finite-dimensional filler enumeration.
+
+## XXXVII-D — observation eta versus actual patch reflection (candidate)
+
+Exact-head run 47637849647 at 6e565ffc passed 170/170 expected
+mathematical outcomes and 49/49 archived replay cases on pinned
+Narya 900e3a04. XXXVII-A, including both explicit obstruction
+theorems and internal reflect_n, is checked. All canonical layout
+hunks for its only failing file are applied, with a whole-file
+whitespace check.
+
+The new module comparison/unit_reflection.ny makes the reported
+E->U reduction independently reproducible and specifies a
+distinct necessary condition for U. Given an observer with a
+specified right inverse, an outer left inverse and uniform
+equality reflection are mutually derivable. The forward and
+backward ordinary observation packages already have checked
+right inverses. Therefore their particular observation eta
+types are interderivable with the corresponding reflection
+types (not an equivalence of witness types).
+
+The actual full replacement at unchanged endpoints preserves
+the original ordinary observation package by the checked
+replacement observation laws. Reflection thus implies the
+specialised unit, and eta implies reflection. Combined with
+XXXVI, this gives a route from both observation etas to
+ComparisonBisimulation using internal induction rather than
+the earlier conditional nested observation-eta corecursion.
+These implications do not say that observation eta is
+consistent or necessary for the comparison theorem.
+
+Conversely, a unit for the actual self-patch implies reflection
+of that self-patch at every internal boundary dimension, by
+XXXVII-A. These self-patches are functions over the family of
+native comparison boundary fibres; n counts ADDITIONAL
+boundary dimensions. A collision at any such dimension with
+provably distinct inputs refutes the unit, without a
+normalisation or canonicity theorem. The necessary condition
+is not asserted to be sufficient. We must test the actual
+map_n of the self-patch, not the observation map or a newly
+selected replacement.
+
+The generic factor_reflects_from_unit lemma shows that a
+patch factoring through an incomplete observer cannot be
+unital if that observer fails reflection. The Root example
+provides an internal no-go for this situation with arbitrary
+decoder and pointwise outer factorisation. It is not a
+counterexample to a specialised comparison unit: no such
+factorisation or collision of the actual comparison patch
+has been proved. Ordinary observation preservation alone
+does NOT establish factorisation through observations.
+
+Next: seek an actual higher-action collision of the
+comparison self-patches (including their dependent code
+component), or construct a model distinguishing their unit
+from observation eta. The existing identity-patch fresh
+child computation suggests that the first component might
+retain rather than discard its input higher information.
+171 expected cases; all new declarations need exact-head
+verification. No new axiom, hole, changed existing expectation,
+or claim of independence.

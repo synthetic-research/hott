@@ -179,6 +179,7 @@
       "comparison/outer_unit_reduction.ny": {"flags": "parametric"},
       "comparison/native_identity_patch.ny": {"flags": "parametric"},
       "obstructions/observation_reflection.ny": {"flags": "parametric"},
+      "comparison/unit_reflection.ny": {"flags": "parametric"},
       "tests/negative_native_identity_patch.ny": {"flags": "parametric", "rejects": {"probe": "bad_native_identity_patch", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}}
     }
   }
