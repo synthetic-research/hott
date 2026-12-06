@@ -33,6 +33,8 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [Marked-axis coalgebra semantics](XXXVII-MARKED-AXIS-COALGEBRA.md)
   - [Stratified type-code universe](XXXVII-STRATIFIED-UNIVERSE.md)
 
+- [Checkpoint XXXVIII (direct boundary extension)](CHECKPOINT-XXXVIII.md)
+
 ## Names
 
 The notes use the names of their time. The vocabulary was revised after
