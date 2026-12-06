@@ -42,6 +42,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXXIX-A: Independent inner identity](XXXIX-INNER-IDENTITY.md)
   - [XXXIX-B: Higher identity and coherent reflexive contraction](XXXIX-HIGHER-IDENTITY.md)
   - [XXXIX-C: Uniform path coalgebra and truncation barrier](XXXIX-PATH-COALGEBRA.md)
+  - [XXXIX-D: Local globular coherence compiler](XXXIX-GLOBULAR-COHERENCE.md)
 
 ## Names
 

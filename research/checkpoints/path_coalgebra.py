@@ -10,9 +10,7 @@ def differential(k, x):
 
 def valid(k, t):
     x, y, h = t
-    return all(0 <= a < 8 for a in t) and (
-        k > 0 or x ^ y == differential(1, h)
-    )
+    return all(0 <= a < 8 for a in t) and (k > 0 or x ^ y == differential(1, h))
 
 
 def path_d(k, t):
