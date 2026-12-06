@@ -643,6 +643,14 @@ fibrancy/comparison/self_cancellation.ny	term	IdentityCodeState	IdentityComparis
 fibrancy/comparison/step_input_fibrancy.ny	term	forward_source_slice_total	forward_source_slice_hereditary	hereditary inhabitance
 fibrancy/comparison/step_input_fibrancy.ny	term	forward_step_input_fibrant	forward_observation_input_fibrant	forward observations
 fibrancy/comparison/step_input_fibrancy.ny	term	forward_target_slice_total	forward_target_slice_hereditary	hereditary inhabitance
+fibrancy/comparison/symbolic_guarded_certificate.ny	type	ComparisonRealizations	ComparisonRealisations	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	type	MachineRealization	MachineRealisation	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	term	comparison_lifts_from_realizations	comparison_lifts_from_realisations	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	term	comparison_realizations_from_lifts	comparison_realisations_from_lifts	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	term	fillers_from_realization	fillers_from_realisation	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	term	realization_from_fillers	realisation_from_fillers	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	field	realize	realise	UK spelling (checkpoint XXXVIII)
+fibrancy/comparison/symbolic_guarded_certificate.ny	term	realize_with_fillers	realise_with_fillers	UK spelling (checkpoint XXXVIII)
 fibrancy/comparison/total_criterion.ny	type	FibTotal11	ComparisonHereditary11	comparisons
 fibrancy/comparison/total_criterion.ny	type	Total11	Hereditary11	hereditary inhabitance
 fibrancy/comparison/total_criterion.ny	term	bisim_total11	bisim_from_hereditary11	hereditary inhabitance
@@ -848,6 +856,8 @@ fibrancy/foundations/transfer.ny	type	NextIso	BridgeEquivInterface	bridge equiva
 fibrancy/foundations/transfer.ny	term	next_interface	bridge_equiv_interface	bridge equivalence
 fibrancy/foundations/transfer.ny	term	transfer	forward_transfer	forward made explicit
 fibrancy/foundations/transfer.ny	term	transfer_compare	forward_comparison	forward made explicit
+fibrancy/obstructions/certificate_realization_gap.ny	term	no_generic_certificate_realizer	no_generic_certificate_realiser	UK spelling (checkpoint XXXVIII)
+fibrancy/obstructions/certificate_realization_gap.ny	term	no_selection_machine_realization	no_selection_machine_realisation	UK spelling (checkpoint XXXVIII)
 fibrancy/obstructions/fixed_transport_obstruction.ny	type	OK	EitherZero	fixed endpoints
 fibrancy/obstructions/fixed_transport_obstruction.ny	term	WAll	AllRelState	fixed endpoints
 fibrancy/obstructions/fixed_transport_obstruction.ny	term	WDim	DimState	fixed endpoints

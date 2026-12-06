@@ -4,6 +4,8 @@ The vocabulary was revised after checkpoint XXX, and checkpoints XXXI–XXXVI,
 written in the earlier vocabulary, adopted it afterwards. A naming review of
 checkpoints XXXI–XXXVII then renamed some of their definitions and files again,
 and replaced definitions repeated in several files by one shared definition.
+Checkpoint XXXVIII's realisation definitions, and the file of its realisation
+obstruction, were later respelt in UK spelling.
 This list is generated from [rename-map.tsv](rename-map.tsv) and
 [file-map.tsv](file-map.tsv), which are the authoritative record: each renamed
 definition and record field under the file that defined it before the rename,
@@ -82,6 +84,7 @@ can be looked up. Names and files not listed kept their names.
 | fibrancy/foundations/inner_contract.ny | fibrancy/foundations/inner_contraction.ny |
 | fibrancy/foundations/local.ny | fibrancy/foundations/dependent_equality.ny |
 | fibrancy/foundations/transfer.ny | fibrancy/foundations/fibrancy_transfer.ny |
+| fibrancy/obstructions/certificate_realization_gap.ny | fibrancy/obstructions/certificate_realisation_gap.ny |
 | fibrancy/obstructions/fresh_root_probe.ny | fibrancy/obstructions/joint_projection_obstruction.ny |
 | fibrancy/obstructions/observation_reflection.ny | fibrancy/obstructions/observation_injectivity.ny |
 | fibrancy/obstructions/trace_reflection.ny | fibrancy/obstructions/trace_separation.ny |
@@ -1108,6 +1111,19 @@ can be looked up. Names and files not listed kept their names.
 | `forward_step_input_fibrant` | `forward_observation_input_fibrant` |
 | `forward_target_slice_total` | `forward_target_slice_hereditary` |
 
+### fibrancy/comparison/symbolic_guarded_certificate.ny
+
+| Original | Current |
+| --- | --- |
+| `ComparisonRealizations` | `ComparisonRealisations` |
+| `MachineRealization` | `MachineRealisation` |
+| `comparison_lifts_from_realizations` | `comparison_lifts_from_realisations` |
+| `comparison_realizations_from_lifts` | `comparison_realisations_from_lifts` |
+| `fillers_from_realization` | `fillers_from_realisation` |
+| `realization_from_fillers` | `realisation_from_fillers` |
+| `realize` (field) | `realise` |
+| `realize_with_fillers` | `realise_with_fillers` |
+
 ### fibrancy/comparison/total_criterion.ny → fibrancy/comparison/hereditary_criterion.ny
 
 | Original | Current |
@@ -1382,6 +1398,13 @@ can be looked up. Names and files not listed kept their names.
 | `next_interface` | `bridge_equiv_interface` |
 | `transfer` | `forward_transfer` |
 | `transfer_compare` | `forward_comparison` |
+
+### fibrancy/obstructions/certificate_realization_gap.ny → fibrancy/obstructions/certificate_realisation_gap.ny
+
+| Original | Current |
+| --- | --- |
+| `no_generic_certificate_realizer` | `no_generic_certificate_realiser` |
+| `no_selection_machine_realization` | `no_selection_machine_realisation` |
 
 ### fibrancy/obstructions/fixed_transport_obstruction.ny
 

@@ -66,6 +66,7 @@ fibrancy/foundations/bridge_iso.ny	fibrancy/foundations/bridge_equivalence.ny	ho
 fibrancy/foundations/inner_contract.ny	fibrancy/foundations/inner_contraction.ny	noun, like contraction.ny
 fibrancy/foundations/local.ny	fibrancy/foundations/dependent_equality.ny	holds eqd and compare_lift; "local" said nothing
 fibrancy/foundations/transfer.ny	fibrancy/foundations/fibrancy_transfer.ny	holds isFibrant, forward_transfer and FibrancyComparison
+fibrancy/obstructions/certificate_realization_gap.ny	fibrancy/obstructions/certificate_realisation_gap.ny	UK spelling
 fibrancy/obstructions/fresh_root_probe.ny	fibrancy/obstructions/joint_projection_obstruction.ny	proves no_joint_outer_left_inverse
 fibrancy/obstructions/observation_reflection.ny	fibrancy/obstructions/observation_injectivity.ny	FibreReflects → FibrewiseInjective
 fibrancy/obstructions/trace_reflection.ny	fibrancy/obstructions/trace_separation.ny	TraceReflectsAt → TraceSeparatesAt

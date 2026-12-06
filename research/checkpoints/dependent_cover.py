@@ -1,6 +1,6 @@
 """Finite representable-cover certificates for dependent edge-labelled local values.
 
-External calibration only: no native codata realization.
+External calibration only: no native codata realisation.
 """
 
 from dataclasses import dataclass
@@ -160,7 +160,7 @@ def check():
                     restrictions += 1
     assert base.restrict(identity(n)) == base
     assert crossings > 0
-    print(f"{factors} face factorizations; {restrictions} restrictions; {crossings} crossings")
+    print(f"{factors} face factorisations; {restrictions} restrictions; {crossings} crossings")
     print("typed overlap mutation rejected; two distinct extensions of one boundary")
 
 

@@ -41,25 +41,25 @@ def selection_symbolic_certificate
       SelectionCertificateInput selection_certificate_child
       selection_certificate_local selection_certificate_local
 
-def no_selection_machine_realization
-  (h : MachineRealization PointedBridgeSelectionFamily)
+def no_selection_machine_realisation
+  (h : MachineRealisation PointedBridgeSelectionFamily)
   : Empty
   ≔ no_dimension_two_fill
-      (fillers_from_realization PointedBridgeSelectionFamily h
+      (fillers_from_realisation PointedBridgeSelectionFamily h
          (suc. (suc. zero.)))
 
-{` A uniform algorithm cannot derive even the weak realization
+{` A uniform algorithm cannot derive even the weak realisation
 from this certificate interface and depth-zero/one fillers.
 This is not a counterexample to actual comparison filling. `}
-def no_generic_certificate_realizer
+def no_generic_certificate_realiser
   (h : (G : Family) (I : (CompleteFamily G) .base → Type)
        (m : FamMap (DecoratedFamily (CompleteFamily G) I) G)
        (l r : FamMap (CompleteFamily G) CompatibleSectionFamily) →
        MachineCertificate G I m l r → FillAt zero. G →
        FillAt (suc. zero.) G
-       → MachineRealization G)
+       → MachineRealisation G)
   : Empty
-  ≔ no_selection_machine_realization
+  ≔ no_selection_machine_realisation
       (h PointedBridgeSelectionFamily SelectionCertificateInput
          selection_certificate_child selection_certificate_local
          selection_certificate_local selection_symbolic_certificate

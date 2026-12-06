@@ -117,45 +117,45 @@ def backward_symbolic_certificate
   ≔ total_machine_certificate BackwardFamily BackwardFreshInput
       backward_child_map backward_cell_left backward_cell_right
 
-{` A realization must produce the actual interior, and preserve
+{` A realisation must produce the actual interior, and preserve
 existing witnesses. This interface deliberately imposes no
 observation beta law. Even this weak interface is equivalent
 to all-dimensional filling as an inhabitation condition. `}
-def MachineRealization (G : Family) : Type ≔ sig (
-  realize : (s : TowerBase G) → ClauseMachine G s → TowerFibre G s,
+def MachineRealisation (G : Family) : Type ≔ sig (
+  realise : (s : TowerBase G) → ClauseMachine G s → TowerFibre G s,
   reuse_law : (s : TowerBase G) (w : TowerFibre G s)
-              → eq (TowerFibre G s) (realize s (clause_reuse. w)) w )
+              → eq (TowerFibre G s) (realise s (clause_reuse. w)) w )
 
-def realize_with_fillers (G : Family) (f : AllFillers G) (s : TowerBase G)
+def realise_with_fillers (G : Family) (f : AllFillers G) (s : TowerBase G)
   (x : ClauseMachine G s)
   : TowerFibre G s
   ≔ match x [ clause_generate. ↦ f (s .n) (s .s) | clause_reuse. w ↦ w ]
 
-def realization_from_fillers (G : Family) (f : AllFillers G)
-  : MachineRealization G
-  ≔ (realize ≔ realize_with_fillers G f, reuse_law ≔ s w ↦ rfl.)
+def realisation_from_fillers (G : Family) (f : AllFillers G)
+  : MachineRealisation G
+  ≔ (realise ≔ realise_with_fillers G f, reuse_law ≔ s w ↦ rfl.)
 
-def fillers_from_realization (G : Family) (h : MachineRealization G)
+def fillers_from_realisation (G : Family) (h : MachineRealisation G)
   : AllFillers G
-  ≔ n r ↦ h .realize (n ≔ n, s ≔ r) clause_generate.
+  ≔ n r ↦ h .realise (n ≔ n, s ≔ r) clause_generate.
 
-def ComparisonRealizations : Type ≔ sig (
-  forward : MachineRealization ForwardFamily,
-  backward : MachineRealization BackwardFamily )
+def ComparisonRealisations : Type ≔ sig (
+  forward : MachineRealisation ForwardFamily,
+  backward : MachineRealisation BackwardFamily )
 
-def comparison_realizations_from_lifts (l : ComparisonDiagonalLifts)
-  : ComparisonRealizations
+def comparison_realisations_from_lifts (l : ComparisonDiagonalLifts)
+  : ComparisonRealisations
   ≔
   let f ≔ fillers_from_comparison_bisim (diagonal_comparison_bisim l) in
-  (forward ≔ realization_from_fillers ForwardFamily (f .forward),
-   backward ≔ realization_from_fillers BackwardFamily (f .backward))
+  (forward ≔ realisation_from_fillers ForwardFamily (f .forward),
+   backward ≔ realisation_from_fillers BackwardFamily (f .backward))
 
-def comparison_lifts_from_realizations (r : ComparisonRealizations)
+def comparison_lifts_from_realisations (r : ComparisonRealisations)
   : ComparisonDiagonalLifts
   ≔ (
   forward ≔
     diagonal_from_fillers ForwardFamily
-      (fillers_from_realization ForwardFamily (r .forward)),
+      (fillers_from_realisation ForwardFamily (r .forward)),
   backward ≔
     diagonal_from_fillers BackwardFamily
-      (fillers_from_realization BackwardFamily (r .backward)))
+      (fillers_from_realisation BackwardFamily (r .backward)))

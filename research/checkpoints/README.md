@@ -38,7 +38,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXVIII-D–J: Relative guarded decoder](XXXVIII-RELATIVE-GUARDED-DECODER.md)
   - [XXXVIII-K: Restricted substitution kernel](XXXVIII-SUBSTITUTION-KERNEL.md)
   - [XXXVIII-L: Dependent local covers](XXXVIII-DEPENDENT-LOCAL-COVERS.md)
-  - [XXXVIII-M–N: Guarded certificates and realization gap](XXXVIII-GUARDED-COVERS.md)
+  - [XXXVIII-M–N: Guarded certificates and realisation gap](XXXVIII-GUARDED-COVERS.md)
 - [Checkpoint XXXIX-A: Independent inner identity](XXXIX-INNER-IDENTITY.md)
   - [XXXIX-B: Higher identity and coherent reflexive contraction](XXXIX-HIGHER-IDENTITY.md)
   - [XXXIX-C: Uniform path coalgebra and truncation barrier](XXXIX-PATH-COALGEBRA.md)

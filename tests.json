@@ -194,7 +194,7 @@
       "comparison/guarded_present_crossings.ny": {"flags": "parametric"},
       "comparison/symbolic_guarded_certificate.ny": {"flags": "parametric"},
       "obstructions/trace_separation.ny": {"flags": "parametric"},
-      "obstructions/certificate_realization_gap.ny": {"flags": "parametric"},
+      "obstructions/certificate_realisation_gap.ny": {"flags": "parametric"},
       "obstructions/marked_axis_probes.ny": {"flags": "parametric"},
       "obstructions/named_square_code.ny": {"flags": "parametric"},
       "comparison/marked_dependent_fields.ny": {"flags": "parametric"},

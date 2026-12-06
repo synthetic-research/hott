@@ -217,7 +217,7 @@ def check():
                                 )
                                 children += 1
     assert crossings > 0
-    print(f"{composition} composition, {factors} marked factorization, {crossings} mode crossings")
+    print(f"{composition} composition, {factors} marked factorisation, {crossings} mode crossings")
     print(f"{observations} observation restrictions, {children} child restrictions")
     print(
         f"unbounded certificate accepted; delayed mismatch rejected at history length {len(counter[0])}"
