@@ -149,6 +149,8 @@
       "boundary/prescribed_bridge.ny": {"flags": "parametric"},
       "comparison/prescribed_comparison_bridge.ny": {"flags": "parametric"},
       "obstructions/weak_total_square.ny": {"flags": "parametric"},
+      "boundary/fresh_input_pair.ny": {"flags": "parametric"},
+      "comparison/fresh_child_endpoints.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

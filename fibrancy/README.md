@@ -48,8 +48,8 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 33 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 49 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 34 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 50 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 120 modules are registered for verification; none was discarded.
+All 122 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -186,6 +186,15 @@ All 120 modules are registered for verification; none was discarded.
   extension at depth one, with a full seed at the prescribed bridge and
   the opposite endpoint free. This is not an obstruction for the
   specialised comparison families.
+
+- [Fresh endpoint grids](boundary/fresh_input_pair.ny) and
+  [actual child inputs](comparison/fresh_child_endpoints.ny):
+  mutually inverse packing of two independent complete parameter grids,
+  natural under pointwise maps. The actual reverse inverse-image input
+  commutes with this packing at arbitrary dimension. These simplify
+  the fresh identity method's input; evaluation still needs the earlier
+  supplied comparison sections. The full cube attempt remains unchecked
+  (see checkpoint XXXII for the resource-bound experiment).
 
 ## Verification and history
 

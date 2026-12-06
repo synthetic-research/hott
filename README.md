@@ -30,6 +30,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXXI](research/checkpoints/CHECKPOINT-XXXI.md) constructs fixed-base endpoint replacement for the actual comparison families at depth zero and a section extension algorithm using only chosen related inputs, ordinary lifts and local endpoint replacement, without transport along varying input states. A section at any depth provides a seed along an arbitrary prescribed base bridge; extending that seed by replacing both endpoints would suffice for a successor filler. A new internal obstruction shows that complete lower-depth fillers and depth-zero endpoint replacement do not imply even next-depth one-sided extension with the opposite witness freely chosen, despite an explicit seed at the prescribed bridge. The specialised higher extension remains open.
 
+[Checkpoint XXXII](research/checkpoints/CHECKPOINT-XXXII.md) constructs mutually inverse packing and unpacking of two independent complete fresh endpoint grids, with a naturality law for pointwise maps at arbitrary internal dimension. The actual forward child and reverse inverse-image requests admit this simpler input representation. The attempted full forward cube comatch did not complete within local resource bounds; no cube filler or higher successor is claimed.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
