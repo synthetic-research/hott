@@ -45,8 +45,8 @@ def extend(a, adj, r):
     return objs, arrows
 
 
-def check_section(j):
-    objs, h = j
+def check_section(section):
+    objs, h = section
     assert all(0 <= x < 3 for x in objs)
     for i in range(2):
         assert h[i, i, 0] == 0
@@ -77,8 +77,13 @@ def check():
             sections += 1
             # Restrict j and lift its coherence back through K,
             # using a vertical comparison of label zero at F(*).
-            values = tuple((j[1][f, f, a*l % 3] - cocycle(a*l, t)) * pow(s, -1, 7) % 7 for l in range(3))
-            assert all(values[l] == source(a, values[1] * pow((1-mult(a)) % 7, -1, 7) % 7, l) for l in range(3))
+            values = tuple(
+                (j[1][f, f, a * l % 3] - cocycle(a * l, t)) * pow(s, -1, 7) % 7 for l in range(3)
+            )
+            assert all(
+                values[l] == source(a, values[1] * pow((1 - mult(a)) % 7, -1, 7) % 7, l)
+                for l in range(3)
+            )
             lifted += 1
             # A source section morphism labelled m sends h to h+m.
             for m in range(7):
@@ -94,14 +99,23 @@ def check():
                 tp = (mult(theta) * t + m) % 7
                 kp = (k + theta + 1) % 3
                 rp = post(a, kp, sp, tp, h)
-                adjp = ((adj[0] + 1) % 3, ((adj[1][0] + 1) % 3, (adj[1][0] + 1 - a*(adj[0]+1)) % 3))
+                adjp = (
+                    (adj[0] + 1) % 3,
+                    ((adj[1][0] + 1) % 3, (adj[1][0] + 1 - a * (adj[0] + 1)) % 3),
+                )
                 jp = extend(a, adjp, rp)
-                alpha = tuple(pow(a, -1, 3) * (e - ep - theta) % 3 for e, ep in zip(adj[1], adjp[1], strict=True))
-                c = tuple((mult(ep + theta) * r[1][al] + mult(ep) * m) % 7 for ep, al in zip(adjp[1], alpha, strict=True))
+                alpha = tuple(
+                    pow(a, -1, 3) * (e - ep - theta) % 3
+                    for e, ep in zip(adj[1], adjp[1], strict=True)
+                )
+                c = tuple(
+                    (mult(ep + theta) * r[1][al] + mult(ep) * m) % 7
+                    for ep, al in zip(adjp[1], alpha, strict=True)
+                )
                 assert vertical(j, jp, c)
                 old = evaluation(a, f, adj, r)
                 new = evaluation(a, fp, adjp, rp)
-                assert (new + m - c[fp] - j[1][f, fp, theta] - mult(theta)*old) % 7 == 0
+                assert (new + m - c[fp] - j[1][f, fp, theta] - mult(theta) * old) % 7 == 0
                 squares += 1
     # Dropping the comparison leaves the domain object k+1,
     # not k. Dropping the action on arrow labels fails the law.
@@ -113,7 +127,9 @@ def check():
     # Deliberately replace the action on morphisms by identity.
     assert j[1][0, 0, 2] != (j[1][0, 0, 1] + j[1][0, 0, 1]) % 7
     print(f"{sections} section checks; {lifted} lifted sections; {morphisms} morphism checks")
-    print(f"{squares} combined domain/fibre evaluation squares; nontrivial action mutation rejected")
+    print(
+        f"{squares} combined domain/fibre evaluation squares; nontrivial action mutation rejected"
+    )
 
 
 if __name__ == "__main__":

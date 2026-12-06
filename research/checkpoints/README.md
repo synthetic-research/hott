@@ -48,6 +48,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXIX-G: Weak-inverse dependent product transport](XXXIX-WEAK-PI.md)
   - [XXXIX-H: Coherent changes of dependent domain](XXXIX-COHERENT-PI.md)
   - [XXXIX-I: Varying dependent families](XXXIX-VARYING-PI.md)
+  - [XXXIX-J: Total-context equivalence and presentation paths](XXXIX-PRESENTATION-PATHS.md)
 
 ## Names
 
