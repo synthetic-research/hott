@@ -118,7 +118,7 @@ def forward_package_left (n : Dim)
         (s1 .snd .snd) (s2 .snd .snd) c (b .snd .snd) in
   ((r .fst, (t .fst, i .fst)), (r .snd, (t .snd, i .snd)))
 
-{` Actual one-sided extensions of full forward observation sections at
+{` One-sided extensions of full forward observation sections at
 variable depth, restricted to contractible input slices. They do not
 construct a lift of the unprojected comparison fibre. `}
 def forward_observation_right_n (n : Dim)

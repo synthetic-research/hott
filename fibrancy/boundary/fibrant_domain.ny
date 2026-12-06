@@ -12,7 +12,7 @@ import "product_boundary"
 import "section_lifts"
 import "fibrant_sigma"
 
-{` The complete input type of a section after packing n prescribed
+{` The complete input type of a section after packing n given
 boundary axes. Witnesses in the base are not replaced. `}
 def PackedDomain (G : Family) (I : G .base → Type) : BoundaryBase G → Type
   ≔ r ↦ Inputs (I (r .s0)) (I (r .s1)) (rel I (r .s2))

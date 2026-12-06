@@ -10,7 +10,7 @@ import "boundary_decoration"
 import "parameter_selection"
 
 {` A fresh pair of endpoints need not have a bridge between them.
-Each is a complete grid in the previously prescribed directions. `}
+Each is a complete grid in the previously given directions. `}
 def FreshEndpoints (G : Family) (I : G .base → Type) (x : Cell (G .base))
   : Type
   ≔ Pair (I (x .lo)) (a ↦ I (x .hi))

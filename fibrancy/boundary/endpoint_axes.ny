@@ -11,7 +11,7 @@ import "product_boundary"
 import "endpoint_pack"
 
 {` Unlike a mere rearrangement of a dimension index, these maps
-exchange all prescribed states and witnesses and the interior. `}
+exchange all given states and witnesses and the interior. `}
 def endpoint_exchange (G : Family)
   : FamMap (boundary_family (boundary_family G))
       (boundary_family (boundary_family G))
@@ -121,7 +121,7 @@ def endpoint_exchange_projection (G : Family)
   ≔ rfl.
 
 {` The distinguished endpoint projection really is the original
-outermost pair of cells, including all lower prescribed data. `}
+outermost pair of cells, including all lower given data. `}
 def endpoint_axis_values (n : Dim) (G : Family)
   : let U ≔ boundary_n n G in
     let V ≔ boundary_n n (boundary_family G) in
@@ -148,7 +148,7 @@ def endpoint_axis_values (n : Dim) (G : Family)
          (endpoint_pair U) (endpoint_product_n k G G))
       (endpoint_axis_values k G)]
 
-{` Unpack a product of complete boundary cells, retaining each actual
+{` Unpack a product of complete boundary cells, retaining each
 fibre value. `}
 def endpoint_product_unpack (G H : Family)
   : FamMap (boundary_family (ProductFamily G H))

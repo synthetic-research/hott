@@ -62,8 +62,8 @@ def split_choose (G : Family) (f : FillAt zero. G)
   : FillAt zero. (SplitFamily G)
   ≔ s ↦ (obs ≔ split_obs G f s, wit ≔ split_wit G f s)
 
-{` The transformed shape carries the actual supplied endpoint sections.
-Pointwise states at the new depth have the prescribed endpoint pairs. `}
+{` The transformed shape carries the supplied endpoint sections.
+Pointwise states at the new depth have the given endpoint pairs. `}
 def split_boundary_shape (G : Family) (r : BoundaryBase (SplitFamily G))
   : SplitShape (boundary_family G)
   ≔

@@ -70,7 +70,7 @@ def backward_action_first : FamMap BackwardActionFamily FibrancyFamily ≔ (
   base ≔ r ↦ r .state .A,
   fibre ≔ r z ↦ r .new)
 
-{` The full boundary action preserves composition of the actual maps.
+{` The full boundary action preserves composition of the maps.
 This is induction on internal dimension, not function extensionality. `}
 def map_compose_n (n : Dim) (G H K : Family) (u : FamMap G H)
   (v : FamMap H K)
@@ -114,7 +114,7 @@ def backward_action_first_n (n : Dim)
       backward_action backward_first
 
 {` Produce the entire comparison witness at the composed boundary.
-The equality above certifies the actual chosen first at every depth. `}
+The equality above certifies the chosen first at every depth. `}
 def forward_action_n (n : Dim)
   : FamMap (boundary_n n ForwardActionFamily) (boundary_n n ForwardFamily)
   ≔ map_n n ForwardActionFamily ForwardFamily forward_action

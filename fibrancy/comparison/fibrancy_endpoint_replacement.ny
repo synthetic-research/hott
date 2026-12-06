@@ -40,7 +40,7 @@ def replace_pair_endpoints_code (X0 X1 : Type) (X2 : Br Type X0 X1)
       (u0 .snd) (v0 .snd) (u1 .fst) (v1 .fst) (u1 .snd) (v1 .snd) (q0 .fst)
       (q0 .snd) (q1 .fst) (q1 .snd) w
 
-{` A new first bridge, retaining all actual present methods. `}
+{` A new first bridge, retaining all existing-axis methods. `}
 def replace_fibrancy_endpoints (A0 A1 : Type) (A2 : Br Type A0 A1)
   (f0 : isFibrant A0) (f1 : isFibrant A1) (g0 : isFibrant A0)
   (g1 : isFibrant A1) (k0 : FibrancyComparison A0 A0 (id_eqv A0) f0 g0)

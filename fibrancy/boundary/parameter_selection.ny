@@ -6,7 +6,7 @@ import "uniform_selection"
 import "boundary_tower"
 import "boundary_decoration"
 
-{` Lift dependent parameters over an actual prescribed boundary. The
+{` Lift dependent parameters over a given boundary. The
 second grid is indexed by the entire fixed first grid. `}
 def param_map_n (n : Dim) (G : Family) (I J : G .base → Type)
   (f : (s : G .base) → I s → J s) (r : (boundary_n n G) .base)

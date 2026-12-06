@@ -13,7 +13,7 @@ import "fibrant_slices"
 import "fibrant_split"
 import "fibrant_pi"
 
-{` Use the actual pointwise output family, then correct the prescribed
+{` Use the pointwise output family, then correct the given
 paired source by the full pointwise equivalence law. No funext. `}
 def split_section_shape (G : Family) (s : SplitShape G) : SectionShape G
   ≔ (I ≔ s .A, state ≔ s .state)

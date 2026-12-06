@@ -15,7 +15,7 @@ import "../comparison/forward_observation_lifts"
 import "../examples/lift_presentation_examples"
 
 {` A nondegenerate graph relation between distinct input types. Both
-input slices are contractible, and no target section is prescribed. `}
+input slices are contractible, and no target section is given. `}
 def DimPair : Type ≔ Pair Dim (a ↦ Unit)
 
 def dim_pair_eqv : Eqv Dim DimPair ≔ (
@@ -74,7 +74,7 @@ def pair_left_value_law (a : Dim)
   : eq DimPair (pair_left (b ↦ dim_section (b .fst)) .fst a) (suc. a, ())
   ≔ rfl.
 
-{` The contractible slice hypothesis is usable on the actual forward
+{` The contractible slice hypothesis is usable on the forward
 observation family, not merely on a toy section. Here all input types are Unit. `}
 def unit_hereditary : Hereditary Unit
   ≔ hereditary_from_contr Unit (centre ≔ (), contract ≔ a ↦ rfl.)

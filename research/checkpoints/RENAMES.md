@@ -4,9 +4,14 @@ The vocabulary was revised after checkpoint XXX, and checkpoints XXXI–XXXVI,
 written in the earlier vocabulary, adopted it afterwards. A naming review of
 checkpoints XXXI–XXXVII then renamed some of their definitions and files again,
 and replaced definitions repeated in several files by one shared definition.
+Checkpoint XXXVIII's realisation definitions, and the file of its realisation
+obstruction, were later respelt in UK spelling, and the research vocabulary
+was then made plainer: prescribed became given, present (axis) existing,
+actual witness, residual remaining, and the clause machine's generate and
+reuse states canonical and witness.
 This list is generated from [rename-map.tsv](rename-map.tsv) and
 [file-map.tsv](file-map.tsv), which are the authoritative record: each renamed
-definition and record field under the file that defined it before the rename,
+definition, constructor and field under the file that defined it before the rename,
 and each renamed file. A name or file renamed twice is listed under both
 earlier names, each with its current name, so that notes in either vocabulary
 can be looked up. Names and files not listed kept their names.
@@ -15,8 +20,11 @@ can be looked up. Names and files not listed kept their names.
 
 | Original path | Current path |
 | --- | --- |
-| fibrancy/boundary/endpoint_request.ny | fibrancy/boundary/prescribed_endpoints.ny |
+| fibrancy/boundary/endpoint_request.ny | fibrancy/boundary/given_endpoints.ny |
 | fibrancy/boundary/generic_local.ny | fibrancy/boundary/compatible_sections.ny |
+| fibrancy/boundary/prescribed_bridge.ny | fibrancy/boundary/given_bridge.ny |
+| fibrancy/boundary/prescribed_endpoints.ny | fibrancy/boundary/given_endpoints.ny |
+| fibrancy/boundary/present_axis_seeds.ny | fibrancy/boundary/existing_axis_seeds.ny |
 | fibrancy/boundary/relative_rebase.ny | fibrancy/boundary/fixed_endpoint_transport.ny |
 | fibrancy/boundary/retract_total.ny | fibrancy/boundary/hereditary_retract.ny |
 | fibrancy/boundary/split_rebase.ny | fibrancy/boundary/split_lifts.ny |
@@ -36,6 +44,7 @@ can be looked up. Names and files not listed kept their names.
 | fibrancy/comparison/abstract_cube.ny | fibrancy/comparison/abstract_forward_cube.ny |
 | fibrancy/comparison/abstract_next_family.ny | fibrancy/comparison/abstract_forward_family.ny |
 | fibrancy/comparison/abstract_next_transfer.ny | fibrancy/comparison/abstract_forward_transfer.ny |
+| fibrancy/comparison/abstract_present_seeds.ny | fibrancy/comparison/abstract_existing_seeds.ny |
 | fibrancy/comparison/abstract_square.ny | fibrancy/comparison/abstract_forward_square.ny |
 | fibrancy/comparison/back_transfer.ny | fibrancy/comparison/backward_transfer.ny |
 | fibrancy/comparison/backward_step.ny | fibrancy/comparison/backward.ny |
@@ -45,7 +54,7 @@ can be looked up. Names and files not listed kept their names.
 | fibrancy/comparison/code_boundary_rebase.ny | fibrancy/comparison/comparison_endpoint_replacement.ny |
 | fibrancy/comparison/code_observations.ny | fibrancy/comparison/comparison_observations.ny |
 | fibrancy/comparison/comparison_rebase.ny | fibrancy/comparison/comparison_composition.ny |
-| fibrancy/comparison/comparison_requests.ny | fibrancy/comparison/prescribed_comparisons.ny |
+| fibrancy/comparison/comparison_requests.ny | fibrancy/comparison/given_comparisons.ny |
 | fibrancy/comparison/comparison_steps_uniform.ny | fibrancy/comparison/observation_families.ny |
 | fibrancy/comparison/direct_back.ny | fibrancy/comparison/direct_backward.ny |
 | fibrancy/comparison/direct_bridge.ny | fibrancy/comparison/direct_forward.ny |
@@ -57,10 +66,13 @@ can be looked up. Names and files not listed kept their names.
 | fibrancy/comparison/forward_step_lifts.ny | fibrancy/comparison/forward_observation_lifts.ny |
 | fibrancy/comparison/forward_step_rebase.ny | fibrancy/comparison/forward_observation_fixed_lifts.ny |
 | fibrancy/comparison/fresh_reverse_alignment.ny | fibrancy/comparison/fresh_backward_alignment.ny |
+| fibrancy/comparison/guarded_present_crossings.ny | fibrancy/comparison/guarded_existing_crossings.ny |
 | fibrancy/comparison/higher.ny | fibrancy/comparison/canonical_boundaries.ny |
 | fibrancy/comparison/long_spec.ny | fibrancy/comparison/forward_specs.ny |
 | fibrancy/comparison/native_identity_patch.ny | fibrancy/comparison/native_identity_replacement.ny |
 | fibrancy/comparison/outer_unit_reduction.ny | fibrancy/comparison/replacement_unit_reduction.ny |
+| fibrancy/comparison/prescribed_comparison_bridge.ny | fibrancy/comparison/given_comparison_bridge.ny |
+| fibrancy/comparison/prescribed_comparisons.ny | fibrancy/comparison/given_comparisons.ny |
 | fibrancy/comparison/rebase_tower.ny | fibrancy/comparison/identity_action_tower.ny |
 | fibrancy/comparison/relative_calibration.ny | fibrancy/comparison/relative_identity_comparison.ny |
 | fibrancy/comparison/relative_code_patch.ny | fibrancy/comparison/replacement_families.ny |
@@ -82,6 +94,7 @@ can be looked up. Names and files not listed kept their names.
 | fibrancy/foundations/inner_contract.ny | fibrancy/foundations/inner_contraction.ny |
 | fibrancy/foundations/local.ny | fibrancy/foundations/dependent_equality.ny |
 | fibrancy/foundations/transfer.ny | fibrancy/foundations/fibrancy_transfer.ny |
+| fibrancy/obstructions/certificate_realization_gap.ny | fibrancy/obstructions/certificate_realisation_gap.ny |
 | fibrancy/obstructions/fresh_root_probe.ny | fibrancy/obstructions/joint_projection_obstruction.ny |
 | fibrancy/obstructions/observation_reflection.ny | fibrancy/obstructions/observation_injectivity.ny |
 | fibrancy/obstructions/trace_reflection.ny | fibrancy/obstructions/trace_separation.ny |
@@ -97,7 +110,7 @@ can be looked up. Names and files not listed kept their names.
 | obstruction/tests/repair.ny | obstruction/tests/selected_branch_criterion.ny |
 | obstruction/tests/total.ny | obstruction/tests/hereditary.ny |
 
-## Definitions and fields
+## Definitions, constructors and fields
 
 ### fibrancy/boundary/boundary_tower.ny
 
@@ -114,17 +127,17 @@ can be looked up. Names and files not listed kept their names.
 | --- | --- |
 | `pair_rebase` | `pair_transport_eq` |
 
-### fibrancy/boundary/endpoint_request.ny → fibrancy/boundary/prescribed_endpoints.ny
+### fibrancy/boundary/endpoint_request.ny → fibrancy/boundary/given_endpoints.ny
 
 | Original | Current |
 | --- | --- |
 | `FullWitness` | `TotalSpace` |
-| `endpoint_request_apply` | `prescribed_endpoint_apply` |
-| `endpoint_request_base_path` | `prescribed_endpoint_base_path` |
-| `endpoint_request_exact` | `bridge_with_prescribed_endpoints` |
-| `endpoint_request_new_law` | `prescribed_endpoint_new_law` |
-| `endpoint_request_pack` | `prescribed_endpoint_pack` |
-| `endpoint_request_values` | `prescribed_endpoint_values` |
+| `endpoint_request_apply` | `given_endpoint_apply` |
+| `endpoint_request_base_path` | `given_endpoint_base_path` |
+| `endpoint_request_exact` | `bridge_with_given_endpoints` |
+| `endpoint_request_new_law` | `given_endpoint_new_law` |
+| `endpoint_request_pack` | `given_endpoint_pack` |
+| `endpoint_request_values` | `given_endpoint_values` |
 | `full_action` | `total_space_map` |
 | `full_align` | `total_space_align` |
 | `full_map_path` | `total_space_map_path` |
@@ -150,6 +163,39 @@ can be looked up. Names and files not listed kept their names.
 | `Actual` | `CompatibleSection` |
 | `LocalSpec` | `SectionSpec` |
 | `actual_tuple` | `compatible_section_tuple` |
+
+### fibrancy/boundary/prescribed_endpoints.ny → fibrancy/boundary/given_endpoints.ny
+
+| Original | Current |
+| --- | --- |
+| `bridge_with_prescribed_endpoints` | `bridge_with_given_endpoints` |
+| `prescribed_endpoint_apply` | `given_endpoint_apply` |
+| `prescribed_endpoint_base_path` | `given_endpoint_base_path` |
+| `prescribed_endpoint_new_law` | `given_endpoint_new_law` |
+| `prescribed_endpoint_pack` | `given_endpoint_pack` |
+| `prescribed_endpoint_values` | `given_endpoint_values` |
+
+### fibrancy/boundary/present_axis_seeds.ny → fibrancy/boundary/existing_axis_seeds.ny
+
+| Original | Current |
+| --- | --- |
+| `PresentChild` | `ExistingChild` |
+| `PresentObservation` | `ExistingObservation` |
+| `present_axis_in` | `existing_axis_in` |
+| `present_axis_out` | `existing_axis_out` |
+| `present_axis_round` | `existing_axis_round` |
+| `present_axis_round_back` | `existing_axis_round_back` |
+| `present_cell` | `existing_cell` |
+| `present_cell_actual` | `existing_cell_witness` |
+| `present_cell_seed` | `existing_cell_seed` |
+| `present_child_actual` | `existing_child_witness` |
+| `present_child_observe_cell` | `existing_child_observe_cell` |
+| `present_child_seed` | `existing_child_seed` |
+| `present_cube_inner` | `existing_cube_inner` |
+| `present_cube_middle` | `existing_cube_middle` |
+| `present_observation_actual` | `existing_observation_witness` |
+| `present_observation_seed` | `existing_observation_seed` |
+| `present_observe_cell` | `existing_observe_cell` |
 
 ### fibrancy/boundary/relative_rebase.ny → fibrancy/boundary/fixed_endpoint_transport.ny
 
@@ -261,7 +307,7 @@ can be looked up. Names and files not listed kept their names.
 | `AbstractBackCodeAt` | `AbstractBackwardCodeAt` |
 | `AbstractBackFirstAt` | `AbstractBackwardFirstAt` |
 | `AbstractBackFirstFill` | `AbstractBackwardFirstFill` |
-| `AbstractBackFirstRequest` | `AbstractBackwardPrescribedFirst` |
+| `AbstractBackFirstRequest` | `AbstractBackwardGivenFirst` |
 | `AbstractBackFixedValue` | `AbstractBackwardFixedValue` |
 | `abstract_back_a_child_map` | `abstract_backward_a_child_map` |
 | `abstract_back_align_first` | `abstract_backward_align_first` |
@@ -274,7 +320,7 @@ can be looked up. Names and files not listed kept their names.
 | `abstract_back_first_value` | `abstract_backward_first_value` |
 | `abstract_back_fixed_first` | `abstract_backward_fixed_first` |
 | `abstract_back_fixed_first_path` | `abstract_backward_fixed_first_path` |
-| `abstract_back_fresh_request` | `abstract_backward_fresh_prescribed_first` |
+| `abstract_back_fresh_request` | `abstract_backward_fresh_given_first` |
 | `abstract_back_grid_choice_a` | `abstract_backward_grid_choice_a` |
 | `abstract_back_grid_required_law` | `abstract_backward_grid_required_law` |
 | `abstract_back_pack` | `abstract_backward_pack` |
@@ -407,6 +453,15 @@ can be looked up. Names and files not listed kept their names.
 | `back_transfer_with` | `backward_transfer_with_bridge_equiv` |
 | `next_at_with` | `bridge_equiv_at_with` |
 
+### fibrancy/comparison/abstract_backward_alignment.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackwardPrescribedFirst` | `AbstractBackwardGivenFirst` |
+| `abstract_backward_actual_child` | `abstract_backward_given_child` |
+| `abstract_backward_actual_child_path` | `abstract_backward_given_child_path` |
+| `abstract_backward_fresh_prescribed_first` | `abstract_backward_fresh_given_first` |
+
 ### fibrancy/comparison/abstract_backward_cube.ny
 
 | Original | Current |
@@ -522,6 +577,17 @@ can be looked up. Names and files not listed kept their names.
 | --- | --- |
 | `transfer_compare_with_next` | `forward_comparison_with_bridge_equiv` |
 | `transfer_with_next` | `forward_transfer_with_bridge_equiv` |
+
+### fibrancy/comparison/abstract_present_seeds.ny → fibrancy/comparison/abstract_existing_seeds.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractPresentData` | `AbstractExistingData` |
+| `abstract_backward_present` | `abstract_backward_existing` |
+| `abstract_forward_present` | `abstract_forward_existing` |
+| `abstract_forward_present_bridge_child` | `abstract_forward_existing_bridge_child` |
+| `abstract_forward_present_bridge_right` | `abstract_forward_existing_bridge_right` |
+| `abstract_present_seed` | `abstract_existing_seed` |
 
 ### fibrancy/comparison/abstract_square.ny → fibrancy/comparison/abstract_forward_square.ny
 
@@ -676,7 +742,7 @@ can be looked up. Names and files not listed kept their names.
 | `fib_postcompose` | `comparison_postcompose` |
 | `fib_precompose` | `comparison_precompose` |
 
-### fibrancy/comparison/comparison_requests.ny → fibrancy/comparison/prescribed_comparisons.ny
+### fibrancy/comparison/comparison_requests.ny → fibrancy/comparison/given_comparisons.ny
 
 | Original | Current |
 | --- | --- |
@@ -686,7 +752,7 @@ can be looked up. Names and files not listed kept their names.
 | `BackSplitFill` | `BackwardSplitFill` |
 | `back_compare_path_section` | `backward_compare_path_section` |
 | `back_fresh_code` | `backward_fresh_code` |
-| `back_request_code` | `backward_prescribed_code` |
+| `back_request_code` | `backward_given_code` |
 
 ### fibrancy/comparison/comparison_steps_uniform.ny → fibrancy/comparison/observation_families.ny
 
@@ -749,9 +815,11 @@ can be looked up. Names and files not listed kept their names.
 | Original | Current |
 | --- | --- |
 | `backward_packed_step_n` | `backward_packed_observations_n` |
-| `backward_request_replace` | `backward_prescribed_replace` |
+| `backward_prescribed_replace` | `backward_given_replace` |
+| `backward_request_replace` | `backward_given_replace` |
 | `forward_packed_step_n` | `forward_packed_observations_n` |
-| `forward_request_replace` | `forward_prescribed_replace` |
+| `forward_prescribed_replace` | `forward_given_replace` |
+| `forward_request_replace` | `forward_given_replace` |
 
 ### fibrancy/comparison/endpoint_patch.ny → fibrancy/comparison/endpoint_replacement.ny
 
@@ -872,7 +940,8 @@ can be looked up. Names and files not listed kept their names.
 | `back_endpoint_code` | `backward_endpoint_code` |
 | `back_endpoint_inverse` | `backward_endpoint_inverse` |
 | `back_endpoint_inverse_law` | `backward_endpoint_inverse_law` |
-| `back_endpoint_request` | `backward_prescribed_endpoint` |
+| `back_endpoint_request` | `backward_given_endpoint` |
+| `backward_prescribed_endpoint` | `backward_given_endpoint` |
 
 ### fibrancy/comparison/fresh_child_uniform.ny
 
@@ -886,8 +955,9 @@ can be looked up. Names and files not listed kept their names.
 | --- | --- |
 | `BackFirstAt` | `BackwardFirstAt` |
 | `BackFirstFill` | `BackwardFirstFill` |
-| `BackFirstRequest` | `BackwardPrescribedFirst` |
+| `BackFirstRequest` | `BackwardGivenFirst` |
 | `BackFixedValue` | `BackwardFixedValue` |
+| `BackwardPrescribedFirst` | `BackwardGivenFirst` |
 | `back_a_child_map` | `backward_a_child_map` |
 | `back_align_first` | `backward_align_first` |
 | `back_aligned_first_path` | `backward_aligned_first_path` |
@@ -898,12 +968,13 @@ can be looked up. Names and files not listed kept their names.
 | `back_first_value` | `backward_first_value` |
 | `back_fixed_first` | `backward_fixed_first` |
 | `back_fixed_first_path` | `backward_fixed_first_path` |
-| `back_fresh_request` | `backward_fresh_prescribed_first` |
+| `back_fresh_request` | `backward_fresh_given_first` |
 | `back_required_child` | `backward_required_child` |
 | `back_required_first` | `backward_required_first` |
 | `back_required_first_path` | `backward_required_first_path` |
 | `back_unalign_first` | `backward_unalign_first` |
 | `back_unalign_round` | `backward_unalign_round` |
+| `backward_fresh_prescribed_first` | `backward_fresh_given_first` |
 
 ### fibrancy/comparison/fresh_reverse_alignment.ny → fibrancy/comparison/fresh_backward_alignment.ny
 
@@ -936,6 +1007,25 @@ can be looked up. Names and files not listed kept their names.
 | `back_param_required` | `backward_param_required` |
 | `back_param_selected` | `backward_param_selected` |
 
+### fibrancy/comparison/guarded_clause_machine.ny
+
+| Original | Current |
+| --- | --- |
+| `clause_generate` (constructor) | `machine_canonical` |
+| `clause_reuse` (constructor) | `machine_witness` |
+| `machine_generate_child_law` | `machine_canonical_child_law` |
+| `machine_reuse_child_law` | `machine_witness_child_law` |
+
+### fibrancy/comparison/guarded_present_crossings.ny → fibrancy/comparison/guarded_existing_crossings.ny
+
+| Original | Current |
+| --- | --- |
+| `marked_cell_high_actual` | `marked_cell_high_witness` |
+| `marked_cell_low_actual` | `marked_cell_low_witness` |
+| `present_clause_high_crossing` | `existing_clause_high_crossing` |
+| `present_clause_low_crossing` | `existing_clause_low_crossing` |
+| `present_outer_identity` | `existing_outer_identity` |
+
 ### fibrancy/comparison/higher.ny → fibrancy/comparison/canonical_boundaries.ny
 
 | Original | Current |
@@ -951,6 +1041,23 @@ can be looked up. Names and files not listed kept their names.
 | `fib_common_target` | `comparison_common_target` |
 | `fib_id_compare` | `comparison_refl` |
 | `next_id_law` | `bridge_equiv_id_law` |
+
+### fibrancy/comparison/indexed_observation_clauses.ny
+
+| Original | Current |
+| --- | --- |
+| `ClauseAxis` | `ExistingAxis` |
+| `ClauseMark` | `MarkedAxis` |
+| `actual_clause_table` | `witness_clause_table` |
+| `clause_actual_cell` | `clause_witness_cell` |
+| `clause_axis_number` | `existing_axis_number` |
+| `clause_child_actual` | `clause_child_witness` |
+| `clause_fresh` (constructor) | `axis_fresh` |
+| `clause_inner` (constructor) | `axis_inner` |
+| `clause_outer` (constructor) | `axis_outer` |
+| `clause_present` (constructor) | `axis_existing` |
+| `clause_present_child` | `clause_existing_child` |
+| `clause_residual` | `remaining_dimension` |
 
 ### fibrancy/comparison/inner_criterion.ny
 
@@ -980,6 +1087,13 @@ can be looked up. Names and files not listed kept their names.
 | `right_actual_at` | `forward_right_section` |
 | `right_spec` | `forward_right_spec` |
 
+### fibrancy/comparison/mixed_observation_requests.ny
+
+| Original | Current |
+| --- | --- |
+| `request_mark_actual` | `request_mark_witness` |
+| `request_present` (constructor) | `request_existing` |
+
 ### fibrancy/comparison/native_identity_patch.ny → fibrancy/comparison/native_identity_replacement.ny
 
 | Original | Current |
@@ -990,16 +1104,27 @@ can be looked up. Names and files not listed kept their names.
 | `native_patch_fresh_child` | `native_replace_fresh_child` |
 | `native_patch_fresh_left` | `native_replace_fresh_left` |
 | `native_patch_fresh_right` | `native_replace_fresh_right` |
-| `native_patch_present_child` | `native_replace_present_child` |
-| `native_patch_present_left` | `native_replace_present_left` |
-| `native_patch_present_right` | `native_replace_present_right` |
+| `native_patch_present_child` | `native_replace_existing_child` |
+| `native_patch_present_left` | `native_replace_existing_left` |
+| `native_patch_present_right` | `native_replace_existing_right` |
 | `native_patch_reversed` | `native_replace_reversed` |
 | `native_patch_reversed_fresh_child` | `native_replace_reversed_fresh_child` |
 | `native_patch_reversed_fresh_left` | `native_replace_reversed_fresh_left` |
 | `native_patch_reversed_fresh_right` | `native_replace_reversed_fresh_right` |
-| `native_patch_reversed_present_child` | `native_replace_reversed_present_child` |
-| `native_patch_reversed_present_left` | `native_replace_reversed_present_left` |
-| `native_patch_reversed_present_right` | `native_replace_reversed_present_right` |
+| `native_patch_reversed_present_child` | `native_replace_reversed_existing_child` |
+| `native_patch_reversed_present_left` | `native_replace_reversed_existing_left` |
+| `native_patch_reversed_present_right` | `native_replace_reversed_existing_right` |
+
+### fibrancy/comparison/native_identity_replacement.ny
+
+| Original | Current |
+| --- | --- |
+| `native_replace_present_child` | `native_replace_existing_child` |
+| `native_replace_present_left` | `native_replace_existing_left` |
+| `native_replace_present_right` | `native_replace_existing_right` |
+| `native_replace_reversed_present_child` | `native_replace_reversed_existing_child` |
+| `native_replace_reversed_present_left` | `native_replace_reversed_existing_left` |
+| `native_replace_reversed_present_right` | `native_replace_reversed_existing_right` |
 
 ### fibrancy/comparison/outer_criterion.ny
 
@@ -1022,12 +1147,18 @@ can be looked up. Names and files not listed kept their names.
 | `identity_patch_reduce_reversed` | `identity_replace_reduce_reversed` |
 | `identity_patch_reversed` | `identity_replace_reversed` |
 
-### fibrancy/comparison/prescribed_comparison_bridge.ny
+### fibrancy/comparison/prescribed_comparison_bridge.ny → fibrancy/comparison/given_comparison_bridge.ny
 
 | Original | Current |
 | --- | --- |
 | `backward_step_lifts_from_replacement` | `backward_observation_lifts_from_replacement` |
 | `forward_step_lifts_from_replacement` | `forward_observation_lifts_from_replacement` |
+
+### fibrancy/comparison/prescribed_comparisons.ny → fibrancy/comparison/given_comparisons.ny
+
+| Original | Current |
+| --- | --- |
+| `backward_prescribed_code` | `backward_given_code` |
 
 ### fibrancy/comparison/relative_calibration.ny → fibrancy/comparison/relative_identity_comparison.ny
 
@@ -1107,6 +1238,20 @@ can be looked up. Names and files not listed kept their names.
 | `forward_source_slice_total` | `forward_source_slice_hereditary` |
 | `forward_step_input_fibrant` | `forward_observation_input_fibrant` |
 | `forward_target_slice_total` | `forward_target_slice_hereditary` |
+
+### fibrancy/comparison/symbolic_guarded_certificate.ny
+
+| Original | Current |
+| --- | --- |
+| `ComparisonRealizations` | `ComparisonRealisations` |
+| `MachineRealization` | `MachineRealisation` |
+| `comparison_lifts_from_realizations` | `comparison_lifts_from_realisations` |
+| `comparison_realizations_from_lifts` | `comparison_realisations_from_lifts` |
+| `fillers_from_realization` | `fillers_from_realisation` |
+| `realization_from_fillers` | `realisation_from_fillers` |
+| `realize` (field) | `realise` |
+| `realize_with_fillers` | `realise_with_fillers` |
+| `reuse_law` (field) | `witness_law` |
 
 ### fibrancy/comparison/total_criterion.ny → fibrancy/comparison/hereditary_criterion.ny
 
@@ -1383,6 +1528,13 @@ can be looked up. Names and files not listed kept their names.
 | `transfer` | `forward_transfer` |
 | `transfer_compare` | `forward_comparison` |
 
+### fibrancy/obstructions/certificate_realization_gap.ny → fibrancy/obstructions/certificate_realisation_gap.ny
+
+| Original | Current |
+| --- | --- |
+| `no_generic_certificate_realizer` | `no_generic_certificate_realiser` |
+| `no_selection_machine_realization` | `no_selection_machine_realisation` |
+
 ### fibrancy/obstructions/fixed_transport_obstruction.ny
 
 | Original | Current |
@@ -1410,6 +1562,20 @@ can be looked up. Names and files not listed kept their names.
 | `weak_square` | `dsquare_transport_lift` |
 | `weak_unit` | `unit_transport_lift` |
 
+### fibrancy/obstructions/joint_projection_obstruction.ny
+
+| Original | Current |
+| --- | --- |
+| `fresh_present1` | `fresh_existing1` |
+| `fresh_present2` | `fresh_existing2` |
+
+### fibrancy/obstructions/marked_axis_probes.ny
+
+| Original | Current |
+| --- | --- |
+| `edge_degenerate_present` | `edge_degenerate_existing` |
+| `marked_edge_present` | `marked_edge_existing` |
+
 ### fibrancy/obstructions/observation_reflection.ny → fibrancy/obstructions/observation_injectivity.ny
 
 | Original | Current |
@@ -1420,6 +1586,13 @@ can be looked up. Names and files not listed kept their names.
 | `reflect_boundary` | `boundary_injective` |
 | `reflect_n` | `boundary_injective_n` |
 | `reflect_observer_bridge` | `observer_bridge_injective` |
+
+### fibrancy/obstructions/relative_marked_decoder.ny
+
+| Original | Current |
+| --- | --- |
+| `relative_marked_present_child` | `relative_marked_existing_child` |
+| `relative_marked_present_label` | `relative_marked_existing_label` |
 
 ### fibrancy/obstructions/root_eta.ny
 

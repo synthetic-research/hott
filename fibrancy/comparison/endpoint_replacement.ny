@@ -12,7 +12,7 @@ import "forward"
 import "backward"
 
 {` The old and new endpoints lie over exactly the same mathematical
-states. The relative first bridge is chosen, not prescribed. `}
+states. The relative first bridge is chosen, not given. `}
 def forward_replace_state (r : ForwardBoundary) (v0 : ForwardFibre (r .s0))
   (v1 : ForwardFibre (r .s1))
   : ForwardBoundary
@@ -100,9 +100,9 @@ def backward_replace_composed (r : BackwardBoundary)
     (r .z0 .snd) (r .z1 .snd) (w .snd)
     (backward_replace_identity r w v0 v1))
 
-{` The composed bridge supplies the fresh methods. All present methods
-of the original comparison are still well typed, since the first
-bridge retained its five present methods exactly. `}
+{` The composed bridge supplies the fresh methods. All existing-axis
+methods of the original comparison are still well typed, since the first
+bridge retained its five existing-axis methods exactly. `}
 def forward_replace_comparison (r : ForwardBoundary)
   (w : ForwardBoundaryFibre r) (v0 : ForwardFibre (r .s0))
   (v1 : ForwardFibre (r .s1))

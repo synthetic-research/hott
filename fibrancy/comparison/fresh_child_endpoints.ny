@@ -14,10 +14,10 @@ import "backward"
 import "fresh_child_uniform"
 import "fresh_backward_alignment"
 import "fresh_first_factor"
-import "prescribed_comparisons"
+import "given_comparisons"
 import "comparison_decomposition"
 
-{` The actual forward child takes two complete independent B grids.
+{` The forward child takes two complete independent B grids.
 No grid in the fresh direction between these two inputs is required. `}
 def forward_endpoint_input (n : Dim)
   (x : Cell ((boundary_n n ForwardFamily) .base))
@@ -70,19 +70,19 @@ def backward_endpoint_inverse_law (n : Dim)
   ≔ pack_fresh_natural n BackwardFamily (s ↦ s .B) (s ↦ s .A)
       (s b ↦ s .e .fro b) x (b .fst) (b .snd)
 
-{` The actual backward prescribed endpoint uses the specified B grid, not an
+{` The backward given endpoint uses the specified B grid, not an
 independently chosen inverse-image grid. The previous alignment carries
 all dependent inverse paths and the equality of first observations. `}
-def backward_prescribed_endpoint (n : Dim) (f : BackwardFirstFill n)
+def backward_given_endpoint (n : Dim) (f : BackwardFirstFill n)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : BackwardPrescribedFirst n f
-  ≔ backward_fresh_prescribed_first n f x (backward_endpoint_b n x b)
+  : BackwardGivenFirst n f
+  ≔ backward_fresh_given_first n f x (backward_endpoint_b n x b)
 
 def backward_endpoint_code (n : Dim) (f : BackwardFirstFill n)
   (c : BackwardPathCompare n f)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : BackwardCodeAt n (backward_prescribed_endpoint n f x b .state)
-      (backward_prescribed_endpoint n f x b .first)
-  ≔ backward_prescribed_code n f c (backward_prescribed_endpoint n f x b)
+  : BackwardCodeAt n (backward_given_endpoint n f x b .state)
+      (backward_given_endpoint n f x b .first)
+  ≔ backward_given_code n f c (backward_given_endpoint n f x b)

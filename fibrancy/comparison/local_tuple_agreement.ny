@@ -14,7 +14,7 @@ import "backward"
 import "observation_families"
 
 {` The tuple is the complete transport/lift observation together
-with its comparison code, at the image of a specified actual input.
+with its comparison code, at the image of a specified input.
 It is not just the first projection or the code separately. `}
 def LocalTupleFamily : Family ≔ (
   base ≔ Pair SectionSpec (s ↦ s .A),
@@ -24,7 +24,7 @@ def local_tuple_contr (s : LocalTupleFamily .base)
   : Contr (LocalTupleFamily .fibre s)
   ≔ s .fst .c (s .snd)
 
-{` Outer contractibility propagates to complete prescribed
+{` Outer contractibility propagates to complete given
 relative fibres, not merely to packed cells with free faces. `}
 def boundary_contraction (G : Family)
   (c : (s : G .base) → Contr (G .fibre s)) (r : BoundaryBase G)
@@ -55,7 +55,7 @@ def local_tuple_map (G : Family) (m : FamMap G CompatibleSectionFamily)
       (s .snd))
 
 {` The parameter grid includes all supplied compatible input faces.
-The evaluator uses the actual higher action of the local map. `}
+The evaluator uses the higher action of the local map. `}
 def local_tuple_map_n (n : Dim) (G : Family)
   (m : FamMap G CompatibleSectionFamily)
   : FamMap (DecAt n G (LocalTupleInput G m))
@@ -85,7 +85,7 @@ def local_tuple_agreement_n (n : Dim) (G : Family)
   eq.cat T a (c .centre) b (c .contract a)
     (eq.inv T b (c .centre) (c .contract b))
 
-{` Apply to the actual comparison observations, with no assumed
+{` Apply to the comparison observations, with no assumed
 filler, extensionality or replacement unit. `}
 def forward_right_tuple_source
   : FamMap (boundary_family ForwardFamily) CompatibleSectionFamily

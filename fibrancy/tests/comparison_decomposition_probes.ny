@@ -11,7 +11,7 @@ import "../comparison/fresh_first_factor"
 import "../comparison/comparison_decomposition"
 
 {` The code has the original FibrancyComparison boundary type, with the
-prescribed second witnesses, at both concrete regression depths. No
+given second witnesses, at both concrete regression depths. No
 historical choice of a canonical first filler is needed. `}
 def ForwardBridgeCode (r : BoundaryBase ForwardFamily)
   (v : ForwardFirstAt (suc. zero.) r)
@@ -49,7 +49,7 @@ def backward_square_code_law
       (rel BackwardBridgeCode (r .s2) v (r .z0 .snd) (r .z1 .snd))
   ≔ rfl.
 
-{` The forward map of each decomposition really projects the actual
+{` The forward map of each decomposition really projects the
 witness into its two components at the square depth. `}
 def forward_square_unpack_law
   (r : BoundaryBase (boundary_family ForwardFamily))

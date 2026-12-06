@@ -4,7 +4,7 @@ import "../foundations/fibrancy_transfer"
 import "../foundations/bridge_equivalence"
 import "replacement_unit_reduction"
 
-{` The actual identity replacement on an arbitrary native fibrancy bridge. `}
+{` The identity replacement on an arbitrary native fibrancy bridge. `}
 def NativeReplacementBoundary : Type ≔ sig (
   A0 : Type,
   A1 : Type,
@@ -20,12 +20,12 @@ def native_replace (r : NativeReplacementBoundary)
   : NativeReplacementFibre r
   ≔ identity_replace (r .A0) (r .A1) (r .A2) (r .f0) (r .f1) w
 
-def native_replace_present_child (r : NativeReplacementBoundary)
+def native_replace_existing_child (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A0) (b : r .A1)
   : eq (isFibrant (r .A2 a b)) (native_replace r w .id a b) (w .id a b)
   ≔ rfl.
 
-def native_replace_present_right (r : NativeReplacementBoundary)
+def native_replace_existing_right (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A0)
   : eq (Pair (r .A1) (y ↦ r .A2 a y))
       (native_replace r w .trr a, native_replace r w .liftr a)
@@ -51,7 +51,7 @@ def native_replace_fresh_right (r0 r1 : NativeReplacementBoundary)
       (z .trr.1 a2, z .liftr.1 a2)
   ≔ rfl.
 
-def native_replace_present_left (r : NativeReplacementBoundary)
+def native_replace_existing_left (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A1)
   : eq (Pair (r .A0) (y ↦ r .A2 y a))
       (native_replace r w .trl a, native_replace r w .liftl a)
@@ -77,7 +77,7 @@ def native_replace_fresh_left (r0 r1 : NativeReplacementBoundary)
       (z .trl.1 a2, z .liftl.1 a2)
   ≔ rfl.
 
-{` Fresh recursion stays on the actual child with both supplied faces. `}
+{` Fresh recursion stays on the child with both supplied faces. `}
 def native_replace_fresh_child (r0 r1 : NativeReplacementBoundary)
   (q : Br NativeReplacementBoundary r0 r1) (w0 : NativeReplacementFibre r0)
   (w1 : NativeReplacementFibre r1) (w : Br NativeReplacementFibre q w0 w1)
@@ -99,13 +99,13 @@ def native_replace_reversed (r : NativeReplacementBoundary)
   : NativeReplacementFibre r
   ≔ identity_replace_reversed (r .A0) (r .A1) (r .A2) (r .f0) (r .f1) w
 
-def native_replace_reversed_present_child (r : NativeReplacementBoundary)
+def native_replace_reversed_existing_child (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A0) (b : r .A1)
   : eq (isFibrant (r .A2 a b)) (native_replace_reversed r w .id a b)
       (w .id a b)
   ≔ rfl.
 
-def native_replace_reversed_present_right (r : NativeReplacementBoundary)
+def native_replace_reversed_existing_right (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A0)
   : eq (Pair (r .A1) (y ↦ r .A2 a y))
       (native_replace_reversed r w .trr a,
@@ -131,7 +131,7 @@ def native_replace_reversed_fresh_right (r0 r1 : NativeReplacementBoundary)
       (z .trr.1 a2, z .liftr.1 a2)
   ≔ rfl.
 
-def native_replace_reversed_present_left (r : NativeReplacementBoundary)
+def native_replace_reversed_existing_left (r : NativeReplacementBoundary)
   (w : NativeReplacementFibre r) (a : r .A1)
   : eq (Pair (r .A0) (y ↦ r .A2 y a))
       (native_replace_reversed r w .trl a,
@@ -157,7 +157,7 @@ def native_replace_reversed_fresh_left (r0 r1 : NativeReplacementBoundary)
       (z .trl.1 a2, z .liftl.1 a2)
   ≔ rfl.
 
-{` Fresh recursion stays on the actual child with both supplied faces. `}
+{` Fresh recursion stays on the child with both supplied faces. `}
 def native_replace_reversed_fresh_child (r0 r1 : NativeReplacementBoundary)
   (q : Br NativeReplacementBoundary r0 r1) (w0 : NativeReplacementFibre r0)
   (w1 : NativeReplacementFibre r1) (w : Br NativeReplacementFibre q w0 w1)

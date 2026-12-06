@@ -16,7 +16,7 @@ import "identity_action_tower"
 import "comparison_observations"
 import "comparison_endpoint_replacement"
 
-{` Replace the two endpoint comparison codes of an actual full
+{` Replace the two endpoint comparison codes of a full
 relative comparison, holding all first fibrancy data fixed. `}
 def forward_comparison_state (s : ForwardState) (f : isFibrant (s .B))
   : ComparisonState
@@ -65,7 +65,7 @@ def forward_replacement_new
       (p .r .z1 .snd) (p .v0) (p .v1) (p .h0) (p .h1) (z .snd)))
 
 {` Equality of the entire first-projection maps, including the
-prescribed boundary first values, holds by conversion. `}
+given boundary first values, holds by conversion. `}
 def forward_replacement_first_law
   : eq (FamMap ForwardReplacementFamily (boundary_family FibrancyFamily))
       (map_compose ForwardReplacementFamily (boundary_family ForwardFamily)
@@ -151,7 +151,7 @@ def backward_replacement_new
       (p .r .z1 .snd) (p .v0) (p .v1) (p .h0) (p .h1) (z .snd)))
 
 {` Equality of the entire first-projection maps, including the
-prescribed boundary first values, holds by conversion. `}
+given boundary first values, holds by conversion. `}
 def backward_replacement_first_law
   : eq (FamMap BackwardReplacementFamily (boundary_family FibrancyFamily))
       (map_compose BackwardReplacementFamily

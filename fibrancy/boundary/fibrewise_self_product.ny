@@ -7,8 +7,8 @@ import "boundary_tower"
 import "boundary_rep"
 import "parameter_factor"
 
-{` Two independently prescribed witnesses on exactly the same base.
-At higher depth they must share all their prescribed lower faces. `}
+{` Two independently given witnesses on exactly the same base.
+At higher depth they must share all their given lower faces. `}
 def FibrewiseSelfProduct (G : Family) : Family ≔ (
   base ≔ G .base,
   fibre ≔ s ↦ Pair (G .fibre s) (z ↦ G .fibre s))
@@ -46,7 +46,7 @@ def fibrewise_pack_n (n : Dim) (G : Family)
       (boundary_family W) (boundary_family V) (fibrewise_pack_boundary U)
       (map_boundary W V (fibrewise_pack_n k G))]
 
-{` Both complete cells are recovered, including the common prescribed
+{` Both complete cells are recovered, including the common given
 boundary state. These laws are outer equality of maps at variable n. `}
 def fibrewise_first_n (n : Dim) (G : Family)
   : eq (FamMap (FibrewiseSelfProduct (boundary_n n G)) (boundary_n n G))
@@ -93,7 +93,7 @@ def fibrewise_second_n (n : Dim) (G : Family)
       (fibrewise_second U) (fibrewise_second_n k G)]
 
 {` A map on pairs with a projection law can be applied to the two
-actual independently supplied witnesses at arbitrary depth. `}
+independently supplied witnesses at arbitrary depth. `}
 def fibrewise_apply_n (n : Dim) (G H : Family)
   (p : FamMap (FibrewiseSelfProduct G) H)
   : FamMap (FibrewiseSelfProduct (boundary_n n G)) (boundary_n n H)
@@ -184,8 +184,8 @@ def fibrewise_apply_second_n (n : Dim) (G H K : Family)
       (map_compose W U Z (fibrewise_second U) (map_n k G K m))
       (fibrewise_apply_second_n k G H K p q m h)]
 
-{` The diagonal on a shared boundary duplicates every prescribed
-witness; the paired action agrees with its actual higher action. `}
+{` The diagonal on a shared boundary duplicates every given
+witness; the paired action agrees with its higher action. `}
 def fibrewise_diagonal (G : Family) : FamMap G (FibrewiseSelfProduct G) ≔ (
   base ≔ s ↦ s,
   fibre ≔ s z ↦ (z, z))
