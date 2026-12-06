@@ -2,7 +2,6 @@
 
 from itertools import permutations, product
 
-
 # Distinct codes of equal cardinality are not outer-equal.
 CODES = (2, 2, 1)
 
@@ -28,7 +27,9 @@ def reflexive(a):
     return a, a, identity(a)
 
 
-TRIPLES = tuple((a, b, p) for a, b in product(range(len(CODES)), repeat=2) for p in bijections(a, b))
+TRIPLES = tuple(
+    (a, b, p) for a, b in product(range(len(CODES)), repeat=2) for p in bijections(a, b)
+)
 
 
 def squares(t, s):
@@ -97,7 +98,9 @@ def check_branch(fibres, action, branch):
     for f in ARROWS:
         g = at_refl(f)
         a, b, u = g[0][0], g[1][0], g[2]
-        assert tuple(apply(fibres, action, g, x) for x in branch[a]) == tuple(branch[b][i] for i in u)
+        assert tuple(apply(fibres, action, g, x) for x in branch[a]) == tuple(
+            branch[b][i] for i in u
+        )
 
 
 def compile_j(fibres, action, branch):
@@ -135,7 +138,9 @@ def check():
     for values in product(*choices):
         trial = {reflexive(a): b for a, b in branch.items()}
         trial.update(zip(other, values, strict=True))
-        if all(trial[t] == tuple(apply(fibres, action, k(t), x) for x in branch[t[0]]) for t in TRIPLES):
+        if all(
+            trial[t] == tuple(apply(fibres, action, k(t), x) for x in branch[t[0]]) for t in TRIPLES
+        ):
             assert trial == j
             uniqueness += 1
     assert uniqueness == 1
@@ -160,8 +165,12 @@ def check():
         pass
     else:
         raise AssertionError("non-natural branch accepted")
-    print(f"{len(TRIPLES)} triples, {len(ARROWS)} squares, {identities} identities, {compositions} action compositions")
-    print(f"{beta} J beta, {naturality} dependent naturality, {4 ** len(other)} candidate maps, {uniqueness} extension")
+    print(
+        f"{len(TRIPLES)} triples, {len(ARROWS)} squares, {identities} identities, {compositions} action compositions"
+    )
+    print(
+        f"{beta} J beta, {naturality} dependent naturality, {4 ** len(other)} candidate maps, {uniqueness} extension"
+    )
     print("nontrivial universe loop computes graph transport; two invalid certificates rejected")
 
 

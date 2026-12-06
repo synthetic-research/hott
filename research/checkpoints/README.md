@@ -44,6 +44,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXIX-C: Uniform path coalgebra and truncation barrier](XXXIX-PATH-COALGEBRA.md)
   - [XXXIX-D: Local globular coherence compiler](XXXIX-GLOBULAR-COHERENCE.md)
   - [XXXIX-E: Proof-carrying dependent universe actions](XXXIX-UNIVERSE-ACTION.md)
+  - [XXXIX-F: Structural synthesis of dependent actions](XXXIX-STRUCTURAL-ACTIONS.md)
 
 ## Names
 
