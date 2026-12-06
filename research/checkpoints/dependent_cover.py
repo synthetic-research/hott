@@ -99,9 +99,7 @@ def certify(charts):
 
 def evaluate(charts, alpha):
     answers = [
-        value.restrict(beta)
-        for face, value in charts
-        if (beta := face.factor(alpha)) is not None
+        value.restrict(beta) for face, value in charts if (beta := face.factor(alpha)) is not None
     ]
     if not answers:
         return None
