@@ -34,7 +34,8 @@ def marked_cell_low_base_law (n : Dim) (G H : Family)
   (p : DirectFreshParam (suc. n) G I x)
   : eq ((boundary_n n H) .base)
       (direct_fresh_param_boundary (suc. n) G H I m x p .s0)
-      (direct_fresh_param_boundary n G H I m (marked_cell_low n G x) (p .fst))
+      (direct_fresh_param_boundary n G H I m (marked_cell_low n G x)
+         (p .fst))
   ≔ rfl.
 
 def marked_cell_low_witness_law (n : Dim) (G H : Family)
@@ -42,31 +43,35 @@ def marked_cell_low_witness_law (n : Dim) (G H : Family)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (x : Cell ((boundary_n (suc. n) G) .base))
   (p : DirectFreshParam (suc. n) G I x)
-  : eq ((boundary_n n H) .fibre
-          (direct_fresh_param_boundary n G H I m (marked_cell_low n G x) (p .fst)))
+  : eq
+      ((boundary_n n H) .fibre
+         (direct_fresh_param_boundary n G H I m (marked_cell_low n G x)
+            (p .fst)))
       (direct_fresh_param_boundary (suc. n) G H I m x p .z0)
       ((dec_apply_n n (CompleteFamily G) H I m) .fibre
-        (direct_interchange n G .base (marked_cell_low n G x), p .fst)
-        (direct_interchange n G .fibre (marked_cell_low n G x)
-          (marked_cell_low_actual n G x)))
+         (direct_interchange n G .base (marked_cell_low n G x), p .fst)
+         (direct_interchange n G
+          .fibre (marked_cell_low n G x) (marked_cell_low_actual n G x)))
   ≔ rfl.
 
 {` Select any bounded present axis, then restrict a residual
 outer face. The actual projected input is retained. `}
-def present_clause_low_crossing (n : Dim)
-  (i : ClauseAxis (suc. (suc. n))) (G H : Family)
-  (I : (CompleteFamily G) .base → Type)
+def present_clause_low_crossing (n : Dim) (i : ClauseAxis (suc. (suc. n)))
+  (G H : Family) (I : (CompleteFamily G) .base → Type)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   (p : ClauseParameter (suc. (suc. n)) (clause_present. (suc. n) i) G I r)
   : let x ≔ clause_cell (suc. (suc. n)) (clause_present. (suc. n) i) G r in
-    eq ((boundary_n n H) .fibre
-          (direct_fresh_param_boundary n G H I m (marked_cell_low n G x) (p .fst)))
-      (clause_base (suc. (suc. n)) (clause_present. (suc. n) i) G H I m r p .z0)
+    eq
+      ((boundary_n n H) .fibre
+         (direct_fresh_param_boundary n G H I m (marked_cell_low n G x)
+            (p .fst)))
+      (clause_base (suc. (suc. n)) (clause_present. (suc. n) i) G H I m r p
+         .z0)
       ((dec_apply_n n (CompleteFamily G) H I m) .fibre
-        (direct_interchange n G .base (marked_cell_low n G x), p .fst)
-        (direct_interchange n G .fibre (marked_cell_low n G x)
-          (marked_cell_low_actual n G x)))
+         (direct_interchange n G .base (marked_cell_low n G x), p .fst)
+         (direct_interchange n G
+          .fibre (marked_cell_low n G x) (marked_cell_low_actual n G x)))
   ≔ rfl.
 
 def marked_cell_high (n : Dim) (G : Family)
@@ -86,7 +91,8 @@ def marked_cell_high_base_law (n : Dim) (G H : Family)
   (p : DirectFreshParam (suc. n) G I x)
   : eq ((boundary_n n H) .base)
       (direct_fresh_param_boundary (suc. n) G H I m x p .s1)
-      (direct_fresh_param_boundary n G H I m (marked_cell_high n G x) (p .snd .fst))
+      (direct_fresh_param_boundary n G H I m (marked_cell_high n G x)
+         (p .snd .fst))
   ≔ rfl.
 
 def marked_cell_high_witness_law (n : Dim) (G H : Family)
@@ -94,31 +100,37 @@ def marked_cell_high_witness_law (n : Dim) (G H : Family)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (x : Cell ((boundary_n (suc. n) G) .base))
   (p : DirectFreshParam (suc. n) G I x)
-  : eq ((boundary_n n H) .fibre
-          (direct_fresh_param_boundary n G H I m (marked_cell_high n G x) (p .snd .fst)))
+  : eq
+      ((boundary_n n H) .fibre
+         (direct_fresh_param_boundary n G H I m (marked_cell_high n G x)
+            (p .snd .fst)))
       (direct_fresh_param_boundary (suc. n) G H I m x p .z1)
       ((dec_apply_n n (CompleteFamily G) H I m) .fibre
-        (direct_interchange n G .base (marked_cell_high n G x), p .snd .fst)
-        (direct_interchange n G .fibre (marked_cell_high n G x)
-          (marked_cell_high_actual n G x)))
+         (direct_interchange n G .base (marked_cell_high n G x),
+          p .snd .fst)
+         (direct_interchange n G
+          .fibre (marked_cell_high n G x) (marked_cell_high_actual n G x)))
   ≔ rfl.
 
 {` Select any bounded present axis, then restrict a residual
 outer face. The actual projected input is retained. `}
-def present_clause_high_crossing (n : Dim)
-  (i : ClauseAxis (suc. (suc. n))) (G H : Family)
-  (I : (CompleteFamily G) .base → Type)
+def present_clause_high_crossing (n : Dim) (i : ClauseAxis (suc. (suc. n)))
+  (G H : Family) (I : (CompleteFamily G) .base → Type)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   (p : ClauseParameter (suc. (suc. n)) (clause_present. (suc. n) i) G I r)
   : let x ≔ clause_cell (suc. (suc. n)) (clause_present. (suc. n) i) G r in
-    eq ((boundary_n n H) .fibre
-          (direct_fresh_param_boundary n G H I m (marked_cell_high n G x) (p .snd .fst)))
-      (clause_base (suc. (suc. n)) (clause_present. (suc. n) i) G H I m r p .z1)
+    eq
+      ((boundary_n n H) .fibre
+         (direct_fresh_param_boundary n G H I m (marked_cell_high n G x)
+            (p .snd .fst)))
+      (clause_base (suc. (suc. n)) (clause_present. (suc. n) i) G H I m r p
+         .z1)
       ((dec_apply_n n (CompleteFamily G) H I m) .fibre
-        (direct_interchange n G .base (marked_cell_high n G x), p .snd .fst)
-        (direct_interchange n G .fibre (marked_cell_high n G x)
-          (marked_cell_high_actual n G x)))
+         (direct_interchange n G .base (marked_cell_high n G x),
+          p .snd .fst)
+         (direct_interchange n G
+          .fibre (marked_cell_high n G x) (marked_cell_high_actual n G x)))
   ≔ rfl.
 
 {` The outer numeric selector is extensionally the identity
@@ -137,43 +149,47 @@ def machine_intersection_low_low (n : Dim) (G : Family)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   : eq (ClauseMachine G (n ≔ n, s ≔ r .s0 .s0))
       (machine_outer_face n G (r .s0) face_low.
-        (machine_outer_face (suc. n) G r face_low. clause_generate.))
-      (machine_outer_face n G
-        (swap_boundary_base (boundary_n n G) r .s0) face_low.
-        (machine_outer_face (suc. n) G
-          (swap_boundary_base (boundary_n n G) r) face_low. clause_generate.))
+         (machine_outer_face (suc. n) G r face_low. clause_generate.))
+      (machine_outer_face n G (swap_boundary_base (boundary_n n G) r .s0)
+         face_low.
+         (machine_outer_face (suc. n) G
+            (swap_boundary_base (boundary_n n G) r) face_low.
+            clause_generate.))
   ≔ rfl.
 
 def machine_intersection_low_high (n : Dim) (G : Family)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   : eq (ClauseMachine G (n ≔ n, s ≔ r .s0 .s1))
       (machine_outer_face n G (r .s0) face_high.
-        (machine_outer_face (suc. n) G r face_low. clause_generate.))
-      (machine_outer_face n G
-        (swap_boundary_base (boundary_n n G) r .s1) face_low.
-        (machine_outer_face (suc. n) G
-          (swap_boundary_base (boundary_n n G) r) face_high. clause_generate.))
+         (machine_outer_face (suc. n) G r face_low. clause_generate.))
+      (machine_outer_face n G (swap_boundary_base (boundary_n n G) r .s1)
+         face_low.
+         (machine_outer_face (suc. n) G
+            (swap_boundary_base (boundary_n n G) r) face_high.
+            clause_generate.))
   ≔ rfl.
 
 def machine_intersection_high_low (n : Dim) (G : Family)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   : eq (ClauseMachine G (n ≔ n, s ≔ r .s1 .s0))
       (machine_outer_face n G (r .s1) face_low.
-        (machine_outer_face (suc. n) G r face_high. clause_generate.))
-      (machine_outer_face n G
-        (swap_boundary_base (boundary_n n G) r .s0) face_high.
-        (machine_outer_face (suc. n) G
-          (swap_boundary_base (boundary_n n G) r) face_low. clause_generate.))
+         (machine_outer_face (suc. n) G r face_high. clause_generate.))
+      (machine_outer_face n G (swap_boundary_base (boundary_n n G) r .s0)
+         face_high.
+         (machine_outer_face (suc. n) G
+            (swap_boundary_base (boundary_n n G) r) face_low.
+            clause_generate.))
   ≔ rfl.
 
 def machine_intersection_high_high (n : Dim) (G : Family)
   (r : (boundary_n (suc. (suc. n)) G) .base)
   : eq (ClauseMachine G (n ≔ n, s ≔ r .s1 .s1))
       (machine_outer_face n G (r .s1) face_high.
-        (machine_outer_face (suc. n) G r face_high. clause_generate.))
-      (machine_outer_face n G
-        (swap_boundary_base (boundary_n n G) r .s1) face_high.
-        (machine_outer_face (suc. n) G
-          (swap_boundary_base (boundary_n n G) r) face_high. clause_generate.))
+         (machine_outer_face (suc. n) G r face_high. clause_generate.))
+      (machine_outer_face n G (swap_boundary_base (boundary_n n G) r .s1)
+         face_high.
+         (machine_outer_face (suc. n) G
+            (swap_boundary_base (boundary_n n G) r) face_high.
+            clause_generate.))
   ≔ rfl.
 
