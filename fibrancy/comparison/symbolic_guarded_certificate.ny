@@ -37,9 +37,10 @@ def MachineLocalLaw (G : Family)
   ≔ (s : TowerBase G) (x y : ClauseMachine G s) → R s x y →
     (mark : ClauseMark (s .n))
     (p : ClauseParameter (s .n) mark G (RequestLocalInput G l) (s .s))
-    → eq ((boundary_n (clause_residual (s .n) mark) LocalTupleFamily) .fibre
-          (clause_base (s .n) mark G LocalTupleFamily (RequestLocalInput G l)
-            (request_local_map G l) (s .s) p))
+    → eq
+        ((boundary_n (clause_residual (s .n) mark) LocalTupleFamily) .fibre
+           (clause_base (s .n) mark G LocalTupleFamily
+              (RequestLocalInput G l) (request_local_map G l) (s .s) p))
         (machine_local G l s x mark p) (machine_local G l s y mark p)
 
 def MachineCertificate (G : Family) (I : (CompleteFamily G) .base → Type)
@@ -47,10 +48,10 @@ def MachineCertificate (G : Family) (I : (CompleteFamily G) .base → Type)
   (l r : FamMap (CompleteFamily G) CompatibleSectionFamily)
   : Type
   ≔ sig (
-    relation : MachineRelation G,
-    guard : MachineGuard G I m relation,
-    left : MachineLocalLaw G l relation,
-    right : MachineLocalLaw G r relation)
+  relation : MachineRelation G,
+  guard : MachineGuard G I m relation,
+  left : MachineLocalLaw G l relation,
+  right : MachineLocalLaw G r relation )
 
 {` Soundness of a supplied symbolic certificate for any finite
 dependent request. This is a proof checker interface, not a
@@ -60,9 +61,8 @@ def certified_machine_run (k : Dim) (G : Family)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) G)
   (l : FamMap (CompleteFamily G) CompatibleSectionFamily)
   (R : MachineRelation G) (g : MachineGuard G I m R)
-  (h : MachineLocalLaw G l R)
-  (s : TowerBase G) (p : MachineRequest k G I m l s)
-  (x y : ClauseMachine G s) (w : R s x y)
+  (h : MachineLocalLaw G l R) (s : TowerBase G)
+  (p : MachineRequest k G I m l s) (x y : ClauseMachine G s) (w : R s x y)
   : eq (TowerFibre LocalTupleFamily (machine_end k G I m l s p))
       (machine_run k G I m l s p x) (machine_run k G I m l s p y)
   ≔ match k [
@@ -70,13 +70,11 @@ def certified_machine_run (k : Dim) (G : Family)
 | suc. j ↦
     certified_machine_run j G I m l R g h
       (clause_child_state (s .n) (p .fst) G I m (s .s) (p .snd .fst))
-      (p .snd .snd)
-      (machine_child G I m s x (p .fst) (p .snd .fst))
+      (p .snd .snd) (machine_child G I m s x (p .fst) (p .snd .fst))
       (machine_child G I m s y (p .fst) (p .snd .fst))
       (g s x y w (p .fst) (p .snd .fst))]
 
-def TotalMachineRelation (G : Family) : MachineRelation G
-  ≔ s x y ↦ Unit
+def TotalMachineRelation (G : Family) : MachineRelation G ≔ s x y ↦ Unit
 
 {` Complete tuples are contractible at the actual boundary.
 Compare two arbitrary modes directly, without requiring a
@@ -86,8 +84,9 @@ def total_machine_local (G : Family)
   : MachineLocalLaw G l (TotalMachineRelation G)
   ≔ s x y w mark p ↦
   let d ≔ clause_residual (s .n) mark in
-  let t ≔ clause_base (s .n) mark G LocalTupleFamily (RequestLocalInput G l)
-      (request_local_map G l) (s .s) p in
+  let t
+    ≔ clause_base (s .n) mark G LocalTupleFamily (RequestLocalInput G l)
+        (request_local_map G l) (s .s) p in
   let T ≔ (boundary_n d LocalTupleFamily) .fibre t in
   let c ≔ boundary_contraction_n d LocalTupleFamily local_tuple_contr t in
   let a ≔ machine_local G l s x mark p in
@@ -101,22 +100,22 @@ def total_machine_certificate (G : Family)
   (l r : FamMap (CompleteFamily G) CompatibleSectionFamily)
   : MachineCertificate G I m l r
   ≔ (
-    relation ≔ TotalMachineRelation G,
-    guard ≔ s x y w mark p ↦ (),
-    left ≔ total_machine_local G l,
-    right ≔ total_machine_local G r)
+  relation ≔ TotalMachineRelation G,
+  guard ≔ s x y w mark p ↦ (),
+  left ≔ total_machine_local G l,
+  right ≔ total_machine_local G r)
 
 def forward_symbolic_certificate
   : MachineCertificate ForwardFamily ForwardFreshInput forward_child_map
       forward_cell_left forward_cell_right
-  ≔ total_machine_certificate ForwardFamily ForwardFreshInput forward_child_map
-      forward_cell_left forward_cell_right
+  ≔ total_machine_certificate ForwardFamily ForwardFreshInput
+      forward_child_map forward_cell_left forward_cell_right
 
 def backward_symbolic_certificate
   : MachineCertificate BackwardFamily BackwardFreshInput backward_child_map
       backward_cell_left backward_cell_right
-  ≔ total_machine_certificate BackwardFamily BackwardFreshInput backward_child_map
-      backward_cell_left backward_cell_right
+  ≔ total_machine_certificate BackwardFamily BackwardFreshInput
+      backward_child_map backward_cell_left backward_cell_right
 
 {` A realization must produce the actual interior, and preserve
 existing witnesses. This interface deliberately imposes no
@@ -125,14 +124,12 @@ to all-dimensional filling as an inhabitation condition. `}
 def MachineRealization (G : Family) : Type ≔ sig (
   realize : (s : TowerBase G) → ClauseMachine G s → TowerFibre G s,
   reuse_law : (s : TowerBase G) (w : TowerFibre G s)
-    → eq (TowerFibre G s) (realize s (clause_reuse. w)) w)
+              → eq (TowerFibre G s) (realize s (clause_reuse. w)) w )
 
-def realize_with_fillers (G : Family) (f : AllFillers G)
-  (s : TowerBase G) (x : ClauseMachine G s)
+def realize_with_fillers (G : Family) (f : AllFillers G) (s : TowerBase G)
+  (x : ClauseMachine G s)
   : TowerFibre G s
-  ≔ match x [
-| clause_generate. ↦ f (s .n) (s .s)
-| clause_reuse. w ↦ w]
+  ≔ match x [ clause_generate. ↦ f (s .n) (s .s) | clause_reuse. w ↦ w ]
 
 def realization_from_fillers (G : Family) (f : AllFillers G)
   : MachineRealization G
@@ -144,7 +141,7 @@ def fillers_from_realization (G : Family) (h : MachineRealization G)
 
 def ComparisonRealizations : Type ≔ sig (
   forward : MachineRealization ForwardFamily,
-  backward : MachineRealization BackwardFamily)
+  backward : MachineRealization BackwardFamily )
 
 def comparison_realizations_from_lifts (l : ComparisonDiagonalLifts)
   : ComparisonRealizations
@@ -156,7 +153,9 @@ def comparison_realizations_from_lifts (l : ComparisonDiagonalLifts)
 def comparison_lifts_from_realizations (r : ComparisonRealizations)
   : ComparisonDiagonalLifts
   ≔ (
-    forward ≔ diagonal_from_fillers ForwardFamily
+  forward ≔
+    diagonal_from_fillers ForwardFamily
       (fillers_from_realization ForwardFamily (r .forward)),
-    backward ≔ diagonal_from_fillers BackwardFamily
+  backward ≔
+    diagonal_from_fillers BackwardFamily
       (fillers_from_realization BackwardFamily (r .backward)))

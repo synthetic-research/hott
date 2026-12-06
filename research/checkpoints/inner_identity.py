@@ -51,18 +51,38 @@ class Path:
             assert len(a) == len(f) == len(b) and set(f) == set(b)
 
     def transport(self, a):
-        return tuple(f[s.index(x)] for s, f, x in zip(self.source.fibres, self.images, a, strict=True))
+        return tuple(
+            f[s.index(x)] for s, f, x in zip(self.source.fibres, self.images, a, strict=True)
+        )
 
     def after(self, p):
         assert p.target == self.source
-        return Path(p.source, self.target, tuple(tuple(f[s.index(x)] for x in g) for s, f, g in zip(self.source.fibres, self.images, p.images, strict=True)))
+        return Path(
+            p.source,
+            self.target,
+            tuple(
+                tuple(f[s.index(x)] for x in g)
+                for s, f, g in zip(self.source.fibres, self.images, p.images, strict=True)
+            ),
+        )
 
     def inverse(self):
-        return Path(self.target, self.source, tuple(tuple(a[f.index(x)] for x in b) for a, b, f in zip(self.source.fibres, self.target.fibres, self.images, strict=True)))
+        return Path(
+            self.target,
+            self.source,
+            tuple(
+                tuple(a[f.index(x)] for x in b)
+                for a, b, f in zip(self.source.fibres, self.target.fibres, self.images, strict=True)
+            ),
+        )
 
     def restrict(self, m, alpha):
         data = dict(zip(vertices(self.source.dim), self.images, strict=True))
-        return Path(self.source.restrict(m, alpha), self.target.restrict(m, alpha), tuple(data[compose(alpha, v)] for v in vertices(m)))
+        return Path(
+            self.source.restrict(m, alpha),
+            self.target.restrict(m, alpha),
+            tuple(data[compose(alpha, v)] for v in vertices(m)),
+        )
 
 
 def refl(a):
@@ -108,7 +128,10 @@ def check():
                 for alpha in maps(m, 1):
                     u, v = j_graph(p, x)
                     y = restrict_element(x, 1, m, alpha)
-                    assert j_graph(p.restrict(m, alpha), y) == (restrict_element(u, 1, m, alpha), restrict_element(v, 1, m, alpha))
+                    assert j_graph(p.restrict(m, alpha), y) == (
+                        restrict_element(u, 1, m, alpha),
+                        restrict_element(v, 1, m, alpha),
+                    )
                     substitution += 1
             for u in aa:
                 for v in tuple(paths(b, b)):
