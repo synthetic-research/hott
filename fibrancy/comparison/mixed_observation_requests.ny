@@ -82,16 +82,18 @@ def request_local_map (G : Family)
       LocalTupleFamily
   ≔ (
   base ≔ s ↦ (l .base (s .fst), s .snd),
-  fibre ≔ s z ↦ compatible_section_tuple (l .base (s .fst))
-      (l .fibre (s .fst) z) (s .snd))
+  fibre ≔ s z ↦
+    compatible_section_tuple (l .base (s .fst)) (l .fibre (s .fst) z)
+      (s .snd))
 
 def RequestPlan : Type ≔ data [
 | request_finish. (mark : RequestMark)
-| request_advance. (mark : RequestMark) (rest : RequestPlan)]
+| request_advance. (mark : RequestMark) (rest : RequestPlan) ]
 
 def request_depth (plan : RequestPlan) (n : Dim) : Dim ≔ match plan [
 | request_finish. mark ↦ request_mark_depth mark n
-| request_advance. mark rest ↦ request_mark_depth mark (request_depth rest n)]
+| request_advance. mark rest ↦
+    request_mark_depth mark (request_depth rest n)]
 
 def RequestInput (plan : RequestPlan) (n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)
@@ -100,11 +102,13 @@ def RequestInput (plan : RequestPlan) (n : Dim) (G : Family)
   (r : (boundary_n (request_depth plan n) G) .base)
   : Type
   ≔ match plan [
-| request_finish. mark ↦ RequestParameter mark n G (RequestLocalInput G l) r
+| request_finish. mark ↦
+    RequestParameter mark n G (RequestLocalInput G l) r
 | request_advance. mark rest ↦
     let d ≔ request_depth rest n in
     Pair (RequestParameter mark d G I r)
-      (p ↦ RequestInput rest n G I m l (request_step_base mark d G G I m r p))]
+      (p ↦
+       RequestInput rest n G I m l (request_step_base mark d G G I m r p))]
 
 def request_end (plan : RequestPlan) (n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)
@@ -136,8 +140,9 @@ def request_value (plan : RequestPlan) (n : Dim) (G : Family)
       (request_local_map G l) r p w
 | request_advance. mark rest ↦
     let d ≔ request_depth rest n in
-    request_value rest n G I m l (request_step_base mark d G G I m r (p .fst))
-      (p .snd) (request_step_value mark d G G I m r (p .fst) w)]
+    request_value rest n G I m l
+      (request_step_base mark d G G I m r (p .fst)) (p .snd)
+      (request_step_value mark d G G I m r (p .fst) w)]
 
 def request_centre (plan : RequestPlan) (n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)
@@ -156,11 +161,14 @@ def request_centre_agrees (plan : RequestPlan) (n : Dim) (G : Family)
   (r : (boundary_n (request_depth plan n) G) .base)
   (p : RequestInput plan n G I m l r)
   (w : (boundary_n (request_depth plan n) G) .fibre r)
-  : eq ((boundary_n n LocalTupleFamily) .fibre (request_end plan n G I m l r p))
-      (request_value plan n G I m l r p w) (request_centre plan n G I m l r p)
-  ≔ boundary_contraction_n n LocalTupleFamily local_tuple_contr
-      (request_end plan n G I m l r p) .contract
+  : eq
+      ((boundary_n n LocalTupleFamily) .fibre
+         (request_end plan n G I m l r p))
       (request_value plan n G I m l r p w)
+      (request_centre plan n G I m l r p)
+  ≔ boundary_contraction_n n LocalTupleFamily local_tuple_contr
+        (request_end plan n G I m l r p)
+      .contract (request_value plan n G I m l r p w)
 
 {` A fresh-only plan has arbitrary fuel even at dimension zero.
 The equation is internal and does not assume dimension irrelevance. `}
@@ -170,34 +178,44 @@ def fresh_request_plan (k : Dim) : RequestPlan ≔ match k [
 
 def fresh_request_depth (k n : Dim)
   : eq Dim (request_depth (fresh_request_plan k) n) n
-  ≔ match k [
-| zero. ↦ rfl.
-| suc. j ↦ fresh_request_depth j n]
+  ≔ match k [ zero. ↦ rfl. | suc. j ↦ fresh_request_depth j n ]
 
 def forward_right_request_centre (plan : RequestPlan) (n : Dim)
   (r : (boundary_n (request_depth plan n) ForwardFamily) .base)
-  (p : RequestInput plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_right r)
+  (p : RequestInput plan n ForwardFamily ForwardFreshInput
+         forward_child_map forward_cell_right r)
   : (boundary_n n LocalTupleFamily) .fibre
-      (request_end plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_right r p)
-  ≔ request_centre plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_right r p
+      (request_end plan n ForwardFamily ForwardFreshInput forward_child_map
+         forward_cell_right r p)
+  ≔ request_centre plan n ForwardFamily ForwardFreshInput forward_child_map
+      forward_cell_right r p
 
 def forward_left_request_centre (plan : RequestPlan) (n : Dim)
   (r : (boundary_n (request_depth plan n) ForwardFamily) .base)
-  (p : RequestInput plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_left r)
+  (p : RequestInput plan n ForwardFamily ForwardFreshInput
+         forward_child_map forward_cell_left r)
   : (boundary_n n LocalTupleFamily) .fibre
-      (request_end plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_left r p)
-  ≔ request_centre plan n ForwardFamily ForwardFreshInput forward_child_map forward_cell_left r p
+      (request_end plan n ForwardFamily ForwardFreshInput forward_child_map
+         forward_cell_left r p)
+  ≔ request_centre plan n ForwardFamily ForwardFreshInput forward_child_map
+      forward_cell_left r p
 
 def backward_right_request_centre (plan : RequestPlan) (n : Dim)
   (r : (boundary_n (request_depth plan n) BackwardFamily) .base)
-  (p : RequestInput plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_right r)
+  (p : RequestInput plan n BackwardFamily BackwardFreshInput
+         backward_child_map backward_cell_right r)
   : (boundary_n n LocalTupleFamily) .fibre
-      (request_end plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_right r p)
-  ≔ request_centre plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_right r p
+      (request_end plan n BackwardFamily BackwardFreshInput
+         backward_child_map backward_cell_right r p)
+  ≔ request_centre plan n BackwardFamily BackwardFreshInput
+      backward_child_map backward_cell_right r p
 
 def backward_left_request_centre (plan : RequestPlan) (n : Dim)
   (r : (boundary_n (request_depth plan n) BackwardFamily) .base)
-  (p : RequestInput plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_left r)
+  (p : RequestInput plan n BackwardFamily BackwardFreshInput
+         backward_child_map backward_cell_left r)
   : (boundary_n n LocalTupleFamily) .fibre
-      (request_end plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_left r p)
-  ≔ request_centre plan n BackwardFamily BackwardFreshInput backward_child_map backward_cell_left r p
+      (request_end plan n BackwardFamily BackwardFreshInput
+         backward_child_map backward_cell_left r p)
+  ≔ request_centre plan n BackwardFamily BackwardFreshInput
+      backward_child_map backward_cell_left r p

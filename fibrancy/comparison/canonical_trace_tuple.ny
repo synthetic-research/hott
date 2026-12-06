@@ -67,8 +67,8 @@ def forward_right_trace_centre (k n : Dim)
   : (boundary_n n LocalTupleFamily) .fibre
       (trace_end k n ForwardFamily ForwardFreshInput forward_child_map
          forward_right_tuple_source r p)
-  ≔ trace_tuple_centre k n ForwardFamily ForwardFreshInput forward_child_map
-      forward_right_tuple_source r p
+  ≔ trace_tuple_centre k n ForwardFamily ForwardFreshInput
+      forward_child_map forward_right_tuple_source r p
 
 def forward_left_trace_centre (k n : Dim)
   (r : (boundary_n (TraceDepth k n) ForwardFamily) .base)
@@ -77,8 +77,8 @@ def forward_left_trace_centre (k n : Dim)
   : (boundary_n n LocalTupleFamily) .fibre
       (trace_end k n ForwardFamily ForwardFreshInput forward_child_map
          forward_left_tuple_source r p)
-  ≔ trace_tuple_centre k n ForwardFamily ForwardFreshInput forward_child_map
-      forward_left_tuple_source r p
+  ≔ trace_tuple_centre k n ForwardFamily ForwardFreshInput
+      forward_child_map forward_left_tuple_source r p
 
 def backward_right_trace_centre (k n : Dim)
   (r : (boundary_n (TraceDepth k n) BackwardFamily) .base)
@@ -87,8 +87,8 @@ def backward_right_trace_centre (k n : Dim)
   : (boundary_n n LocalTupleFamily) .fibre
       (trace_end k n BackwardFamily BackwardFreshInput backward_child_map
          backward_right_tuple_source r p)
-  ≔ trace_tuple_centre k n BackwardFamily BackwardFreshInput backward_child_map
-      backward_right_tuple_source r p
+  ≔ trace_tuple_centre k n BackwardFamily BackwardFreshInput
+      backward_child_map backward_right_tuple_source r p
 
 def backward_left_trace_centre (k n : Dim)
   (r : (boundary_n (TraceDepth k n) BackwardFamily) .base)
@@ -97,5 +97,5 @@ def backward_left_trace_centre (k n : Dim)
   : (boundary_n n LocalTupleFamily) .fibre
       (trace_end k n BackwardFamily BackwardFreshInput backward_child_map
          backward_left_tuple_source r p)
-  ≔ trace_tuple_centre k n BackwardFamily BackwardFreshInput backward_child_map
-      backward_left_tuple_source r p
+  ≔ trace_tuple_centre k n BackwardFamily BackwardFreshInput
+      backward_child_map backward_left_tuple_source r p
