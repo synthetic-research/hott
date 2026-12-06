@@ -242,3 +242,55 @@ comparison families, retain XXXVI-A/B and investigate the weaker
 one-sided-lift or native-assembly route. No arbitrary-depth comparison
 filler or independent productivity, normalisation or consistency
 theorem is claimed.
+
+## XXXVI-D — local fresh self-replacement unit (candidate)
+
+Run 47632723751 passed 165/165 expected outcomes, pinned Narya
+900e3a04, including unital_boundary, unital_at_n, successor_from_unital,
+the comparison reduction and the weak-family unital obstruction.
+Thus XXXVI-C is checked at 1090f558. The remaining condition is a
+full outer self-replacement law for the actual comparison fibres.
+The lint job identified layout differences in three files. This
+commit applies the complete visible formatter hunks; two reports
+were truncated, so further formatting may be necessary.
+
+The checked self_cancellation.ny gives recursive ComparisonObsEq
+between a common-source/common-target self-cancellation and the
+identity comparison. This is not outer equality of either code or
+fibrancy witness. Nevertheless its actual higher action can be used
+at arbitrary related inputs, rather than only at degenerate ones.
+
+The new candidate replacement_fresh_unit.ny first proves two local
+lemmas by path elimination: replace_pair_endpoints (or its reversed
+version) returns the original complete related pair if the two
+endpoint cancellation PairCodes equal the reflexive pair. This
+is equality of the whole dependent pair, not separately asserted
+transport and lift equalities, and needs no UIP or funext.
+
+It then tests this property on the actual self-replacement first
+components, not a substitute algorithm. The four probes take an
+arbitrary bridge q of ForwardBoundary or BackwardBoundary, actual
+related witnesses w, and arbitrary inputs on the appropriate
+side. The fresh native right and left methods of the higher action
+of forward_replace_first/backward_replace_first, with original
+endpoints, are compared with the original witness's fresh methods.
+After sym the fresh direction is the first ordinary projection.
+The proof uses the actual higher action of common_source_self_obs
+or common_target_self_obs at the two endpoints, and the paired
+self-patch lemma. This is a candidate for exact nondegenerate local
+unit coherence; it is not the full unit.
+
+If accepted, the four local observations of the first component
+are no longer the missing part of the self-patch equality at this
+depth. Recursive child observations, the dependent comparison
+component, and the upgrade to a single outer equality of native
+codata remain distinct obligations. In particular even a complete
+recursive observational equality would not by itself give the
+outer unit required in XXXVI-C. Do not infer a refutation from an
+elaboration failure or a rejected rfl probe. A proof or explicit
+counterexample for the specialised unit is still required.
+
+One new expected-accept module (166 cases). The pinned executable
+is unavailable locally; the candidate must pass exact-head CI.
+No new axiom, hole, changed expected outcome, finite higher filler,
+or claim of an unconditional comparison successor.

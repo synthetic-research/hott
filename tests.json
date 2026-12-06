@@ -174,7 +174,8 @@
       "comparison/abstract_present_seeds.ny": {"flags": "parametric"},
       "boundary/unital_replacement.ny": {"flags": "parametric"},
       "comparison/unital_successor.ny": {"flags": "parametric"},
-      "obstructions/unital_replacement_obstruction.ny": {"flags": "parametric"}
+      "obstructions/unital_replacement_obstruction.ny": {"flags": "parametric"},
+      "comparison/replacement_fresh_unit.ny": {"flags": "parametric"}
     }
   }
 }

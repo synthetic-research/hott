@@ -15,31 +15,29 @@ import "endpoint_replacement"
 replacement algorithms. These are hypotheses, not inhabitants. `}
 def ForwardReplacementUnit : Type
   ≔ (r : ForwardBoundary) (w : ForwardBoundaryFibre r)
-    → eq (ForwardBoundaryFibre r)
-        (forward_replace r w (r .z0) (r .z1)) w
+    → eq (ForwardBoundaryFibre r) (forward_replace r w (r .z0) (r .z1)) w
 
 def BackwardReplacementUnit : Type
   ≔ (r : BackwardBoundary) (w : BackwardBoundaryFibre r)
-    → eq (BackwardBoundaryFibre r)
-        (backward_replace r w (r .z0) (r .z1)) w
+    → eq (BackwardBoundaryFibre r) (backward_replace r w (r .z0) (r .z1)) w
 
 def forward_unital_replacement (u : ForwardReplacementUnit)
   : UnitalEndpointReplacement ForwardFamily
   ≔ (
-  replace ≔ r w a b ↦ forward_replace
-    (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1)
-    w a b,
-  unit ≔ r w ↦ u
-    (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w)
+  replace ≔ r w a b ↦
+    forward_replace
+      (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w a b,
+  unit ≔ r w ↦
+    u (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w)
 
 def backward_unital_replacement (u : BackwardReplacementUnit)
   : UnitalEndpointReplacement BackwardFamily
   ≔ (
-  replace ≔ r w a b ↦ backward_replace
-    (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1)
-    w a b,
-  unit ≔ r w ↦ u
-    (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w)
+  replace ≔ r w a b ↦
+    backward_replace
+      (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w a b,
+  unit ≔ r w ↦
+    u (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1) w)
 
 def forward_successor_from_unit (u : ForwardReplacementUnit) (n : Dim)
   : FillAt n ForwardFamily → FillAt (suc. n) ForwardFamily

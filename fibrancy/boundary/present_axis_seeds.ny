@@ -106,15 +106,13 @@ def present_cell_actual (n k : Dim) (G : Family)
   (r .z0, (r .z1, u .fibre q z))
 
 def PresentObservation (n k : Dim) (G H : Family)
-  (m : FamMap (CompleteFamily G) H)
-  (q : (boundary_n (suc. n) G) .base)
+  (m : FamMap (CompleteFamily G) H) (q : (boundary_n (suc. n) G) .base)
   : Type
   ≔ (boundary_n n H) .fibre
       (direct_fresh_boundary n G H m (present_cell n k G q))
 
 def present_observe_cell (n k : Dim) (G H : Family)
-  (m : FamMap (CompleteFamily G) H)
-  (q : (boundary_n (suc. n) G) .base)
+  (m : FamMap (CompleteFamily G) H) (q : (boundary_n (suc. n) G) .base)
   (z : (CompleteFamily (boundary_n n G)) .fibre (present_cell n k G q))
   : PresentObservation n k G H m q
   ≔
@@ -129,8 +127,7 @@ def present_observation_seed (n k : Dim) (G H : Family)
   ≔ present_observe_cell n k G H m q (present_cell_seed n k G f q)
 
 def present_observation_actual (n k : Dim) (G H : Family)
-  (m : FamMap (CompleteFamily G) H)
-  (q : (boundary_n (suc. n) G) .base)
+  (m : FamMap (CompleteFamily G) H) (q : (boundary_n (suc. n) G) .base)
   (z : (boundary_n (suc. n) G) .fibre q)
   : PresentObservation n k G H m q
   ≔ present_observe_cell n k G H m q (present_cell_actual n k G q z)
@@ -162,8 +159,8 @@ def present_child_observe_cell (n k : Dim) (G H : Family)
 
 def present_child_seed (n k : Dim) (G H : Family)
   (I : (CompleteFamily G) .base → Type)
-  (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
-  (f : FillAt n G) (q : (boundary_n (suc. n) G) .base)
+  (m : FamMap (DecoratedFamily (CompleteFamily G) I) H) (f : FillAt n G)
+  (q : (boundary_n (suc. n) G) .base)
   (p : DirectFreshParam n G I (present_cell n k G q))
   : PresentChild n k G H I m q p
   ≔ present_child_observe_cell n k G H I m q p
@@ -194,5 +191,6 @@ def present_cube_inner (G : Family)
       (present_axis_in (suc. (suc. zero.)) (suc. (suc. zero.)) G .base q)
       (swap_boundary_base (boundary_family G)
          (map_boundary (boundary_n (suc. (suc. zero.)) G)
-            (boundary_n (suc. (suc. zero.)) G) (endpoint_exchange G) .base q))
+              (boundary_n (suc. (suc. zero.)) G) (endpoint_exchange G)
+          .base q))
   ≔ rfl.

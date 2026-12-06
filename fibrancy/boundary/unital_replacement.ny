@@ -12,8 +12,8 @@ returns the entire original witness, including its higher actions.
 This is strictly more data than a chosen bridge or fixed-endpoint
 replacement without the unit. `}
 def UnitalEndpointReplacement (G : Family) : Type ≔ sig (
-  replace : (r : BoundaryBase G) → BoundaryFibre G r
-            → (a : G .fibre (r .s0)) (b : G .fibre (r .s1))
+  replace : (r : BoundaryBase G) → BoundaryFibre G r →
+            (a : G .fibre (r .s0)) (b : G .fibre (r .s1))
             → rel (G .fibre) (r .s2) a b,
   unit : (r : BoundaryBase G) (w : BoundaryFibre G r)
          → eq (BoundaryFibre G r) (replace r w (r .z0) (r .z1)) w )
@@ -26,12 +26,7 @@ def unital_transverse_base (G : Family)
   (a : rel (G .fibre) (q .s2 .s0) (q .s0 .z0) (q .s1 .z0))
   (b : rel (G .fibre) (q .s2 .s1) (q .s0 .z1) (q .s1 .z1))
   : Br (BoundaryBase G) (q .s0) (q .s1)
-  ≔ (
-  s0 ≔ q .s2 .s0,
-  s1 ≔ q .s2 .s1,
-  s2 ≔ q .s2 .s2,
-  z0 ≔ a,
-  z1 ≔ b)
+  ≔ (s0 ≔ q .s2 .s0, s1 ≔ q .s2 .s1, s2 ≔ q .s2 .s2, z0 ≔ a, z1 ≔ b)
 
 {` Apply the actual higher action of replace. The resulting transverse
 faces are self-patches, so the supplied unit corrects them by outer
@@ -41,17 +36,15 @@ def unital_transverse (G : Family) (h : UnitalEndpointReplacement G)
   (w : BoundaryFibre (boundary_family G) q)
   (a : rel (G .fibre) (q .s2 .s0) (q .s0 .z0) (q .s1 .z0))
   (b : rel (G .fibre) (q .s2 .s1) (q .s0 .z1) (q .s1 .z1))
-  : rel (BoundaryFibre G) (unital_transverse_base G q a b)
-      (q .z0) (q .z1)
+  : rel (BoundaryFibre G) (unital_transverse_base G q a b) (q .z0) (q .z1)
   ≔
   let X ≔ BoundaryFibre G (q .s0) in
   let Y ≔ BoundaryFibre G (q .s1) in
   let Z ≔ rel (BoundaryFibre G) (unital_transverse_base G q a b) in
   let u ≔ h .replace (q .s0) (q .z0) (q .s0 .z0) (q .s0 .z1) in
   let v ≔ h .replace (q .s1) (q .z1) (q .s1 .z0) (q .s1 .z1) in
-  tr2 X Y Z u (q .z0) v (q .z1)
-    (h .unit (q .s0) (q .z0)) (h .unit (q .s1) (q .z1))
-    (rel (h .replace) (q .s2) w a b)
+  tr2 X Y Z u (q .z0) v (q .z1) (h .unit (q .s0) (q .z0))
+    (h .unit (q .s1) (q .z1)) (rel (h .replace) (q .s2) w a b)
 
 {` The unit itself has an actual higher action. Its graph equality
 says precisely that the above transverse correction returns the
@@ -68,8 +61,8 @@ def unital_transverse_unit (G : Family) (h : UnitalEndpointReplacement G)
   let Z ≔ rel (BoundaryFibre G) (q .s2) in
   let u ≔ h .replace (q .s0) (q .z0) (q .s0 .z0) (q .s0 .z1) in
   let v ≔ h .replace (q .s1) (q .z1) (q .s1 .z0) (q .s1 .z1) in
-  graph_bridge X Y Z u (q .z0) v (q .z1)
-    (h .unit (q .s0) (q .z0)) (h .unit (q .s1) (q .z1))
+  graph_bridge X Y Z u (q .z0) v (q .z1) (h .unit (q .s0) (q .z0))
+    (h .unit (q .s1) (q .z1))
     (rel (h .replace) (q .s2) w (q .s2 .z0) (q .s2 .z1)) w
     (rel (h .unit) (q .s2) w)
 
