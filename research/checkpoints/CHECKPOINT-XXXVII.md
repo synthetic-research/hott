@@ -690,3 +690,12 @@ A universe of codes with the actual higher decoding,
 generativity and size closure is still missing. Semantic
 equality of native codata is not syntactic derivability.
 No axiom, hole or changed existing expectation.
+
+The subsequent lint job 146064814919 reported a single E0300
+in marked_corecursion.ny: compose_eqv is not explicitly imported.
+Add boundary/hereditary_inhabitance, where it is declared. The
+forward and backward centre equations and shared-name square
+calculation had no reported errors in that job, but the whole
+suite was not accepted. No full verification is claimed. This
+is an import correction, with no change to proof statements or
+expectations. The previous check was still running before push.
