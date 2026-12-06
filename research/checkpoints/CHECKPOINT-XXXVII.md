@@ -183,3 +183,61 @@ retain rather than discard its input higher information.
 171 expected cases; all new declarations need exact-head
 verification. No new axiom, hole, changed existing expectation,
 or claim of independence.
+
+## XXXVII-E — exclude a class of local collision discriminators (candidate)
+
+The layout job 146047033625 of run 47638456353 accepted the
+161 expected-accept source files and reported only canonical
+format differences in unit_reflection.ny. All visible hunks
+are applied, with a whole-file whitespace check. The full
+check was still running when this work was prepared.
+
+A tempting strategy for refuting the specialised patch is to
+vary a local proof code independently, keeping the original
+boundary fixed, and find a projected local tuple that
+distinguishes the input values but not their patched images.
+There is a restriction on this strategy, arising from the
+contractibility of complete local tuples in SectionSpec.
+We make it explicit at arbitrary additional dimension.
+
+LocalTupleFamily has base (s:SectionSpec,a:s.A) and fibre
+Tuple s a, i.e. the entire compatible transport/lift value
+at e.to a together with the code at a. Its outer contraction
+is s.c a. boundary_contraction_n carries that contraction
+through the actual prescribed-boundary tower using contr_bridge
+and its higher actions. In particular no arbitrary-face
+contractibility is inferred merely from the existence of
+fillers, and this does not rely on the recursive Hereditary
+interpreter.
+
+For a map into CompatibleSectionFamily, decorate its base
+with a specified actual source input. local_tuple_map_n
+uses dec_apply_n and the actual complete compatible input
+grid. Thus for any two native values u,v in the SAME
+prescribed boundary fibre, their evaluated complete local
+tuple values lie in the same contractible relative fibre
+and have a specified outer equality. The new four instances
+use the actual forward and backward right/left observation
+maps, not abstract replacement outputs. n counts additional
+boundary dimensions above the first native comparison bridge.
+
+This rules out a discriminator consisting of one such local
+evaluation followed by any outer function: equality of the
+evaluated tuples implies equality of those images by outer.ap.
+It does NOT prove equality of the full section (no funext),
+the whole native witness, or a code compared along an
+arbitrarily chosen first-component path. Nor does it directly
+compare a higher self-patch image to its input at unequal
+prescribed faces. The endpoints of those relative fibres
+have to be aligned first. The result narrows the collision
+search, not the unit obligation itself: a prospective
+counterexample must exploit recursive children or an
+observation retaining genuinely more than a fixed local
+tuple. In particular, treating the dependent code as a
+freely variable label while holding the complete local
+tuple type and prescribed faces fixed is not justified.
+
+The new module is independent of the candidate
+unit_reflection module. 172 registered cases; pending
+pinned-compiler verification. No axioms, holes, changed
+existing expectations, or independence result claimed.
