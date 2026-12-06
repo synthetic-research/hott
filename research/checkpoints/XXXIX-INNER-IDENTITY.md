@@ -220,3 +220,9 @@ to those sources. No new native declaration, axiom or
 manifest expectation in this checkpoint. The previous
 XXXVIII-N native modules still require exact-head CI
 verification; Python layout verification is also pending.
+
+Verification update: preceding lint job 146124556285 reported E0300
+for CompatibleSectionFamily in certificate_realization_gap.ny.
+Add its defining module observation_families explicitly; no change
+to the obstruction statement or expected result. Combined-head CI
+still required.
