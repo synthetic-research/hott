@@ -36,6 +36,6 @@ None of these is a reason to continue on its own:
 
 ## Status
 
-Numbered checkpoints are paused after XXXIX. The next step is the
-[retrospective](RETROSPECTIVE.md) of the whole investigation, which ends with
-a decision on whether and how to continue.
+The research is suspended. Numbered checkpoints stopped after XXXIX, and the
+[retrospective](RETROSPECTIVE.md) of the whole investigation records the
+owner's decision and the condition for resuming.
