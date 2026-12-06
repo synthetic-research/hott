@@ -78,7 +78,7 @@ def forward_child_left_square (n : Dim)
     ((rel (r .base) s2) .snd .snd) ((r .fibre s1 .fro g) .snd .snd) a
     (forward_target_slice_hereditary n s0 s1 s2 a) u
 
-{` Full Step lifts, now with no outer-contractible slice hypothesis.
+{` Full forward observation lifts, now with no outer-contractible slice hypothesis.
 This uses the stronger POINTWISE fibrancy assumption (and its higher
 action), not just ordinary LiftOps at the given depth. `}
 def forward_observation_fibrant_n (n : Dim)

@@ -96,7 +96,7 @@ def id_eqv (A : Type) : Eqv A A ≔ (
   to_fro ≔ a ↦ rfl.,
   to_fro_to ≔ a ↦ rfl.)
 
-{` For the reverse local problem we index both observations and comparison
+{` For the backward local problem we index both observations and comparison
 codes by the original source input. No choice of inverse input is required. `}
 def backward_right_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)

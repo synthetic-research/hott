@@ -69,7 +69,7 @@ def inner_inverse (A : Type) (f : isFibrant A) (x y : A) (p : Br A x y)
   let F : (v : A) → isFibrant (Br A v x) ≔ v ↦ (rel f) .id v x in
   rel F p .trr (rel x)
 
-{` Observational retractions preserve Total if the target is fibrant.
+{` Observational retractions preserve Hereditary if the target is fibrant.
 There is no outer inverse law on the underlying representations. `}
 def hereditary_inner_retract (A B : Type) (f : A → B) (g : B → A)
   (h : (b : B) → Br B (f (g b)) b) (t : Hereditary A) (Bf : isFibrant B)

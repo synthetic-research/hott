@@ -71,7 +71,7 @@ def tower_choose (G : Family) (f : AllFillers G) (s : TowerBase G)
   : TowerFibre G s
   ≔ f (s .n) (s .s)
 
-{` Diagonalize the dimension bridge only, not the mathematical base
+{` Diagonalise the dimension bridge only, not the mathematical base
 or the supplied endpoint witnesses. Those remain arbitrary. `}
 def TowerNext (G : Family) (n0 n1 : Dim) (d : Br Dim n0 n1) : Type
   ≔ (s0 : (boundary_n n0 G) .base) (s1 : (boundary_n n1 G) .base)

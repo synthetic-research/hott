@@ -5,7 +5,7 @@ import "../boundary/hereditary_inhabitance"
 import "../comparison/backward"
 import "forward_direction_fill"
 
-{` Checkpoint XVI candidate: reverse observation packages, not a complete
+{` Checkpoint XVI candidate: backward observation packages, not a complete
 square. Checked with pinned Narya in checkpoint XVI. `}
 
 def backward_right_fill (r0 r1 : BackwardBoundary)
@@ -265,7 +265,7 @@ def backward_cross_left_fill (q0 q1 : BackwardSquareState)
     (backward_left_edge t (backward_cross_side_x1 q0 q1 q2)) .centre
 
 {` Both longitudinal directions select observation packages independently of
-the child-section problem. The full reverse square is not defined here. `}
+the child-section problem. The full backward square is not defined here. `}
 def backward_first_right (q : BackwardSquareState)
   : Br CompatibleSection (rel backward_right (q .r2))
       (backward_observations (q .r0) (q .z0) .right)

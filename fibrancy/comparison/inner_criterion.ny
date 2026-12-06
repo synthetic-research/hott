@@ -33,7 +33,7 @@ def backward_inner (s : BackwardState) : InnerContr (BackwardFibre s) ≔ (
     fill_backward_boundary
       (s0 ≔ s, s1 ≔ s, s2 ≔ rel s, z0 ≔ z, z1 ≔ backward_centre s))
 
-{` The exact alternative to Total11 for these special fibres. `}
+{` The exact alternative to Hereditary11 for these special fibres. `}
 def ComparisonFibreFibrancy (A B : Type) (e : Eqv A B) : Type ≔ sig (
   fr : (Af : isFibrant A)
        → isFibrant (ForwardFibre (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af)),

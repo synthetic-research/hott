@@ -12,7 +12,7 @@ import "backward"
 import "../examples/backward_direction_fill"
 import "../examples/backward_cross_child"
 
-{` Both maps retain the actual side witnesses. The reverse parameter
+{` Both maps retain the actual side witnesses. The backward parameter
 includes the two inverse-image paths, not just their endpoints. `}
 def ForwardFreshInput (x : Cell ForwardState) : Type
   ≔ Pair (x .lo .B) (b ↦ x .hi .B)

@@ -6,7 +6,7 @@ import "../foundations/fibrancy_transfer"
 import "lift_alignment"
 import "../foundations/inverse"
 
-{` next_at is next with a change of source endpoints along outer identity. `}
+{` bridge_equiv_at is bridge_equiv with a change of source endpoints along outer identity. `}
 def bridge_equiv_at (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (a0 : A0) (a1 : A1) (b0 : B0) (b1 : B1)

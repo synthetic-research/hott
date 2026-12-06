@@ -28,7 +28,7 @@ def backward_a_child_map
   base ≔ s ↦ s .fst .mid .A (s .snd .fst) (s .snd .snd),
   fibre ≔ s z ↦ z .snd .snd .fst .id (s .snd .fst) (s .snd .snd))
 
-{` The reverse child first component depends only on the A-input, even
+{` The backward child first component depends only on the A-input, even
 before any choice of B-input or inverse-image paths. `}
 def backward_child_factor
   : eq

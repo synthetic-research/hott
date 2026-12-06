@@ -10,9 +10,9 @@ import "../comparison/backward"
 import "../comparison/fresh_first_factor"
 import "../comparison/comparison_decomposition"
 
-{` The code has the original FibIso boundary type, with the prescribed
-second witnesses, at both concrete regression depths. No historical
-choice of a canonical first filler is needed. `}
+{` The code has the original FibrancyComparison boundary type, with the
+prescribed second witnesses, at both concrete regression depths. No
+historical choice of a canonical first filler is needed. `}
 def ForwardBridgeCode (r : BoundaryBase ForwardFamily)
   (v : ForwardFirstAt (suc. zero.) r)
   : Type

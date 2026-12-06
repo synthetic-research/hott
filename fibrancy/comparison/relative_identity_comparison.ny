@@ -51,7 +51,7 @@ def forward_relative_identity_comparison (r : ForwardBoundary)
       (forward_self_comparison_obs (r .s1) (r .z1))
       (forward_raw_identity_comparison r w v)
 
-{` Reverse orientation: the calibration points from the new source
+{` Reverse orientation: the identity comparison points from the new source
 fibrancy witness to the old one, as in precomposition. `}
 def backward_self_comparison (s : BackwardState) (u : BackwardFibre s)
   : Comparison (IdentityComparisonState (s .A) (u .fst) (u .fst))

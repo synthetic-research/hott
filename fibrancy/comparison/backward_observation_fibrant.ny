@@ -18,7 +18,7 @@ import "backward"
 import "forward_observation_lifts"
 import "tower_lifts"
 
-{` Retain the entire reverse projected Step with its two different
+{` Retain the entire backward observations with their two different
 packed input domains, and derive their fibrancy from the supplied
 mathematical witnesses on the boundary. `}
 def BackwardObservationPackageAt (n : Dim) : Family

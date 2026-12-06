@@ -151,7 +151,7 @@ def backward_replace (r : BackwardBoundary) (w : BackwardBoundaryFibre r)
   backward_replace_first r w v0 v1,
   backward_replace_comparison r w v0 v1)
 
-{` The nominal Step types need explicit record adapters, even when
+{` The nominal observation record types need explicit record adapters, even when
 all field types agree. Both full projected packages are retained. `}
 def forward_replace_observations (r : ForwardBoundary)
   (v0 : ForwardFibre (r .s0)) (v1 : ForwardFibre (r .s1))

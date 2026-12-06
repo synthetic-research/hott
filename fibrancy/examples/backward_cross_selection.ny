@@ -7,7 +7,7 @@ import "../comparison/backward"
 import "backward_direction_fill"
 import "backward_cross_child"
 
-{` Fixed-A selections at each cell. Unlike BackChoice, the A-input is
+{` Fixed-A selections at each cell. Unlike BackwardChoice, the A-input is
 a parameter, not part of the freely varying selection. Checked in XVI. `}
 
 def BackwardChoiceParam : Type ≔ sig (

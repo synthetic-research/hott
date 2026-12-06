@@ -17,7 +17,7 @@ import "comparison_tower"
 import "observation_families"
 import "forward_observation_lifts"
 
-{` Identify the input of XXIII's existing Step representation with
+{` Identify the input of XXIII's existing forward observation representation with
 the direct packed domain, by equality of the entire type maps. `}
 def forward_package_domain_law (n : Dim)
   : eq ((boundary_n n ForwardSectionPackage) .base → Type)

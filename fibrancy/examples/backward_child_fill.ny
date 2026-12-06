@@ -10,9 +10,9 @@ import "../comparison/backward"
 import "backward_direction_fill"
 import "../comparison/selections"
 
-{` Candidate direct construction of the reverse child-section bridge.
-It uses contractible choices of inverse-image boundary data, not BackEta
-or Total of the entire reverse fibre. Checked with pinned Narya in checkpoint XVI. `}
+{` Candidate direct construction of the backward child-section bridge.
+It uses contractible choices of inverse-image boundary data, not
+BackwardObservationEta or Hereditary of the entire backward fibre. Checked with pinned Narya in checkpoint XVI. `}
 
 def backward_child_at (r : BackwardBoundary) (a : BackwardAInput r)
   (b : BackwardBInput r)

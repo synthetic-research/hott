@@ -177,7 +177,7 @@ def identity_comparison_compose (A : Type) (f g h : isFibrant A)
   : FibrancyComparison A A (id_eqv A) f h
   ≔ comparison_postcompose A A (id_eqv A) f g h u v
 
-{` Compare against the canonical transfer without changing the original
+{` Compare against forward_transfer without changing the original
 first component. These maps are not claimed inverse as codata values. `}
 def forward_identity (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   (Bf : isFibrant B) (w : FibrancyComparison A B e Af Bf)

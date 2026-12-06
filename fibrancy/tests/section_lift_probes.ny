@@ -74,8 +74,8 @@ def pair_left_value_law (a : Dim)
   : eq DimPair (pair_left (b ↦ dim_section (b .fst)) .fst a) (suc. a, ())
   ≔ rfl.
 
-{` The contractible slice hypothesis is usable on the actual Step
-family, not merely on a toy section. Here all input types are Unit. `}
+{` The contractible slice hypothesis is usable on the actual forward
+observation family, not merely on a toy section. Here all input types are Unit. `}
 def unit_hereditary : Hereditary Unit
   ≔ hereditary_from_contr Unit (centre ≔ (), contract ≔ a ↦ rfl.)
 

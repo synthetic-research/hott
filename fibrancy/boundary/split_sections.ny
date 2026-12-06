@@ -11,7 +11,7 @@ import "boundary_tower"
 import "boundary_rep"
 
 {` A split observation/comparison section. Its pointwise pair over A is
-represented by a fibre of G. No Total witness is included in a shape. `}
+represented by a fibre of G. No Hereditary witness is included in a shape. `}
 def SplitShape (G : Family) : Type ≔ sig (
   A : Type,
   B : Type,
@@ -142,7 +142,7 @@ def split_rep_n (n : Dim) (G : Family)
       (split_boundary_rep (boundary_n k G))]
 
 {` Uniform finite-depth assembly requires only the filler at that depth.
-It does not assume Total or any fillers at greater depths. `}
+It does not assume Hereditary or any fillers at greater depths. `}
 def split_fill_n (n : Dim) (G : Family) (f : FillAt n G)
   : FillAt n (SplitFamily G)
   ≔ pull_fill (boundary_n n (SplitFamily G)) (SplitFamily (boundary_n n G))

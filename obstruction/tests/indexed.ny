@@ -7,8 +7,9 @@ import "outer_fragment"
 {` M-type specification and correspondence from bisim.ny, with local aliases for
 the sum and product type constructors and imported isBisim. One deviation:
 𝕄_spec_isBisim keeps the index field b2 .R, which upstream comments out as
-unused. That only adds a hypothesis to Claim and ForwardClaim, so the upstream
-signature implies ours and every consequence of them below applies to it. `}
+unused. That only adds a hypothesis to IndexedBisimulationPrinciple and
+IndexedForwardLifting, so the upstream signature implies ours and every
+consequence of them below applies to it. `}
 def Σ ≔ Pair
 
 def prod (A B : Type) : Type ≔ sig ( fst : A, snd : B )

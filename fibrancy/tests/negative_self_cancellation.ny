@@ -4,8 +4,8 @@ import "../foundations/fibrancy_transfer"
 import "../comparison/identity_comparison"
 import "../comparison/backward_specs"
 
-{` The observational normalization does not identify the whole code
-judgmentally with the identity comparison. `}
+{` The observation-wise identification does not identify the whole
+comparison judgmentally with the identity comparison. `}
 def bad_self_cancellation (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   (Bf : isFibrant B) (w : FibrancyComparison A B e Af Bf)
   : eq (FibrancyComparison B B (id_eqv B) Bf Bf)

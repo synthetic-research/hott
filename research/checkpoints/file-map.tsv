@@ -1,0 +1,62 @@
+original_path	current_path	reason
+fibrancy/boundary/endpoint_request.ny	fibrancy/boundary/prescribed_endpoints.ny	"request" retired
+fibrancy/boundary/generic_local.ny	fibrancy/boundary/compatible_sections.ny	holds SectionSpec and CompatibleSection
+fibrancy/boundary/relative_rebase.ny	fibrancy/boundary/fixed_endpoint_transport.ny	holds FixedEndpointLift/Transport
+fibrancy/boundary/retract_total.ny	fibrancy/boundary/hereditary_retract.ny	Total → Hereditary
+fibrancy/boundary/split_rebase.ny	fibrancy/boundary/split_lifts.ny	holds split_right_lift/split_left_lift
+fibrancy/boundary/total_assembly.ny	fibrancy/boundary/hereditary_assembly.ny	Total → Hereditary
+fibrancy/boundary/total_presentation.ny	fibrancy/boundary/hereditary_presentation.ny	Total → Hereditary
+fibrancy/boundary/twin_boundary.ny	fibrancy/boundary/fibrewise_self_product.ny	TwinFamily → FibrewiseSelfProduct
+fibrancy/boundary/uniform_local.ny	fibrancy/boundary/hereditary_inhabitance.ny	defines Hereditary
+fibrancy/boundary/weak_local.ny	fibrancy/boundary/weak_compatible_sections.ny	holds WeakSectionSpec
+fibrancy/comparison/back_transfer.ny	fibrancy/comparison/backward_transfer.ny	back → backward
+fibrancy/comparison/backward_step.ny	fibrancy/comparison/backward.ny	core backward definitions; avoids clashing with observations.ny
+fibrancy/comparison/backward_step_fibrant.ny	fibrancy/comparison/backward_observation_fibrant.ny	Step → Observations
+fibrancy/comparison/backward_step_rebase.ny	fibrancy/comparison/backward_observation_fixed_lifts.ny	rebase retired; lifts from fixed endpoints
+fibrancy/comparison/calibration_tower.ny	fibrancy/comparison/identity_comparison_tower.ny	calibration → identity comparison
+fibrancy/comparison/code_boundary_rebase.ny	fibrancy/comparison/comparison_endpoint_replacement.ny	Code → Comparison; rebase → replace
+fibrancy/comparison/code_observations.ny	fibrancy/comparison/comparison_observations.ny	Code → Comparison
+fibrancy/comparison/comparison_rebase.ny	fibrancy/comparison/comparison_composition.ny	holds pre/postcomposition and identity-comparison algebra
+fibrancy/comparison/comparison_requests.ny	fibrancy/comparison/prescribed_comparisons.ny	request retired
+fibrancy/comparison/comparison_steps_uniform.ny	fibrancy/comparison/observation_families.ny	holds Forward/BackwardObservationFamily and ObservationPackage
+fibrancy/comparison/direct_back.ny	fibrancy/comparison/direct_backward.ny	file named after its content
+fibrancy/comparison/direct_bridge.ny	fibrancy/comparison/direct_forward.ny	file named after its content
+fibrancy/comparison/endpoint_patch.ny	fibrancy/comparison/endpoint_replacement.ny	patch retired
+fibrancy/comparison/endpoint_patch_tower.ny	fibrancy/comparison/endpoint_replacement_tower.ny	patch retired
+fibrancy/comparison/fibrancy_bridge_patch.ny	fibrancy/comparison/fibrancy_endpoint_replacement.ny	patch retired
+fibrancy/comparison/fibre_step.ny	fibrancy/comparison/forward.ny	core forward definitions; avoids clashing with observations.ny
+fibrancy/comparison/forward_step_fibrant.ny	fibrancy/comparison/forward_observation_fibrant.ny	Step → Observations
+fibrancy/comparison/forward_step_lifts.ny	fibrancy/comparison/forward_observation_lifts.ny	Step → Observations
+fibrancy/comparison/forward_step_rebase.ny	fibrancy/comparison/forward_observation_fixed_lifts.ny	rebase retired; lifts from fixed endpoints
+fibrancy/comparison/fresh_reverse_alignment.ny	fibrancy/comparison/fresh_backward_alignment.ny	reverse → backward
+fibrancy/comparison/higher.ny	fibrancy/comparison/canonical_boundaries.ny	"higher" was opaque; the file's own heading
+fibrancy/comparison/long_spec.ny	fibrancy/comparison/forward_specs.ny	holds forward_right_spec/forward_left_spec
+fibrancy/comparison/rebase_tower.ny	fibrancy/comparison/identity_action_tower.ny	action of identity comparisons on fillers
+fibrancy/comparison/relative_calibration.ny	fibrancy/comparison/relative_identity_comparison.ny	calibration → identity comparison
+fibrancy/comparison/relative_code_patch.ny	fibrancy/comparison/replacement_families.ny	holds Forward/BackwardReplacementFamily
+fibrancy/comparison/reverse.ny	fibrancy/comparison/lift_alignment.ny	holds align_/pull_ lemmas; not about the backward direction
+fibrancy/comparison/reverse_obs.ny	fibrancy/comparison/backward_specs.ny	holds backward_right_spec/backward_left_spec
+fibrancy/comparison/reverse_selection_uniform.ny	fibrancy/comparison/backward_selection_uniform.ny	reverse → backward
+fibrancy/comparison/step_input_fibrancy.ny	fibrancy/comparison/observation_input_fibrancy.ny	Step → Observations
+fibrancy/comparison/total_criterion.ny	fibrancy/comparison/hereditary_criterion.ny	Total → Hereditary
+fibrancy/examples/back_child_fill.ny	fibrancy/examples/backward_child_fill.ny	back → backward
+fibrancy/examples/back_cross_child.ny	fibrancy/examples/backward_cross_child.ny	back → backward
+fibrancy/examples/back_cross_selection.ny	fibrancy/examples/backward_cross_selection.ny	back → backward
+fibrancy/examples/back_direction_fill.ny	fibrancy/examples/backward_direction_fill.ny	back → backward
+fibrancy/examples/back_square_fill.ny	fibrancy/examples/backward_square_fill.ny	back → backward
+fibrancy/examples/back_square_selection.ny	fibrancy/examples/backward_square_selection.ny	back → backward
+fibrancy/examples/direction_fill.ny	fibrancy/examples/forward_direction_fill.ny	forward made explicit
+fibrancy/examples/square15.ny	fibrancy/examples/forward_square_fill.ny	"15" was a checkpoint number
+fibrancy/foundations/bridge_iso.ny	fibrancy/foundations/bridge_equivalence.ny	holds bridge_equiv (was next); it is an Eqv, not an iso
+fibrancy/foundations/inner_contract.ny	fibrancy/foundations/inner_contraction.ny	noun, like contraction.ny
+fibrancy/foundations/local.ny	fibrancy/foundations/dependent_equality.ny	holds eqd and compare_lift; "local" said nothing
+fibrancy/foundations/transfer.ny	fibrancy/foundations/fibrancy_transfer.ny	holds isFibrant, forward_transfer and FibrancyComparison
+fibrancy/obstructions/fresh_root_probe.ny	fibrancy/obstructions/joint_projection_obstruction.ny	proves no_joint_outer_left_inverse
+fibrancy/tests/code_patch_probes.ny	fibrancy/tests/comparison_replacement_probes.ny	Code → Comparison; patch retired
+fibrancy/tests/comparison_tower_depths.ny	fibrancy/tests/comparison_tower_dimensions.ny	depth → dimension
+fibrancy/tests/negative_back_eta.ny	fibrancy/tests/negative_backward_eta.ny	probe bad_backward_eta
+fibrancy/tests/negative_eta.ny	fibrancy/tests/negative_forward_eta.ny	probe bad_forward_eta; parallels the backward test
+fibrancy/tests/negative_fib_copy_eta.ny	fibrancy/tests/negative_fibrancy_eta.ny	probe bad_fibrancy_eta
+fibrancy/tests/rebase_probes.ny	fibrancy/tests/comparison_composition_probes.ny	rebase retired
+obstruction/tests/repair.ny	obstruction/tests/selected_branch_criterion.ny	"repair" said nothing about the content
+obstruction/tests/total.ny	obstruction/tests/hereditary.ny	Total → Hereditary

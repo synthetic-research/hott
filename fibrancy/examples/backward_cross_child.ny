@@ -56,7 +56,7 @@ def backward_choice_side_fill (q : BackwardSquareState)
   ≔ rel backward_choice_value (q .r2) w d2
 
 {` The reoriented input square includes paths, not merely the selected
-points. BackChoice is evaluated on the complete spec square. `}
+points. BackwardChoice is evaluated on the complete spec square. `}
 def backward_cross_child_at (q0 q1 : BackwardSquareState)
   (q2 : Br BackwardSquareState q0 q1)
   (d00 : BackwardChoice

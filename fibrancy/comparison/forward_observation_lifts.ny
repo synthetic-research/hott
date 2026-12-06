@@ -14,7 +14,7 @@ import "tower_lifts"
 import "diagonal_lifts"
 
 {` The forward child is an ordinary section of full comparison pairs.
-This presentation does not forget a higher-codata method of Step. `}
+This presentation does not forget a higher-codata method of ForwardObservations. `}
 def ForwardSectionPackage : Family
   ≔ ProductFamily CompatibleSectionFamily
       (ProductFamily CompatibleSectionFamily (SectionFamily ForwardFamily))
@@ -69,7 +69,7 @@ def ForwardObservationInput (n : Dim)
   : Type
   ≔ (forward_observation_lift_rep n .base s) .snd .snd .I
 
-{` Only the local Actual packages use a next-depth filler. Those are
+{` Only the local CompatibleSection packages use a next-depth filler. Those are
 already unconditional at every depth; the comparison lift is at n. `}
 def compatible_section_lifts_n (n : Dim)
   : LiftOps ((boundary_n n CompatibleSectionFamily) .base)
@@ -118,7 +118,7 @@ def forward_package_left (n : Dim)
         (s1 .snd .snd) (s2 .snd .snd) c (b .snd .snd) in
   ((r .fst, (t .fst, i .fst)), (r .snd, (t .snd, i .snd)))
 
-{` Actual one-sided extensions of full projected Step sections at
+{` Actual one-sided extensions of full forward observation sections at
 variable depth, restricted to contractible input slices. They do not
 construct a lift of the unprojected comparison fibre. `}
 def forward_observation_right_n (n : Dim)

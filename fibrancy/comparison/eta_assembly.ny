@@ -6,7 +6,8 @@ import "../boundary/hereditary_inhabitance"
 import "forward"
 import "../boundary/hereditary_retract"
 
-{` The proved retraction is in the direction from RelativeFibre to Step. `}
+{` The proved retraction is in the direction from ForwardBoundaryFibre to
+ForwardObservations. `}
 def hereditary_forward_observations_from_fibre (r : ForwardBoundary)
   (t : Hereditary (ForwardBoundaryFibre r))
   : Hereditary (ForwardObservations r)

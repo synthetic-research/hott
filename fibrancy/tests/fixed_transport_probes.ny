@@ -16,7 +16,7 @@ import "../comparison/backward_observation_fixed_lifts"
 import "../examples/lift_presentation_examples"
 
 {` The freely chosen section still computes to the pointwise lift
-at the centre. Only the relative witness uses FixedTransport. `}
+at the centre. Only the relative witness uses FixedEndpointTransport. `}
 def section_inner_right_law (G : Family) (l : LiftOps (G .base) (G .fibre))
   (h : FixedEndpointTransport G) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
@@ -39,7 +39,7 @@ def section_inner_left_law (G : Family) (l : LiftOps (G .base) (G .fibre))
          (g (t a .centre .fst)) .fst)
   ≔ rfl.
 
-{` Unconditional depth-zero projected Step lifts, using only the full
+{` Unconditional depth-zero observation lifts, using only the full
 comparison bridge filler already constructed before the squares. `}
 def forward_transport0 : FixedEndpointTransport ForwardFamily
   ≔ fixed_endpoint_transport_from_relative_fill ForwardFamily

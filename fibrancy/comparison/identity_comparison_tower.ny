@@ -131,8 +131,8 @@ def backward_identity_comparison_second_n (n : Dim)
       FibrancyFamily backward_identity_comparison
       identity_comparison_target backward_first rfl.
 
-{` The self-cancellation code and its actual recursive observational
-normalization are retained together, not an assumed equality of codata. `}
+{` The self-cancellation comparison and its actual recursive observational
+coherence with comparison_refl are retained together, not an assumed equality of codata. `}
 def SelfComparisonCoherenceFibre (A : Type) : Type
   ≔ Pair (isFibrant A)
       (f ↦
@@ -171,9 +171,10 @@ def backward_self_comparison_coherence
     z .fst,
     (backward_self_comparison s z, backward_self_comparison_obs s z)))
 
-{` Composition with the normalization projection respects the entire
-boundary map. The result supplies the compatible normalization data
-on all the prescribed diagonal faces, not new normalized fillers. `}
+{` Composition with the self-comparison coherence projection respects the
+entire boundary map. The result supplies the compatible self-comparison
+coherence data on all the prescribed diagonal faces, not new coherent
+fillers. `}
 def forward_identity_comparison_diagonal_n (n : Dim)
   : let G ≔ boundary_n n ForwardFamily in
     let H ≔ boundary_n n SelfComparisonCoherenceFamily in
@@ -212,7 +213,8 @@ def forward_identity_comparison_diagonal_n (n : Dim)
        self_comparison_coherence_raw)
 
 {` Every prescribed boundary face now carries the compatible
-normalization data obtained from the original comparison boundary. `}
+self-comparison coherence data obtained from the original comparison
+boundary. `}
 def forward_identity_comparison_base_path (n : Dim)
   (s : (boundary_n n ForwardFamily) .base)
   : eq ((boundary_n n IdentityComparisonFamily) .base)
@@ -291,7 +293,8 @@ def backward_identity_comparison_diagonal_n (n : Dim)
        self_comparison_coherence_raw)
 
 {` Every prescribed boundary face now carries the compatible
-normalization data obtained from the original comparison boundary. `}
+self-comparison coherence data obtained from the original comparison
+boundary. `}
 def backward_identity_comparison_base_path (n : Dim)
   (s : (boundary_n n BackwardFamily) .base)
   : eq ((boundary_n n IdentityComparisonFamily) .base)

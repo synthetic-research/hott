@@ -159,7 +159,7 @@ def forward_observations_assemble (r : ForwardBoundary)
   ≔ rfl.
 
 {` The two nonrecursive packages are hereditarily inhabited.  The only
-remaining input to this one-step assembly is Total of every child. `}
+remaining input to this one-step assembly is Hereditary of every child. `}
 def ForwardChildInput (r : ForwardBoundary) : Type
   ≔ Pair (r .s0 .B) (b0 ↦ r .s1 .B)
 

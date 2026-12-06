@@ -6,7 +6,7 @@ import "backward_direction_fill"
 import "backward_child_fill"
 import "backward_cross_selection"
 
-{` Reverse square: preserve both chosen observation packages and all four
+{` Backward square: preserve both chosen observation packages and all four
 side witnesses. The comparison corecursion carries an outer path in
 its state rather than transporting a recursively produced comparison. `}
 
