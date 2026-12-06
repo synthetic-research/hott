@@ -182,7 +182,7 @@ All 139 modules are registered for verification; none was discarded.
   chosen input-slice inhabitants. Both actual comparison families have
   the replacement operation at depth zero, without a full next-depth
   filler as an additional input. The higher operation remains open.
-- [Weak total square obstruction](obstructions/weak_total_square.ny):
+- [Weak total square obstruction](obstructions/weak_hereditary_square.ny):
   complete global depth-zero and depth-one fillers, and fixed-base
   endpoint replacement at depth zero, do not imply even a one-sided
   extension at depth one, with a full seed at the prescribed bridge and
@@ -209,8 +209,8 @@ All 139 modules are registered for verification; none was discarded.
   The independent recursive dependent comparison component has not yet
   completed within the local resource bound.
 
-- [Parameterised transfer](comparison/abstract_next_transfer.ny) and
-  [comparison family](comparison/abstract_next_family.ny): keep NextIso
+- [Parameterised transfer](comparison/abstract_forward_transfer.ny) and
+  [comparison family](comparison/abstract_forward_family.ny): keep NextIso
   as a state field, with FibIso now the specialisation of FibIsoWithNext
   to the existing next. The representation from the original forward
   family has an identity fibre equivalence.
@@ -223,14 +223,14 @@ All 139 modules are registered for verification; none was discarded.
   arbitrary dimension or the reverse cube. See checkpoint XXXIV for
   local verification and the foundational regression requirement.
 
-- [Parameterised reverse transfer](comparison/abstract_back_transfer.ny),
-  [reverse family](comparison/abstract_back_family.ny) and
-  [complete inverse-image grids](comparison/abstract_back_grid.ny):
+- [Parameterised reverse transfer](comparison/abstract_backward_transfer.ny),
+  [reverse family](comparison/abstract_backward_family.ny) and
+  [complete inverse-image grids](comparison/abstract_backward_grid.ny):
   construct actual reverse transfer and child comparisons for arbitrary
   NextIso, retaining the fixed source input grid and the outer paths in
-  the inverse fibres. The [reverse bridge](comparison/abstract_back_bridge.ny),
-  [square](comparison/abstract_back_square.ny) and
-  [cube](comparison/abstract_back_cube.ny) check both dependent components,
+  the inverse fibres. The [reverse bridge](comparison/abstract_backward_bridge.ny),
+  [square](comparison/abstract_backward_square.ny) and
+  [cube](comparison/abstract_backward_cube.ny) check both dependent components,
   using the outer equality of the two first witnesses as an input to
   the recursive comparison. [Closed reverse cube filler](comparison/abstract_backward_fill.ny)
   supplies the lower sections and specialises by the identity-fibre

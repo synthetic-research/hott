@@ -3,10 +3,10 @@ import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "comparison_tower"
-import "abstract_back_family"
-import "abstract_back_bridge"
-import "abstract_back_square"
-import "abstract_back_cube"
+import "abstract_backward_family"
+import "abstract_backward_bridge"
+import "abstract_backward_square"
+import "abstract_backward_cube"
 
 {` The actual reverse sections provide all lower-depth inputs. `}
 def abstract_back_fill1 : FillAt (suc. zero.) AbstractBackwardFamily

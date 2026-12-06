@@ -17,7 +17,7 @@ import "../foundations/bridge_equivalence"
 import "../foundations/dependent_equality"
 import "../boundary/compatible_sections"
 import "forward_specs"
-import "abstract_next_family"
+import "abstract_forward_family"
 
 def abstract_bridge_previous : Dim ≔ zero.
 

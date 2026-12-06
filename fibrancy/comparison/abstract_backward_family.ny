@@ -18,7 +18,7 @@ import "observation_families"
 import "../boundary/hereditary_inhabitance"
 import "backward"
 import "comparison_tower"
-import "abstract_back_transfer"
+import "abstract_backward_transfer"
 
 {` The child-equivalence constructor is independent of its concrete implementation . `}
 def AbstractBackwardState : Type ≔ sig (

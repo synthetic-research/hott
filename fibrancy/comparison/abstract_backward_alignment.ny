@@ -13,8 +13,8 @@ import "../boundary/parameter_factor"
 import "../boundary/dependent_boundary"
 import "../boundary/direct_fresh_parameters"
 import "fresh_first_factor"
-import "abstract_back_family"
-import "abstract_back_grid"
+import "abstract_backward_family"
+import "abstract_backward_grid"
 
 def abstract_back_dep_split
   : DepSplit AbstractBackwardFamily FibrancyFamily

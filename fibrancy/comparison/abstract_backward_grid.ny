@@ -8,7 +8,7 @@ import "../boundary/boundary_decoration"
 import "../boundary/parameter_selection"
 import "../boundary/direct_fresh_axes"
 import "../boundary/direct_fresh_parameters"
-import "abstract_back_family"
+import "abstract_backward_family"
 
 def AbstractBackGridBase (n : Dim)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))

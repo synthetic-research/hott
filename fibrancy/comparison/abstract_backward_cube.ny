@@ -17,8 +17,8 @@ import "../foundations/bridge_equivalence"
 import "../foundations/dependent_equality"
 import "../boundary/compatible_sections"
 import "forward_specs"
-import "abstract_back_family"
-import "abstract_back_grid"
+import "abstract_backward_family"
+import "abstract_backward_grid"
 import "../boundary/parameter_selection"
 
 def back_d2 : Dim ≔ suc. (suc. zero.)

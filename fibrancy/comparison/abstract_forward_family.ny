@@ -19,7 +19,7 @@ import "../foundations/dependent_equality"
 import "../boundary/compatible_sections"
 import "forward_specs"
 import "forward"
-import "abstract_next_transfer"
+import "abstract_forward_transfer"
 
 def AbstractForwardState : Type ≔ sig (
   N : BridgeEquivInterface,
