@@ -73,7 +73,8 @@ def check():
                         beta_laws += 1
                         if on_boundary(alpha):
                             assert all(
-                                bit == boundary_bit(
+                                bit
+                                == boundary_bit(
                                     compose(alpha, extend(v, 0, k + 1)),
                                     history,
                                     side,
@@ -85,9 +86,7 @@ def check():
                             for beta in cube_maps(m, n):
                                 db = extend(beta, m, 1)
                                 t = restrict_state(state, db, m + 1)
-                                assert local(t, side, default) == restrict_labels(
-                                    a, beta, m
-                                )
+                                assert local(t, side, default) == restrict_labels(a, beta, m)
                                 naturality += 1
                                 if not on_boundary(alpha) and on_boundary(t[0]):
                                     crossing += 1

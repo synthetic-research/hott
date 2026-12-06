@@ -147,3 +147,105 @@ arbitrary prescribed faces. External finality is not a native
 outer equality rule. Unconditional ComparisonDiagonalLifts,
 full native interpretation, normalization, independence and
 computational univalence remain open.
+
+
+## 6. XXXVIII-E — restricted introduction and native bridge calibration
+
+### A minimal external rule, with its checking obligations
+
+Fix a stratified signature (S,I_R,I_L,I_C,c,T_R,T_L) as above.
+The state context A, its face subobject B, and the given boundary
+term b:B->Z are inputs. A relative introduction can be specified
+by the following typed data, rather than a conclusion of the form
+"there exists a native filler":
+
+    i:B -> A       mono
+    b:B -> Z
+    P = sum_k D^k A, Q = sum_k D^k B
+    o:P -> O       natural local answers
+    o u = o_Z v    local restriction/crossing condition
+    -----------------------------------------------
+    decode_rel(i,b,o): A -> Z
+
+The conclusion has a boundary computation
+decode_rel(i,b,o) i = b, and finite observation computation
+at stage k given by o restricted to D^k A. One can alternatively
+expose gen and reuse and the one-step child shift of sections 1–3.
+This is an introduction rule for the EXTERNAL final-object
+representation, not yet an inference rule for arbitrary native
+codata. The local restriction condition is equality in the
+specified nonrecursive local family, not an equality between
+completed recursive witnesses. In the terminal comparison
+interpretation it is automatic; nonterminal examples require it.
+
+Substitution: for h:A'->A take the pullback B' of i, with induced
+h_B:B'->B and boundary b'=b h_B. For each k use the map
+D^k h on generated states to restrict o, and use the map D^k h_B
+on prescribed states. The child shifts commute with these maps by
+functoriality of D. The boundary evaluator v' equals v on these
+restricted requests by induction on k. Thus the new local
+restriction equation follows from the old one. The resulting
+decoded term is decode_rel(i,b,o) h: both have the same finite
+observations, by naturality of the product representation.
+This is a substitution law of the external introduction, not an
+assumed native definitional equality. In particular we have not
+used D preserving arbitrary pullbacks; the square of boundary
+request maps commutes, which is sufficient for this law.
+
+The rule can be made effective on a specified finite grammar of
+states and local operations if local term evaluation terminates and
+the local typing and restriction laws are mechanically justified.
+Merely admitting arbitrary functions o and checking the displayed
+equation by semantic equality would not give a decidable checker.
+Keep the beta computation on finite requests separate from
+conversion of completed higher terms. A candidate kernel must
+specify the local language, how it checks crossing laws, and its
+own judgemental conversion. No claim of normalisation, canonicity,
+or a complete calculus follows from this rule.
+
+### Native calibration on a deliberately nonterminal signature
+
+New relative_marked_decoder.ny defines MarkedDecoder with a
+one-dimensional Type-valued label and a recursive child.
+The proposed relative_marked_decode takes arbitrary native
+endpoints x,y, an independently supplied present label A and
+an existing child z. Its result is typed Br MarkedDecoder x y.
+The present methods return A and z. The fresh label is the Gel
+of the actual labels of the two higher endpoint cells, with Unit
+as its relation; the fresh child is a recursive generated bridge
+between their actual children. Its present inputs at the fresh
+step are the corresponding lower face A.0,z.0. Thus the recursive
+call is in the fresh child copattern, not a transport of an
+already produced result, and the supplied endpoints are not
+replaced by chosen canonical ones.
+
+The six expected-accept probes test present label and child
+reuse at the bridge itself, both present methods under an
+arbitrary nondegenerate higher action, and the fresh label
+and recursive child equations under that action. The native
+syntax and conversions are candidate statements pending pinned
+compiler verification. The Type-valued label is intentionally
+nonterminal: this example cannot appeal to local comparison
+contractibility or general outer uniqueness. The use of Gel
+exercises a particular always-available local relation on
+arbitrary type-valued endpoint labels. It is not an extension
+theorem for arbitrary local types or signatures.
+
+This is only a fixed one-dimensional native comatch with arbitrary
+endpoints. Its higher action on supplied parameters is NOT a
+construction at an arbitrary prescribed square boundary, much
+less at a variable internal dimension. It does not implement
+the pushout quotient as a native datatype, encode all dependent
+comparison tuples, or identify arbitrary native values with final
+coalgebra observations. If the probe succeeds, it calibrates the
+local guarded generate/reuse mechanism; the variable-dimensional
+decoder and boundary substitution remain the main research gap.
+
+### Verification
+
+Run 47657504204 at 4eeab305 passed 183/183 expected outcomes
+and canonical Narya formatting (0 of 172 violations). Ruff
+reported two layout hunks in relative_decoder.py; apply the exact
+formatter changes only. This commit registers one new positive
+native module (184 total); all previous expectations unchanged.
+No new axiom or proof hole. Exact-head verification is pending.
