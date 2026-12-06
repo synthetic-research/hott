@@ -40,9 +40,7 @@ def sigma_move(g, beta, value):
 
 def pi_move(g, beta, fn):
     # Here the A restriction is its own inverse.
-    return tuple(
-        b_move(a_move(g, beta, y), y, fn[a_move(g, beta, y)]) for y in range(2)
-    )
+    return tuple(b_move(a_move(g, beta, y), y, fn[a_move(g, beta, y)]) for y in range(2))
 
 
 def id_move(g, beta, endpoints, proof):
@@ -104,11 +102,16 @@ def check():
                                 ) == glue_move(g, ba, relabel(g, x))
                                 laws += 2
                             for v in sigmas:
-                                assert sigma_move(gg, alpha, sigma_move(g, beta, v)) == sigma_move(g, ba, v)
+                                assert sigma_move(gg, alpha, sigma_move(g, beta, v)) == sigma_move(
+                                    g, ba, v
+                                )
                                 laws += 1
                             for fn in pis:
-                                assert pi_move(gg, alpha, pi_move(g, beta, fn)) == pi_move(g, ba, fn)
+                                assert pi_move(gg, alpha, pi_move(g, beta, fn)) == pi_move(
+                                    g, ba, fn
+                                )
                                 laws += 1
+
     # A fresh observation coordinate gives transport by the span of
     # the two endpoint restrictions, and commutes with parameter change.
     def endpoints(n, g, x):
