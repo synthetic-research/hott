@@ -592,3 +592,39 @@ the native reduction failure. Its interpretation must still
 be validated against the actual compiler rules, and a
 semantic equality need not be judgmental. New exact-head
 verification is required. No new axioms or proof holes.
+
+## XXXVII-K — marked base change and shared-code square test
+
+The formatter job 146062021587 of run 47643185548 accepted
+all 166 expected-accept source files, including the new
+dependent-field action tests and repaired generic square
+and Edge probes. Only marked_dependent_fields.ny and
+marked_axis_probes.ny had canonical layout differences.
+Apply all reported hunks with whole-file whitespace-only
+checks. The full mathematical check/replay was still
+running during preparation; no full-run result claimed.
+
+Section 9 of XXXVII-MARKED-AXIS-COALGEBRA.md proves
+p^* j_(S)*Y ~= j_(T)* M_p^*Y for any natural p:T->S
+using the explicit Yoneda product and restriction laws.
+It derives naturality of marked-field comatch introduction
+in arbitrary parameter contexts and the external one-step
+beta law. It also gives an exact relative-boundary
+criterion for the external n+1 field assembly. This
+does not assume an internal assembler or provide the
+recursive child sections. Reindexing a whole recursive
+signature additionally requires the child-base square.
+
+The older bad-square conversion experiment had two
+possible confounds: a neutral permuted projection and
+separately generated anonymous canonical types (see
+Narya's canonical-types documentation). Do not diagnose
+the old negative result as a proven compiler bug.
+New obstructions/named_square_code.ny tests the same
+fresh observation against a shared named empty higher
+universe code, and uses the direct higher universe in
+the attempted discriminator. Keep the previous negative
+conversion regression unchanged. 178 expected cases;
+new named-code module remains unverified. No new axiom,
+hole, changed previous expectation, or claim of
+independence or complete native semantic validation.

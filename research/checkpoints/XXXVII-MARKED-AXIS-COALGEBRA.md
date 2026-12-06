@@ -485,3 +485,117 @@ a specific substitution family, not arbitrary substitutions
 or dependent comatch introduction. In particular, even
 acceptance of every rfl probe would not justify a general
 semantic identification or computational extensionality.
+
+## 9. XXXVII-K: base change and dependent comatch introduction
+
+The marked context construction admits a useful stability theorem
+which is not a consequence of right adjointness alone. Let p:T->S
+be ANY natural map of base presheaves, and M_p:M_T->M_S its
+marked extension (precompose with D). For a presheaf family Y
+over M_S there is a canonical isomorphism
+  p^* j_(S)* Y  ~=  j_(T)* M_p^* Y
+in E/T. In other words the marked right adjoint satisfies
+the base-change formula for these particular squares of
+categories of elements.
+
+Proof: evaluate at (n,t) in el(T). Section 7 gives for the
+left side the factors Y(n,S(pi_n)(p_n t)) and
+Y(n-1,S(sigma_i)(p_n t)). For the right side it gives
+Y(n,p_(n+1)(T(pi_n)t)) and
+Y(n-1,p_n(T(sigma_i)t)). The two lists coincide by
+naturality of p, for the fresh and every present factor.
+The restriction formulas of section 7 are identical on the
+two lists, since p commutes with all cube substitutions.
+This proves a natural isomorphism, not merely pointwise
+equipotence. For a composite of base maps these
+isomorphisms compose by the same factor identifications;
+the identity base map gives the identity identification.
+This is the required coherence for reindexing the field
+object along an arbitrary parameter substitution. It does
+NOT state that any base map commutes with the recursive
+child transition; if one also reindexes an entire coalgebra
+signature, the child-base square must be respected.
+
+For an arbitrary context presheaf Gamma over S with map p,
+a section of j_(S)*Y over p is therefore equivalent to a
+section of j_(T)*M_p^*Y for T=Gamma, hence, by the marked
+adjunction, to a section of M_p^*Y over M_Gamma. This
+describes comatch introduction as a natural family of
+marked observations over the extended context. In the
+fixed-point case X ~= H(X), a section of H(X) over p
+is assembled into a section of X by the inverse
+isomorphism. Evaluation at a marked observation recovers
+the supplied section by the triangle identities for
+j^* |- j_* and the fixed-point isomorphism. This gives
+the external beta law for this one-step introduction.
+No internal term or general syntactic eta rule is inferred.
+
+At a generalized n-cell with prescribed relative boundary,
+the pointwise decomposition gives n present clauses and
+one fresh clause. A tuple is an extension of the boundary
+exactly when its restrictions computed by section 7 agree
+with the given faces. In particular fixing coordinate i
+removes the i-th present factor; each surviving factor
+must have the appropriate restriction. The fresh factor
+must agree on every prescribed face with the corresponding
+fresh factor there. These conditions are sufficient for
+the element of j_*Y to have the given boundary because
+restriction is computed by these very formulas, not by
+an extra existential assembler. This is an external
+dependent introduction rule over a fixed Y. For the
+recursive case Y(X), the clause types include X-valued
+children and all their dependencies. The proof does not
+provide those child sections or a syntactic way to
+construct variable-dimensional comatches. That is precisely
+why the argument is semantic rather than an internal filler.
+
+The dependent-field tests of XXXVII-J exercise a special
+instance of this computation: at a degenerate marked
+extension, evaluate the actual paired transport/lift/code
+or child, then take its higher action. The predicted
+projection along the new axis agrees by conversion.
+Run 47643185548's formatter accepted all 166 expected-accept
+sources, including all six dependent-field action tests,
+the generic square degeneration and Edge discriminator;
+the only errors in that job were two canonical layouts.
+The full expected-outcome check is a separate obligation.
+
+### Isolate the named-square conversion problem
+
+There is a confound in the earlier square_fresh_bad probe:
+the empty square was declared using an anonymous sig in
+the comatch, while its predicted value used a second
+anonymous sig. Narya explicitly documents generativity of
+canonical type declarations in case trees (including
+non-top-level declarations):
+https://narya.readthedocs.io/en/latest/canonical-types.html
+Thus the old failed conversion cannot be attributed solely
+to failure of a permuted projection to reduce. Its neutral
+head was observed, but the two code occurrences also need
+not be judgmentally equal. Retain the earlier exact
+negative regression, whose failure has this ambiguous
+explanation.
+
+New named_square_code.ny gives the empty higher universe
+code a single explicit name NamedEmptySquare, uses exactly
+that name in the fresh comatch clause and in its expected
+value, and tests reduction of the closed higher observer.
+It additionally attempts discrimination with the direct
+higher universe in the transport motive, avoiding the
+previous SquareFreshType alias there. This is a focused
+expected-accept experiment. If it fails with a neutral
+head even against the shared name, the new failure
+cannot be explained by duplicate anonymous declarations.
+If it succeeds, it gives a concrete positive square
+calculation without a claim of general normalization.
+The old E0000 anomaly remains recorded and is not
+registered as an expected rejection.
+
+The external base-change and introduction laws above
+are established for the marked presheaf construction.
+They do not identify the whole compiler with that
+construction. In particular canonical-type generativity
+requires an appropriate universe of codes (not an
+identification of all isomorphic semantic types).
+Native recursive definitions and the outer indexed-data
+eliminators still require independent validation.
