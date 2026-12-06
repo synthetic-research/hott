@@ -27,8 +27,8 @@ def present_axis_in (n k : Dim) (G : Family)
       let U ≔ boundary_n m G in
       let V ≔ boundary_family U in
       let W ≔ boundary_family V in
-      map_compose W W W
-        (map_boundary V V (present_axis_in m j G)) (endpoint_exchange U)]]
+      map_compose W W W (map_boundary V V (present_axis_in m j G))
+        (endpoint_exchange U)]]
 
 def present_axis_out (n k : Dim) (G : Family)
   : FamMap (boundary_n (suc. n) G) (boundary_n (suc. n) G)
@@ -46,8 +46,8 @@ def present_axis_out (n k : Dim) (G : Family)
 def present_axis_round (n k : Dim) (G : Family)
   : let W ≔ boundary_n (suc. n) G in
     eq (FamMap W W)
-      (map_compose W W W (present_axis_in n k G)
-         (present_axis_out n k G)) (base ≔ s ↦ s, fibre ≔ s z ↦ z)
+      (map_compose W W W (present_axis_in n k G) (present_axis_out n k G))
+      (base ≔ s ↦ s, fibre ≔ s z ↦ z)
   ≔ match n [
 | zero. ↦ rfl.
 | suc. m ↦ match k [
@@ -56,15 +56,14 @@ def present_axis_round (n k : Dim) (G : Family)
       let V ≔ boundary_n (suc. m) G in
       let W ≔ boundary_family V in
       outer.ap (FamMap V V) (FamMap W W) (map_boundary V V)
-        (map_compose V V V (present_axis_in m j G)
-           (present_axis_out m j G)) (base ≔ s ↦ s, fibre ≔ s z ↦ z)
-        (present_axis_round m j G)]]
+        (map_compose V V V (present_axis_in m j G) (present_axis_out m j G))
+        (base ≔ s ↦ s, fibre ≔ s z ↦ z) (present_axis_round m j G)]]
 
 def present_axis_round_back (n k : Dim) (G : Family)
   : let W ≔ boundary_n (suc. n) G in
     eq (FamMap W W)
-      (map_compose W W W (present_axis_out n k G)
-         (present_axis_in n k G)) (base ≔ s ↦ s, fibre ≔ s z ↦ z)
+      (map_compose W W W (present_axis_out n k G) (present_axis_in n k G))
+      (base ≔ s ↦ s, fibre ≔ s z ↦ z)
   ≔ match n [
 | zero. ↦ rfl.
 | suc. m ↦ match k [
@@ -75,11 +74,9 @@ def present_axis_round_back (n k : Dim) (G : Family)
       let W ≔ boundary_family V in
       let e ≔ endpoint_exchange U in
       outer.ap (FamMap V V) (FamMap W W)
-        (h ↦ map_compose W W W e
-          (map_compose W W W (map_boundary V V h) e))
-        (map_compose V V V (present_axis_out m j G)
-           (present_axis_in m j G)) (base ≔ s ↦ s, fibre ≔ s z ↦ z)
-        (present_axis_round_back m j G)]]
+        (h ↦ map_compose W W W e (map_compose W W W (map_boundary V V h) e))
+        (map_compose V V V (present_axis_out m j G) (present_axis_in m j G))
+        (base ≔ s ↦ s, fibre ≔ s z ↦ z) (present_axis_round_back m j G)]]
 
 {` A present observation is over the exact projected base of the
 chosen axis. Its specification does not use the two endpoint

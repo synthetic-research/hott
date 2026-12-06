@@ -181,3 +181,64 @@ Their local typechecking and canonical layout are unverified because
 the pinned compiler is unavailable here. No axioms or weakened
 expectations, no finite dimension-four filler, no arbitrary-depth
 successor, and no productivity claim. The PR stays draft.
+
+## XXXVI-C — unital endpoint replacement as a stronger induction invariant (candidate)
+
+XXXVI-B's mathematical declarations passed 162/162 expected outcomes at
+311e0bc2, pinned Narya 900e3a04 (run 47632006631). Layout failed on the two
+new modules. The visible formatter hunks are applied in this commit; the
+verifier truncated the first diff, so remaining layout differences may
+persist. No proof change is made to those two modules.
+
+The obstacle in the earlier endpoint replacement tower is exact: the
+transverse faces are self-replacements, not necessarily the actual supplied
+faces. Rather than trying to reify an internal index as a native method
+name, strengthen the replacement operation with a proof-relevant unit:
+
+    replace(r,w,a,b) : F[r.s2](a,b)
+    unit(r,w) : eq (F[r.s2](r.z0,r.z1))
+                    (replace(r,w,r.z0,r.z1)) w
+
+The unit is outer equality of the COMPLETE witness, not observational
+equality, projected equality, judgmental eta or an inner bridge. Its
+actual higher action is therefore also available.
+
+The proposed boundary/unital_replacement.ny supplies a generic successor
+on this stronger structure. Swap the two axes, apply the higher action
+of replace with both new endpoint bridges, and use tr2 with the two unit
+paths to restore the prescribed transverse faces. Swap back. The result
+has exactly the original mathematical base bridge and the independently
+prescribed new endpoints. To close the induction, apply graph_bridge to
+the actual higher action of unit: it identifies the corrected self-patch
+with the original complete interior witness. This produces the unit at
+the next depth, not merely a replacement operation. Ordinary internal Dim
+recursion then supplies unital_at_n and successor_from_unital. A
+depth-zero section supplies an actual seed along the prescribed bridge.
+
+comparison/unital_successor.ny specialises this reduction to the existing
+forward_replace and backward_replace. The only new hypotheses are their
+outer self-replacement laws, ForwardReplacementUnit and
+BackwardReplacementUnit. Neither is claimed to be inhabited. If both are
+proved (or other unital operations constructed), the candidate implication
+gives ComparisonFillers and ComparisonBisimulation via the existing
+theorems, without an all-dimensional native comatch. This is a sufficient
+route, not a claimed equivalence: it may be too strong even for comparison
+fibres. In particular, the existing observational self-cancellation
+results do not prove these outer equalities.
+
+obstructions/unital_replacement_obstruction.ny uses the earlier weak
+square counterexample to test the strengthened criterion: a unital
+replacement on that family would produce its impossible depth-two
+filler. So the unit cannot be added as a free generic coherence, even
+allowing an entirely different replacement algorithm.
+
+All three modules are new expected-accept candidates; 165 registered
+cases. Pinned Narya remains unavailable locally. The core induction step,
+its unit law, the specialisations and the obstruction must be checked
+by exact-head CI. If accepted, the research priority becomes proving
+or refuting the two specialised outer unit laws, rather than further
+enumerating higher methods. If the criterion fails for the actual
+comparison families, retain XXXVI-A/B and investigate the weaker
+one-sided-lift or native-assembly route. No arbitrary-depth comparison
+filler or independent productivity, normalisation or consistency
+theorem is claimed.

@@ -171,7 +171,10 @@
       "comparison/abstract_backward_fill.ny": {"flags": "parametric"},
       "comparison/abstract_backward_alignment.ny": {"flags": "parametric"},
       "boundary/present_axis_seeds.ny": {"flags": "parametric"},
-      "comparison/abstract_present_seeds.ny": {"flags": "parametric"}
+      "comparison/abstract_present_seeds.ny": {"flags": "parametric"},
+      "boundary/unital_replacement.ny": {"flags": "parametric"},
+      "comparison/unital_successor.ny": {"flags": "parametric"},
+      "obstructions/unital_replacement_obstruction.ny": {"flags": "parametric"}
     }
   }
 }

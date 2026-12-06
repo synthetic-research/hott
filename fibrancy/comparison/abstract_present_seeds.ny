@@ -64,8 +64,9 @@ def abstract_backward_present (n k : Dim)
 dimension zero; this checks more than the inhabitance of its type. `}
 def abstract_forward_present_bridge_right
   (f : FillAt zero. AbstractForwardFamily) (q : AbstractBridgeBoundary)
-  : eq (PresentObservation zero. zero. AbstractForwardFamily
-          CompatibleSectionFamily abstract_cell_right q)
+  : eq
+      (PresentObservation zero. zero. AbstractForwardFamily
+         CompatibleSectionFamily abstract_cell_right q)
       (abstract_forward_present zero. zero. f q .right_value)
       (present_observation_actual zero. zero. AbstractForwardFamily
          CompatibleSectionFamily abstract_cell_right q
@@ -76,8 +77,9 @@ def abstract_forward_present_bridge_child
   (f : FillAt zero. AbstractForwardFamily) (q : AbstractBridgeBoundary)
   (p : DirectFreshParam zero. AbstractForwardFamily AbstractFreshInput
          (present_cell zero. zero. AbstractForwardFamily q))
-  : eq (PresentChild zero. zero. AbstractForwardFamily
-          AbstractForwardFamily AbstractFreshInput abstract_child_map q p)
+  : eq
+      (PresentChild zero. zero. AbstractForwardFamily AbstractForwardFamily
+         AbstractFreshInput abstract_child_map q p)
       (abstract_forward_present zero. zero. f q .child_value p)
       (present_child_actual zero. zero. AbstractForwardFamily
          AbstractForwardFamily AbstractFreshInput abstract_child_map q p
