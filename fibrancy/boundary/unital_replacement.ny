@@ -144,12 +144,13 @@ def OneSidedUnitalReplacement (G : Family) : Type ≔ sig (
                 → eq (BoundaryFibre G r) (target r w (r .z1)) w )
 
 def source_replaced_base (G : Family) (r : BoundaryBase G)
-  (a : G .fibre (r .s0)) : BoundaryBase G
+  (a : G .fibre (r .s0))
+  : BoundaryBase G
   ≔ (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ a, z1 ≔ r .z1)
 
 def combine_one_sided (G : Family) (h : OneSidedUnitalReplacement G)
-  (r : BoundaryBase G) (w : BoundaryFibre G r)
-  (a : G .fibre (r .s0)) (b : G .fibre (r .s1))
+  (r : BoundaryBase G) (w : BoundaryFibre G r) (a : G .fibre (r .s0))
+  (b : G .fibre (r .s1))
   : rel (G .fibre) (r .s2) a b
   ≔ h .target (source_replaced_base G r a) (h .source r w a) b
 
@@ -160,8 +161,8 @@ def combine_one_sided_unit (G : Family) (h : OneSidedUnitalReplacement G)
   let X ≔ BoundaryFibre G r in
   let u ≔ h .source r w (r .z0) in
   let t : X → X ≔ z ↦ h .target r z (r .z1) in
-  eq.cat X (t u) (t w) w
-    (outer.ap X X t u w (h .source_unit r w)) (h .target_unit r w)
+  eq.cat X (t u) (t w) w (outer.ap X X t u w (h .source_unit r w))
+    (h .target_unit r w)
 
 def unital_from_one_sided (G : Family) (h : OneSidedUnitalReplacement G)
   : UnitalEndpointReplacement G

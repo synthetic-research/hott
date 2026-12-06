@@ -465,3 +465,42 @@ or a counterexample, not another conditional reduction: the local
 pair equalities do not establish a recursive child equality or
 outer extensionality. A weaker diagonal-lift construction remains
 a legitimate alternative if the outer unit is too strong.
+
+## XXXVI-I — direct native identity-patch computation (candidate)
+
+Run 47635710273 at 56be438b again checked 167/167 expected
+outcomes at pinned Narya 900e3a04 and 49/49 archived replay
+cases. Only canonical layout in three files failed. All complete
+formatter hunks are applied here by line position, checking the
+entire resulting file differs only by whitespace (the diff can
+move repeated lines between hunks).
+
+The next experiment concerns the actual native identity patch
+from XXXVI-E, independently of comparison-family cancellation.
+In comparison/native_identity_patch.ny the boundary contains
+two types, their exact mathematical bridge and both fibrancy
+endpoints. The fibre is the complete native bridge. Both patch
+functions are the existing identity-code instances, not new
+replacement algorithms.
+
+For each orientation, the present complete transport/lift pairs
+and ordinary child are proposed to reduce to the original.
+The fresh complete pairs at an arbitrary nondegenerate higher
+action are proposed to be judgmentally unchanged. The fresh
+child computation is tested by conversion against the same
+patch operation at the actual fresh child, with both prescribed
+endpoint child fibrancies. This isolates the remaining recursive
+obligation rather than asserting equality of the child from
+its projections.
+
+A separate negative conversion probe asks for rfl at the full
+native identity-patch outer unit with arbitrary boundary and
+witness. Its predicted rejection is registered with a specific
+error and markers, not a general expected failure. If accepted,
+inspect the actual proof and reconsider the expectation; if
+rejected this does NOT refute propositional outer equality.
+The positive module is independent of this negative probe.
+169 cases total. All probes need exact-head CI; the pinned
+compiler is unavailable locally. No new extensionality
+hypothesis, changed existing expectation, or all-dimensional
+comparison filler is claimed.
