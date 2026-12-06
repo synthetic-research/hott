@@ -49,7 +49,7 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 36 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 52 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 58 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 126 modules are registered for verification; none was discarded.
+All 132 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -206,6 +206,20 @@ All 126 modules are registered for verification; none was discarded.
   checks all forty methods using a supplied cube for the fresh methods.
   The independent recursive dependent comparison component has not yet
   completed within the local resource bound.
+
+- [Parameterised transfer](comparison/abstract_next_transfer.ny) and
+  [comparison family](comparison/abstract_next_family.ny): keep NextIso
+  as a state field, with FibIso now the specialisation of FibIsoWithNext
+  to the existing next. The representation from the original forward
+  family has an identity fibre equivalence.
+  The [bridge](comparison/abstract_bridge.ny),
+  [square](comparison/abstract_square.ny) and
+  [cube](comparison/abstract_cube.ny) each construct both full recursive
+  components. [Closed forward cube filler](comparison/abstract_forward_fill.ny)
+  supplies the lower-depth sections and pulls the full cube back to the
+  actual original forward family. This establishes depth three, not
+  arbitrary dimension or the reverse cube. See checkpoint XXXIV for
+  local verification and the foundational regression requirement.
 
 ## Verification and history
 

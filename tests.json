@@ -155,6 +155,12 @@
       "boundary/direct_fresh_parameters.ny": {"flags": "parametric"},
       "comparison/cube_recursive_first.ny": {"flags": "parametric"},
       "comparison/cube_seed_assembly.ny": {"flags": "parametric"},
+      "comparison/abstract_next_transfer.ny": {"flags": "parametric"},
+      "comparison/abstract_next_family.ny": {"flags": "parametric"},
+      "comparison/abstract_bridge.ny": {"flags": "parametric"},
+      "comparison/abstract_square.ny": {"flags": "parametric"},
+      "comparison/abstract_cube.ny": {"flags": "parametric"},
+      "comparison/abstract_forward_fill.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }
