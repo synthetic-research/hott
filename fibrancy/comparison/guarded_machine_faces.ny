@@ -29,9 +29,7 @@ def machine_outer_face_state (n : Dim) (G : Family)
 def machine_outer_face_witness (n : Dim) (G : Family)
   (r : (boundary_n (suc. n) G) .base) (side : MachineFace)
   : TowerFibre G (machine_outer_face_state n G r side)
-  ≔ match side [
-| face_low. ↦ r .z0
-| face_high. ↦ r .z1]
+  ≔ match side [ face_low. ↦ r .z0 | face_high. ↦ r .z1 ]
 
 def machine_face_state (n : Dim) (i : ClauseAxis (suc. n)) (G : Family)
   (r : (boundary_n (suc. n) G) .base) (side : MachineFace)
@@ -51,8 +49,8 @@ def machine_face (n : Dim) (i : ClauseAxis (suc. n)) (G : Family)
   : ClauseMachine G (machine_face_state n i G r side)
   ≔ clause_reuse. (machine_face_witness n i G r side)
 
-def machine_face_modes_agree (n : Dim) (i : ClauseAxis (suc. n)) (G : Family)
-  (r : (boundary_n (suc. n) G) .base) (side : MachineFace)
+def machine_face_modes_agree (n : Dim) (i : ClauseAxis (suc. n))
+  (G : Family) (r : (boundary_n (suc. n) G) .base) (side : MachineFace)
   (w : (boundary_n (suc. n) G) .fibre r)
   : eq (ClauseMachine G (machine_face_state n i G r side))
       (machine_face n i G r side clause_generate.)
@@ -86,8 +84,9 @@ def fresh_clause_low_witness (n : Dim) (G H : Family)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (r : (boundary_n (suc. n) G) .base)
   (p : ClauseParameter (suc. n) (clause_fresh. (suc. n)) G I r)
-  : eq ((boundary_n n H) .fibre
-          (clause_base n (clause_fresh. n) G H I m (r .s0) (p .fst)))
+  : eq
+      ((boundary_n n H) .fibre
+         (clause_base n (clause_fresh. n) G H I m (r .s0) (p .fst)))
       (clause_base (suc. n) (clause_fresh. (suc. n)) G H I m r p .z0)
       (clause_value n (clause_fresh. n) G H I m (r .s0) (p .fst) (r .z0))
   ≔ rfl.
@@ -98,8 +97,9 @@ def machine_fresh_low_crossing (n : Dim) (G : Family)
   (r : (boundary_n (suc. n) G) .base)
   (p : ClauseParameter (suc. n) (clause_fresh. (suc. n)) G I r)
   (x : ClauseMachine G (n ≔ suc. n, s ≔ r))
-  : eq (ClauseMachine G
-          (clause_child_state n (clause_fresh. n) G I m (r .s0) (p .fst)))
+  : eq
+      (ClauseMachine G
+         (clause_child_state n (clause_fresh. n) G I m (r .s0) (p .fst)))
       (machine_outer_face n G
          (clause_base (suc. n) (clause_fresh. (suc. n)) G G I m r p)
          face_low.
@@ -124,10 +124,12 @@ def fresh_clause_high_witness (n : Dim) (G H : Family)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) H)
   (r : (boundary_n (suc. n) G) .base)
   (p : ClauseParameter (suc. n) (clause_fresh. (suc. n)) G I r)
-  : eq ((boundary_n n H) .fibre
-          (clause_base n (clause_fresh. n) G H I m (r .s1) (p .snd .fst)))
+  : eq
+      ((boundary_n n H) .fibre
+         (clause_base n (clause_fresh. n) G H I m (r .s1) (p .snd .fst)))
       (clause_base (suc. n) (clause_fresh. (suc. n)) G H I m r p .z1)
-      (clause_value n (clause_fresh. n) G H I m (r .s1) (p .snd .fst) (r .z1))
+      (clause_value n (clause_fresh. n) G H I m (r .s1) (p .snd .fst)
+         (r .z1))
   ≔ rfl.
 
 def machine_fresh_high_crossing (n : Dim) (G : Family)
@@ -136,13 +138,16 @@ def machine_fresh_high_crossing (n : Dim) (G : Family)
   (r : (boundary_n (suc. n) G) .base)
   (p : ClauseParameter (suc. n) (clause_fresh. (suc. n)) G I r)
   (x : ClauseMachine G (n ≔ suc. n, s ≔ r))
-  : eq (ClauseMachine G
-          (clause_child_state n (clause_fresh. n) G I m (r .s1) (p .snd .fst)))
+  : eq
+      (ClauseMachine G
+         (clause_child_state n (clause_fresh. n) G I m (r .s1)
+            (p .snd .fst)))
       (machine_outer_face n G
          (clause_base (suc. n) (clause_fresh. (suc. n)) G G I m r p)
          face_high.
          (machine_child G I m (n ≔ suc. n, s ≔ r) x
             (clause_fresh. (suc. n)) p))
       (machine_child G I m (n ≔ n, s ≔ r .s1)
-         (machine_outer_face n G r face_high. x) (clause_fresh. n) (p .snd .fst))
+         (machine_outer_face n G r face_high. x) (clause_fresh. n)
+         (p .snd .fst))
   ≔ rfl.

@@ -833,3 +833,8 @@ coalgebra or an interpretation of native higher codata.
 
 One new expected-accept module, 189 outcomes; no changed
 expectations or new axioms/holes. Pinned CI required.
+
+Verification update: preceding lint reported seven layout hunks in
+ guarded_machine_faces.ny. Applied exactly; the sole non-whitespace
+change is removal of the optional first match-case bar. XXXVIII-J
+awaits exact-head verification.
