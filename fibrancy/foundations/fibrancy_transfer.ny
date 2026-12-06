@@ -36,8 +36,8 @@ def forward_transfer (A B : Type) (e : Eqv A B) (Af : isFibrant A)
       (bridge_equiv A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
       (Af.2 .id (e.0 .fro b0) (e.1 .fro b1))]
 
-def FibIsoWithNext (N : BridgeEquivInterface) (A B : Type) (e : Eqv A B)
-  (Af : isFibrant A) (Bf : isFibrant B)
+def FibrancyComparisonWithBridgeEquiv (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Af : isFibrant A) (Bf : isFibrant B)
   : Type
   ≔ codata [
 | x .trr.p
@@ -56,14 +56,15 @@ def FibIsoWithNext (N : BridgeEquivInterface) (A B : Type) (e : Eqv A B)
         (Bf.2 .liftl (e.1 .to a1))
 | x .id.p
   : (b0 : B.0) (b1 : B.1)
-    → FibIsoWithNext N.0 (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
+    → FibrancyComparisonWithBridgeEquiv N.0
+        (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
         (N.0 A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
         (Af.2 .id (e.0 .fro b0) (e.1 .fro b1)) (Bf.2 .id b0 b1) ]
 
 def FibrancyComparison (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   (Bf : isFibrant B)
   : Type
-  ≔ FibIsoWithNext bridge_equiv A B e Af Bf
+  ≔ FibrancyComparisonWithBridgeEquiv bridge_equiv A B e Af Bf
 
 def forward_comparison (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   : FibrancyComparison A B e Af (forward_transfer A B e Af)

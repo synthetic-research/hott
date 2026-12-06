@@ -37,21 +37,21 @@ def forward_endpoint_child_value (n : Dim) (f : FillAt n ForwardFamily)
   : (boundary_n n ForwardFamily) .fibre (forward_endpoint_child n x b)
   ≔ f (forward_endpoint_child n x b)
 
-{` On the reverse side both independent endpoint grids are recovered,
+{` On the backward side both independent endpoint grids are recovered,
 with the inverse-image choice commuting with the pairing operation. `}
-def back_endpoint_b (n : Dim)
+def backward_endpoint_b (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
   : BackwardFreshB n x
   ≔ pack_fresh_endpoints n BackwardFamily (s ↦ s .B) x (b .fst) (b .snd)
 
-def back_endpoint_a (n : Dim)
+def backward_endpoint_a (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (a : FreshEndpointGrids n BackwardFamily (s ↦ s .A) x)
   : BackwardFreshA n x
   ≔ pack_fresh_endpoints n BackwardFamily (s ↦ s .A) x (a .fst) (a .snd)
 
-def back_endpoint_inverse (n : Dim)
+def backward_endpoint_inverse (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
   : FreshEndpointGrids n BackwardFamily (s ↦ s .A) x
@@ -61,28 +61,28 @@ def back_endpoint_inverse (n : Dim)
   param_map_n n BackwardFamily (s ↦ s .B) (s ↦ s .A) (s b ↦ s .e .fro b)
     (x .hi) (b .snd))
 
-def back_endpoint_inverse_law (n : Dim)
+def backward_endpoint_inverse_law (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
   : eq (BackwardFreshA n x)
-      (backward_fresh_inverse n x (back_endpoint_b n x b))
-      (back_endpoint_a n x (back_endpoint_inverse n x b))
+      (backward_fresh_inverse n x (backward_endpoint_b n x b))
+      (backward_endpoint_a n x (backward_endpoint_inverse n x b))
   ≔ pack_fresh_natural n BackwardFamily (s ↦ s .B) (s ↦ s .A)
       (s b ↦ s .e .fro b) x (b .fst) (b .snd)
 
-{` The actual reverse request uses the specified B grid, not an
+{` The actual backward prescribed endpoint uses the specified B grid, not an
 independently chosen inverse-image grid. The previous alignment carries
 all dependent inverse paths and the equality of first observations. `}
-def back_endpoint_request (n : Dim) (f : BackwardFirstFill n)
+def backward_prescribed_endpoint (n : Dim) (f : BackwardFirstFill n)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
   : BackwardPrescribedFirst n f
-  ≔ backward_fresh_prescribed_first n f x (back_endpoint_b n x b)
+  ≔ backward_fresh_prescribed_first n f x (backward_endpoint_b n x b)
 
-def back_endpoint_code (n : Dim) (f : BackwardFirstFill n)
+def backward_endpoint_code (n : Dim) (f : BackwardFirstFill n)
   (c : BackwardPathCompare n f)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : BackwardCodeAt n (back_endpoint_request n f x b .state)
-      (back_endpoint_request n f x b .first)
-  ≔ backward_prescribed_code n f c (back_endpoint_request n f x b)
+  : BackwardCodeAt n (backward_prescribed_endpoint n f x b .state)
+      (backward_prescribed_endpoint n f x b .first)
+  ≔ backward_prescribed_code n f c (backward_prescribed_endpoint n f x b)

@@ -30,7 +30,8 @@ def AbstractForwardState : Type ≔ sig (
 
 def AbstractForwardFibre (s : AbstractForwardState) : Type
   ≔ Pair (isFibrant (s .B))
-      (FibIsoWithNext (s .N) (s .A) (s .B) (s .e) (s .Af))
+      (FibrancyComparisonWithBridgeEquiv (s .N) (s .A) (s .B) (s .e)
+         (s .Af))
 
 def AbstractForwardFamily : Family ≔ (
   base ≔ AbstractForwardState,
@@ -86,8 +87,8 @@ def abstract_cell_left
 def abstract_forward_centre (s : AbstractForwardState)
   : AbstractForwardFibre s
   ≔ (
-  transfer_with_next (s .N) (s .A) (s .B) (s .e) (s .Af),
-  transfer_compare_with_next (s .N) (s .A) (s .B) (s .e) (s .Af))
+  forward_transfer_with_bridge_equiv (s .N) (s .A) (s .B) (s .e) (s .Af),
+  forward_comparison_with_bridge_equiv (s .N) (s .A) (s .B) (s .e) (s .Af))
 
 def abstract_forward_rep : Rep ForwardFamily AbstractForwardFamily ≔ (
   base ≔ s ↦ (N ≔ bridge_equiv, A ≔ s .A, B ≔ s .B, e ≔ s .e, Af ≔ s .Af),

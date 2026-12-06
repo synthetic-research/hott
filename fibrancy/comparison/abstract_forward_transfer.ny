@@ -3,8 +3,8 @@ import "../foundations/dependent_equality"
 import "../foundations/bridge_equivalence"
 import "../foundations/fibrancy_transfer"
 
-def transfer_with_next (N : BridgeEquivInterface) (A B : Type)
-  (e : Eqv A B) (Af : isFibrant A)
+def forward_transfer_with_bridge_equiv (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   : isFibrant B
   ≔ [
 | .trr.p ↦ b0 ↦ e.1 .to (Af.2 .trr (e.0 .fro b0))
@@ -18,13 +18,15 @@ def transfer_with_next (N : BridgeEquivInterface) (A B : Type)
       (e.1 .to (e.1 .fro b1)) b1 (e.1 .to_fro b1)
       (e.2 .to (Af.2 .liftl (e.1 .fro b1)))
 | .id.p ↦ b0 b1 ↦
-    transfer_with_next N.0 (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
+    forward_transfer_with_bridge_equiv N.0
+      (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
       (N.0 A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
       (Af.2 .id (e.0 .fro b0) (e.1 .fro b1))]
 
-def transfer_compare_with_next (N : BridgeEquivInterface) (A B : Type)
-  (e : Eqv A B) (Af : isFibrant A)
-  : FibIsoWithNext N A B e Af (transfer_with_next N A B e Af)
+def forward_comparison_with_bridge_equiv (N : BridgeEquivInterface)
+  (A B : Type) (e : Eqv A B) (Af : isFibrant A)
+  : FibrancyComparisonWithBridgeEquiv N A B e Af
+      (forward_transfer_with_bridge_equiv N A B e Af)
   ≔ [
 | .trr.p ↦ a0 ↦
     outer.ap A.0 B.1 (a ↦ e.1 .to (Af.2 .trr a)) a0 (e.0 .fro (e.0 .to a0))
@@ -43,6 +45,7 @@ def transfer_compare_with_next (N : BridgeEquivInterface) (A B : Type)
       (e.1 .fro (e.1 .to a1)) a1 (e.1 .fro_to a1)
       (e.1 .to_fro (e.1 .to a1)) (e.1 .to_fro_to a1)
 | .id.p ↦ b0 b1 ↦
-    transfer_compare_with_next N.0 (A.2 (e.0 .fro b0) (e.1 .fro b1))
-      (B.2 b0 b1) (N.0 A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
+    forward_comparison_with_bridge_equiv N.0
+      (A.2 (e.0 .fro b0) (e.1 .fro b1)) (B.2 b0 b1)
+      (N.0 A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
       (Af.2 .id (e.0 .fro b0) (e.1 .fro b1))]

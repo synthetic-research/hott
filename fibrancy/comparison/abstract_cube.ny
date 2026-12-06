@@ -121,8 +121,8 @@ def cube_recursive_first (f : FillAt d2 AbstractForwardFamily)
 def RelativeCode (r : BoundaryBase AbstractForwardFamily)
   (v : Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst))
   : Type
-  ≔ Br FibIsoWithNext (r .s2 .N) (r .s2 .A) (r .s2 .B) (r .s2 .e)
-      (r .s2 .Af) v (r .z0 .snd) (r .z1 .snd)
+  ≔ Br FibrancyComparisonWithBridgeEquiv (r .s2 .N) (r .s2 .A) (r .s2 .B)
+      (r .s2 .e) (r .s2 .Af) v (r .z0 .snd) (r .z1 .snd)
 
 def SquareCode (r : BoundaryBase (boundary_family AbstractForwardFamily))
   (v : SquareFirst r)

@@ -31,8 +31,8 @@ def backward_fixed_replacement : FixedEndpointReplacement BackwardFamily
     backward_replace (backward_boundary_of_base r) w a (r .z1))
 
 {` A depth-zero section supplies a seed along the actual mathematical
-bridge. Both endpoints can be prescribed without using canonical or
-back_canonical as the filler. `}
+bridge. Both endpoints can be prescribed without using fill_forward_boundary or
+fill_backward_boundary as the filler. `}
 def forward_fill1_from_section (f : FillAt zero. ForwardFamily)
   : FillAt (suc. zero.) ForwardFamily
   ≔ fill_successor_from_replacement zero. ForwardFamily f
@@ -44,7 +44,7 @@ def backward_fill1_from_section (f : FillAt zero. BackwardFamily)
       backward_fixed_replacement
 
 {` In particular the section algorithm needs only a choice in each
-input slice, not Total of the input slice or a full output fibrancy
+input slice, not Hereditary of the input slice or a full output fibrancy
 witness. These shapes and their bridges are arbitrary. `}
 def forward_section_right_replace
   (l : LiftOps (ForwardFamily .base) (ForwardFamily .fibre))
@@ -82,12 +82,12 @@ def backward_section_left_replace
   ≔ section_left_replace BackwardFamily l backward_fixed_replacement s0 s1
       s2 pick
 
-{` Apply the witness construction to the actual projected Step
-packages. Unlike the earlier depth-zero probe, this does not supply
-FixedTransport by a full next-depth filler. The same-depth lift is
+{` Apply the witness construction to the actual observation packages.
+Unlike the earlier depth-zero probe, this does not supply
+FixedEndpointTransport by a full next-depth filler. The same-depth lift is
 an explicit input; no claim that its existing implementation avoids
 all older bridge constructions is made. `}
-def forward_step_lifts_from_replacement
+def forward_observation_lifts_from_replacement
   (l : LiftOps (ForwardFamily .base) (ForwardFamily .fibre))
   : LiftOps (ForwardObservationFamily .base)
       (ForwardObservationFamily .fibre)
@@ -95,7 +95,7 @@ def forward_step_lifts_from_replacement
       (fixed_transport_from_replacement ForwardFamily l
          forward_fixed_replacement)
 
-def backward_step_lifts_from_replacement
+def backward_observation_lifts_from_replacement
   (l : LiftOps (BackwardFamily .base) (BackwardFamily .fibre))
   : LiftOps (BackwardObservationFamily .base)
       (BackwardObservationFamily .fibre)

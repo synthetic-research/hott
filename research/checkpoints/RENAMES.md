@@ -1,10 +1,11 @@
 # Renamed files and definitions
 
-The vocabulary was revised after checkpoint XXX. This list is generated from
-[rename-map.tsv](rename-map.tsv) and [file-map.tsv](file-map.tsv), which are the
-authoritative record: each renamed definition and record field under the file
-that defined it at checkpoint XXX, and each renamed file. Names and files not
-listed kept their names.
+The vocabulary was revised after checkpoint XXX, and checkpoints XXXI–XXXVI,
+written in the earlier vocabulary, adopted it afterwards. This list is
+generated from [rename-map.tsv](rename-map.tsv) and [file-map.tsv](file-map.tsv),
+which are the authoritative record: each renamed definition and record field
+under the file that defined it before the rename, and each renamed file. Names
+and files not listed kept their names.
 
 ## Files
 
@@ -20,6 +21,15 @@ listed kept their names.
 | fibrancy/boundary/twin_boundary.ny | fibrancy/boundary/fibrewise_self_product.ny |
 | fibrancy/boundary/uniform_local.ny | fibrancy/boundary/hereditary_inhabitance.ny |
 | fibrancy/boundary/weak_local.ny | fibrancy/boundary/weak_compatible_sections.ny |
+| fibrancy/comparison/abstract_back_alignment.ny | fibrancy/comparison/abstract_backward_alignment.ny |
+| fibrancy/comparison/abstract_back_bridge.ny | fibrancy/comparison/abstract_backward_bridge.ny |
+| fibrancy/comparison/abstract_back_cube.ny | fibrancy/comparison/abstract_backward_cube.ny |
+| fibrancy/comparison/abstract_back_family.ny | fibrancy/comparison/abstract_backward_family.ny |
+| fibrancy/comparison/abstract_back_grid.ny | fibrancy/comparison/abstract_backward_grid.ny |
+| fibrancy/comparison/abstract_back_square.ny | fibrancy/comparison/abstract_backward_square.ny |
+| fibrancy/comparison/abstract_back_transfer.ny | fibrancy/comparison/abstract_backward_transfer.ny |
+| fibrancy/comparison/abstract_next_family.ny | fibrancy/comparison/abstract_forward_family.ny |
+| fibrancy/comparison/abstract_next_transfer.ny | fibrancy/comparison/abstract_forward_transfer.ny |
 | fibrancy/comparison/back_transfer.ny | fibrancy/comparison/backward_transfer.ny |
 | fibrancy/comparison/backward_step.ny | fibrancy/comparison/backward.ny |
 | fibrancy/comparison/backward_step_fibrant.ny | fibrancy/comparison/backward_observation_fibrant.ny |
@@ -63,6 +73,7 @@ listed kept their names.
 | fibrancy/foundations/local.ny | fibrancy/foundations/dependent_equality.ny |
 | fibrancy/foundations/transfer.ny | fibrancy/foundations/fibrancy_transfer.ny |
 | fibrancy/obstructions/fresh_root_probe.ny | fibrancy/obstructions/joint_projection_obstruction.ny |
+| fibrancy/obstructions/weak_total_square.ny | fibrancy/obstructions/weak_hereditary_square.ny |
 | fibrancy/tests/code_patch_probes.ny | fibrancy/tests/comparison_replacement_probes.ny |
 | fibrancy/tests/comparison_tower_depths.ny | fibrancy/tests/comparison_tower_dimensions.ny |
 | fibrancy/tests/negative_back_eta.ny | fibrancy/tests/negative_backward_eta.ny |
@@ -228,6 +239,186 @@ listed kept their names.
 | `choose_actual` | `choose_compatible_section` |
 | `total_weak` | `hereditary_weak_compatible_section` |
 | `total_weak_over` | `hereditary_weak_compatible_section_over` |
+
+### fibrancy/comparison/abstract_back_alignment.ny → fibrancy/comparison/abstract_backward_alignment.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackCodeAt` | `AbstractBackwardCodeAt` |
+| `AbstractBackFirstAt` | `AbstractBackwardFirstAt` |
+| `AbstractBackFirstFill` | `AbstractBackwardFirstFill` |
+| `AbstractBackFirstRequest` | `AbstractBackwardPrescribedFirst` |
+| `AbstractBackFixedValue` | `AbstractBackwardFixedValue` |
+| `abstract_back_a_child_map` | `abstract_backward_a_child_map` |
+| `abstract_back_align_first` | `abstract_backward_align_first` |
+| `abstract_back_aligned_first_path` | `abstract_backward_aligned_first_path` |
+| `abstract_back_child_factor` | `abstract_backward_child_factor` |
+| `abstract_back_child_factor_n` | `abstract_backward_child_factor_n` |
+| `abstract_back_dep_split` | `abstract_backward_dep_split` |
+| `abstract_back_first_map` | `abstract_backward_first_map` |
+| `abstract_back_first_state` | `abstract_backward_first_state` |
+| `abstract_back_first_value` | `abstract_backward_first_value` |
+| `abstract_back_fixed_first` | `abstract_backward_fixed_first` |
+| `abstract_back_fixed_first_path` | `abstract_backward_fixed_first_path` |
+| `abstract_back_fresh_request` | `abstract_backward_fresh_prescribed_first` |
+| `abstract_back_grid_choice_a` | `abstract_backward_grid_choice_a` |
+| `abstract_back_grid_required_law` | `abstract_backward_grid_required_law` |
+| `abstract_back_pack` | `abstract_backward_pack` |
+| `abstract_back_pack_first` | `abstract_backward_pack_first` |
+| `abstract_back_param_a` | `abstract_backward_param_a` |
+| `abstract_back_param_a_law` | `abstract_backward_param_a_law` |
+| `abstract_back_required_child` | `abstract_backward_required_child` |
+| `abstract_back_required_first` | `abstract_backward_required_first` |
+| `abstract_back_required_first_path` | `abstract_backward_required_first_path` |
+| `abstract_back_unalign_first` | `abstract_backward_unalign_first` |
+| `abstract_back_unalign_round` | `abstract_backward_unalign_round` |
+
+### fibrancy/comparison/abstract_back_bridge.ny → fibrancy/comparison/abstract_backward_bridge.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackBridgeBoundary` | `AbstractBackwardBridgeBoundary` |
+| `AbstractBackBridgeCode` | `AbstractBackwardBridgeCode` |
+| `AbstractBackBridgeFirst` | `AbstractBackwardBridgeFirst` |
+| `AbstractBackBridgeLeft` | `AbstractBackwardBridgeLeft` |
+| `AbstractBackBridgeRight` | `AbstractBackwardBridgeRight` |
+| `abstract_back_bridge_cell` | `abstract_backward_bridge_cell` |
+| `abstract_back_bridge_child` | `abstract_backward_bridge_child` |
+| `abstract_back_bridge_child_a` | `abstract_backward_bridge_child_a` |
+| `abstract_back_bridge_child_b` | `abstract_backward_bridge_child_b` |
+| `abstract_back_bridge_code` | `abstract_backward_bridge_code` |
+| `abstract_back_bridge_code_at` | `abstract_backward_bridge_code_at` |
+| `abstract_back_bridge_depth` | `abstract_backward_bridge_dimension` |
+| `abstract_back_bridge_fill` | `abstract_backward_bridge_fill` |
+| `abstract_back_bridge_first` | `abstract_backward_bridge_first` |
+| `abstract_back_bridge_left` | `abstract_backward_bridge_left` |
+| `abstract_back_bridge_previous` | `abstract_backward_bridge_previous` |
+| `abstract_back_bridge_right` | `abstract_backward_bridge_right` |
+| `abstract_back_bridge_seed` | `abstract_backward_bridge_seed` |
+
+### fibrancy/comparison/abstract_back_cube.ny → fibrancy/comparison/abstract_backward_cube.ny
+
+| Original | Current |
+| --- | --- |
+| `BackCubeBoundary` | `BackwardCubeBoundary` |
+| `BackCubeCode` | `BackwardCubeCode` |
+| `BackCubeFibre` | `BackwardCubeFibre` |
+| `BackCubeLeft` | `BackwardCubeLeft` |
+| `BackCubeRight` | `BackwardCubeRight` |
+| `BackRelativeCode` | `BackwardRelativeCode` |
+| `BackSquareCode` | `BackwardSquareCode` |
+| `BackSquareFirst` | `BackwardSquareFirst` |
+| `back_abstract_cube_fill` | `backward_abstract_cube_fill` |
+| `back_cube_direct_child` | `backward_cube_direct_child` |
+| `back_cube_direct_child_a` | `backward_cube_direct_child_a` |
+| `back_cube_direct_child_b` | `backward_cube_direct_child_b` |
+| `back_cube_first_type` | `backward_cube_first_type` |
+| `back_cube_fresh_base` | `backward_cube_fresh_base` |
+| `back_cube_left` | `backward_cube_left` |
+| `back_cube_recursive_code` | `backward_cube_recursive_code` |
+| `back_cube_recursive_code_at` | `backward_cube_recursive_code_at` |
+| `back_cube_recursive_first` | `backward_cube_recursive_first` |
+| `back_cube_right` | `backward_cube_right` |
+| `back_cube_seed` | `backward_cube_seed` |
+| `back_cube_swap12` | `backward_cube_swap12` |
+| `back_cube_swap23` | `backward_cube_swap23` |
+| `back_d2` | `backward_d2` |
+| `back_d3` | `backward_d3` |
+
+### fibrancy/comparison/abstract_back_family.ny → fibrancy/comparison/abstract_backward_family.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackA` | `AbstractBackwardA` |
+| `AbstractBackB` | `AbstractBackwardB` |
+| `AbstractBackChoice` | `AbstractBackwardChoice` |
+| `AbstractBackComplete` | `AbstractBackwardComplete` |
+| `AbstractBackPick` | `AbstractBackwardPick` |
+| `abstract_back_child_code_at` | `abstract_backward_child_code_at` |
+| `abstract_back_child_map` | `abstract_backward_child_map` |
+| `abstract_back_child_state` | `abstract_backward_child_state` |
+| `abstract_back_choice` | `abstract_backward_choice` |
+| `abstract_back_inverse` | `abstract_backward_inverse` |
+| `abstract_back_left` | `abstract_backward_left` |
+| `abstract_back_pick_contr` | `abstract_backward_pick_contr` |
+| `abstract_back_required` | `abstract_backward_required` |
+| `abstract_back_right` | `abstract_backward_right` |
+| `abstract_back_selected` | `abstract_backward_selected` |
+
+### fibrancy/comparison/abstract_back_grid.ny → fibrancy/comparison/abstract_backward_grid.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackGridA` | `AbstractBackwardGridA` |
+| `AbstractBackGridB` | `AbstractBackwardGridB` |
+| `AbstractBackGridBase` | `AbstractBackwardGridBase` |
+| `AbstractBackGridPick` | `AbstractBackwardGridPick` |
+| `abstract_back_grid_child` | `abstract_backward_grid_child` |
+| `abstract_back_grid_choice` | `abstract_backward_grid_choice` |
+| `abstract_back_grid_inverse` | `abstract_backward_grid_inverse` |
+| `abstract_back_grid_path` | `abstract_backward_grid_path` |
+| `abstract_back_grid_required` | `abstract_backward_grid_required` |
+| `abstract_back_grid_selected` | `abstract_backward_grid_selected` |
+
+### fibrancy/comparison/abstract_back_square.ny → fibrancy/comparison/abstract_backward_square.ny
+
+| Original | Current |
+| --- | --- |
+| `AbstractBackSquareBoundary` | `AbstractBackwardSquareBoundary` |
+| `AbstractBackSquareCode` | `AbstractBackwardSquareCode` |
+| `AbstractBackSquareFirst` | `AbstractBackwardSquareFirst` |
+| `AbstractBackSquareLeft` | `AbstractBackwardSquareLeft` |
+| `AbstractBackSquareRight` | `AbstractBackwardSquareRight` |
+| `abstract_back_square_cell` | `abstract_backward_square_cell` |
+| `abstract_back_square_child` | `abstract_backward_square_child` |
+| `abstract_back_square_child_a` | `abstract_backward_square_child_a` |
+| `abstract_back_square_child_b` | `abstract_backward_square_child_b` |
+| `abstract_back_square_code` | `abstract_backward_square_code` |
+| `abstract_back_square_code_at` | `abstract_backward_square_code_at` |
+| `abstract_back_square_depth` | `abstract_backward_square_dimension` |
+| `abstract_back_square_fill` | `abstract_backward_square_fill` |
+| `abstract_back_square_first` | `abstract_backward_square_first` |
+| `abstract_back_square_left` | `abstract_backward_square_left` |
+| `abstract_back_square_previous` | `abstract_backward_square_previous` |
+| `abstract_back_square_right` | `abstract_backward_square_right` |
+| `abstract_back_square_seed` | `abstract_backward_square_seed` |
+| `abstract_back_square_swap` | `abstract_backward_square_swap` |
+
+### fibrancy/comparison/abstract_back_transfer.ny → fibrancy/comparison/abstract_backward_transfer.ny
+
+| Original | Current |
+| --- | --- |
+| `back_compare_with` | `backward_comparison_with` |
+| `back_compare_with_at` | `backward_comparison_with_at` |
+| `back_transfer_with` | `backward_transfer_with` |
+| `next_at_with` | `bridge_equiv_at_with` |
+
+### fibrancy/comparison/abstract_backward_fill.ny
+
+| Original | Current |
+| --- | --- |
+| `abstract_back_fill1` | `abstract_backward_fill1` |
+| `abstract_back_fill2` | `abstract_backward_fill2` |
+| `abstract_back_fill3` | `abstract_backward_fill3` |
+
+### fibrancy/comparison/abstract_bridge.ny
+
+| Original | Current |
+| --- | --- |
+| `abstract_bridge_depth` | `abstract_bridge_dimension` |
+
+### fibrancy/comparison/abstract_next_transfer.ny → fibrancy/comparison/abstract_forward_transfer.ny
+
+| Original | Current |
+| --- | --- |
+| `transfer_compare_with_next` | `forward_comparison_with_bridge_equiv` |
+| `transfer_with_next` | `forward_transfer_with_bridge_equiv` |
+
+### fibrancy/comparison/abstract_square.ny
+
+| Original | Current |
+| --- | --- |
+| `abstract_square_depth` | `abstract_square_dimension` |
 
 ### fibrancy/comparison/back_transfer.ny → fibrancy/comparison/backward_transfer.ny
 
@@ -401,6 +592,13 @@ listed kept their names.
 | `fillers_from_fib_bisim` | `fillers_from_comparison_bisim` |
 | `forward_total_from_fillers` | `forward_hereditary_from_fillers` |
 
+### fibrancy/comparison/cube_seed_assembly.ny
+
+| Original | Current |
+| --- | --- |
+| `cube_depth_three` | `cube_dimension_three` |
+| `cube_depth_two` | `cube_dimension_two` |
+
 ### fibrancy/comparison/endpoint_pack_comparison.ny
 
 | Original | Current |
@@ -520,6 +718,17 @@ listed kept their names.
 | `forward_step_rebase_lifts` | `forward_observation_lifts_from_fixed` |
 | `forward_step_right_rebase` | `forward_observation_right_from_fixed` |
 
+### fibrancy/comparison/fresh_child_endpoints.ny
+
+| Original | Current |
+| --- | --- |
+| `back_endpoint_a` | `backward_endpoint_a` |
+| `back_endpoint_b` | `backward_endpoint_b` |
+| `back_endpoint_code` | `backward_endpoint_code` |
+| `back_endpoint_inverse` | `backward_endpoint_inverse` |
+| `back_endpoint_inverse_law` | `backward_endpoint_inverse_law` |
+| `back_endpoint_request` | `backward_prescribed_endpoint` |
+
 ### fibrancy/comparison/fresh_child_uniform.ny
 
 | Original | Current |
@@ -633,6 +842,13 @@ listed kept their names.
 | `FibOuter11` | `ComparisonOuter11` |
 | `fib_bisim_from11` | `comparison_bisim_from_outer11` |
 | `fib_bisim_with_lifts` | `comparison_bisim_from_outer11_lifts` |
+
+### fibrancy/comparison/prescribed_comparison_bridge.ny
+
+| Original | Current |
+| --- | --- |
+| `backward_step_lifts_from_replacement` | `backward_observation_lifts_from_replacement` |
+| `forward_step_lifts_from_replacement` | `forward_observation_lifts_from_replacement` |
 
 ### fibrancy/comparison/relative_calibration.ny → fibrancy/comparison/relative_identity_comparison.ny
 
@@ -957,6 +1173,7 @@ listed kept their names.
 | Original | Current |
 | --- | --- |
 | `FibIso` | `FibrancyComparison` |
+| `FibIsoWithNext` | `FibrancyComparisonWithBridgeEquiv` |
 | `NextIso` | `BridgeEquivInterface` |
 | `next_interface` | `bridge_equiv_interface` |
 | `transfer` | `forward_transfer` |
@@ -994,6 +1211,24 @@ listed kept their names.
 | Original | Current |
 | --- | --- |
 | `root_encode` | `RootCode` |
+
+### fibrancy/obstructions/weak_total_square.ny → fibrancy/obstructions/weak_hereditary_square.ny
+
+| Original | Current |
+| --- | --- |
+| `WTRel` | `WHRel` |
+| `WTSquare` | `WHSquare` |
+| `WTUnit` | `WHUnit` |
+| `WeakTotal` | `WeakHereditary` |
+| `WeakTotalFamily` | `WeakHereditaryFamily` |
+| `WeakTotalState` | `WeakHereditaryState` |
+| `no_depth_one_lifts` | `no_dimension_one_lifts` |
+| `no_depth_two_fill` | `no_dimension_two_fill` |
+| `wt_base_bridge` | `wh_base_bridge` |
+| `wt_edge` | `wh_edge` |
+| `wt_rrel` | `wh_rrel` |
+| `wt_rsquare` | `wh_rsquare` |
+| `wt_unit` | `wh_unit` |
 
 ### fibrancy/tests/code_patch_probes.ny → fibrancy/tests/comparison_replacement_probes.ny
 

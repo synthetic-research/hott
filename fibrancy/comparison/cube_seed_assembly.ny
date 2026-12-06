@@ -7,12 +7,12 @@ import "../boundary/boundary_rep"
 import "../boundary/boundary_axes"
 import "comparison_tower"
 
-def cube_depth_two : Dim ≔ suc. (suc. zero.)
+def cube_dimension_two : Dim ≔ suc. (suc. zero.)
 
-def cube_depth_three : Dim ≔ suc. cube_depth_two
+def cube_dimension_three : Dim ≔ suc. cube_dimension_two
 
 def ForwardCubeBoundary : Type
-  ≔ (boundary_n cube_depth_three ForwardFamily) .base
+  ≔ (boundary_n cube_dimension_three ForwardFamily) .base
 
 def ForwardSquareFirst (r : BoundaryBase (boundary_family ForwardFamily))
   : Type
@@ -35,16 +35,16 @@ def forward_cube_swap23 (q : ForwardCubeBoundary) : ForwardCubeBoundary
 {` A section at depth two gives a seed over the actual outermost base
 bridge. Its two selected square endpoints need not be the prescribed
 ones. Only its methods in that axis are used in the assembly. `}
-def forward_cube_seed (f : FillAt cube_depth_two ForwardFamily)
+def forward_cube_seed (f : FillAt cube_dimension_two ForwardFamily)
   (q : ForwardCubeBoundary)
-  : Br ((boundary_n cube_depth_two ForwardFamily) .fibre) (q .s2)
+  : Br ((boundary_n cube_dimension_two ForwardFamily) .fibre) (q .s2)
       (f (q .s0)) (f (q .s1))
   ≔ rel f (q .s2)
 
 {` Rotate each present axis to the outside, take the higher action of
 the section, and rotate its selected methods back. The fresh methods
 are supplied by an existing first witness at the exact boundary. `}
-def forward_cube_seed_first (f : FillAt cube_depth_two ForwardFamily)
+def forward_cube_seed_first (f : FillAt cube_dimension_two ForwardFamily)
   (q : ForwardCubeBoundary) (w : ForwardCubeFirst q)
   : ForwardCubeFirst q
   ≔ [
@@ -101,13 +101,13 @@ def ForwardCubeCode (q : ForwardCubeBoundary) (v : ForwardCubeFirst q)
   ≔ rel ForwardSquareCode (q .s2) v (q .z0 .snd) (q .z1 .snd)
 
 def ForwardCubeFibre (q : ForwardCubeBoundary) : Type
-  ≔ (boundary_n cube_depth_three ForwardFamily) .fibre q
+  ≔ (boundary_n cube_dimension_three ForwardFamily) .fibre q
 
 {` The comparison methods use the same directional seeds as the first
 component. The fresh comparison methods use the original full witness.
 In particular the dependent lift and child types are checked against
 the newly assembled first, not against the old first. `}
-def forward_cube_seed_code (f : FillAt cube_depth_two ForwardFamily)
+def forward_cube_seed_code (f : FillAt cube_dimension_two ForwardFamily)
   (q : ForwardCubeBoundary) (w : ForwardCubeFibre q)
   : ForwardCubeCode q (forward_cube_seed_first f q (w .fst))
   ≔ [
@@ -150,7 +150,8 @@ def forward_cube_seed_code (f : FillAt cube_depth_two ForwardFamily)
 
 {` Conditional assembly only: w is a full existing cube witness.
 This does not supply the missing fresh methods from a square section. `}
-def forward_cube_seed_assembly (f : FillAt cube_depth_two ForwardFamily)
-  (q : ForwardCubeBoundary) (w : ForwardCubeFibre q)
+def forward_cube_seed_assembly
+  (f : FillAt cube_dimension_two ForwardFamily) (q : ForwardCubeBoundary)
+  (w : ForwardCubeFibre q)
   : ForwardCubeFibre q
   ≔ (forward_cube_seed_first f q (w .fst), forward_cube_seed_code f q w)

@@ -21,10 +21,10 @@ import "abstract_forward_family"
 
 def abstract_bridge_previous : Dim ≔ zero.
 
-def abstract_bridge_depth : Dim ≔ suc. abstract_bridge_previous
+def abstract_bridge_dimension : Dim ≔ suc. abstract_bridge_previous
 
 def AbstractBridgeBoundary : Type
-  ≔ (boundary_n abstract_bridge_depth AbstractForwardFamily) .base
+  ≔ (boundary_n abstract_bridge_dimension AbstractForwardFamily) .base
 
 def AbstractBridgeFirst (r : AbstractBridgeBoundary) : Type
   ≔ Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst)
@@ -32,8 +32,8 @@ def AbstractBridgeFirst (r : AbstractBridgeBoundary) : Type
 def AbstractBridgeCode (r : AbstractBridgeBoundary)
   (v : AbstractBridgeFirst r)
   : Type
-  ≔ Br FibIsoWithNext (r .s2 .N) (r .s2 .A) (r .s2 .B) (r .s2 .e)
-      (r .s2 .Af) v (r .z0 .snd) (r .z1 .snd)
+  ≔ Br FibrancyComparisonWithBridgeEquiv (r .s2 .N) (r .s2 .A) (r .s2 .B)
+      (r .s2 .e) (r .s2 .Af) v (r .z0 .snd) (r .z1 .snd)
 
 def abstract_bridge_seed
   (f : FillAt abstract_bridge_previous AbstractForwardFamily)
@@ -49,25 +49,28 @@ def abstract_bridge_cell (q0 q1 : AbstractBridgeBoundary)
 
 def AbstractBridgeRight : Type
   ≔ (x : Cell AbstractBridgeBoundary)
-    → (boundary_n abstract_bridge_depth CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary abstract_bridge_depth AbstractForwardFamily
-           CompatibleSectionFamily abstract_cell_right x)
+    → (boundary_n abstract_bridge_dimension CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary abstract_bridge_dimension
+           AbstractForwardFamily CompatibleSectionFamily
+           abstract_cell_right x)
 
 def AbstractBridgeLeft : Type
   ≔ (x : Cell AbstractBridgeBoundary)
-    → (boundary_n abstract_bridge_depth CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary abstract_bridge_depth AbstractForwardFamily
-           CompatibleSectionFamily abstract_cell_left x)
+    → (boundary_n abstract_bridge_dimension CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary abstract_bridge_dimension
+           AbstractForwardFamily CompatibleSectionFamily abstract_cell_left
+           x)
 
 def abstract_bridge_child (x : Cell AbstractBridgeBoundary)
-  (b : ParameterAt abstract_bridge_depth AbstractForwardFamily (s ↦ s .B)
-         (x .lo))
-  (c : ParameterAt abstract_bridge_depth AbstractForwardFamily (s ↦ s .B)
-         (x .hi))
+  (b : ParameterAt abstract_bridge_dimension AbstractForwardFamily
+         (s ↦ s .B) (x .lo))
+  (c : ParameterAt abstract_bridge_dimension AbstractForwardFamily
+         (s ↦ s .B) (x .hi))
   : AbstractBridgeBoundary
-  ≔ direct_fresh_param_boundary abstract_bridge_depth AbstractForwardFamily
-      AbstractForwardFamily AbstractFreshInput abstract_child_map x
-      (direct_pack_fresh_endpoints abstract_bridge_depth
+  ≔ direct_fresh_param_boundary abstract_bridge_dimension
+      AbstractForwardFamily AbstractForwardFamily AbstractFreshInput
+      abstract_child_map x
+      (direct_pack_fresh_endpoints abstract_bridge_dimension
          AbstractForwardFamily (s ↦ s .B) x b c)
 
 def abstract_bridge_first
@@ -111,18 +114,18 @@ def abstract_bridge_code
          (b.0, (b.1, b.2)) (c.0, (c.1, c.2))) right.0 left.0]
 
 def abstract_bridge_right : AbstractBridgeRight
-  ≔ direct_fresh_fill abstract_bridge_depth AbstractForwardFamily
+  ≔ direct_fresh_fill abstract_bridge_dimension AbstractForwardFamily
       CompatibleSectionFamily abstract_cell_right
-      (compatible_section_fill_n abstract_bridge_depth)
+      (compatible_section_fill_n abstract_bridge_dimension)
 
 def abstract_bridge_left : AbstractBridgeLeft
-  ≔ direct_fresh_fill abstract_bridge_depth AbstractForwardFamily
+  ≔ direct_fresh_fill abstract_bridge_dimension AbstractForwardFamily
       CompatibleSectionFamily abstract_cell_left
-      (compatible_section_fill_n abstract_bridge_depth)
+      (compatible_section_fill_n abstract_bridge_dimension)
 
 def abstract_bridge_fill
   (f : FillAt abstract_bridge_previous AbstractForwardFamily)
-  : FillAt abstract_bridge_depth AbstractForwardFamily
+  : FillAt abstract_bridge_dimension AbstractForwardFamily
   ≔ q ↦ (
   abstract_bridge_first f q abstract_bridge_right abstract_bridge_left,
   abstract_bridge_code f q abstract_bridge_right abstract_bridge_left)

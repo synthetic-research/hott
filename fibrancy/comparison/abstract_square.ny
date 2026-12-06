@@ -22,10 +22,10 @@ import "abstract_bridge"
 
 def abstract_square_previous : Dim ≔ suc. zero.
 
-def abstract_square_depth : Dim ≔ suc. abstract_square_previous
+def abstract_square_dimension : Dim ≔ suc. abstract_square_previous
 
 def AbstractSquareBoundary : Type
-  ≔ (boundary_n abstract_square_depth AbstractForwardFamily) .base
+  ≔ (boundary_n abstract_square_dimension AbstractForwardFamily) .base
 
 def AbstractSquareFirst (q : AbstractSquareBoundary) : Type
   ≔ Br (r ↦ Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst)) (q .s2)
@@ -54,25 +54,28 @@ def abstract_square_cell (q0 q1 : AbstractSquareBoundary)
 
 def AbstractSquareRight : Type
   ≔ (x : Cell AbstractSquareBoundary)
-    → (boundary_n abstract_square_depth CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary abstract_square_depth AbstractForwardFamily
-           CompatibleSectionFamily abstract_cell_right x)
+    → (boundary_n abstract_square_dimension CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary abstract_square_dimension
+           AbstractForwardFamily CompatibleSectionFamily
+           abstract_cell_right x)
 
 def AbstractSquareLeft : Type
   ≔ (x : Cell AbstractSquareBoundary)
-    → (boundary_n abstract_square_depth CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary abstract_square_depth AbstractForwardFamily
-           CompatibleSectionFamily abstract_cell_left x)
+    → (boundary_n abstract_square_dimension CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary abstract_square_dimension
+           AbstractForwardFamily CompatibleSectionFamily abstract_cell_left
+           x)
 
 def abstract_square_child (x : Cell AbstractSquareBoundary)
-  (b : ParameterAt abstract_square_depth AbstractForwardFamily (s ↦ s .B)
-         (x .lo))
-  (c : ParameterAt abstract_square_depth AbstractForwardFamily (s ↦ s .B)
-         (x .hi))
+  (b : ParameterAt abstract_square_dimension AbstractForwardFamily
+         (s ↦ s .B) (x .lo))
+  (c : ParameterAt abstract_square_dimension AbstractForwardFamily
+         (s ↦ s .B) (x .hi))
   : AbstractSquareBoundary
-  ≔ direct_fresh_param_boundary abstract_square_depth AbstractForwardFamily
-      AbstractForwardFamily AbstractFreshInput abstract_child_map x
-      (direct_pack_fresh_endpoints abstract_square_depth
+  ≔ direct_fresh_param_boundary abstract_square_dimension
+      AbstractForwardFamily AbstractForwardFamily AbstractFreshInput
+      abstract_child_map x
+      (direct_pack_fresh_endpoints abstract_square_dimension
          AbstractForwardFamily (s ↦ s .B) x b c)
 
 def abstract_square_first
@@ -150,18 +153,18 @@ def abstract_square_code
           ((c.01, (c.11, c.21)), (c.02, (c.12, c.22))))) right.0 left.0]
 
 def abstract_square_right : AbstractSquareRight
-  ≔ direct_fresh_fill abstract_square_depth AbstractForwardFamily
+  ≔ direct_fresh_fill abstract_square_dimension AbstractForwardFamily
       CompatibleSectionFamily abstract_cell_right
-      (compatible_section_fill_n abstract_square_depth)
+      (compatible_section_fill_n abstract_square_dimension)
 
 def abstract_square_left : AbstractSquareLeft
-  ≔ direct_fresh_fill abstract_square_depth AbstractForwardFamily
+  ≔ direct_fresh_fill abstract_square_dimension AbstractForwardFamily
       CompatibleSectionFamily abstract_cell_left
-      (compatible_section_fill_n abstract_square_depth)
+      (compatible_section_fill_n abstract_square_dimension)
 
 def abstract_square_fill
   (f : FillAt abstract_square_previous AbstractForwardFamily)
-  : FillAt abstract_square_depth AbstractForwardFamily
+  : FillAt abstract_square_dimension AbstractForwardFamily
   ≔ q ↦ (
   abstract_square_first f q abstract_square_right abstract_square_left,
   abstract_square_code f q abstract_square_right abstract_square_left)

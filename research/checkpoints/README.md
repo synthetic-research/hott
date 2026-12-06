@@ -37,5 +37,7 @@ checkpoint XXX: [RENAMES.md](RENAMES.md) lists every renamed file, definition
 and record field, generated from [rename-map.tsv](rename-map.tsv) and
 [file-map.tsv](file-map.tsv). Definitions are keyed by the file that defined
 them as well as by name, because four names were each defined in two files.
-The archived reports and the checkpoint-xv-import tag keep the names they ran
-with.
+Checkpoints XXXI–XXXVI were written in the earlier vocabulary and adopted the
+new one afterwards; the names they introduced are listed too, under the files
+that defined them before the rename. The archived reports and the
+checkpoint-xv-import tag keep the names they ran with.

@@ -50,7 +50,7 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 36 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 65 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 66 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
@@ -58,7 +58,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 139 modules are registered for verification; none was discarded.
+All 140 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -177,22 +177,22 @@ All 139 modules are registered for verification; none was discarded.
 
 - [Prescribed-bridge extension](boundary/prescribed_bridge.ny) and
   [comparison specialisation](comparison/prescribed_comparison_bridge.ny):
-  a current-depth section supplies a seed at the prescribed base bridge.
+  a current-dimension section supplies a seed at the prescribed base bridge.
   Local opposite-endpoint replacement permits section lifting with mere
   chosen input-slice inhabitants. Both actual comparison families have
-  the replacement operation at depth zero, without a full next-depth
+  the replacement operation at dimension zero, without a full next-dimension
   filler as an additional input. The higher operation remains open.
-- [Weak total square obstruction](obstructions/weak_hereditary_square.ny):
-  complete global depth-zero and depth-one fillers, and fixed-base
-  endpoint replacement at depth zero, do not imply even a one-sided
-  extension at depth one, with a full seed at the prescribed bridge and
+- [Weak hereditary square obstruction](obstructions/weak_hereditary_square.ny):
+  complete global dimension-zero and dimension-one fillers, and fixed-base
+  endpoint replacement at dimension zero, do not imply even a one-sided
+  extension at dimension one, with a full seed at the prescribed bridge and
   the opposite endpoint free. This is not an obstruction for the
   specialised comparison families.
 
 - [Fresh endpoint grids](boundary/fresh_input_pair.ny) and
   [actual child inputs](comparison/fresh_child_endpoints.ny):
   mutually inverse packing of two independent complete parameter grids,
-  natural under pointwise maps. The actual reverse inverse-image input
+  natural under pointwise maps. The actual backward inverse-image input
   commutes with this packing at arbitrary dimension. These simplify
   the fresh identity method's input; evaluation still needs the earlier
   supplied comparison sections. The full cube attempt remains unchecked
@@ -203,39 +203,41 @@ All 139 modules are registered for verification; none was discarded.
   invertible whole-family axis exchange without evaluating inverse
   equivalence witnesses, with complete fresh parameter packing.
   [Recursive cube first](comparison/cube_recursive_first.ny) constructs
-  all twenty first-component methods from a depth-two section, with
+  all twenty first-component methods from a dimension-two section, with
   actual local providers and recursive child. [Conditional seed assembly](comparison/cube_seed_assembly.ny)
   checks all forty methods using a supplied cube for the fresh methods.
   The independent recursive dependent comparison component has not yet
   completed within the local resource bound.
 
 - [Parameterised transfer](comparison/abstract_forward_transfer.ny) and
-  [comparison family](comparison/abstract_forward_family.ny): keep NextIso
-  as a state field, with FibIso now the specialisation of FibIsoWithNext
-  to the existing next. The representation from the original forward
-  family has an identity fibre equivalence.
+  [comparison family](comparison/abstract_forward_family.ny): keep
+  BridgeEquivInterface as a state field, with FibrancyComparison now the
+  specialisation of FibrancyComparisonWithBridgeEquiv to the existing
+  bridge_equiv. The representation from the original forward family has
+  an identity fibre equivalence.
   The [bridge](comparison/abstract_bridge.ny),
   [square](comparison/abstract_square.ny) and
   [cube](comparison/abstract_cube.ny) each construct both full recursive
   components. [Closed forward cube filler](comparison/abstract_forward_fill.ny)
-  supplies the lower-depth sections and pulls the full cube back to the
-  actual original forward family. This establishes depth three, not
-  arbitrary dimension or the reverse cube. See checkpoint XXXIV for
+  supplies the lower-dimension sections and pulls the full cube back to the
+  actual original forward family. This establishes dimension three, not
+  arbitrary dimension or the backward cube. See checkpoint XXXIV for
   local verification and the foundational regression requirement.
 
-- [Parameterised reverse transfer](comparison/abstract_backward_transfer.ny),
-  [reverse family](comparison/abstract_backward_family.ny) and
+- [Parameterised backward transfer](comparison/abstract_backward_transfer.ny),
+  [backward family](comparison/abstract_backward_family.ny) and
   [complete inverse-image grids](comparison/abstract_backward_grid.ny):
-  construct actual reverse transfer and child comparisons for arbitrary
-  NextIso, retaining the fixed source input grid and the outer paths in
-  the inverse fibres. The [reverse bridge](comparison/abstract_backward_bridge.ny),
+  construct actual backward transfer and child comparisons for an
+  arbitrary BridgeEquivInterface, retaining the fixed source input grid
+  and the outer paths in the inverse fibres. The
+  [backward bridge](comparison/abstract_backward_bridge.ny),
   [square](comparison/abstract_backward_square.ny) and
   [cube](comparison/abstract_backward_cube.ny) check both dependent components,
   using the outer equality of the two first witnesses as an input to
-  the recursive comparison. [Closed reverse cube filler](comparison/abstract_backward_fill.ny)
+  the recursive comparison. [Closed backward cube filler](comparison/abstract_backward_fill.ny)
   supplies the lower sections and specialises by the identity-fibre
   representation to the original backward family. Both original
-  comparison families have full fillers through depth three. No
+  comparison families have full fillers through dimension three. No
   arbitrary-dimensional assembly theorem is inferred.
 
 ## Verification and history
