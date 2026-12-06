@@ -347,3 +347,7 @@ initial inspection. Two new expected-accept native modules
 from a stated hypothetical generic realizer, not an expected
 compiler rejection. All previous expectations preserved.
 Pinned verification pending; no new axiom or proof hole.
+
+Verification update: preceding lint reported 0/178 Narya layout violations
+and one Ruff layout hunk in guarded_cover.py, now applied exactly.
+XXXVIII-N mathematical and layout verification remains pending.

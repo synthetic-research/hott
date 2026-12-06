@@ -90,9 +90,7 @@ def greatest(variant):
         for g, b, p in keep:
             d = support(p)
             assert all(
-                (g, b, shape(compose(p, beta))) in keep
-                for m in range(d + 1)
-                for beta in maps(m, d)
+                (g, b, shape(compose(p, beta))) in keep for m in range(d + 1) for beta in maps(m, d)
             )
         rounds.append(len(keep))
         if keep == relation:
