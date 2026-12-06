@@ -20,13 +20,10 @@ import "forward_specs"
 import "abstract_backward_family"
 import "abstract_backward_grid"
 import "../boundary/parameter_selection"
-
-def backward_d2 : Dim ≔ suc. (suc. zero.)
-
-def backward_d3 : Dim ≔ suc. backward_d2
+import "cube_dimensions"
 
 def BackwardCubeBoundary : Type
-  ≔ (boundary_n backward_d3 AbstractBackwardFamily) .base
+  ≔ (boundary_n cube_dimension_three AbstractBackwardFamily) .base
 
 def BackwardSquareFirst
   (r : BoundaryBase (boundary_family AbstractBackwardFamily))
@@ -48,10 +45,11 @@ def backward_cube_swap12 (q : BackwardCubeBoundary) : BackwardCubeBoundary
 def backward_cube_swap23 (q : BackwardCubeBoundary) : BackwardCubeBoundary
   ≔ swap_boundary_base (boundary_family AbstractBackwardFamily) q
 
-def backward_cube_seed (f : FillAt backward_d2 AbstractBackwardFamily)
+def backward_cube_seed
+  (f : FillAt cube_dimension_two AbstractBackwardFamily)
   (q : BackwardCubeBoundary)
-  : Br ((boundary_n backward_d2 AbstractBackwardFamily) .fibre) (q .s2)
-      (f (q .s0)) (f (q .s1))
+  : Br ((boundary_n cube_dimension_two AbstractBackwardFamily) .fibre)
+      (q .s2) (f (q .s0)) (f (q .s1))
   ≔ rel f (q .s2)
 
 def backward_cube_fresh_base (q0 q1 : BackwardCubeBoundary)
@@ -61,38 +59,42 @@ def backward_cube_fresh_base (q0 q1 : BackwardCubeBoundary)
 
 def BackwardCubeRight : Type
   ≔ (x : Cell BackwardCubeBoundary)
-    → (boundary_n backward_d3 CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary backward_d3 AbstractBackwardFamily
+    → (boundary_n cube_dimension_three CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary cube_dimension_three AbstractBackwardFamily
            CompatibleSectionFamily abstract_backward_right x)
 
 def BackwardCubeLeft : Type
   ≔ (x : Cell BackwardCubeBoundary)
-    → (boundary_n backward_d3 CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary backward_d3 AbstractBackwardFamily
+    → (boundary_n cube_dimension_three CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary cube_dimension_three AbstractBackwardFamily
            CompatibleSectionFamily abstract_backward_left x)
 
 def backward_cube_direct_child_a (x : Cell BackwardCubeBoundary)
-  (b : ParameterAt backward_d3 AbstractBackwardFamily (s ↦ s .A) (x .lo))
-  (c : ParameterAt backward_d3 AbstractBackwardFamily (s ↦ s .A) (x .hi))
-  : AbstractBackwardGridA backward_d3 x
-  ≔ direct_pack_fresh_endpoints backward_d3 AbstractBackwardFamily
+  (b : ParameterAt cube_dimension_three AbstractBackwardFamily (s ↦ s .A)
+         (x .lo))
+  (c : ParameterAt cube_dimension_three AbstractBackwardFamily (s ↦ s .A)
+         (x .hi))
+  : AbstractBackwardGridA cube_dimension_three x
+  ≔ direct_pack_fresh_endpoints cube_dimension_three AbstractBackwardFamily
       (s ↦ s .A) x b c
 
 def backward_cube_direct_child_b (x : Cell BackwardCubeBoundary)
-  (b : ParameterAt backward_d3 AbstractBackwardFamily (s ↦ s .B) (x .lo))
-  (c : ParameterAt backward_d3 AbstractBackwardFamily (s ↦ s .B) (x .hi))
-  : AbstractBackwardGridB backward_d3 x
-  ≔ direct_pack_fresh_endpoints backward_d3 AbstractBackwardFamily
+  (b : ParameterAt cube_dimension_three AbstractBackwardFamily (s ↦ s .B)
+         (x .lo))
+  (c : ParameterAt cube_dimension_three AbstractBackwardFamily (s ↦ s .B)
+         (x .hi))
+  : AbstractBackwardGridB cube_dimension_three x
+  ≔ direct_pack_fresh_endpoints cube_dimension_three AbstractBackwardFamily
       (s ↦ s .B) x b c
 
 def backward_cube_direct_child (x : Cell BackwardCubeBoundary)
-  (a : AbstractBackwardGridA backward_d3 x)
+  (a : AbstractBackwardGridA cube_dimension_three x)
   : BackwardCubeBoundary
-  ≔ abstract_backward_grid_child backward_d3 x a
-      (abstract_backward_grid_selected backward_d3 x a)
+  ≔ abstract_backward_grid_child cube_dimension_three x a
+      (abstract_backward_grid_selected cube_dimension_three x a)
 
 def backward_cube_recursive_first
-  (f : FillAt backward_d2 AbstractBackwardFamily)
+  (f : FillAt cube_dimension_two AbstractBackwardFamily)
   (q : BackwardCubeBoundary) (right : BackwardCubeRight)
   (left : BackwardCubeLeft)
   : backward_cube_first_type q
@@ -175,10 +177,10 @@ def BackwardCubeCode (q : BackwardCubeBoundary)
   ≔ rel BackwardSquareCode (q .s2) v (q .z0 .snd) (q .z1 .snd)
 
 def BackwardCubeFibre (q : BackwardCubeBoundary) : Type
-  ≔ (boundary_n backward_d3 AbstractBackwardFamily) .fibre q
+  ≔ (boundary_n cube_dimension_three AbstractBackwardFamily) .fibre q
 
 def backward_cube_recursive_code_at
-  (f : FillAt backward_d2 AbstractBackwardFamily)
+  (f : FillAt cube_dimension_two AbstractBackwardFamily)
   (q : BackwardCubeBoundary) (right : BackwardCubeRight)
   (left : BackwardCubeLeft) (v : backward_cube_first_type q)
   (h : eq (backward_cube_first_type q)
@@ -250,23 +252,23 @@ def backward_cube_recursive_code_at
                ((c.011, (c.111, c.211)), (c.021, (c.121, c.221)))),
               ((c.002, (c.102, c.202)),
                ((c.012, (c.112, c.212)), (c.022, (c.122, c.222)))))) in
-      let a ≔ abstract_backward_grid_inverse backward_d3 x k in
-      let U ≔ AbstractBackwardGridPick backward_d3 x a in
-      let u ≔ abstract_backward_grid_required backward_d3 x k in
-      let w ≔ abstract_backward_grid_selected backward_d3 x a in
-      let r ≔ abstract_backward_grid_child backward_d3 x a u in
+      let a ≔ abstract_backward_grid_inverse cube_dimension_three x k in
+      let U ≔ AbstractBackwardGridPick cube_dimension_three x a in
+      let u ≔ abstract_backward_grid_required cube_dimension_three x k in
+      let w ≔ abstract_backward_grid_selected cube_dimension_three x a in
+      let r ≔ abstract_backward_grid_child cube_dimension_three x a u in
       let H : U → backward_cube_first_type r
         ≔ g ↦
           backward_cube_recursive_first f.0
-            (abstract_backward_grid_child backward_d3 x a g) right.0 left.0
-        in
+            (abstract_backward_grid_child cube_dimension_three x a g)
+            right.0 left.0 in
       let p
         ≔ outer.ap U (backward_cube_first_type r) H u w
-            (abstract_backward_grid_path backward_d3 x k) in
+            (abstract_backward_grid_path cube_dimension_three x k) in
       backward_cube_recursive_code_at f.0 r right.0 left.0 (H w) p]]
 
 def backward_cube_recursive_code
-  (f : FillAt backward_d2 AbstractBackwardFamily)
+  (f : FillAt cube_dimension_two AbstractBackwardFamily)
   (q : BackwardCubeBoundary) (right : BackwardCubeRight)
   (left : BackwardCubeLeft)
   : BackwardCubeCode q (backward_cube_recursive_first f q right left)
@@ -274,18 +276,18 @@ def backward_cube_recursive_code
       (backward_cube_recursive_first f q right left) rfl.
 
 def backward_cube_right : BackwardCubeRight
-  ≔ direct_fresh_fill backward_d3 AbstractBackwardFamily
+  ≔ direct_fresh_fill cube_dimension_three AbstractBackwardFamily
       CompatibleSectionFamily abstract_backward_right
-      (compatible_section_fill_n backward_d3)
+      (compatible_section_fill_n cube_dimension_three)
 
 def backward_cube_left : BackwardCubeLeft
-  ≔ direct_fresh_fill backward_d3 AbstractBackwardFamily
+  ≔ direct_fresh_fill cube_dimension_three AbstractBackwardFamily
       CompatibleSectionFamily abstract_backward_left
-      (compatible_section_fill_n backward_d3)
+      (compatible_section_fill_n cube_dimension_three)
 
 def backward_abstract_cube_fill
-  (f : FillAt backward_d2 AbstractBackwardFamily)
-  : FillAt backward_d3 AbstractBackwardFamily
+  (f : FillAt cube_dimension_two AbstractBackwardFamily)
+  : FillAt cube_dimension_three AbstractBackwardFamily
   ≔ q ↦ (
   backward_cube_recursive_first f q backward_cube_right backward_cube_left,
   backward_cube_recursive_code f q backward_cube_right backward_cube_left)

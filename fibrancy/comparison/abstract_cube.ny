@@ -18,12 +18,10 @@ import "../foundations/dependent_equality"
 import "../boundary/compatible_sections"
 import "forward_specs"
 import "abstract_forward_family"
+import "cube_dimensions"
 
-def d2 : Dim ≔ suc. (suc. zero.)
-
-def d3 : Dim ≔ suc. d2
-
-def CubeBoundary : Type ≔ (boundary_n d3 AbstractForwardFamily) .base
+def CubeBoundary : Type
+  ≔ (boundary_n cube_dimension_three AbstractForwardFamily) .base
 
 def SquareFirst (r : BoundaryBase (boundary_family AbstractForwardFamily))
   : Type
@@ -43,9 +41,10 @@ def cube_swap12 (q : CubeBoundary) : CubeBoundary ≔ (
 def cube_swap23 (q : CubeBoundary) : CubeBoundary
   ≔ swap_boundary_base (boundary_family AbstractForwardFamily) q
 
-def cube_seed (f : FillAt d2 AbstractForwardFamily) (q : CubeBoundary)
-  : Br ((boundary_n d2 AbstractForwardFamily) .fibre) (q .s2) (f (q .s0))
-      (f (q .s1))
+def cube_seed (f : FillAt cube_dimension_two AbstractForwardFamily)
+  (q : CubeBoundary)
+  : Br ((boundary_n cube_dimension_two AbstractForwardFamily) .fibre)
+      (q .s2) (f (q .s0)) (f (q .s1))
   ≔ rel f (q .s2)
 
 def cube_fresh_base (q0 q1 : CubeBoundary) (q2 : Br CubeBoundary q0 q1)
@@ -54,27 +53,30 @@ def cube_fresh_base (q0 q1 : CubeBoundary) (q2 : Br CubeBoundary q0 q1)
 
 def CubeRight : Type
   ≔ (x : Cell CubeBoundary)
-    → (boundary_n d3 CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary d3 AbstractForwardFamily
+    → (boundary_n cube_dimension_three CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary cube_dimension_three AbstractForwardFamily
            CompatibleSectionFamily abstract_cell_right x)
 
 def CubeLeft : Type
   ≔ (x : Cell CubeBoundary)
-    → (boundary_n d3 CompatibleSectionFamily) .fibre
-        (direct_fresh_boundary d3 AbstractForwardFamily
+    → (boundary_n cube_dimension_three CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary cube_dimension_three AbstractForwardFamily
            CompatibleSectionFamily abstract_cell_left x)
 
 def cube_direct_child (x : Cell CubeBoundary)
-  (b : ParameterAt d3 AbstractForwardFamily (s ↦ s .B) (x .lo))
-  (c : ParameterAt d3 AbstractForwardFamily (s ↦ s .B) (x .hi))
+  (b : ParameterAt cube_dimension_three AbstractForwardFamily (s ↦ s .B)
+         (x .lo))
+  (c : ParameterAt cube_dimension_three AbstractForwardFamily (s ↦ s .B)
+         (x .hi))
   : CubeBoundary
-  ≔ direct_fresh_param_boundary d3 AbstractForwardFamily
+  ≔ direct_fresh_param_boundary cube_dimension_three AbstractForwardFamily
       AbstractForwardFamily AbstractFreshInput abstract_child_map x
-      (direct_pack_fresh_endpoints d3 AbstractForwardFamily (s ↦ s .B) x b
-         c)
+      (direct_pack_fresh_endpoints cube_dimension_three
+         AbstractForwardFamily (s ↦ s .B) x b c)
 
-def cube_recursive_first (f : FillAt d2 AbstractForwardFamily)
-  (q : CubeBoundary) (right : CubeRight) (left : CubeLeft)
+def cube_recursive_first
+  (f : FillAt cube_dimension_two AbstractForwardFamily) (q : CubeBoundary)
+  (right : CubeRight) (left : CubeLeft)
   : cube_first_type q
   ≔ [
 | .trr.1 ↦ b ⤇
@@ -133,10 +135,11 @@ def CubeCode (q : CubeBoundary) (v : cube_first_type q) : Type
   ≔ rel SquareCode (q .s2) v (q .z0 .snd) (q .z1 .snd)
 
 def CubeFibre (q : CubeBoundary) : Type
-  ≔ (boundary_n d3 AbstractForwardFamily) .fibre q
+  ≔ (boundary_n cube_dimension_three AbstractForwardFamily) .fibre q
 
-def cube_recursive_code (f : FillAt d2 AbstractForwardFamily)
-  (q : CubeBoundary) (right : CubeRight) (left : CubeLeft)
+def cube_recursive_code
+  (f : FillAt cube_dimension_two AbstractForwardFamily) (q : CubeBoundary)
+  (right : CubeRight) (left : CubeLeft)
   : CubeCode q (cube_recursive_first f q right left)
   ≔ [
 | .trr.1 ↦ a ⤇
@@ -181,15 +184,18 @@ def cube_recursive_code (f : FillAt d2 AbstractForwardFamily)
       left.0]
 
 def cube_right : CubeRight
-  ≔ direct_fresh_fill d3 AbstractForwardFamily CompatibleSectionFamily
-      abstract_cell_right (compatible_section_fill_n d3)
+  ≔ direct_fresh_fill cube_dimension_three AbstractForwardFamily
+      CompatibleSectionFamily abstract_cell_right
+      (compatible_section_fill_n cube_dimension_three)
 
 def cube_left : CubeLeft
-  ≔ direct_fresh_fill d3 AbstractForwardFamily CompatibleSectionFamily
-      abstract_cell_left (compatible_section_fill_n d3)
+  ≔ direct_fresh_fill cube_dimension_three AbstractForwardFamily
+      CompatibleSectionFamily abstract_cell_left
+      (compatible_section_fill_n cube_dimension_three)
 
-def abstract_cube_fill (f : FillAt d2 AbstractForwardFamily)
-  : FillAt d3 AbstractForwardFamily
+def abstract_cube_fill
+  (f : FillAt cube_dimension_two AbstractForwardFamily)
+  : FillAt cube_dimension_three AbstractForwardFamily
   ≔ q ↦ (
   cube_recursive_first f q cube_right cube_left,
   cube_recursive_code f q cube_right cube_left)

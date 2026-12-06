@@ -7,16 +7,17 @@ import "abstract_forward_family"
 import "abstract_bridge"
 import "abstract_square"
 import "abstract_cube"
+import "cube_dimensions"
 
 def abstract_fill1 : FillAt (suc. zero.) AbstractForwardFamily
   ≔ abstract_bridge_fill abstract_forward_centre
 
-def abstract_fill2 : FillAt d2 AbstractForwardFamily
+def abstract_fill2 : FillAt cube_dimension_two AbstractForwardFamily
   ≔ abstract_square_fill abstract_fill1
 
-def abstract_fill3 : FillAt d3 AbstractForwardFamily
+def abstract_fill3 : FillAt cube_dimension_three AbstractForwardFamily
   ≔ abstract_cube_fill abstract_fill2
 
-def forward_cube_fill : FillAt d3 ForwardFamily
-  ≔ pull_fill_n d3 ForwardFamily AbstractForwardFamily abstract_forward_rep
-      abstract_fill3
+def forward_cube_fill : FillAt cube_dimension_three ForwardFamily
+  ≔ pull_fill_n cube_dimension_three ForwardFamily AbstractForwardFamily
+      abstract_forward_rep abstract_fill3

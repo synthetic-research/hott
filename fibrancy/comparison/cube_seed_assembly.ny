@@ -6,10 +6,7 @@ import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/boundary_axes"
 import "comparison_tower"
-
-def cube_dimension_two : Dim ≔ suc. (suc. zero.)
-
-def cube_dimension_three : Dim ≔ suc. cube_dimension_two
+import "cube_dimensions"
 
 def ForwardCubeBoundary : Type
   ≔ (boundary_n cube_dimension_three ForwardFamily) .base
