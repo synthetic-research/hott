@@ -28,3 +28,4 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXXIII](CHECKPOINT-XXXIII.md)
 - [Checkpoint XXXIV](CHECKPOINT-XXXIV.md)
 - [Checkpoint XXXV](CHECKPOINT-XXXV.md)
+- [Checkpoint XXXVI (in progress)](CHECKPOINT-XXXVI.md)
