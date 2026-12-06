@@ -23,6 +23,9 @@ State, and have the owner approve:
 Report the result, what it means for the hypothesis, and whether the hypothesis
 is still viable. Then stop. Do not begin another increment, change the
 hypothesis or start a new numbered checkpoint without the owner's approval.
+Approval covers one increment. It does not authorise later increments, or
+open-ended exploration by delegated agents or other sessions: this protocol
+applies to every research session.
 
 None of these is a reason to continue on its own:
 

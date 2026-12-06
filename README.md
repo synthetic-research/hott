@@ -10,9 +10,9 @@ The [fibrancy development](fibrancy/README.md) establishes **mutual derivability
 
 Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_lifts.ny). This is not an equivalence of witness types and neither type has an unconditional inhabitant established here.
 
-**Current research target:** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a given witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into `isFibrant` witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
+**Previous research target (paused):** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a given witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into `isFibrant` witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
 
-Research proceeds under the [research protocol](research/PROTOCOL.md): each increment states its hypothesis and is approved before it starts. Numbered checkpoints are paused after XXXIX while a [retrospective](research/RETROSPECTIVE.md) of the whole investigation is written.
+Research proceeds under the [research protocol](research/PROTOCOL.md): each increment states its hypothesis and is approved before it starts. Numbered checkpoints are paused after XXXIX while a [retrospective](research/RETROSPECTIVE.md) of the whole investigation is written. No research direction is currently approved.
 
 ## Current theory
 

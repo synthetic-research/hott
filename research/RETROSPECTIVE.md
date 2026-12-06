@@ -1,6 +1,6 @@
 # Retrospective of the computational HoTT investigation
 
-Draft of 6 December 2026. Part 1 is written; parts 2 to 4 are outlined.
+Draft of 6 December 2026, incomplete: part 1 is written and parts 2 to 4 are outlined. It authorises no research.
 
 This retrospective covers the whole investigation and ends with a decision on whether and how to continue, as the [research protocol](PROTOCOL.md) requires. It starts by comparing our target with what the authors of higher observational type theory (HOTT) have built themselves, because that comparison decides whether the target is worth pursuing at all.
 
@@ -40,20 +40,31 @@ The repository's README describes its aim as "the construction of a model of Hig
 
 Our target, `ComparisonDiagonalLifts`, is equivalent to `ComparisonBisimulation`: for every equivalence `e`, `FibrancyComparison A B e` is a higher bisimulation between `isFibrant A` and `isFibrant B`. It concerns weak fibrancy, the predicate the bootstrap uses.
 
-- **It is not an artefact of our reconstruction.** The authors' work on weak fibrancy is unfinished at the same step: going from fibrant types to a fibrant universe of them. `fiblemma` asks for the fibrancy predicate to be fibrant along bridges in `Fib`. `ComparisonBisimulation` asks for the corresponding bisimulation along equivalences.
-- **The authors' current route to a model does not need it.** `sfib_prop` makes fibrancy witnesses unique. As its comment says, the proof therefore only has to identify the part of a bridge in `SFib` that lies in `Type`. Uniqueness takes the place of a comparison between fibrancy structures. `ua_contract` supplies univalence in the outer layer.
-- **Neither route gives computation in the universe.** Our target is open. The strong route rests on four axioms that have no computation rules. Unlike `fib_pi` and `fib_glue`, its proof therefore cannot be bootstrapped into native HOTT as it stands. And since `ua_contract` is univalence for the outer layer, the route builds HOTT in a setting that already assumes univalence. It supports HOTT's relative consistency, but gives no computational account of its universe.
+- **The upstream work confirms the problem, not our route.** The authors' work on weak fibrancy is unfinished at a related point. `fiblemma` asks for the fibrancy predicate to be fibrant along bridges in `Fib`, and `ComparisonBisimulation` asks for a corresponding bisimulation along equivalences. That confirms the problem is real. It does not show that `ComparisonDiagonalLifts`, or any internal construction of weak fibrancy, is necessary for native HOTT. We have not shown that `fiblemma`, our two equivalent targets and computational universe fibrancy are mutually derivable.
+- **The strong route avoids our obligation.** `sfib_prop` makes fibrancy witnesses unique. As its comment says, the proof therefore only has to identify the part of a bridge in `SFib` that lies in `Type`. Uniqueness takes the place of a comparison between fibrancy structures.
+- **It identifies inner identity with outer equality.** For every strongly fibrant type, `sbridge_eqv_eq` in [isstrongfibrant.ny][isf] gives `Br (A .t) a b ≅ eq (A .t) a b`. The higher structure of strongly fibrant types is therefore that of outer equality, which `ua_contract` makes univalent. The route takes its homotopy theory from the outer layer, not from bridges.
+
+  This conflicts with our own semantics. [XXXVII-M](checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) and [XXXVIII](checkpoints/CHECKPOINT-XXXVIII.md) interpret outer equality as the diagonal. There `ua_contract` cannot hold, since it would make the identity and the swap of a two-element type equal. And `sbridge_eqv_eq` would make every bridge type of a strongly fibrant type a proposition. Strong fibrancy is therefore a different foundation, not a replacement for our predicate.
+- **Its universe operations depend on the axioms.** At level 0 the centre is `(A, rel A)`, and the axioms appear only in the contraction (the comment on `H₀`). One level up, transport in the universe's bridge types moves a correspondence along a square. Its centre comes from `iscontr_of_Br`, which transports the lower centre along the level-0 contractions `e0` and `e1` using `eq.trl2`.
+
+  `eq.trl2` computes only on `rfl`, and those contractions are where `Gel_η`, `ua_contract` (through `eqv_ind`) and `sfib_prop` enter. Bootstrapped as it stands, the proof would therefore leave stuck on axioms exactly the operation our target concerned. A native implementation need not follow this proof, and we do not know whether the authors intend one that avoids it.
+- **What the evidence supports.** The strong-fibrancy construction is a candidate internal interpretation of HOTT, conditional on the ambient theory and the four stated axioms. Narya accepting it does not establish consistency, stratification or computational soundness; Narya has `Type : Type`.
 - **We missed it.** The strong-fibrancy files are at the very revision our [obstruction note](../obstruction/TECHNICAL-NOTE.md) cites. This repository never mentions them, or `univalence_ee`.
 
 ### 1.5 What this means for the decision
 
 The review that proposed this retrospective listed three outcomes:
 
-1. **The authors have a promising mechanism we overlooked.** This applies. Strong fibrancy settles the universe for a model, conditionally on four axioms, but leaves computation open.
-2. **Our remaining problem matches theirs, and we have a plausible strategy for it.** This does not apply. Our problem matches the authors' unfinished weak-fibrancy work, but we have no strategy for it beyond conditional reductions.
+1. **The authors have a promising mechanism we overlooked.** Partly. Strong fibrancy avoids our obligation and gives a fibrant universe in a model. But it takes its higher structure from a univalent outer layer and conflicts with our semantics, and as written its universe transport is stuck on the axioms.
+2. **Our remaining problem matches theirs, and we have a plausible strategy for it.** No. Our problem is related to the authors' unfinished weak-fibrancy work, but we have no strategy for it beyond conditional reductions.
 3. **Neither.** Then the investigation would be suspended.
 
-Interim conclusion, to be confirmed in part 4: `ComparisonDiagonalLifts` should stop being the research target. For a computational foundation, the question becomes whether the strong-fibrancy proof can be made computational, that is, whether its four axioms can be replaced by computation rules or theorems in native HOTT. This is the authors' own question too, so before any work on it we should ask them what they know. Contacting them needs the owner's approval.
+Interim conclusion, to be confirmed in part 4: `ComparisonDiagonalLifts` is paused as the research target, and no new target is proposed. Removing the four axioms is not a target either, because we do not know whether native HOTT needs that. The next step is to learn how the authors intend the universe to compute natively, by asking them. Contacting them needs the owner's approval. Candidate questions:
+
+- Is strong fibrancy meant only as an internal model, or also as the route to native HOTT's universe operations?
+- How should transport in the universe compute natively, in particular when a correspondence is moved along a square? In `sfib_universe.ny` the centre for that operation depends on the axioms.
+- Do any of the four axioms need computational content natively?
+- What do they regard as the main obstacle to completing HOTT?
 
 ## 2. What "definitive" means (to write)
 
