@@ -217,3 +217,133 @@ remain open.
 No native declarations or manifest changes. The new script
 was executed locally and its committed bytes are verified.
 Exact-head CI and Python formatting remain required.
+
+
+## 5. XXXVIII-N — Symbolic certificates and the realization gap
+
+The finite atlas in XXXVIII-M is needed to SEARCH for an invariant,
+not to check a supplied symbolic invariant. Externally, for arbitrary
+state objects over S, take an object B with maps into their product
+over S. Supply agreement of the two local answer maps after each
+dependent local pullback, and a map D B -> B over the shared child
+base making both child transition squares commute. Monicity of B
+is unnecessary for this sufficient certificate. Adjunction supplies
+the coalgebra structure on B, and finality identifies the two
+semantics maps after precomposition. This proof quantifies over
+arbitrary dependent inputs and uses no finite chartedness. It
+requires equalities of natural maps, not merely equality at global
+points or native propositional paths.
+
+For the actual proposed combined comparison signatures the external
+local families are terminal, by XXXVIII-A. Thus for ANY two
+coalgebras P,P' over S_+ or S_-, the shared-state product
+B=P x_S P' is a certificate: local agreement is forced, and D
+preserves pullbacks (XXXVIII-I), so the two transitions give a map
+D B -> B over the actual child base. This is a symbolic certificate,
+not an additional proof of the already established external
+terminality. It removes the need for a finite atlas but does not
+identify the external final object with native higher codata.
+
+### Native proof-carrying certificate
+
+comparison/symbolic_guarded_certificate.ny defines a relation on
+two ClauseMachine values at the SAME TowerBase. MachineGuard
+quantifies over every bounded mark and complete dependent child
+grid, returning a relation proof at the actual shared child state.
+MachineLocalLaw quantifies over every bounded mark and complete
+local input grid and proves outer equality in the actual complete
+tuple fibre. MachineCertificate carries one relation, its guard
+and both left/right local laws. No enumeration, finite state
+assumption, or equality reflection is involved.
+
+certified_machine_run consumes a finite typed dependent request.
+The zero case applies the chosen local law; the successor applies
+the guard and recurses on the actual child machines. Its result
+is an outer path of terminal answers. This generic proof is
+parameterized by the supplied certificate's local and guard laws;
+it does not prove that arbitrary relations have such laws or
+decide whether a certificate exists.
+
+The total relation is the constant Unit at a shared state. For
+our complete comparison tuple maps, total_machine_local joins
+the two answer-to-centre paths using the contraction at the actual
+result boundary. The guard is the unit inhabitant, independent of
+the input. forward_symbolic_certificate and its backward analogue
+use the ACTUAL forward/backward paired child maps and both local
+maps. These are native candidates for a finite proof term certifying
+arbitrary dependent request histories, not a proof of a natural
+external relation under all generalized restrictions. They extend
+machine_run_agrees from the special generated/reused comparison
+to arbitrary mode pairs with a supplied relation.
+
+### Exact weakness of the realization interface
+
+Define MachineRealization G by an actual function
+(s:TowerBase G) -> ClauseMachine G s -> TowerFibre G s
+with a pointwise reuse law. This is deliberately WEAKER than a
+faithful decoder: no child beta law, substitution law, or equality
+reflection premise. From AllFillers G, match the machine mode,
+use the filler for generate and the actual witness for reuse.
+Conversely apply the realizer to generate at every state. These
+maps show mutual derivability of inhabitation, not equivalence
+of the types of witnesses or judgemental round trips.
+
+For ForwardFamily and BackwardFamily together this weak interface
+is mutually derivable with ComparisonDiagonalLifts, by the
+existing comparison bisimulation/fillers reductions. Thus even
+a realizer with no claimed observation law contains the exact
+missing mathematical existence obligation. Renaming a decoder
+or extending its observation language does not discharge it.
+
+New obstructions/certificate_realization_gap.ny attempts a
+stronger calibration. Reuse the existing PointedBridgeSelectionFamily
+with depth-zero and depth-one fillers but a forbidden prescribed
+square. Equip it with deliberately forgetful local observations:
+the constant TrivialTraceSpec, with both fields Unit, and a
+constant child map to the actual SelUnit state with its witness.
+Both are actual decorated maps at the indicated types. Its
+ClauseMachine consequently admits the total symbolic certificate,
+including all finite request histories, but cannot admit even the
+weak MachineRealization: evaluation of generate at every depth-two
+boundary gives the filler refuted by no_dimension_two_fill.
+
+no_generic_certificate_realizer formulates the contradiction for
+a universal derivation accepting the above certificate interface
+AND depth-zero/one fillers. The statement is about this generic
+interface, not the particular actual comparison signature.
+It refutes the inference from observational agreement plus
+typed guarded closure to native realization, even if lower
+fillers are supplied. It is not an independence theorem for
+comparison diagonal lifts, nor a countermodel of the external
+final semantics (the forgetful observation map loses information).
+
+### Research decision
+
+The actual comparison certificate, if accepted, certifies
+observation agreement, which is already expected from local
+contractibility. It cannot be the main proof of native filling.
+The negative calibration makes that limitation explicit.
+
+The next step should NOT be another generic certificate calculus
+with the same missing realization. Pursue a stratified independent
+object calculus whose types are defined by the marked final
+representation itself, and give rules for dependent products,
+sums, identity and fibrancy transfer in that calculus. In
+particular test whether the univalent universe can be constructed
+with a computational identity eliminator. Merely using diagonal
+outer equality as the identity type will not give univalence:
+isomorphic but distinct codes and nontrivial automorphisms must
+be accounted for. Keep the outer equality of the model separate
+from the intended inner homotopical identity. Alternatively a
+native proof must use additional structure of the particular
+comparison signatures, not the machine certificate alone.
+
+### Verification
+
+Previous exact-head run 47662409056 at ced5b0bc passed all
+189 expected mathematical outcomes. Lint was still running at
+initial inspection. Two new expected-accept native modules
+(191 registered outcomes); the obstruction is a proof of Empty
+from a stated hypothetical generic realizer, not an expected
+compiler rejection. All previous expectations preserved.
+Pinned verification pending; no new axiom or proof hole.
