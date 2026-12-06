@@ -464,3 +464,11 @@ construction; they are not a result from the documentation.
 One new expected-accept module, 186 registered cases; all prior
 expectations preserved. Pinned compiler verification required.
 No new axiom, native introduction rule or proof hole.
+
+### XXXVIII-F verification update
+
+Run 47658420273 at 068d9639 passed all 185 expected mathematical
+outcomes, including the arbitrary-square constructors and four reuse
+probes. Lint reported only canonical Narya layout in the square module
+(11 exact whitespace-only hunks, now applied). XXXVIII-G still awaits
+verification at the combined head.
