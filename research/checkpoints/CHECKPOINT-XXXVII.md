@@ -542,3 +542,53 @@ pending exact-head pinned verification. No new axioms, holes
 or changed existing expectations. The formal native model,
 universe closure, recursive definitions and computational
 equality remain open.
+
+## XXXVII-J — dependent marked fields and the named-square blocker
+
+Exact-head run 47641106959 failed the new marked-axis module.
+The formatter and mathematical check both report E0401 at
+square_fresh_bad: the higher action normalises to the neutral
+fresh_bad^(p12).root.1, not the explicitly given empty Gel.
+The subsequent discriminator also reports E0000 ("invalid
+type, has no instantiation arguments") in transport over
+SquareFreshType. The preceding definitions have no reported
+errors, but the file as a whole is not verified. Neither
+error establishes a semantic inconsistency or a refutation of
+the propositional equality. We do not infer the intended
+square calculation from the successful edge calculation.
+
+Retain the exact failed named-square rfl statement in an
+independent expected-reject file with E0401 and specific
+conversion markers. This is a deliberately revised expectation
+for a previously unverified new probe, not a weakening of a
+previously passing acceptance case. The negative probe is a
+pinned compiler regression and must be reconsidered if a
+future revision accepts it. Do not register the E0000 anomaly
+as an expected rejection; instead remove that attempted
+transport and test a generic square degeneracy equation and
+an explicit Edge discriminator using the existing direct
+higher universe type. Preserve the failing diagnostic here.
+The first 174 checked outcomes and their expectations are
+unchanged. 177 cases including the new regression.
+
+The new expected-accept comparison/marked_dependent_fields.ny
+tests the actual dependent native signature. At a degenerate
+marked extension of an arbitrary forward or backward state,
+read complete right/left tuples through forward_observations
+or backward_observations. Their higher actions on arbitrary
+state/witness/input bridges are proposed to be the direct
+fresh (.2) projections of the degenerate native bridge,
+including both dependent lift codes. Forward evaluates the
+unknown first component at the actual image input, backward
+at the source input. The child probes test the paired
+fibrancy/comparison output and its higher action; backward
+uses the canonical required inverse images, not a claim that
+arbitrary choices are definitionally the same. These are
+conversion tests of the field semantics, not assumed outer
+eta or a new filler.
+
+The external marked-axis Yoneda splitting is unaffected by
+the native reduction failure. Its interpretation must still
+be validated against the actual compiler rules, and a
+semantic equality need not be judgmental. New exact-head
+verification is required. No new axioms or proof holes.

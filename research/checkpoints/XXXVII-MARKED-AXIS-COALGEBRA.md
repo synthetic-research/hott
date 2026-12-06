@@ -455,3 +455,33 @@ equality elimination remain separate obligations.
 Thus this is a concrete extension of XXXVII-H's proposed
 model, not an unconditional consistency result, an outer
 eta axiom, or a proof of the specialised units in Narya.
+
+## 8. XXXVII-J: distinguish semantic equations from conversion
+
+Run 47641106959 rejected the named-square fresh computation:
+the result is a neutral permuted projection of fresh_bad.
+An attempted transport through the SquareFreshType alias
+also triggered an internal compiler anomaly. These are
+not counterexamples to the external Kan extension theorem.
+The exact named conversion is retained as a separate
+pinned-revision regression; the transport is not assumed
+or counted as an accepted theorem. The generic square
+degeneration equation and explicit Edge discriminator are
+candidate positive probes. The status of section 7's
+claimed square discriminator is therefore open.
+
+The new dependent-field probes use the actual forward and
+backward signatures, rather than just the nondependent
+Root signature. Their complete local tuple evaluations
+use the actual dependent code at the actual image input,
+and the child evaluations include both first and code
+components. They test the equality of the higher action
+of an evaluator and the direct projection on the new
+marked axis after degenerating a supplied native bridge.
+The reverse child probe uses the canonical inverse
+parameter; arbitrary inverse-image choices require the
+previously checked alignment machinery. These tests cover
+a specific substitution family, not arbitrary substitutions
+or dependent comatch introduction. In particular, even
+acceptance of every rfl probe would not justify a general
+semantic identification or computational extensionality.

@@ -46,9 +46,8 @@ def edge_degenerate_swapped (x : Edge)
   : eq (Br Type Unit Unit) ((sym (rel x)) .root.1) (edge_fresh_value x)
   ≔ rfl.
 
-{` Fresh data distinguish the two squares missed by all their
-ordinary projectable fields. This is a direct semantic test,
-not an assumed eta rule. `}
+{` The higher action of the fresh observer at square dimension.
+The named bad-square conversion is a separate regression test. `}
 def SquareFreshType : Type
   ≔ Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾
 
@@ -59,17 +58,18 @@ def square_fresh_good
   : eq SquareFreshType (square_fresh_value fresh_good) Unit⁽ᵖᵖ⁾
   ≔ rfl.
 
-def square_fresh_bad
-  : eq SquareFreshType (square_fresh_value fresh_bad)
-      (sig (x .ungel : Empty))
+{` Compare the observer with the newly exposed ordinary field
+without requiring reduction of a named closed higher comatch. `}
+def square_degenerate_fresh (x : Square)
+  : eq SquareFreshType ((rel x) .root.3) (square_fresh_value x)
   ≔ rfl.
 
-def square_fresh_separates
-  (q : eq SquareFreshType (square_fresh_value fresh_good)
-        (square_fresh_value fresh_bad))
+{` Already at Edge, the actual fresh observer distinguishes
+ordinary-identical values. No higher universe alias elimination. `}
+def marked_edge_fresh_separates
+  (q : eq (Br Type Unit Unit) (edge_fresh_value e)
+        (edge_fresh_value marked_edge))
   : Empty
   ≔
-  let v : rel Unit () () ≔ () in
-  (outer.tr SquareFreshType (Q ↦ Q v v v v)
-      (square_fresh_value fresh_good) (square_fresh_value fresh_bad) q ())
-    .ungel
+  (outer.tr (Br Type Unit Unit) (Q ↦ Q () ())
+     (edge_fresh_value e) (edge_fresh_value marked_edge) q ()) .ungel
