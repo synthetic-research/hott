@@ -300,3 +300,161 @@ sources (including XXXVII-D/E); only canonical layout in
 local_tuple_agreement.ny failed. All reported hunks are applied
 with a whole-file whitespace-only check. Full expected-outcome
 check/replay still running at preparation of the follow-up commit.
+
+## XXXVII-G — strength of trace reflection and semantic finality
+
+Run 47639266641 (f668de67) was still running at preparation;
+no verification outcome for XXXVII-F is asserted. The new
+expected-accept module obstructions/trace_reflection.ny depends
+on that module, and the new push may supersede the previous
+run. 174 registered cases.
+
+### An internal strength test (candidate)
+
+For fixed k,n, trace reflection is the principle that any
+two inhabitants of the SAME boundary fibre at TraceDepth k n
+are outer-equal if their evaluated terminal tuples agree at
+every TraceInput. XXXVII-F supplies that premise without
+any hypotheses. Hence this reflection principle and outer
+thinness of the entire boundary fibre (all pairs of inhabitants
+outer-equal) are mutually derivable. No equality of functions
+or equivalence of proof types is asserted. If the fibre has
+a selected inhabitant, thinness gives outer contractibility.
+At the first bridge dimension of the two comparison families,
+thinness already implies the actual specialised replacement
+unit. Thus reflecting these terminal observations is a
+potentially much stronger assumption than merely the unit:
+it would identify every pair of native witnesses, not just
+a witness and its patch. No converse strictness is proved.
+
+There is also a concrete generic counterexample. Use the
+existing Root Edge and its distinct p_good and p, a constant
+family, a Unit-valued trace input, the total constant child
+map, and a constant CompatibleSection with a contractible
+Unit-pair tuple. Trace reflection at k=n=0 would make the
+two bridges outer-equal; projecting root.2 and transporting
+the Unit inhabitant to the Gel with empty fibre yields Empty.
+This rules out unrestricted reflection for the abstract
+trace interface, not reflection for the actual comparison
+signatures. It does not depend on a failed conversion test.
+
+### External semantic route (not a checked model)
+
+The relevant semantic starting point is the semicartesian
+cubical-set interpretation of internal parametricity:
+- Altenkirch, Chamoun, Kaposi, Shulman, *Internal parametricity,
+  without an interval*, https://arxiv.org/abs/2307.06448
+  (the published syntax/model, not a theorem about all of Narya).
+- Narya's documentation on parametricity:
+  https://narya.readthedocs.io/en/latest/parametricity.html
+  (binary semicartesian cubical sets).
+- Higher datatypes and codatatypes:
+  https://narya.readthedocs.io/en/latest/higher-types.html
+  (fields are indexed by axes; fresh fields are not ordinary
+  projections at the original dimension).
+- HOTT inside parametricity:
+  https://narya.readthedocs.io/en/latest/hott.html
+  (the actual five higher fibrancy methods).
+- Kolomatskaia and Shulman, *Displayed type theory and
+  semi-simplicial types*,
+  https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/displayed-type-theory-and-semisimplicial-types/EEA169B0FFDC5DFE99196396616F0E8C
+  (a relevant coinductive semantic framework, not a complete
+  formal specification of the fragment used here).
+
+In the ordinary set-valued presheaf interpretation of
+intensional outer eq as diagonal equality, an outer
+contractible family is terminal in its slice: it has a
+section, and every element equals that section in every
+context. Thus the complete local tuples of the actual
+comparison signatures are terminal over their input
+contexts, including all compatible higher contexts.
+Forward coverage of the target inputs uses the equivalence
+e (and its higher actions); backward coverage of paired
+child inputs uses the inverse equivalence and its fibres.
+These are the exact dependencies of forward_specs,
+backward_specs and fresh_child_uniform, not a freely
+chosen label model.
+
+A tempting proof is by external cube dimension: each
+native field is indexed by an axis and a child consumes
+one axis, so choose the unique local tuple and invoke
+induction for the child. BUT a dependent function field
+in a presheaf at dimension d is a natural family over
+the representable d-cube extended by its input type.
+Its generalized inputs can be at dimensions greater
+than d. A decrease in the displayed dimension is not
+by itself a well-founded construction of those natural
+families. The trace evaluator does not supply this
+missing semantic naturality.
+
+A more robust target is a simultaneous displayed
+coalgebra interpretation in the appropriate slice(s).
+Here is the elementary categorical lemma to exploit:
+if H is an endofunctor on a category with terminal
+object 1 and H(1) is terminal, then the unique map
+1 -> H(1) makes 1 a final H-coalgebra. For any coalgebra
+X -> H(X), the unique map X -> 1 is a coalgebra map,
+since both composites X -> H(1) are unique. If a native
+object C is independently shown to be final for H, it
+is isomorphic to 1. The argument is external categorical
+reasoning; it does not manufacture an internal outer
+equality constructor.
+
+For the comparison families the conjectural H must be
+derived from the actual simultaneous signature of
+isFibrant and the dependent FibrancyComparison, over
+the fixed A,B,e and the given fibrancy witness. Its
+nonrecursive complete transport/lift/code tuples
+should be terminal in their slices by the checked
+local contractions. If its recursive argument is
+terminal, the child families should also be terminal
+by pullback and dependent product. Backward child
+coverage must use the actual equivalence of input
+grids, not independently chosen first values.
+Terminal objects are preserved by pullback,
+dependent product, and arbitrary limits where these
+exist. This would establish H(1) terminal IF the
+complete higher-field constructor is built from
+these operations with precisely the prescribed
+dependencies.
+
+The major missing obligations are (i) give a precise
+semicartesian indexed functor/displayed coalgebra
+construction for these higher fields, including
+faces, symmetries, degeneracies, and higher
+actions of the whole simultaneous signature; (ii)
+establish finality for the dependent total
+comparison family, not merely for its two
+codata components separately; (iii) prove that
+the actual definitions and their computation
+rules, including outer eq elimination, are
+interpreted in that model. An arbitrary product
+of ordinary projections omitting fresh fields
+will not satisfy (i). Neither the cited sources
+nor the current compiler checks establish these
+three obligations here.
+
+If these obligations are discharged, terminality
+of the comparison families in the slice would
+validate all prescribed-boundary fillers and
+both actual specialised units in that model
+(the relative fibres would be singletons).
+The Root and Joint obstructions would remain
+compatible: their omitted Type-valued fields
+are not terminal local tuples. Such a result
+would give a positive semantic consistency
+test for the units relative to a model of the
+fragment, NOT a computational proof term in
+Narya, a normalization theorem, or a separation
+of C from U. In particular, it might instead
+show that the standard extensional model is
+too strong to separate those principles. A
+different model would be needed for independence.
+
+No rule or axiom is added. The next task is to
+construct the actual indexed coalgebra signature
+or identify the precise feature that prevents
+terminal preservation, rather than assert
+unrestricted trace extensionality. A computational
+extension would still require its own elimination
+and higher-action computation laws.
