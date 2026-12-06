@@ -87,9 +87,9 @@ jobs:
 
       - name: python3 verify.py check
         run: |
+          set -o pipefail
           status=0
-          python3 verify.py check "$NARYA" > "$RUNNER_TEMP/output.txt" 2>&1 || status=$?
-          cat "$RUNNER_TEMP/output.txt"
+          python3 verify.py check "$NARYA" 2>&1 | tee "$RUNNER_TEMP/output.txt" || status=$?
           { echo '```'; cat "$RUNNER_TEMP/output.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 

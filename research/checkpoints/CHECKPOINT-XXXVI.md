@@ -343,3 +343,41 @@ The dimension-uniform successor from XXXVI-C remains checked and
 conditional. New module expected-accept (167 registered cases);
 local pinned compiler unavailable. No new axiom, proof hole, or
 changed test expectation.
+
+## XXXVI-F — one-sided unit reduction and verification feedback (candidate)
+
+The XXXVI-D check was cancelled on the next push. Run 47633757260
+at fe191965 had a failed layout job and an in-progress individual
+check when preparing this commit. The check falls back to checking
+each accepted file separately when a batch fails, while CI buffered
+all output until completion. The formatter discarded the actual
+compiler diagnostics. The last verified mathematical result is
+XXXVI-C at 1090f558 (165/165). D/E are not established.
+
+This commit adds a small generic proof candidate directly to the
+already registered boundary/unital_replacement.ny. A source patch
+and a target patch each preserve the other endpoint exactly and
+have their own outer unit. Their sequential composition gives
+the two-sided unit: at unchanged endpoints, apply congruence of
+the target self-patch to the source unit, then concatenate with
+the target unit. Conversely restricting the original operation
+gives both one-sided units. This is mutual derivability, not a
+claim of equivalence of the operation types or a strictly weaker
+combined condition. The existing internal successor can therefore
+be used from two specialised one-sided units if they are proved.
+No new specialised unit or successor is asserted.
+
+The verifier now prints batch error diagnostics before its existing
+per-file fallback and prints the actual formatter compiler errors
+on failure (or a bounded raw output tail if there are no parsed
+errors). CI streams check output through tee with pipefail and
+keeps the existing summary and exit status. No accepted/rejected
+test, scan, compiler pin, timeout, fallback, or success criterion
+is changed. This is a diagnostics-only infrastructure change to
+make the two rejected candidates repairable. The existing replay
+rule still applies to the verifier change. The new push supersedes
+the older PR check by the existing concurrency policy; it should
+not be superseded in turn before its first error has been recovered.
+Pinned Narya is unavailable in the authoring runtime (upstream
+download inaccessible), so the new one-sided declarations and
+all outstanding candidates still require CI. No manifest change.

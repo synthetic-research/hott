@@ -128,3 +128,53 @@ def all_fillers_from_unital (G : Family)
   ≔ match n [
 | zero. ↦ f
 | suc. k ↦ successor_from_unital k G h (all_fillers_from_unital G h f k)]
+
+{` One-sided units isolate the coherence problem. Together they are
+sufficient for the original two-sided unit; no extensionality of
+functions or native codata is used in this reduction. `}
+def OneSidedUnitalReplacement (G : Family) : Type ≔ sig (
+  source : (r : BoundaryBase G) → BoundaryFibre G r →
+           (a : G .fibre (r .s0)) → rel (G .fibre) (r .s2) a (r .z1),
+  target : (r : BoundaryBase G) → BoundaryFibre G r →
+           (b : G .fibre (r .s1)) → rel (G .fibre) (r .s2) (r .z0) b,
+  source_unit : (r : BoundaryBase G) (w : BoundaryFibre G r)
+                → eq (BoundaryFibre G r) (source r w (r .z0)) w,
+  target_unit : (r : BoundaryBase G) (w : BoundaryFibre G r)
+                → eq (BoundaryFibre G r) (target r w (r .z1)) w )
+
+def source_replaced_base (G : Family) (r : BoundaryBase G)
+  (a : G .fibre (r .s0)) : BoundaryBase G
+  ≔ (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ a, z1 ≔ r .z1)
+
+def combine_one_sided (G : Family) (h : OneSidedUnitalReplacement G)
+  (r : BoundaryBase G) (w : BoundaryFibre G r)
+  (a : G .fibre (r .s0)) (b : G .fibre (r .s1))
+  : rel (G .fibre) (r .s2) a b
+  ≔ h .target (source_replaced_base G r a) (h .source r w a) b
+
+def combine_one_sided_unit (G : Family) (h : OneSidedUnitalReplacement G)
+  (r : BoundaryBase G) (w : BoundaryFibre G r)
+  : eq (BoundaryFibre G r) (combine_one_sided G h r w (r .z0) (r .z1)) w
+  ≔
+  let X ≔ BoundaryFibre G r in
+  let u ≔ h .source r w (r .z0) in
+  let t : X → X ≔ z ↦ h .target r z (r .z1) in
+  eq.cat X (t u) (t w) w
+    (outer.ap X X t u w (h .source_unit r w)) (h .target_unit r w)
+
+def unital_from_one_sided (G : Family) (h : OneSidedUnitalReplacement G)
+  : UnitalEndpointReplacement G
+  ≔ (replace ≔ combine_one_sided G h, unit ≔ combine_one_sided_unit G h)
+
+def one_sided_from_unital (G : Family) (h : UnitalEndpointReplacement G)
+  : OneSidedUnitalReplacement G
+  ≔ (
+  source ≔ r w a ↦ h .replace r w a (r .z1),
+  target ≔ r w b ↦ h .replace r w (r .z0) b,
+  source_unit ≔ h .unit,
+  target_unit ≔ h .unit)
+
+def successor_from_one_sided (n : Dim) (G : Family)
+  (h : OneSidedUnitalReplacement G) (f : FillAt n G)
+  : FillAt (suc. n) G
+  ≔ successor_from_unital n G (unital_from_one_sided G h) f
