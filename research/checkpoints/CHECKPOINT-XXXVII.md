@@ -458,3 +458,11 @@ terminal preservation, rather than assert
 unrestricted trace extensionality. A computational
 extension would still require its own elimination
 and higher-action computation laws.
+
+Subsequently exact-head run 47639266641 at f668de67 completed:
+173/173 mathematical outcomes and 49/49 archived replay cases,
+pinned Narya 900e3a04. XXXVII-D, E and F are all verified.
+The formatter accepted all 163 expected-accept sources and
+reported layout only in recursive_tuple_trace.ny. The full
+reported patch is applied here, checking whitespace only.
+XXXVII-G is still a candidate; new exact-head CI is required.
