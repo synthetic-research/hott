@@ -7,9 +7,9 @@ import "../boundary/boundary_rep"
 import "root_eta"
 import "joint_projection_obstruction"
 
-{` A uniform reflection of outer equality is much stronger than
-injectivity on closed vertices. Its higher action must reflect
-equality of complete relative values at fixed prescribed faces. `}
+{` Uniform fibrewise injectivity for outer equality is much stronger
+than injectivity on closed vertices. Its higher action must be injective on
+complete relative values at fixed prescribed faces. `}
 def FibrewiseInjective (G H : Family) (m : FamMap G H) : Type
   ≔ (s : G .base) (u v : G .fibre s) →
     eq (H .fibre (m .base s)) (m .fibre s u) (m .fibre s v)
@@ -55,7 +55,7 @@ def boundary_injective_n (n : Dim) (G H : Family) (m : FamMap G H)
       (boundary_injective_n k G H m h)]
 
 {` The two earlier lost-observation examples can now be used
-against ANY uniform equality reflector, not just a decoder
+against ANY proof of uniform injectivity, not just a decoder
 with an outer round-trip law. `}
 def ConstantFamily (A : Type) : Family ≔ (base ≔ Unit, fibre ≔ s ↦ A)
 

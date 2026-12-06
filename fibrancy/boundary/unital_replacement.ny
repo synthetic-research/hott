@@ -29,7 +29,7 @@ def unital_transverse_base (G : Family)
   ≔ (s0 ≔ q .s2 .s0, s1 ≔ q .s2 .s1, s2 ≔ q .s2 .s2, z0 ≔ a, z1 ≔ b)
 
 {` Apply the actual higher action of replace. The resulting transverse
-faces are self-patches, so the supplied unit corrects them by outer
+faces are self-replacements, so the supplied unit corrects them by outer
 transport, not by new choices of mathematical bridges. `}
 def unital_transverse (G : Family) (h : UnitalEndpointReplacement G)
   (q : BoundaryBase (boundary_family G))

@@ -20,9 +20,10 @@ import "root_eta"
 import "observation_injectivity"
 
 {` The trace language of XXXVII-F terminates in contractible
-tuples. Thus reflection of its pointwise equalities is not a
+tuples. Thus separation by its pointwise equalities is not a
 small coherence hypothesis: at the indicated dimension it is
-equivalent, as a provability condition, to outer thinness. `}
+equivalent, as a provability condition, to the fibres being outer
+subsingletons. `}
 def OuterSubsingletonAt (n : Dim) (G : Family) : Type
   ≔ (r : (boundary_n n G) .base) (u v : (boundary_n n G) .fibre r)
     → eq ((boundary_n n G) .fibre r) u v
@@ -63,8 +64,8 @@ def contr_from_fill_and_subsingleton (n : Dim) (G : Family)
   : Contr ((boundary_n n G) .fibre r)
   ≔ (centre ≔ f r, contract ≔ w ↦ h r w (f r))
 
-{` Thinness of the native bridge fibres already implies the
-particular replacement units. No trace completeness is used. `}
+{` That the native bridge fibres are outer subsingletons already
+implies the particular replacement units. No trace completeness is used. `}
 def forward_unit_from_subsingleton
   (h : OuterSubsingletonAt (suc. zero.) ForwardFamily)
   : ForwardReplacementUnit
@@ -79,7 +80,7 @@ def backward_unit_from_subsingleton
     h (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1)
       (backward_replace r w (r .z0) (r .z1)) w
 
-{` A counterexample to UNRESTRICTED trace reflection. Even nonempty
+{` A counterexample to UNRESTRICTED trace separation. Even nonempty
 constant local observations, with a total child map, need not
 separate native higher values. This does not instantiate either
 of the actual comparison families. `}

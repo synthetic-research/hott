@@ -13,7 +13,7 @@ import "endpoint_replacement"
 import "forward"
 import "backward"
 
-{` A self-patch on a complete local pair is the identity when its two
+{` A self-replacement on a complete local pair is the identity when its two
 endpoint cancellation codes have been proved reflexive as PAIRS.
 This uses no extensionality and no equality of codata. `}
 def replace_pair_self (X0 X1 : Type) (X2 : Br Type X0 X1) (P0 : X0 → Type)

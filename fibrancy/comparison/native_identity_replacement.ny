@@ -4,7 +4,7 @@ import "../foundations/fibrancy_transfer"
 import "../foundations/bridge_equivalence"
 import "replacement_unit_reduction"
 
-{` The actual identity patch on an arbitrary native fibrancy bridge. `}
+{` The actual identity replacement on an arbitrary native fibrancy bridge. `}
 def NativeReplacementBoundary : Type ≔ sig (
   A0 : Type,
   A1 : Type,

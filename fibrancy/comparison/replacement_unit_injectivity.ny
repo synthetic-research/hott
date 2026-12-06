@@ -13,8 +13,8 @@ import "comparison_tower"
 import "observation_families"
 import "unital_successor"
 
-{` An outer left inverse is sufficient for reflection, and a
-reflector upgrades the right inverse of a split observer to a
+{` An outer left inverse is sufficient for injectivity, and
+injectivity upgrades the right inverse of a split observer to a
 left inverse. No equality of functions is asserted. `}
 def injective_from_left_inverse (X Y : Type) (f : X → Y) (g : Y → X)
   (h : (x : X) → eq X (g (f x)) x) (x y : X) (p : eq Y (f x) (f y))
@@ -29,9 +29,10 @@ def left_inverse_from_injective (X Y : Type) (f : X → Y) (g : Y → X)
   : eq X (g (f x)) x
   ≔ h (g (f x)) x (k (f x))
 
-{` A self-patch outer unit gives a uniform reflector of the ACTUAL
-self-patch, not of an observation map that it need not factor through.
-Its higher action can therefore be tested using reflect_n. `}
+{` An outer unit of a self-replacement gives uniform injectivity of the
+ACTUAL self-replacement, not of an observation map that it need not factor
+through. Its higher action can therefore be tested using
+boundary_injective_n. `}
 def self_replace_map (G : Family)
   (P : (s : G .base) → G .fibre s → G .fibre s)
   : FamMap G G
@@ -53,8 +54,8 @@ def self_replace_injective_n (n : Dim) (G : Family)
   ≔ boundary_injective_n n G G (self_replace_map G P)
       (self_replace_injective G P h)
 
-{` If a self-patch factors through an observer, a unit of that
-patch would also give outer equality reflection of the observer.
+{` If a self-replacement factors through an observer, a unit of that
+self-replacement would also make the observer injective for outer equality.
 It suffices to have an equality of the individual outputs. `}
 def factor_injective_from_unit (X Y : Type) (f : X → Y) (g : Y → X)
   (P : X → X) (k : (x : X) → eq X (g (f x)) (P x))
@@ -63,7 +64,8 @@ def factor_injective_from_unit (X Y : Type) (f : X → Y) (g : Y → X)
   ≔ injective_from_left_inverse X Y f g
       (z ↦ eq.cat X (g (f z)) (P z) z (k z) (u z)) x y p
 
-{` Internal no-go for a patch that forgets the lost Root observation.
+{` Internal no-go for a self-replacement that forgets the lost Root
+observation.
 This uses the checked higher collision, not failed conversion. `}
 def no_root_factored_unit (P : Edge → Edge) (g : Type → Edge)
   (k : (x : Edge) → eq Edge (g (RootCode x)) (P x))
@@ -109,8 +111,8 @@ def forward_self_replace_observations (r : ForwardBoundary)
   ≔ forward_replace_observations_law r w (r .z0) (r .z1)
 
 {` The actual replacement has exactly the original ordinary observation
-package at unchanged endpoints. Hence reflection suffices for its
-unit. This does not identify the patch with assemble-observe. `}
+package at unchanged endpoints. Hence injectivity suffices for its
+unit. This does not identify the replacement with assemble-observe. `}
 def forward_unit_from_injective
   (h : FibrewiseInjective ForwardNativeFamily ForwardObservationFamily
          forward_observer)
@@ -173,8 +175,8 @@ def backward_self_replace_observations (r : BackwardBoundary)
   ≔ backward_replace_observations_law r w (r .z0) (r .z1)
 
 {` The actual replacement has exactly the original ordinary observation
-package at unchanged endpoints. Hence reflection suffices for its
-unit. This does not identify the patch with assemble-observe. `}
+package at unchanged endpoints. Hence injectivity suffices for its
+unit. This does not identify the replacement with assemble-observe. `}
 def backward_unit_from_injective
   (h : FibrewiseInjective BackwardNativeFamily BackwardObservationFamily
          backward_observer)

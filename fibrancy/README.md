@@ -182,7 +182,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   chosen input-slice inhabitants. Both actual comparison families have
   the replacement operation at dimension zero, without a full next-dimension
   filler as an additional input. The higher operation remains open.
-- [Weak hereditary square obstruction](obstructions/bridge_selection_square.ny):
+- [Bridge selection square obstruction](obstructions/bridge_selection_square.ny):
   complete global dimension-zero and dimension-one fillers, and fixed-base
   endpoint replacement at dimension zero, do not imply even a one-sided
   extension at dimension one, with a full seed at the prescribed bridge and
@@ -240,8 +240,8 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   comparison families have full fillers through dimension three. No
   arbitrary-dimensional assembly theorem is inferred.
 
-- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both actual replacement units. [Native identity patch](comparison/native_identity_replacement.ny) checks present and fresh computations, not full outer equality.
-- [Observation reflection](obstructions/observation_injectivity.ny) and [unit reflection](comparison/replacement_unit_injectivity.ny) give dimension-uniform reflection and conditional unit reductions. [Local tuple agreement](comparison/local_tuple_agreement.ny) and [recursive traces](comparison/recursive_tuple_trace.ny) give equality of specified complete local evaluations; [trace reflection](obstructions/trace_separation.ny) is mutually derivable with outer thinness at its indicated dimension and is refuted for a generic example. The specialised units remain open.
+- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both actual replacement units. [Native identity replacement](comparison/native_identity_replacement.ny) checks present and fresh computations, not full outer equality.
+- [Observation injectivity](obstructions/observation_injectivity.ny) and [replacement unit injectivity](comparison/replacement_unit_injectivity.ny) give dimension-uniform injectivity and conditional unit reductions. [Local tuple agreement](comparison/local_tuple_agreement.ny) and [recursive traces](comparison/recursive_tuple_trace.ny) give equality of specified complete local evaluations; [trace separation](obstructions/trace_separation.ny) is mutually derivable with the fibres being outer subsingletons at its indicated dimension and is refuted for a generic example. The specialised units remain open.
 - The [marked-axis](../research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) and [stratified-universe](../research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) notes give external conditional semantics. [Marked dependent fields](comparison/marked_dependent_fields.ny), [corecursion equations](comparison/marked_corecursion.ny), and [outer graph equivalence](foundations/outer_graph_equivalence.ny) are checked native probes, not a complete native model or independent metatheory.
 
 ## Verification and history
