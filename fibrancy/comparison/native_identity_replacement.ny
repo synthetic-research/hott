@@ -2,7 +2,7 @@ import "../foundations/outer_fragment"
 import "../foundations/contraction"
 import "../foundations/fibrancy_transfer"
 import "../foundations/bridge_equivalence"
-import "outer_unit_reduction"
+import "replacement_unit_reduction"
 
 {` The actual identity patch on an arbitrary native fibrancy bridge. `}
 def NativePatchBoundary : Type ≔ sig (

@@ -18,7 +18,7 @@ import "../foundations/dependent_equality"
 import "../boundary/compatible_sections"
 import "forward_specs"
 import "abstract_forward_family"
-import "abstract_bridge"
+import "abstract_forward_bridge"
 
 def abstract_square_previous : Dim ≔ suc. zero.
 

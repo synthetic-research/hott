@@ -1,5 +1,5 @@
 import "../foundations/outer_fragment"
-import "../comparison/native_identity_patch"
+import "../comparison/native_identity_replacement"
 
 {` Test conversion of the entire native patch, not propositional eta. `}
 def bad_native_identity_patch (r : NativePatchBoundary)

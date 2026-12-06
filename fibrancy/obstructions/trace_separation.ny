@@ -17,7 +17,7 @@ import "../comparison/endpoint_replacement"
 import "../comparison/forward"
 import "../comparison/backward"
 import "root_eta"
-import "observation_reflection"
+import "observation_injectivity"
 
 {` The trace language of XXXVII-F terminates in contractible
 tuples. Thus reflection of its pointwise equalities is not a

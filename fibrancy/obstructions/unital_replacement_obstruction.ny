@@ -4,7 +4,7 @@ import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/unital_replacement"
 import "root_eta"
-import "weak_hereditary_square"
+import "bridge_selection_square"
 
 {` The unit is a substantive strengthening. In the existing weak
 family there is a complete depth-zero replacement and fillers at

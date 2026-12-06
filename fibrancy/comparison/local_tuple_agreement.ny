@@ -1,7 +1,7 @@
 import "../foundations/outer_fragment"
 import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../comparison/backward_specs"
+import "backward_specs"
 import "../boundary/compatible_sections"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"

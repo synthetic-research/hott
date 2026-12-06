@@ -11,7 +11,7 @@ import "observation_families"
 import "abstract_forward_family"
 import "abstract_backward_family"
 import "abstract_backward_grid"
-import "abstract_bridge"
+import "abstract_forward_bridge"
 import "abstract_backward_bridge"
 
 {` One present direction supplies both local observation/comparison

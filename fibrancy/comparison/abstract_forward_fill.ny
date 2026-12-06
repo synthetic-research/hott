@@ -4,9 +4,9 @@ import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "comparison_tower"
 import "abstract_forward_family"
-import "abstract_bridge"
-import "abstract_square"
-import "abstract_cube"
+import "abstract_forward_bridge"
+import "abstract_forward_square"
+import "abstract_forward_cube"
 import "cube_dimensions"
 
 def abstract_fill1 : FillAt (suc. zero.) AbstractForwardFamily
