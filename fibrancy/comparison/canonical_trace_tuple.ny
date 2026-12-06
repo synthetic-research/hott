@@ -9,6 +9,7 @@ import "../boundary/parameter_factor"
 import "../boundary/compatible_sections"
 import "comparison_tower"
 import "fresh_child_uniform"
+import "observation_families"
 import "local_tuple_agreement"
 import "recursive_tuple_trace"
 

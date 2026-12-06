@@ -243,3 +243,145 @@ calculation above are elementary applications of the
 adjunctions of our proposed marked functor; no novelty
 claim or attribution of this particular construction
 to displayed type theory is made.
+
+## 6. XXXVIII-C — fresh and present request schedules
+
+The consolidated run 47656414444's lint job 146103751890
+reports E0300 at three occurrences of CompatibleSectionFamily
+in canonical_trace_tuple.ny. The old #9 lint gave the same
+diagnostic. Add its explicit declaring import observation_families.
+No changes to the theorem or expected outcome. The check job
+was still running at preparation.
+
+### Explicit generalized request contexts
+
+To make D^k concrete, write r=k+1 for k child requests followed
+by the marked local request. At residual dimension m an element
+of W_(d,k)(A) is a chain with initial element a in A(m+r),
+together with k dependent child inputs at dimensions
+m+r-1,...,m+1, and a local input at m. At each step the
+input's projection is the current marked base and the next
+base is c of that input. This is just the elementwise formula
+for Sigma_c q_C^* j^*, iterated, then q_d^* j^*.
+For a residual substitution beta:l->m, restrict a along
+beta+id_r, the first child input along beta+id_(r-1),
+and successively the remaining inputs along the indicated
+extensions, ending with beta on the final local input.
+Naturality of q_C,c,q_d makes the whole restricted chain
+well typed. The identity and composition laws follow from
+the same laws for these extended substitutions and the
+presheaves. This is typed data with an actual chain of
+dependent inputs, not a list of independent indices.
+
+For A a representable y_(n,s) the underlying initial
+element is a substitution alpha:m+r->n (and its prescribed
+base restriction). Split the last r input variables from
+the residual m. Since C is semicartesian, the occurrence
+of each marked input variable in alpha determines a
+partial injection J from the r marked indices to the n
+output positions. Remove the |J| occupied output positions.
+The remaining ordered output list beta:m->n-|J| contains
+only constants and residual distinct variables. Conversely
+insert each marked variable in its J-position and leave
+beta's entries in order. These constructions are inverse.
+Precomposition by gamma+id_r preserves J and replaces beta
+by beta gamma. Thus for every r, not just r=1, the marked
+restriction of a representable is a coproduct of
+representables indexed by partial injections:
+    (D_cube^r)^* y_n ~= sum_J y_(n-|J|).
+Here D_cube adds a last cube coordinate and is not the
+dependent request functor D. In the slice the corresponding
+representables have base restriction along the insertion/
+degeneration map (with residual identity), just as for
+the one-mark decomposition of XXXVII-I. Child/local input
+fibres lie over these summands; they need not themselves
+be representable, finite, or freely generated at the top
+cell. This distinction rules out checking just generic
+top-dimensional input values.
+
+A marked variable absent from J is a fresh-axis request;
+one present in J selects an original axis. In particular
+arbitrarily long fresh-only chains occur already at n=0.
+Residual maps cannot change J, but can replace residual
+coordinates by constants. If B is the union of prescribed
+faces (i,e) of y_n, alpha factors through B exactly when
+at least one prescribed output i is the constant e in
+alpha. In the J-summand the occupied output positions
+cannot meet that condition. For the other positions,
+membership is the corresponding face-union predicate on
+beta. Thus W_(d,k)(B) inside W_(d,k)(A) has an explicit
+boundary test on the initial substitution, independently
+of the missing interior or the later input choices.
+This membership is stable under residual substitution.
+Its complement is not: a residual variable can become
+a prescribed constant. A decoder cannot treat interior
+and boundary as unrelated presheaves.
+
+### Relative decoder criterion with a crossing law
+
+For a representable with prescribed face union, an
+answer rule on each generalized request may dispatch on
+the decidable membership test above. Use the prescribed
+answer if on B and a proposed local answer otherwise.
+The resulting function is natural if and only if it
+satisfies the following remaining tests, in addition
+to the given boundary answer's naturality:
+  (i) interior to interior restrictions commute with
+      the proposed answer;
+  (ii) interior to boundary restrictions of that answer
+       equal the prescribed answer at the restricted
+       request, in the actual dependent local fibre.
+Boundary to interior is impossible. This follows by
+exhausting the cases for each residual substitution.
+The criterion is necessary and sufficient at each k,d,
+and the relative assembly bijection of section 3 then
+gives an external decoder preserving the prescribed
+boundary literally as a map. It does not require
+equality of whole completed higher witnesses. For
+terminal local families both tests hold by uniqueness,
+using their unique sections. For nonterminal families,
+including a prospective tagged interpretation, the
+crossing law cannot be omitted. Resetting hidden data
+on the complement alone is not generally natural.
+This is a typed external decoder criterion, not a
+native constructor or a decidable checker for arbitrary
+answer functions.
+
+### Native mixed schedule calibration
+
+New comparison/mixed_observation_requests.ny uses two
+internal mark constructors and an inductive RequestPlan.
+Present steps select the outermost existing axis via
+present_cell / present_cell_actual; fresh steps take
+the degenerate complete cell (r,r,rel r) and, when
+evaluating a supplied witness, (w,w,rel w). In particular
+degeneration is of the *whole prescribed boundary state*
+rather than of chosen vertices. At each step the
+DirectFreshParam type carries the complete dependent
+parameter grid over that cell. direct_interchange and
+dec_apply_n give the same base transition for request
+construction and actual witness evaluation. Local
+terminal requests use complete compatible tuples,
+and child requests use the actual forward/backward
+paired child maps with their inverse-image paths.
+The internal schedule length decreases even when the
+boundary dimension is unchanged. request_centre
+computes the answer with no native interior input;
+request_centre_agrees uses local contraction to compare
+with an existing native evaluation. fresh_request_depth
+checks the unchanged dimension at any internal fuel.
+Four specialisations use the actual cell observation maps.
+This is a candidate native calibration pending pinned CI.
+No new axiom, hole, or altered expected outcome.
+
+Scope: these schedules consume outermost present axes
+in order, and introduce fresh degenerate marks. They
+do not yet compile every partial injection with arbitrary
+residual substitutions into native request syntax, or
+assemble a native witness from the resulting answers.
+The external factorisation is a guide for that step.
+One must validate the crossing law and all native
+higher comatch reductions, or specify an independent
+stratified calculus where the decoder is a genuine
+introduction rule. Semantic uniqueness cannot be used
+as a substitute for this computation.

@@ -185,6 +185,7 @@
       "comparison/local_tuple_agreement.ny": {"flags": "parametric"},
       "comparison/recursive_tuple_trace.ny": {"flags": "parametric"},
       "comparison/canonical_trace_tuple.ny": {"flags": "parametric"},
+      "comparison/mixed_observation_requests.ny": {"flags": "parametric"},
       "obstructions/trace_separation.ny": {"flags": "parametric"},
       "obstructions/marked_axis_probes.ny": {"flags": "parametric"},
       "obstructions/named_square_code.ny": {"flags": "parametric"},
