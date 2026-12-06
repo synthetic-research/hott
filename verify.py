@@ -448,7 +448,7 @@ def check(args, report, refuse):
 
 # Narya reformats each file named on its command line that it accepts, in place.
 FORMAT_FLAGS = ["-source-only", "-no-write-compiled"]
-DIFF_LINES = 40
+DIFF_LINES = 500
 
 
 def format_sources(args, refuse):

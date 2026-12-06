@@ -422,3 +422,46 @@ its first errors. Exact-head CI remains necessary, including
 canonical layout and the verifier replay. No new mathematical
 hypothesis, specialised unit, or all-dimensional comparison
 filler is claimed.
+
+## XXXVI-H — checked coherence baseline; canonical layout
+
+Exact-head run 47635212688 at 35d2c369 passed the mathematical
+check: 167/167 expected outcomes at pinned Narya 900e3a04.
+In particular boundary/unital_replacement.ny (including XXXVI-F),
+comparison/outer_unit_reduction.ny and
+comparison/replacement_fresh_unit.ny all passed. The verifier
+change also passed 49/49 archived replay cases on
+checkpoint-xv-import. The verification_check artifact is
+15981527981, checked-source 15981557790, and verification_replay
+15982125096. The formatter accepted all 158 expected-accept
+sources and reported canonical layout differences in four files
+only. This is not a failed proof check.
+
+Consequently the following are now checked, not merely candidates:
+the four nondegenerate fresh local transport/lift pair units of
+the actual replacement first components (XXXVI-D); the conditional
+outer-unit decomposition using ordinary congruence, explicit native
+packing, and the actual first-component path (XXXVI-E/G); and the
+one-sided/two-sided unit reductions (XXXVI-F). The specialised
+outer identity-code extensionality, native identity-patch forwarding
+and dependent code-unit hypotheses remain uninhabited here.
+No unconditional comparison successor follows from the new lemmas.
+
+Apply every complete, visible canonical-format hunk from lint job
+146036738966, checking that the four Narya files differ only by
+whitespace. The diagnostics truncated three files' remaining diffs
+(19, 210 and 256 additional lines in the original output); those
+are not guessed. Increase the per-file displayed diff limit from
+40 to 500 lines so the next run can expose the remaining layout
+changes in full. This affects diagnostic verbosity only, not
+compiler inputs or any acceptance criterion. No theorem terms,
+manifest entries, compiler pin, or CI workflow changed.
+
+This iteration consolidates the checked mathematics rather than
+adding another speculative interface. Exact-head formatting/check
+and archived replay still need to pass at the new commit. The next
+mathematical experiment should target a native outer-unit witness
+or a counterexample, not another conditional reduction: the local
+pair equalities do not establish a recursive child equality or
+outer extensionality. A weaker diagonal-lift construction remains
+a legitimate alternative if the outer unit is too strong.

@@ -71,15 +71,14 @@ this gives the complete native square over the exact input base
 bridge and both independently specified endpoint witnesses. `}
 def unital_replace_next (G : Family) (h : UnitalEndpointReplacement G)
   (r : BoundaryBase (boundary_family G))
-  (w : BoundaryFibre (boundary_family G) r)
-  (a : BoundaryFibre G (r .s0)) (b : BoundaryFibre G (r .s1))
+  (w : BoundaryFibre (boundary_family G) r) (a : BoundaryFibre G (r .s0))
+  (b : BoundaryFibre G (r .s1))
   : rel (BoundaryFibre G) (r .s2) a b
   ≔
   let q ≔ swap_boundary_base G r in
   sym (unital_transverse G h q (sym w) a b)
 
-def unital_replace_next_unit (G : Family)
-  (h : UnitalEndpointReplacement G)
+def unital_replace_next_unit (G : Family) (h : UnitalEndpointReplacement G)
   (r : BoundaryBase (boundary_family G))
   (w : BoundaryFibre (boundary_family G) r)
   : eq (BoundaryFibre (boundary_family G) r)
@@ -88,8 +87,8 @@ def unital_replace_next_unit (G : Family)
   let q ≔ swap_boundary_base G r in
   outer.ap (BoundaryFibre (boundary_family G) q)
     (BoundaryFibre (boundary_family G) r) (z ↦ sym z)
-    (unital_transverse G h q (sym w) (q .s2 .z0) (q .s2 .z1))
-    (sym w) (unital_transverse_unit G h q (sym w))
+    (unital_transverse G h q (sym w) (q .s2 .z0) (q .s2 .z1)) (sym w)
+    (unital_transverse_unit G h q (sym w))
 
 def unital_boundary (G : Family) (h : UnitalEndpointReplacement G)
   : UnitalEndpointReplacement (boundary_family G)
@@ -122,8 +121,8 @@ def successor_from_unital (n : Dim) (G : Family)
   : FillAt (suc. n) G
   ≔ fill_from_unital (boundary_n n G) (unital_at_n n G h) f
 
-def all_fillers_from_unital (G : Family)
-  (h : UnitalEndpointReplacement G) (f : FillAt zero. G) (n : Dim)
+def all_fillers_from_unital (G : Family) (h : UnitalEndpointReplacement G)
+  (f : FillAt zero. G) (n : Dim)
   : FillAt n G
   ≔ match n [
 | zero. ↦ f
@@ -134,9 +133,11 @@ sufficient for the original two-sided unit; no extensionality of
 functions or native codata is used in this reduction. `}
 def OneSidedUnitalReplacement (G : Family) : Type ≔ sig (
   source : (r : BoundaryBase G) → BoundaryFibre G r →
-           (a : G .fibre (r .s0)) → rel (G .fibre) (r .s2) a (r .z1),
+           (a : G .fibre (r .s0))
+           → rel (G .fibre) (r .s2) a (r .z1),
   target : (r : BoundaryBase G) → BoundaryFibre G r →
-           (b : G .fibre (r .s1)) → rel (G .fibre) (r .s2) (r .z0) b,
+           (b : G .fibre (r .s1))
+           → rel (G .fibre) (r .s2) (r .z0) b,
   source_unit : (r : BoundaryBase G) (w : BoundaryFibre G r)
                 → eq (BoundaryFibre G r) (source r w (r .z0)) w,
   target_unit : (r : BoundaryBase G) (w : BoundaryFibre G r)

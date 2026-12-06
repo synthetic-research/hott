@@ -16,11 +16,10 @@ import "backward"
 {` A self-patch on a complete local pair is the identity when its two
 endpoint cancellation codes have been proved reflexive as PAIRS.
 This uses no extensionality and no equality of codata. `}
-def replace_pair_self (X0 X1 : Type) (X2 : Br Type X0 X1)
-  (P0 : X0 → Type) (P1 : X1 → Type)
-  (P2 : Br ((X ↦ X → Type) : Type → Type) X2 P0 P1)
-  (u0 : Pair X0 P0) (u1 : Pair X1 P1)
-  (k0 : PairCode X0 P0 u0 u0) (k1 : PairCode X1 P1 u1 u1)
+def replace_pair_self (X0 X1 : Type) (X2 : Br Type X0 X1) (P0 : X0 → Type)
+  (P1 : X1 → Type) (P2 : Br ((X ↦ X → Type) : Type → Type) X2 P0 P1)
+  (u0 : Pair X0 P0) (u1 : Pair X1 P1) (k0 : PairCode X0 P0 u0 u0)
+  (k1 : PairCode X1 P1 u1 u1)
   (h0 : eq (PairCode X0 P0 u0 u0) k0 (rfl., rfl.))
   (h1 : eq (PairCode X1 P1 u1 u1) k1 (rfl., rfl.))
   (w : rel Pair X2 P2 u0 u1)
@@ -32,22 +31,21 @@ def replace_pair_self (X0 X1 : Type) (X2 : Br Type X0 X1)
   let Z ≔ rel Pair X2 P2 u0 u1 in
   let i0 : K0 ≔ (rfl., rfl.) in
   let i1 : K1 ≔ (rfl., rfl.) in
-  let F : K0 → K1 → Z ≔ a b ↦
-    replace_pair_endpoints X0 X1 X2 P0 P1 P2 u0 u0 u1 u1 a b w in
-  eq.cat Z (F k0 k1) (F i0 k1) w
-    (outer.ap K0 Z (a ↦ F a k1) k0 i0 h0)
+  let F : K0 → K1 → Z
+    ≔ a b ↦ replace_pair_endpoints X0 X1 X2 P0 P1 P2 u0 u0 u1 u1 a b w in
+  eq.cat Z (F k0 k1) (F i0 k1) w (outer.ap K0 Z (a ↦ F a k1) k0 i0 h0)
     (outer.ap K1 Z (F i0) k1 i1 h1)
 
 def replace_pair_self_reversed (X0 X1 : Type) (X2 : Br Type X0 X1)
   (P0 : X0 → Type) (P1 : X1 → Type)
-  (P2 : Br ((X ↦ X → Type) : Type → Type) X2 P0 P1)
-  (u0 : Pair X0 P0) (u1 : Pair X1 P1)
-  (k0 : PairCode X0 P0 u0 u0) (k1 : PairCode X1 P1 u1 u1)
+  (P2 : Br ((X ↦ X → Type) : Type → Type) X2 P0 P1) (u0 : Pair X0 P0)
+  (u1 : Pair X1 P1) (k0 : PairCode X0 P0 u0 u0) (k1 : PairCode X1 P1 u1 u1)
   (h0 : eq (PairCode X0 P0 u0 u0) k0 (rfl., rfl.))
   (h1 : eq (PairCode X1 P1 u1 u1) k1 (rfl., rfl.))
   (w : rel Pair X2 P2 u0 u1)
   : eq (rel Pair X2 P2 u0 u1)
-      (replace_pair_endpoints_reversed X0 X1 X2 P0 P1 P2 u0 u0 u1 u1 k0 k1 w) w
+      (replace_pair_endpoints_reversed X0 X1 X2 P0 P1 P2 u0 u0 u1 u1 k0 k1
+         w) w
   ≔
   let K0 ≔ PairCode X0 P0 u0 u0 in
   let K1 ≔ PairCode X1 P1 u1 u1 in

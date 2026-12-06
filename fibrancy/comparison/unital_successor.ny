@@ -51,10 +51,12 @@ def comparison_fillers_from_units (u : ForwardReplacementUnit)
   (v : BackwardReplacementUnit)
   : ComparisonFillers
   ≔ (
-  forward ≔ all_fillers_from_unital ForwardFamily
-    (forward_unital_replacement u) forward_centre,
-  backward ≔ all_fillers_from_unital BackwardFamily
-    (backward_unital_replacement v) backward_centre)
+  forward ≔
+    all_fillers_from_unital ForwardFamily (forward_unital_replacement u)
+      forward_centre,
+  backward ≔
+    all_fillers_from_unital BackwardFamily (backward_unital_replacement v)
+      backward_centre)
 
 def comparison_bisim_from_units (u : ForwardReplacementUnit)
   (v : BackwardReplacementUnit)

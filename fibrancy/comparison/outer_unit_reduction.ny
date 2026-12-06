@@ -23,21 +23,19 @@ def IdentityCode (A : Type) (f : isFibrant A) : Type
   ≔ FibrancyComparison A A (id_eqv A) f f
 
 def IdentityCodeOuterUnit : Type
-  ≔ (A : Type) (f : isFibrant A) (k : IdentityCode A f)
-    → ComparisonObsEq (IdentityComparisonState A f f) k
-        (comparison_refl A f)
+  ≔ (A : Type) (f : isFibrant A) (k : IdentityCode A f) →
+    ComparisonObsEq (IdentityComparisonState A f f) k (comparison_refl A f)
     → eq (IdentityCode A f) k (comparison_refl A f)
 
-def identity_patch (A0 A1 : Type) (A2 : Br Type A0 A1)
-  (f0 : isFibrant A0) (f1 : isFibrant A1)
-  (w : Br isFibrant A2 f0 f1)
+def identity_patch (A0 A1 : Type) (A2 : Br Type A0 A1) (f0 : isFibrant A0)
+  (f1 : isFibrant A1) (w : Br isFibrant A2 f0 f1)
   : Br isFibrant A2 f0 f1
-  ≔ replace_fibrancy_endpoints A0 A1 A2 f0 f1 f0 f1
-      (comparison_refl A0 f0) (comparison_refl A1 f1) w
+  ≔ replace_fibrancy_endpoints A0 A1 A2 f0 f1 f0 f1 (comparison_refl A0 f0)
+      (comparison_refl A1 f1) w
 
 def identity_patch_reduce (A0 A1 : Type) (A2 : Br Type A0 A1)
-  (f0 : isFibrant A0) (f1 : isFibrant A1)
-  (k0 : IdentityCode A0 f0) (k1 : IdentityCode A1 f1)
+  (f0 : isFibrant A0) (f1 : isFibrant A1) (k0 : IdentityCode A0 f0)
+  (k1 : IdentityCode A1 f1)
   (h0 : eq (IdentityCode A0 f0) k0 (comparison_refl A0 f0))
   (h1 : eq (IdentityCode A1 f1) k1 (comparison_refl A1 f1))
   (w : Br isFibrant A2 f0 f1)
