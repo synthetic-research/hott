@@ -151,6 +151,10 @@
       "obstructions/weak_total_square.ny": {"flags": "parametric"},
       "boundary/fresh_input_pair.ny": {"flags": "parametric"},
       "comparison/fresh_child_endpoints.ny": {"flags": "parametric"},
+      "boundary/direct_fresh_axes.ny": {"flags": "parametric"},
+      "boundary/direct_fresh_parameters.ny": {"flags": "parametric"},
+      "comparison/cube_recursive_first.ny": {"flags": "parametric"},
+      "comparison/cube_seed_assembly.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

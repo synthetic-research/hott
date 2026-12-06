@@ -25,3 +25,4 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXX](CHECKPOINT-XXX.md)
 - [Checkpoint XXXI](CHECKPOINT-XXXI.md)
 - [Checkpoint XXXII](CHECKPOINT-XXXII.md)
+- [Checkpoint XXXIII](CHECKPOINT-XXXIII.md)

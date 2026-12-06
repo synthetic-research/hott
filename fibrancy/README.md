@@ -48,8 +48,8 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 34 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 50 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 36 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 52 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 122 modules are registered for verification; none was discarded.
+All 126 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -195,6 +195,17 @@ All 122 modules are registered for verification; none was discarded.
   the fresh identity method's input; evaluation still needs the earlier
   supplied comparison sections. The full cube attempt remains unchecked
   (see checkpoint XXXII for the resource-bound experiment).
+
+- [Direct fresh axes](boundary/direct_fresh_axes.ny) and
+  [direct fresh parameters](boundary/direct_fresh_parameters.ny):
+  invertible whole-family axis exchange without evaluating inverse
+  equivalence witnesses, with complete fresh parameter packing.
+  [Recursive cube first](comparison/cube_recursive_first.ny) constructs
+  all twenty first-component methods from a depth-two section, with
+  actual local providers and recursive child. [Conditional seed assembly](comparison/cube_seed_assembly.ny)
+  checks all forty methods using a supplied cube for the fresh methods.
+  The independent recursive dependent comparison component has not yet
+  completed within the local resource bound.
 
 ## Verification and history
 
