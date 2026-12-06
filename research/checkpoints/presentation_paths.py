@@ -24,8 +24,7 @@ def functor(e, d, x):
 
 def conjugate(e, structure):
     return tuple(
-        tuple(functor(e, d, structure[d][x]) for x in inv)
-        for d, inv in enumerate(inverse(e))
+        tuple(functor(e, d, structure[d][x]) for x in inv) for d, inv in enumerate(inverse(e))
     )
 
 
@@ -74,7 +73,9 @@ def check():
     assert not morphism(e, ID, ID)
     assert morphism(e, ID, conjugate(e, ID))
     assert conjugate(e, ID) != ID
-    print(f"{len(structures)} structures; {len(final)} final structures; {len(AUT)} bare automorphisms")
+    print(
+        f"{len(structures)} structures; {len(final)} final structures; {len(AUT)} bare automorphisms"
+    )
     print(f"{laws} conjugation laws; {pairs} final pairs; {candidates} candidate maps")
     print("one structured equivalence per final pair; fixed-boundary bare path changes child")
 
