@@ -12,7 +12,7 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 **Previous research target (paused):** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a given witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into `isFibrant` witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
 
-Research proceeds under the [research protocol](research/PROTOCOL.md): each increment states its hypothesis and is approved before it starts. The research is suspended: numbered checkpoints stopped after XXXIX, and the [retrospective](research/RETROSPECTIVE.md) of the whole investigation records the decision and the condition for resuming. No research direction is approved.
+Research proceeds under the [research protocol](research/PROTOCOL.md). Exploration is open, and an increment testing one hypothesis is approved before it starts. Formal research is suspended: numbered checkpoints stopped after XXXIX, and the [retrospective](research/RETROSPECTIVE.md) records the decision and the condition for resuming. No research direction is approved. Findings from exploration that are worth keeping are in the [reading notes](research/READING.md).
 
 ## Current theory
 

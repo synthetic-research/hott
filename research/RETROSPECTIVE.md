@@ -2,7 +2,7 @@
 
 6 December 2026. Part 4 records the owner's decision. This retrospective authorises no research.
 
-This retrospective covers the whole investigation and ends with a decision on whether and how to continue, as the [research protocol](PROTOCOL.md) requires. It starts by comparing our target with what the authors of higher observational type theory (HOTT) have built themselves, because that comparison decides whether the target is worth pursuing at all.
+This retrospective covers the investigation recorded in this repository and ends with a decision on whether and how to continue, as the [research protocol](PROTOCOL.md) requires. Earlier foundational investigations preceded this repository and are not covered. It starts by comparing our target with what the authors of higher observational type theory (HOTT) have built themselves, because that comparison decides whether the target is worth pursuing at all.
 
 ## 1. Our target and the HOTT authors' construction
 
@@ -56,7 +56,7 @@ Our target, `ComparisonDiagonalLifts`, is equivalent to `ComparisonBisimulation`
 Our own conclusions from the sources above:
 
 - **Strong fibrancy is a model, not a route to computation.** Its README describes it as a model. As written, its universe transport one level up is stuck on the axioms. Making those axioms compute would itself need transport in the universe, which is the operation being defined. As far as we can see, that is circular.
-- **Transport in the universe is the open problem.** Univalence itself is handled: by glue in native HOTT, and for bridges and squares in parametric mode. No source we have checked moves a correspondence along a square, let alone along higher cubes uniformly in dimension. Our work, the authors' weak-fibrancy file and their strong route all stop there.
+- **Transport in the universe is the open problem.** Univalence itself is handled: by glue in native HOTT, and for bridges and squares in parametric mode. No source we have checked moves a correspondence along a square by an operation that computes. The strong route defines one, but one level up it is stuck on axioms (section 1.4); the authors' weak-fibrancy file and our own work do not define one. All three stop there.
 - **The axioms carry computation in this proof.** `Gel_η`, `ua_contract` and `sfib_prop` feed the universe's higher transports. Whether another implementation can avoid them is the open problem again.
 - **The main obstacle** to a computational HOTT is making transport and lifting in the universe compute uniformly in every dimension.
 
@@ -84,13 +84,14 @@ The investigation set out to find a definitive computational foundation of homot
 | No separately postulated interval or shapes as the fundamental representation of identity | Essential, as part of the objective |
 | Few primitives, elegance, a practical implementation | Desirable |
 
-Three clarifications:
+Four clarifications:
 
 - **Higher structure is not excluded.** Higher identity types are higher-dimensional in any theory. The objective excludes postulating a geometry first and defining identity from it. Higher structure may arise from identity itself, and a theory may have geometric models.
 - **No particular shape is required.** In HOTT an identification between identifications is a square whose other two sides are reflexivities, and iterating identity gives cubes. Narya's documentation says that this structure "emerges automatically" rather than being stipulated ([documentation][narya-cubes]). In the HoTT book, iterated identity types are globular instead. HOTT's choice is well motivated, but nothing we know shows that it is forced.
-- **Univalence need not be definitional.** Transport along an equivalence must compute. Making the universe's identity types judgementally equal to types of equivalences is a design choice that the objective does not require.
+- **Univalence need not be definitional.** Transport along an equivalence must compute. Making the universe's identity types judgementally equal to types of equivalences is a design choice that the objective does not require. Nor must every law hold judgementally. Canonicity asks that closed terms evaluate, and an eliminator applied to a variable may stay stuck. Which elimination and coherence laws hold judgementally, and which only up to identification, is part of the design: the `J` in Narya's tests, for instance, computes on reflexivity only up to identification (section 3.1).
+- **The requirements are tests, not a method.** They say what a finished theory must satisfy, not where it must start. A theory could begin from quite different mathematical objects and recover types, identity and the universe afterwards.
 
-Whether identity and higher structure could themselves arise from a more primitive notion of computation or interaction is open. It is not part of the objective, and it is not being pursued.
+Whether identity and higher structure could themselves arise from a more primitive notion of computation or interaction is open. It is not part of the objective. It may be explored informally under the [research protocol](PROTOCOL.md), but no research on it is active.
 
 We score theories and their implementations separately. Narya, for instance, has `Type : Type`, which HOTT as a theory need not have. Four approaches stand in different relations to the objective:
 
@@ -114,7 +115,7 @@ Checkpoints I to XIV have no notes in this repository. Their surviving results:
 - **The indexed M-type obstruction (IV–VI)** refutes, for crisp hypotheses in a modal extension, a componentwise higher-bisimulation principle that the fibrancy repository proposes for indexed M-types ([technical note](../obstruction/TECHNICAL-NOTE.md)).
 - **Later checkpoints before XV** left results in the fibrancy development, but no notes.
 
-The review that proposed this retrospective listed "stellar resolution" as a phase. Nothing in this repository records it, so it cannot be assessed here.
+The review that proposed this retrospective listed "stellar resolution" as a phase. That work belongs to the earlier investigations that preceded this repository, and this retrospective does not cover it.
 
 ### 3.2 The phases
 
@@ -125,7 +126,7 @@ The review that proposed this retrospective listed "stellar resolution" as a pha
 - **Extension over a given bridge, and explicit cubes (XXXI–XXXV).** Established: a successor conditional on fixed-endpoint replacement, and complete forward and backward fillers at dimension three after a refactoring (XXXIV, XXXV). Refuted: the generic successor (XXXI). Direct attempts at the cube exhausted memory without a type error. Stopped by choice: "Rather than indefinitely accumulating separate finite-dimensional fillers, seek an internal dimension-uniform interpretation" (XXXV).
 - **A conditional uniform successor (XXXVI–XXXVII).** Established in Narya: a dimension-uniform successor, and hence all fillers and the bisimulation, conditional on two unit laws for the existing replacement algorithms (XXXVI). The unit laws were never proved. Refuted: generic unital replacement, uniform reflection through the forgetful observations (XXXVII-A) and unrestricted trace reflection (XXXVII-G). XXXVII then built external semantics in which the unit laws hold, conditional on an unproved identification with Narya's native codata, and a stratified universe on paper. It stopped when its scope was frozen at XXXVII-N, without a model separating the unit laws from the target.
 - **Observation machines (XXXVIII).** Hypothesis: extend a given witness over a given boundary through finite requests, decoders and certificates. Established: assembly and decoder constructions on paper, native calibrations at fixed dimensions, and a decision procedure for crossing certificates in a restricted request language. Stopped at the realisation gap: the weakest realisation interface "is mutually derivable with ComparisonDiagonalLifts" (XXXVIII-N), and the generic inference from certificates to realisation is refuted in Narya.
-- **An independent calculus (XXXIX).** Hypothesis: a stratified semantic calculus whose inner identity is independent of native Narya. Every result is on paper or in a finite script; no Narya file changed. Established: identity and universes at the set and groupoid levels, a local coherence compiler with decidable conversion given `J`, an exact eliminator for set actions, and structural actions up to groupoids. Negative: the observation construction cannot generate homotopy beyond the truncation level of its local data (C); `J` at `ua(swap)` is stuck under the obvious rules (E); no choice of observation structure can be natural under all equivalences (J); unrestricted motives make relative equivalence induction false (K); and if families must have invertible restrictions, every closed universe is constant (L). Stopped when the protocol paused the research.
+- **An independent calculus (XXXIX).** Hypothesis: a stratified semantic calculus whose inner identity is independent of native Narya. Every result is on paper or in a finite script; no Narya file changed. Established: identity and universes at the set and groupoid levels, a local coherence compiler with decidable conversion given `J`, an exact eliminator for set actions, and structural actions up to groupoids. Negative: the cofree observation construction cannot generate homotopy beyond the truncation level of its local data (C); `J` at `ua(swap)` is stuck under the obvious rules (E); on an equivalence component that is not contractible, no choice of final structure is natural under all equivalences (J); unrestricted motives make relative equivalence induction false (K); and in the set-valued presheaf setting where every admissible family has invertible restrictions, a closed universe that is itself admissible is constant (L). Stopped when the protocol paused the research.
 
 ### 3.3 What the phases add up to
 
@@ -133,7 +134,16 @@ The review that proposed this retrospective listed "stellar resolution" as a pha
 - **Negative.** Every refutation checked in Narya is of a generic principle, and each note says that the actual comparison families stay open. The barriers in XXXIX are semantic arguments.
 - **Reformulations.** At least four checked results restate the open problem in an equivalent form: the filler tower (XVII), the split form (XXI), diagonal lifts (XXII) and the realisation interface (XXXVIII-N). The protocol now counts such a reformulation as no reason to continue.
 - **Advantage over existing theories.** No note claims one. XXXIX measured itself against cubical type theory and declined to claim an alternative: "We should not claim an alternative foundation merely because we can execute one transport operation" (XXXIX-E).
-- **Convergence.** The last phases reached the problem that part 1 found upstream. Local data of bounded truncation level cannot generate higher homotopy (XXXIX-C). No choice of observation structure is natural under all equivalences (XXXIX-J). A universe of families with invertible restrictions is constant (XXXIX-L). What remains in each case is transport in a univalent universe.
+- **Convergence.** The last phases reached the problem that part 1 found upstream, through three results whose scope matters:
+  - The cofree observation construction is a limit, and limits preserve truncation, so it cannot generate homotopy beyond that of its local data (XXXIX-C). Free constructions are not limited in this way: the circle is a pushout of sets.
+  - On an equivalence component that is not contractible, no choice of final structure is natural under all equivalences (XXXIX-J). The argument concerns a natural choice, not whether each type has such a structure.
+  - In the set-valued presheaf setting where every admissible family has invertible restrictions, a closed universe that is itself admissible is constant (XXXIX-L).
+
+  Each constrains a construction we proposed, not HOTT. What remains in each case is transport in a univalent universe.
+
+### 3.4 Method
+
+The phases repeatedly followed one pattern. A new construction was translated into the existing obligation, the structures that obligation needs were rebuilt in its terms, and the original difficulty reappeared. The four reformulations above are instances. So was our reading of other fields before the decision, which judged each idea by whether it already supplied the missing operation. Translating early ensures that every idea is checked against the obligation, but it also stops an idea from changing how the problem is posed. The requirements in part 2 are tests for a finished theory, to be applied at the end, not a filter on which mathematics is worth studying.
 
 ## 4. Decision
 
@@ -141,13 +151,13 @@ The review that proposed this retrospective listed "stellar resolution" as a pha
 
 - **The research is suspended, not closed and not refuted.** We have not found the foundation we were looking for, and nothing we have shown rules it out: our negative results (part 3) concern particular constructions, not the objective.
 - **HOTT remains the most developed candidate, not the objective.** Its crux is open: transport and lifting in the universe have no operation that computes in every dimension.
-- **Nothing is active.** `ComparisonDiagonalLifts` stays paused, no numbered checkpoints are added and no research direction is approved. Nothing else should depend on this research, and this repository stays as a record.
-- **Alternatives were considered.** Before this decision we reviewed two rounds of proposals:
-  - higher-dimensional rewriting, strictification, univalent completion, algebraic weak factorisation systems, reversible computation and game semantics;
-  - fields further afield: formal integrability of differential equations, discrete integrable systems, Mal'cev algebras, renormalisation, algebraic statistics, quantum error correction, homological perturbation, Hensel lifting, model-theoretic amalgamation, Tannakian reconstruction and distributed computing, and also gauge fixing, Tarski's high-school algebra problem, strict higher groupoids, geometric group theory and agreement testing on high-dimensional expanders.
-
-  None identified a result or mechanism that makes transport in the universe compute without a postulated interval, so none is a hypothesis under the [research protocol](PROTOCOL.md).
-- **Resuming.** Research resumes only with a concrete mechanism, theorem or counterexample, our own or published by others, that materially changes what we know about making the universe compute in every dimension without a postulated interval, through HOTT or any other route. It then goes through the research protocol like any increment. Asking the HOTT authors about unpublished work is worthwhile only then, and needs the owner's approval.
+- **Nothing is active.** `ComparisonDiagonalLifts` stays paused, no numbered checkpoints are added and no research direction is approved. Nothing else should depend on this research, and this repository stays as a record. Exploration may continue under the [research protocol](PROTOCOL.md); it does not resume the research.
+- **What has and has not been examined.** Our work falls into four categories:
+  - **Refuted:** the generic principles refuted in Narya and the semantic barriers of XXXIX, each with the scope given in part 3. The actual comparison families stay open.
+  - **Investigated without success:** the comparison route (XV–XXXVIII) and the independent calculus (XXXIX).
+  - **Read about, with no application found:** ideas from other fields, from higher-dimensional rewriting to model-theoretic amalgamation, discussed in two rounds before this decision. None was developed into a proposal, so none is refuted. Those worth keeping are in the [reading notes](READING.md).
+  - **Unexplored:** everything else, which is far larger than what we investigated.
+- **Resuming.** Formal research resumes only with a concrete mechanism, theorem or counterexample, our own or published by others, that materially changes what we know about making the universe compute in every dimension without a postulated interval, through HOTT or any other route. A precise hypothesis short of that can be tested as an increment, with the owner's approval. Asking the HOTT authors about unpublished work is worthwhile only on resumption, and needs the owner's approval.
 - **Practical work need not wait.** An interval-free interface over a cubical core, or a cubical type theory used directly, is available now. Choosing between them, on maturity, libraries, performance and fit, is a separate decision that this retrospective does not make.
 
 [narya]: https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb
