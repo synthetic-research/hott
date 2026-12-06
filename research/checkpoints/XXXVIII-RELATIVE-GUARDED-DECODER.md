@@ -472,3 +472,123 @@ outcomes, including the arbitrary-square constructors and four reuse
 probes. Lint reported only canonical Narya layout in the square module
 (11 exact whitespace-only hunks, now applied). XXXVIII-G still awaits
 verification at the combined head.
+
+
+## 9. XXXVIII-H — finite guarded clause machine
+
+The new guarded_clause_machine.ny is an internal candidate
+implementation of a restricted operational language, not yet
+an introduction rule for native higher codata. Its state is
+s:TowerBase G (actual dimension and prescribed boundary).
+The syntax has two constructors:
+    generate_s : ClauseMachine G s
+    reuse_s(w) : ClauseMachine G s  (w : TowerFibre G s).
+In particular generate_s has no hidden native witness; it
+is not a term of TowerFibre. The only local observations
+currently supported are the complete comparison tuple maps
+with their supplied contractions.
+
+A request has child fuel k. At zero it consists of a bounded
+mark at s.n and its complete dependent local input. At successor
+it consists of a bounded mark, complete child parameter grid,
+and a request of fuel k-1 at the actual child state. This is
+MachineRequest, a recursively defined dependent sum; no
+separate dimension schedule or equality cast is needed. The
+terminal result state machine_end is computed from the request
+alone. Each mark may be any valid present axis or fresh.
+In particular a fresh child can occur arbitrarily often
+at dimension zero. The parameter of each next request is
+typed at the state computed from the previous one, not
+independently chosen at the original boundary.
+
+### Typed operational rules
+
+Write c(s,i,p) for clause_child_state with the chosen actual
+child map and v(s,i,p,w) for clause_child_actual. The rules
+for one child request are
+
+    child(generate_s,i,p) -> generate_c(s,i,p)
+    child(reuse_s(w),i,p) -> reuse_c(s,i,p)(v(s,i,p,w)).
+
+For a terminal local request write L(s,i,p) for the actual
+complete dependent local tuple fibre. Then
+
+    observe(generate_s,i,p) -> centre(L(s,i,p))
+    observe(reuse_s(w),i,p) -> actual_local(s,i,p,w).
+
+The target type of child is ClauseMachine G c(s,i,p)
+in both cases. The target type of observe is L(s,i,p),
+independent of mode. The native definitions machine_child
+and machine_local implement these eliminations by matching
+the mode, not by inspecting an unknown native comatch.
+The two child computation probes require reflexivity at
+the actual dependent output state.
+
+For a complete request, machine_run recursively consumes
+fuel and produces a value of TowerFibre LocalTupleFamily
+at machine_end. At each successor the only recursive
+evaluation is on the remaining request; a fresh transition
+does not require the cube dimension to decrease. This
+gives a termination argument for the *request interpreter*
+assuming the primitive finite state operations and local
+answer evaluation terminate. It is not normalization of
+the full host type theory. For closed constructor-mode
+states and supplied deterministic primitive operations
+there is exactly one applicable rule at each step; no
+search over observational equality is used.
+
+machine_run_agrees is a stronger native candidate than
+checking a single local tuple: by induction on k it compares
+the reused execution with the generated one for every
+well-typed request, including arbitrary bounded-axis
+histories and complete child grids. The successor case
+uses the actual native child of w at c(s,i,p), not a chosen
+canonical child. The zero case is clause_table_agrees.
+The conclusion is an outer path in the terminal tuple
+fibre, not a path between the machine states, not equality
+of request functions, and not observational extensionality.
+Four actual forward/backward local maps instantiate generated
+execution without supplying an interior or a lower-depth
+filler.
+
+### Relative preservation and the missing rule
+
+The above machine preserves the type of every transition:
+s retains its supplied boundary and the next state c is
+computed from its actual projected faces and the complete
+parameter grid. It is not a proof that generated and
+reused executions satisfy judgemental boundary conversion.
+The external relative introduction of sections 1--6 needs
+the crossing premise on generalized restrictions. In the
+machine, pointwise paths of local tuples cannot replace
+that premise by judgemental equality, or make generate_s
+convertible to reuse_s(w). The native higher action of
+the machine datatype, and its restriction to a prescribed
+face, have not been related to the external pushout C.
+
+Thus an independent syntax can expose an observation-only
+type at each prescribed boundary, with generated/reused
+forms and the four reductions above. An interpretation of
+this syntax by the external relative decoder is available
+only after providing the natural local answer maps and
+crossing equations at all generalized contexts. This
+finite request interpreter does not by itself prove that
+condition for all external requests. It is not a complete
+new kernel or a model of general dependent elimination.
+
+The decisive remaining obligation is a realization map
+from an appropriately relative and substitution-compatible
+program into the native TowerFibre, or a replacement theory
+in which that program type itself is the intended higher
+object. A realization cannot be obtained by invoking
+machine_run_agrees as an equality of interiors. A rule
+which simply maps every generate_s to TowerFibre would
+amount to assuming AllFillers for this G. The next
+investigation should test the actual face-restriction
+computations for the typed program and give a decidable
+grammar of local crossing certificates, before any such
+realization rule is proposed.
+
+One new expected-accept module, 187 registered cases;
+all previous expectations unchanged. Pinned compiler
+verification required. No new axiom or proof hole.
