@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -11,12 +11,12 @@ import "../boundary/direct_fresh_parameters"
 import "../boundary/boundary_decoration"
 import "fresh_child_uniform"
 import "fresh_local_uniform"
-import "comparison_steps_uniform"
-import "../comparison/comparison_tower"
-import "../foundations/bridge_iso"
-import "../foundations/local"
-import "../boundary/generic_local"
-import "../comparison/long_spec"
+import "observation_families"
+import "comparison_tower"
+import "../foundations/bridge_equivalence"
+import "../foundations/dependent_equality"
+import "../boundary/compatible_sections"
+import "forward_specs"
 import "abstract_next_family"
 
 def abstract_bridge_previous : Dim ≔ zero.
@@ -49,15 +49,15 @@ def abstract_bridge_cell (q0 q1 : AbstractBridgeBoundary)
 
 def AbstractBridgeRight : Type
   ≔ (x : Cell AbstractBridgeBoundary)
-    → (boundary_n abstract_bridge_depth ActualFamily) .fibre
+    → (boundary_n abstract_bridge_depth CompatibleSectionFamily) .fibre
         (direct_fresh_boundary abstract_bridge_depth AbstractForwardFamily
-           ActualFamily abstract_cell_right x)
+           CompatibleSectionFamily abstract_cell_right x)
 
 def AbstractBridgeLeft : Type
   ≔ (x : Cell AbstractBridgeBoundary)
-    → (boundary_n abstract_bridge_depth ActualFamily) .fibre
+    → (boundary_n abstract_bridge_depth CompatibleSectionFamily) .fibre
         (direct_fresh_boundary abstract_bridge_depth AbstractForwardFamily
-           ActualFamily abstract_cell_left x)
+           CompatibleSectionFamily abstract_cell_left x)
 
 def abstract_bridge_child (x : Cell AbstractBridgeBoundary)
   (b : ParameterAt abstract_bridge_depth AbstractForwardFamily (s ↦ s .B)
@@ -112,12 +112,13 @@ def abstract_bridge_code
 
 def abstract_bridge_right : AbstractBridgeRight
   ≔ direct_fresh_fill abstract_bridge_depth AbstractForwardFamily
-      ActualFamily abstract_cell_right
-      (actual_fill_n abstract_bridge_depth)
+      CompatibleSectionFamily abstract_cell_right
+      (compatible_section_fill_n abstract_bridge_depth)
 
 def abstract_bridge_left : AbstractBridgeLeft
   ≔ direct_fresh_fill abstract_bridge_depth AbstractForwardFamily
-      ActualFamily abstract_cell_left (actual_fill_n abstract_bridge_depth)
+      CompatibleSectionFamily abstract_cell_left
+      (compatible_section_fill_n abstract_bridge_depth)
 
 def abstract_bridge_fill
   (f : FillAt abstract_bridge_previous AbstractForwardFamily)

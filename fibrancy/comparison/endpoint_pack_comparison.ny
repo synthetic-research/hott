@@ -6,26 +6,28 @@ import "../boundary/boundary_rep"
 import "../boundary/parameter_factor"
 import "../boundary/product_boundary"
 import "../boundary/endpoint_pack"
-import "../boundary/endpoint_request"
+import "../boundary/prescribed_endpoints"
 import "comparison_tower"
-import "comparison_steps_uniform"
-import "endpoint_patch_tower"
+import "observation_families"
+import "endpoint_replacement_tower"
 
 {` The generic packer supplies the exact XXVIII patch domain. `}
 def forward_pack_adapter
-  : FamMap (EndpointReplacement ForwardFamily) ForwardEndpointPatchFamily
+  : FamMap (EndpointReplacement ForwardFamily)
+      ForwardEndpointReplacementFamily
   ≔ (
   base ≔ p ↦ (
-    r ≔ forward_step_relative (p .fst),
+    r ≔ forward_boundary_of_base (p .fst),
     v0 ≔ p .snd .fst,
     v1 ≔ p .snd .snd),
   fibre ≔ p w ↦ w)
 
 def backward_pack_adapter
-  : FamMap (EndpointReplacement BackwardFamily) BackwardEndpointPatchFamily
+  : FamMap (EndpointReplacement BackwardFamily)
+      BackwardEndpointReplacementFamily
   ≔ (
   base ≔ p ↦ (
-    r ≔ backward_step_relative (p .fst),
+    r ≔ backward_boundary_of_base (p .fst),
     v0 ≔ p .snd .fst,
     v1 ≔ p .snd .snd),
   fibre ≔ p w ↦ w)
@@ -34,7 +36,7 @@ def forward_packed_replace
   : FamMap (EndpointReplacement ForwardFamily)
       (boundary_family ForwardFamily)
   ≔ map_compose (EndpointReplacement ForwardFamily)
-      ForwardEndpointPatchFamily (boundary_family ForwardFamily)
+      ForwardEndpointReplacementFamily (boundary_family ForwardFamily)
       forward_pack_adapter forward_endpoint_new
 
 def forward_packed_replace_n (n : Dim)
@@ -61,28 +63,29 @@ def forward_packed_values_n (n : Dim)
 
 {` Preserve the old complete longitudinal package, not only its first
 projection. At positive depth other sides may be rebuilt. `}
-def forward_packed_step_n (n : Dim)
+def forward_packed_observations_n (n : Dim)
   : let U ≔ boundary_family ForwardFamily in
     let V ≔ ProductFamily ForwardFamily ForwardFamily in
-    let K ≔ StepPackage ForwardFamily in
+    let K ≔ ObservationPackage ForwardFamily in
     let m ≔ endpoint_pair ForwardFamily in
     let W ≔ EndpointReplacementAt n ForwardFamily in
     eq (FamMap W (boundary_n n K))
       (map_compose W (boundary_n n U) (boundary_n n K)
-         (forward_packed_replace_n n) (map_n n U K forward_longitudinal))
+         (forward_packed_replace_n n)
+         (map_n n U K forward_observation_package_map))
       (map_compose W (boundary_n n U) (boundary_n n K)
          (replacement_old (boundary_n n U) (boundary_n n V) (map_n n U V m))
-         (map_n n U K forward_longitudinal))
+         (map_n n U K forward_observation_package_map))
   ≔ replacement_apply_preserves_n n (boundary_family ForwardFamily)
       (ProductFamily ForwardFamily ForwardFamily)
-      (StepPackage ForwardFamily) (endpoint_pair ForwardFamily)
-      forward_packed_replace forward_longitudinal rfl.
+      (ObservationPackage ForwardFamily) (endpoint_pair ForwardFamily)
+      forward_packed_replace forward_observation_package_map rfl.
 
 def backward_packed_replace
   : FamMap (EndpointReplacement BackwardFamily)
       (boundary_family BackwardFamily)
   ≔ map_compose (EndpointReplacement BackwardFamily)
-      BackwardEndpointPatchFamily (boundary_family BackwardFamily)
+      BackwardEndpointReplacementFamily (boundary_family BackwardFamily)
       backward_pack_adapter backward_endpoint_new
 
 def backward_packed_replace_n (n : Dim)
@@ -110,22 +113,23 @@ def backward_packed_values_n (n : Dim)
 
 {` Preserve the old complete longitudinal package, not only its first
 projection. At positive depth other sides may be rebuilt. `}
-def backward_packed_step_n (n : Dim)
+def backward_packed_observations_n (n : Dim)
   : let U ≔ boundary_family BackwardFamily in
     let V ≔ ProductFamily BackwardFamily BackwardFamily in
-    let K ≔ StepPackage BackwardFamily in
+    let K ≔ ObservationPackage BackwardFamily in
     let m ≔ endpoint_pair BackwardFamily in
     let W ≔ EndpointReplacementAt n BackwardFamily in
     eq (FamMap W (boundary_n n K))
       (map_compose W (boundary_n n U) (boundary_n n K)
-         (backward_packed_replace_n n) (map_n n U K backward_longitudinal))
+         (backward_packed_replace_n n)
+         (map_n n U K backward_observation_package_map))
       (map_compose W (boundary_n n U) (boundary_n n K)
          (replacement_old (boundary_n n U) (boundary_n n V) (map_n n U V m))
-         (map_n n U K backward_longitudinal))
+         (map_n n U K backward_observation_package_map))
   ≔ replacement_apply_preserves_n n (boundary_family BackwardFamily)
       (ProductFamily BackwardFamily BackwardFamily)
-      (StepPackage BackwardFamily) (endpoint_pair BackwardFamily)
-      backward_packed_replace backward_longitudinal rfl.
+      (ObservationPackage BackwardFamily) (endpoint_pair BackwardFamily)
+      backward_packed_replace backward_observation_package_map rfl.
 
 {` The other two sides are the images under the endpoint patch with
 unchanged endpoints, not silently identified with the original sides. `}
@@ -182,23 +186,23 @@ def backward_packed_bridge_sides
 {` The actual one-sided request now accepts independently chosen
 replacement endpoints at the original two depth-n states. Its returned
 base bridge is chosen; the other comparison faces need not be fixed. `}
-def forward_request_replace (n : Dim)
+def forward_prescribed_replace (n : Dim)
   (r : BoundaryBase (boundary_n n ForwardFamily))
   (w : BoundaryFibre (boundary_n n ForwardFamily) r)
   (v0 : (boundary_n n ForwardFamily) .fibre (r .s0))
   (v1 : (boundary_n n ForwardFamily) .fibre (r .s1))
   : EndpointBridge (boundary_n n ForwardFamily) ((r .s0, r .s1), (v0, v1))
-  ≔ endpoint_request_exact n ForwardFamily forward_packed_replace rfl.
-      ((r, (v0, v1)), w)
+  ≔ bridge_with_prescribed_endpoints n ForwardFamily forward_packed_replace
+      rfl. ((r, (v0, v1)), w)
 
 {` The actual one-sided request now accepts independently chosen
 replacement endpoints at the original two depth-n states. Its returned
 base bridge is chosen; the other comparison faces need not be fixed. `}
-def backward_request_replace (n : Dim)
+def backward_prescribed_replace (n : Dim)
   (r : BoundaryBase (boundary_n n BackwardFamily))
   (w : BoundaryFibre (boundary_n n BackwardFamily) r)
   (v0 : (boundary_n n BackwardFamily) .fibre (r .s0))
   (v1 : (boundary_n n BackwardFamily) .fibre (r .s1))
   : EndpointBridge (boundary_n n BackwardFamily) ((r .s0, r .s1), (v0, v1))
-  ≔ endpoint_request_exact n BackwardFamily backward_packed_replace rfl.
-      ((r, (v0, v1)), w)
+  ≔ bridge_with_prescribed_endpoints n BackwardFamily
+      backward_packed_replace rfl. ((r, (v0, v1)), w)

@@ -1,17 +1,17 @@
 import "../comparison/local_boundary"
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../comparison/reverse_obs"
-import "uniform_local"
-import "../comparison/total_criterion"
+import "../foundations/bridge_equivalence"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
+import "../comparison/hereditary_criterion"
 import "uniform_selection"
 import "boundary_tower"
 import "boundary_rep"
 
 {` A split observation/comparison section. Its pointwise pair over A is
-represented by a fibre of G. No Total witness is included in a shape. `}
+represented by a fibre of G. No Hereditary witness is included in a shape. `}
 def SplitShape (G : Family) : Type ≔ sig (
   A : Type,
   B : Type,
@@ -108,8 +108,8 @@ def split_boundary_shape (G : Family) (r : BoundaryBase (SplitFamily G))
      let e2 ≔ s2 .rep a2 in
      compose_eqv (Y2 (e0 .fro w0) (e1 .fro w1)) (rel Pair X2 P2 w0 w1)
        (Pair (X2 (w0 .fst) (w1 .fst)) (x ↦ P2 x (w0 .snd) (w1 .snd)))
-       (next Y0 Y1 Y2 (Pair X0 P0) (Pair X1 P1) (rel Pair X2 P2) e0 e1 e2
-          w0 w1)
+       (bridge_equiv Y0 Y1 Y2 (Pair X0 P0) (Pair X1 P1) (rel Pair X2 P2) e0
+          e1 e2 w0 w1)
        (pair_bridge_eqv X0 X1 X2 P0 P1 P2 (w0 .fst) (w1 .fst) (w0 .snd)
           (w1 .snd)))
 
@@ -142,7 +142,7 @@ def split_rep_n (n : Dim) (G : Family)
       (split_boundary_rep (boundary_n k G))]
 
 {` Uniform finite-depth assembly requires only the filler at that depth.
-It does not assume Total or any fillers at greater depths. `}
+It does not assume Hereditary or any fillers at greater depths. `}
 def split_fill_n (n : Dim) (G : Family) (f : FillAt n G)
   : FillAt n (SplitFamily G)
   ≔ pull_fill (boundary_n n (SplitFamily G)) (SplitFamily (boundary_n n G))

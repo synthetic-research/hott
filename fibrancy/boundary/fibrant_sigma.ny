@@ -1,12 +1,12 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../foundations/inverse"
-import "../comparison/reverse_obs"
-import "../comparison/total_criterion"
-import "uniform_local"
+import "../comparison/backward_specs"
+import "../comparison/hereditary_criterion"
+import "hereditary_inhabitance"
 import "closed_lift_presentation"
 
 {` A fixed signature for dependent sums of fibrant types. `}

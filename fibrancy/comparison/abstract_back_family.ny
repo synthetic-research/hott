@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../foundations/inverse"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
@@ -13,16 +13,16 @@ import "../boundary/parameter_selection"
 import "../boundary/direct_fresh_axes"
 import "../boundary/direct_fresh_parameters"
 import "../boundary/fresh_input_pair"
-import "reverse_obs"
-import "comparison_steps_uniform"
-import "../boundary/uniform_local"
-import "backward_step"
+import "backward_specs"
+import "observation_families"
+import "../boundary/hereditary_inhabitance"
+import "backward"
 import "comparison_tower"
 import "abstract_back_transfer"
 
 {` The child-equivalence constructor is independent of its concrete implementation . `}
 def AbstractBackwardState : Type ≔ sig (
-  N : NextIso,
+  N : BridgeEquivInterface,
   A : Type,
   B : Type,
   e : Eqv A B,
@@ -43,8 +43,8 @@ def abstract_backward_centre (s : AbstractBackwardState)
   back_compare_with (s .N) (s .A) (s .B) (s .e) (s .Bf))
 
 def abstract_backward_rep : Rep BackwardFamily AbstractBackwardFamily ≔ (
-  base ≔ s ↦ (N ≔ next, A ≔ s .A, B ≔ s .B, e ≔ s .e, Bf ≔ s .Bf),
-  fibre ≔ s ↦ id_eqv (BackFibre s))
+  base ≔ s ↦ (N ≔ bridge_equiv, A ≔ s .A, B ≔ s .B, e ≔ s .e, Bf ≔ s .Bf),
+  fibre ≔ s ↦ id_eqv (BackwardFibre s))
 
 def AbstractBackComplete : Family ≔ CompleteFamily AbstractBackwardFamily
 
@@ -131,18 +131,22 @@ def abstract_back_child_map
       (s .snd .fst .snd) (s .snd .snd .fst .fst) (s .snd .snd .snd .fst)
       (s .snd .snd .fst .snd) (s .snd .snd .snd .snd)))
 
-def abstract_back_right : FamMap AbstractBackComplete ActualFamily ≔ (
+def abstract_back_right
+  : FamMap AbstractBackComplete CompatibleSectionFamily
+  ≔ (
   base ≔ x ↦
-    reverse_right_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
+    backward_right_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
       (x .mid .A) (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Bf)
       (x .hi .Bf) (x .mid .Bf),
   fibre ≔ x z ↦ (
     obs ≔ a ↦ (z .snd .snd .fst .trr a, z .snd .snd .fst .liftr a),
     wit ≔ a ↦ (z .snd .snd .snd .trr a, z .snd .snd .snd .liftr a)))
 
-def abstract_back_left : FamMap AbstractBackComplete ActualFamily ≔ (
+def abstract_back_left
+  : FamMap AbstractBackComplete CompatibleSectionFamily
+  ≔ (
   base ≔ x ↦
-    reverse_left_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
+    backward_left_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
       (x .mid .A) (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Bf)
       (x .hi .Bf) (x .mid .Bf),
   fibre ≔ x z ↦ (

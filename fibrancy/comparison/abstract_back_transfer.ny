@@ -1,22 +1,22 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "reverse"
-import "back_transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "lift_alignment"
+import "backward_transfer"
 import "../foundations/inverse"
 
 {` next_at is next with a change of source endpoints along outer identity. `}
-def next_at_with (N : NextIso) (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
-  (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
-  (e2 : Br Eqv A2 B2 e0 e1) (a0 : A0) (a1 : A1) (b0 : B0) (b1 : B1)
-  (p0 : eq A0 (e0 .fro b0) a0) (p1 : eq A1 (e1 .fro b1) a1)
+def next_at_with (N : BridgeEquivInterface) (A0 A1 B0 B1 : Type)
+  (A2 : Br Type A0 A1) (B2 : Br Type B0 B1) (e0 : Eqv A0 B0)
+  (e1 : Eqv A1 B1) (e2 : Br Eqv A2 B2 e0 e1) (a0 : A0) (a1 : A1) (b0 : B0)
+  (b1 : B1) (p0 : eq A0 (e0 .fro b0) a0) (p1 : eq A1 (e1 .fro b1) a1)
   : Eqv (A2 a0 a1) (B2 b0 b1)
   ≔ match p0, p1 [ rfl., rfl. ↦ N A0 A1 A2 B0 B1 B2 e0 e1 e2 b0 b1 ]
 
-def back_transfer_with (N : NextIso) (A B : Type) (e : Eqv A B)
-  (Bf : isFibrant B)
+def back_transfer_with (N : BridgeEquivInterface) (A B : Type)
+  (e : Eqv A B) (Bf : isFibrant B)
   : isFibrant A
   ≔ [
 | .trr.p ↦ a0 ↦ e.1 .fro (Bf.2 .trr (e.0 .to a0))
@@ -35,8 +35,8 @@ def back_transfer_with (N : NextIso) (A B : Type) (e : Eqv A B)
 
 {` Generalise the comparison by an outer path in the source witness. The recursive
 call now receives the boundary change as input, rather than transporting its output. `}
-def back_compare_with_at (N : NextIso) (A B : Type) (e : Eqv A B)
-  (Bf : isFibrant B) (Af : isFibrant A)
+def back_compare_with_at (N : BridgeEquivInterface) (A B : Type)
+  (e : Eqv A B) (Bf : isFibrant B) (Af : isFibrant A)
   (h : eq (isFibrant A) (back_transfer_with N A B e Bf) Af)
   : FibIsoWithNext N A B e Af Bf
   ≔ match h [
@@ -74,7 +74,7 @@ def back_compare_with_at (N : NextIso) (A B : Type) (e : Eqv A B)
       back_compare_with_at N.0 X Y E (Bf.2 .id b0 b1)
         (H (c0 .centre) (c1 .centre)) p]]
 
-def back_compare_with (N : NextIso) (A B : Type) (e : Eqv A B)
+def back_compare_with (N : BridgeEquivInterface) (A B : Type) (e : Eqv A B)
   (Bf : isFibrant B)
   : FibIsoWithNext N A B e (back_transfer_with N A B e Bf) Bf
   ≔ back_compare_with_at N A B e Bf (back_transfer_with N A B e Bf) rfl.

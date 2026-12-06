@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -11,12 +11,12 @@ import "../boundary/direct_fresh_parameters"
 import "../boundary/boundary_decoration"
 import "fresh_child_uniform"
 import "fresh_local_uniform"
-import "comparison_steps_uniform"
-import "../comparison/comparison_tower"
-import "../foundations/bridge_iso"
-import "../foundations/local"
-import "../boundary/generic_local"
-import "../comparison/long_spec"
+import "observation_families"
+import "comparison_tower"
+import "../foundations/bridge_equivalence"
+import "../foundations/dependent_equality"
+import "../boundary/compatible_sections"
+import "forward_specs"
 import "abstract_back_family"
 import "abstract_back_grid"
 import "../boundary/parameter_selection"
@@ -52,15 +52,19 @@ def abstract_back_bridge_cell (q0 q1 : AbstractBackBridgeBoundary)
 
 def AbstractBackBridgeRight : Type
   ≔ (x : Cell AbstractBackBridgeBoundary)
-    → (boundary_n abstract_back_bridge_depth ActualFamily) .fibre
+    → (boundary_n abstract_back_bridge_depth CompatibleSectionFamily)
+        .fibre
         (direct_fresh_boundary abstract_back_bridge_depth
-           AbstractBackwardFamily ActualFamily abstract_back_right x)
+           AbstractBackwardFamily CompatibleSectionFamily
+           abstract_back_right x)
 
 def AbstractBackBridgeLeft : Type
   ≔ (x : Cell AbstractBackBridgeBoundary)
-    → (boundary_n abstract_back_bridge_depth ActualFamily) .fibre
+    → (boundary_n abstract_back_bridge_depth CompatibleSectionFamily)
+        .fibre
         (direct_fresh_boundary abstract_back_bridge_depth
-           AbstractBackwardFamily ActualFamily abstract_back_left x)
+           AbstractBackwardFamily CompatibleSectionFamily
+           abstract_back_left x)
 
 def abstract_back_bridge_child_a (x : Cell AbstractBackBridgeBoundary)
   (b : ParameterAt abstract_back_bridge_depth AbstractBackwardFamily
@@ -164,13 +168,13 @@ def abstract_back_bridge_code
 
 def abstract_back_bridge_right : AbstractBackBridgeRight
   ≔ direct_fresh_fill abstract_back_bridge_depth AbstractBackwardFamily
-      ActualFamily abstract_back_right
-      (actual_fill_n abstract_back_bridge_depth)
+      CompatibleSectionFamily abstract_back_right
+      (compatible_section_fill_n abstract_back_bridge_depth)
 
 def abstract_back_bridge_left : AbstractBackBridgeLeft
   ≔ direct_fresh_fill abstract_back_bridge_depth AbstractBackwardFamily
-      ActualFamily abstract_back_left
-      (actual_fill_n abstract_back_bridge_depth)
+      CompatibleSectionFamily abstract_back_left
+      (compatible_section_fill_n abstract_back_bridge_depth)
 
 def abstract_back_bridge_fill
   (f : FillAt abstract_back_bridge_previous AbstractBackwardFamily)

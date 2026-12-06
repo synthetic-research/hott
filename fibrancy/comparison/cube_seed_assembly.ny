@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -88,8 +88,8 @@ def forward_cube_seed_first (f : FillAt cube_depth_two ForwardFamily)
 def ForwardRelativeCode (r : BoundaryBase ForwardFamily)
   (v : Br isFibrant (r .s2 .B) (r .z0 .fst) (r .z1 .fst))
   : Type
-  ≔ Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v (r .z0 .snd)
-      (r .z1 .snd)
+  ≔ Br FibrancyComparison (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v
+      (r .z0 .snd) (r .z1 .snd)
 
 def ForwardSquareCode (r : BoundaryBase (boundary_family ForwardFamily))
   (v : ForwardSquareFirst r)

@@ -1,7 +1,7 @@
 import "../foundations/outer_fragment"
-import "reverse_obs"
+import "backward_specs"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -12,17 +12,17 @@ import "../boundary/direct_fresh_parameters"
 import "../boundary/boundary_decoration"
 import "fresh_child_uniform"
 import "fresh_local_uniform"
-import "comparison_steps_uniform"
-import "../comparison/comparison_tower"
-import "../foundations/bridge_iso"
-import "../foundations/local"
-import "../boundary/generic_local"
-import "../comparison/long_spec"
-import "fibre_step"
+import "observation_families"
+import "comparison_tower"
+import "../foundations/bridge_equivalence"
+import "../foundations/dependent_equality"
+import "../boundary/compatible_sections"
+import "forward_specs"
+import "forward"
 import "abstract_next_transfer"
 
 def AbstractForwardState : Type ≔ sig (
-  N : NextIso,
+  N : BridgeEquivInterface,
   A : Type,
   B : Type,
   e : Eqv A B,
@@ -62,23 +62,23 @@ def abstract_child_map
     z .snd .snd .snd .id (s .snd .fst) (s .snd .snd)))
 
 def abstract_cell_right
-  : FamMap (CompleteFamily AbstractForwardFamily) ActualFamily
+  : FamMap (CompleteFamily AbstractForwardFamily) CompatibleSectionFamily
   ≔ (
   base ≔ x ↦
-    right_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B) (x .mid .A)
-      (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Af) (x .hi .Af)
-      (x .mid .Af),
+    forward_right_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
+      (x .mid .A) (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Af)
+      (x .hi .Af) (x .mid .Af),
   fibre ≔ x z ↦ (
     obs ≔ b ↦ (z .snd .snd .fst .trr b, z .snd .snd .fst .liftr b),
     wit ≔ a ↦ (z .snd .snd .snd .trr a, z .snd .snd .snd .liftr a)))
 
 def abstract_cell_left
-  : FamMap (CompleteFamily AbstractForwardFamily) ActualFamily
+  : FamMap (CompleteFamily AbstractForwardFamily) CompatibleSectionFamily
   ≔ (
   base ≔ x ↦
-    left_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B) (x .mid .A)
-      (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Af) (x .hi .Af)
-      (x .mid .Af),
+    forward_left_spec (x .lo .A) (x .hi .A) (x .lo .B) (x .hi .B)
+      (x .mid .A) (x .mid .B) (x .lo .e) (x .hi .e) (x .mid .e) (x .lo .Af)
+      (x .hi .Af) (x .mid .Af),
   fibre ≔ x z ↦ (
     obs ≔ b ↦ (z .snd .snd .fst .trl b, z .snd .snd .fst .liftl b),
     wit ≔ a ↦ (z .snd .snd .snd .trl a, z .snd .snd .snd .liftl a)))
@@ -90,5 +90,5 @@ def abstract_forward_centre (s : AbstractForwardState)
   transfer_compare_with_next (s .N) (s .A) (s .B) (s .e) (s .Af))
 
 def abstract_forward_rep : Rep ForwardFamily AbstractForwardFamily ≔ (
-  base ≔ s ↦ (N ≔ next, A ≔ s .A, B ≔ s .B, e ≔ s .e, Af ≔ s .Af),
+  base ≔ s ↦ (N ≔ bridge_equiv, A ≔ s .A, B ≔ s .B, e ≔ s .e, Af ≔ s .Af),
   fibre ≔ s ↦ id_eqv (ForwardFibre s))

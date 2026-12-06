@@ -29,3 +29,13 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 - [Checkpoint XXXIV](CHECKPOINT-XXXIV.md)
 - [Checkpoint XXXV](CHECKPOINT-XXXV.md)
 - [Checkpoint XXXVI (in progress)](CHECKPOINT-XXXVI.md)
+
+## Names
+
+The notes use the names of their time. The vocabulary was revised after
+checkpoint XXX: [RENAMES.md](RENAMES.md) lists every renamed file, definition
+and record field, generated from [rename-map.tsv](rename-map.tsv) and
+[file-map.tsv](file-map.tsv). Definitions are keyed by the file that defined
+them as well as by name, because four names were each defined in two files.
+The archived reports and the checkpoint-xv-import tag keep the names they ran
+with.

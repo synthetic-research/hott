@@ -1,11 +1,11 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "uniform_selection"
 import "boundary_tower"
 import "boundary_rep"
 import "section_lifts"
-import "relative_rebase"
+import "fixed_endpoint_transport"
 import "../comparison/tower_lifts"
 
 {` Replace one endpoint of an existing full relative witness, retaining
@@ -58,7 +58,7 @@ def section_right_replace (G : Family) (l : LiftOps (G .base) (G .fibre))
   (h : FixedEndpointReplacement G) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
   (pick : (b : s1 .I) → SourceInput (s0 .I) (s1 .I) (s2 .I) b)
-  : RightAt (SectionFamily G) s0 s1 s2
+  : RightLiftAt (SectionFamily G) s0 s1 s2
   ≔ f ↦
   let g ≔ section_right_replace_value G l s0 s1 s2 pick f in
   (g,
@@ -85,7 +85,7 @@ def section_left_replace (G : Family) (l : LiftOps (G .base) (G .fibre))
   (h : FixedEndpointReplacement G) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
   (pick : (a : s0 .I) → TargetInput (s0 .I) (s1 .I) (s2 .I) a)
-  : LeftAt (SectionFamily G) s0 s1 s2
+  : LeftLiftAt (SectionFamily G) s0 s1 s2
   ≔ g ↦
   let f ≔ section_left_replace_value G l s0 s1 s2 pick g in
   (f,
@@ -104,7 +104,7 @@ actual boundary suffices. The transported input is not consumed;
 this is a witness construction, not a transport computation law. `}
 def fixed_transport_from_replacement (G : Family)
   (l : LiftOps (G .base) (G .fibre)) (h : FixedEndpointReplacement G)
-  : FixedTransport G
+  : FixedEndpointTransport G
   ≔ (
   right ≔ s b r t p w ↦
     let k ≔ l .right (r .source) s (r .edge) (r .value) in

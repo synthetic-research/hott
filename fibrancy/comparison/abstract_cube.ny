@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -11,12 +11,12 @@ import "../boundary/direct_fresh_parameters"
 import "../boundary/boundary_decoration"
 import "fresh_child_uniform"
 import "fresh_local_uniform"
-import "comparison_steps_uniform"
-import "../comparison/comparison_tower"
-import "../foundations/bridge_iso"
-import "../foundations/local"
-import "../boundary/generic_local"
-import "../comparison/long_spec"
+import "observation_families"
+import "comparison_tower"
+import "../foundations/bridge_equivalence"
+import "../foundations/dependent_equality"
+import "../boundary/compatible_sections"
+import "forward_specs"
 import "abstract_next_family"
 
 def d2 : Dim ≔ suc. (suc. zero.)
@@ -54,15 +54,15 @@ def cube_fresh_base (q0 q1 : CubeBoundary) (q2 : Br CubeBoundary q0 q1)
 
 def CubeRight : Type
   ≔ (x : Cell CubeBoundary)
-    → (boundary_n d3 ActualFamily) .fibre
-        (direct_fresh_boundary d3 AbstractForwardFamily ActualFamily
-           abstract_cell_right x)
+    → (boundary_n d3 CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary d3 AbstractForwardFamily
+           CompatibleSectionFamily abstract_cell_right x)
 
 def CubeLeft : Type
   ≔ (x : Cell CubeBoundary)
-    → (boundary_n d3 ActualFamily) .fibre
-        (direct_fresh_boundary d3 AbstractForwardFamily ActualFamily
-           abstract_cell_left x)
+    → (boundary_n d3 CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary d3 AbstractForwardFamily
+           CompatibleSectionFamily abstract_cell_left x)
 
 def cube_direct_child (x : Cell CubeBoundary)
   (b : ParameterAt d3 AbstractForwardFamily (s ↦ s .B) (x .lo))
@@ -181,12 +181,12 @@ def cube_recursive_code (f : FillAt d2 AbstractForwardFamily)
       left.0]
 
 def cube_right : CubeRight
-  ≔ direct_fresh_fill d3 AbstractForwardFamily ActualFamily
-      abstract_cell_right (actual_fill_n d3)
+  ≔ direct_fresh_fill d3 AbstractForwardFamily CompatibleSectionFamily
+      abstract_cell_right (compatible_section_fill_n d3)
 
 def cube_left : CubeLeft
-  ≔ direct_fresh_fill d3 AbstractForwardFamily ActualFamily
-      abstract_cell_left (actual_fill_n d3)
+  ≔ direct_fresh_fill d3 AbstractForwardFamily CompatibleSectionFamily
+      abstract_cell_left (compatible_section_fill_n d3)
 
 def abstract_cube_fill (f : FillAt d2 AbstractForwardFamily)
   : FillAt d3 AbstractForwardFamily

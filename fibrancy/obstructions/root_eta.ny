@@ -1,5 +1,5 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 
 def Unit : Type ≔ sig ()
 
@@ -14,11 +14,11 @@ def r : Root ≔ [ .root.p ↦ Unit ]
 
 def Edge : Type ≔ Br Root r r
 
-def root_encode (e : Edge) : Type ≔ e .root
+def RootCode (e : Edge) : Type ≔ e .root
 
 def root_decode (A : Type) : Edge ≔ [ .root.1 ↦ A | .root.p ↦ rel Unit ]
 
-def root_round (A : Type) : eq Type (root_encode (root_decode A)) A ≔ rfl.
+def root_round (A : Type) : eq Type (RootCode (root_decode A)) A ≔ rfl.
 
 def e : Edge ≔ root_decode Unit
 
@@ -27,7 +27,7 @@ def p : Br Edge e e ≔ [
 | .root.2 ↦ Gel Unit Unit (a b ↦ Empty)
 | .root.p ↦ Unit⁽ᵖᵖ⁾]
 
-def root_rebuild (x : Edge) : Edge ≔ root_decode (root_encode x)
+def root_rebuild (x : Edge) : Edge ≔ root_decode (RootCode x)
 
 def rebuilt_cross
   : eq (Br Type Unit Unit) ((rel root_rebuild p) .root.2) (rel Unit)
@@ -61,14 +61,14 @@ def p_good : Br Edge e e ≔ [
 | .root.p ↦ Unit⁽ᵖᵖ⁾]
 
 def same_encoded
-  : eq (Br Type Unit Unit) (rel root_encode p_good) (rel root_encode p)
+  : eq (Br Type Unit Unit) (rel RootCode p_good) (rel RootCode p)
   ≔ rfl.
 
 def no_outer_left_inverse (d : Type → Edge)
-  (h : (x : Edge) → eq Edge (d (root_encode x)) x)
+  (h : (x : Edge) → eq Edge (d (RootCode x)) x)
   : Empty
   ≔
-  let f : Edge → Edge ≔ x ↦ d (root_encode x) in
+  let f : Edge → Edge ≔ x ↦ d (RootCode x) in
   let k0
     ≔ project_cross_eq (f e) e (f e) e (h e) (h e) (rel f p_good) p_good
         (rel h p_good) in

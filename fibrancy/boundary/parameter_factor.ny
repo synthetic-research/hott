@@ -1,5 +1,5 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
 import "uniform_selection"
 import "boundary_tower"

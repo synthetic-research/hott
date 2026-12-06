@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../comparison/tower_lifts"
-import "uniform_local"
+import "hereditary_inhabitance"
 import "boundary_tower"
 import "section_lifts"
 
@@ -43,7 +43,7 @@ outer equality or a degenerate edge. `}
 def right_choice_square (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1)
   (f : SectionValue G s0) (b : s1 .I)
-  (t : Total (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
+  (t : Hereditary (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
   (u : SourceInput (s0 .I) (s1 .I) (s2 .I) b)
   : Pair (Br (SourceInput (s0 .I) (s1 .I) (s2 .I) b) u (t .centre))
       (p ↦
@@ -56,7 +56,7 @@ def right_choice_square (G : Family) (l : LiftOps (G .base) (G .fibre))
 def left_choice_square (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1)
   (g : SectionValue G s1) (a : s0 .I)
-  (t : Total (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
+  (t : Hereditary (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
   (u : TargetInput (s0 .I) (s1 .I) (s2 .I) a)
   : Pair (Br (TargetInput (s0 .I) (s1 .I) (s2 .I) a) u (t .centre))
       (p ↦

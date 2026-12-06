@@ -1,5 +1,5 @@
 import "outer_fragment"
-import "total"
+import "hereditary"
 import "tree_collision"
 
 def ap (A B : Type) (f : A → B) (a b : A) (p : eq A a b) : eq B (f a) (f b)

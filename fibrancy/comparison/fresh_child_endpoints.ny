@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -9,12 +9,12 @@ import "../boundary/boundary_decoration"
 import "../boundary/parameter_selection"
 import "../boundary/fresh_input_pair"
 import "comparison_tower"
-import "fibre_step"
-import "backward_step"
+import "forward"
+import "backward"
 import "fresh_child_uniform"
-import "fresh_reverse_alignment"
+import "fresh_backward_alignment"
 import "fresh_first_factor"
-import "comparison_requests"
+import "prescribed_comparisons"
 import "comparison_decomposition"
 
 {` The actual forward child takes two complete independent B grids.
@@ -42,13 +42,13 @@ with the inverse-image choice commuting with the pairing operation. `}
 def back_endpoint_b (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : BackFreshB n x
+  : BackwardFreshB n x
   ≔ pack_fresh_endpoints n BackwardFamily (s ↦ s .B) x (b .fst) (b .snd)
 
 def back_endpoint_a (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (a : FreshEndpointGrids n BackwardFamily (s ↦ s .A) x)
-  : BackFreshA n x
+  : BackwardFreshA n x
   ≔ pack_fresh_endpoints n BackwardFamily (s ↦ s .A) x (a .fst) (a .snd)
 
 def back_endpoint_inverse (n : Dim)
@@ -64,7 +64,8 @@ def back_endpoint_inverse (n : Dim)
 def back_endpoint_inverse_law (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : eq (BackFreshA n x) (back_fresh_inverse n x (back_endpoint_b n x b))
+  : eq (BackwardFreshA n x)
+      (backward_fresh_inverse n x (back_endpoint_b n x b))
       (back_endpoint_a n x (back_endpoint_inverse n x b))
   ≔ pack_fresh_natural n BackwardFamily (s ↦ s .B) (s ↦ s .A)
       (s b ↦ s .e .fro b) x (b .fst) (b .snd)
@@ -72,16 +73,16 @@ def back_endpoint_inverse_law (n : Dim)
 {` The actual reverse request uses the specified B grid, not an
 independently chosen inverse-image grid. The previous alignment carries
 all dependent inverse paths and the equality of first observations. `}
-def back_endpoint_request (n : Dim) (f : BackFirstFill n)
+def back_endpoint_request (n : Dim) (f : BackwardFirstFill n)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
-  : BackFirstRequest n f
-  ≔ back_fresh_request n f x (back_endpoint_b n x b)
+  : BackwardPrescribedFirst n f
+  ≔ backward_fresh_prescribed_first n f x (back_endpoint_b n x b)
 
-def back_endpoint_code (n : Dim) (f : BackFirstFill n)
-  (c : BackPathCompare n f)
+def back_endpoint_code (n : Dim) (f : BackwardFirstFill n)
+  (c : BackwardPathCompare n f)
   (x : Cell ((boundary_n n BackwardFamily) .base))
   (b : FreshEndpointGrids n BackwardFamily (s ↦ s .B) x)
   : BackwardCodeAt n (back_endpoint_request n f x b .state)
       (back_endpoint_request n f x b .first)
-  ≔ back_request_code n f c (back_endpoint_request n f x b)
+  ≔ backward_prescribed_code n f c (back_endpoint_request n f x b)

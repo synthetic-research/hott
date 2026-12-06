@@ -1,10 +1,10 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/dependent_equality"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 
-def transfer_with_next (N : NextIso) (A B : Type) (e : Eqv A B)
-  (Af : isFibrant A)
+def transfer_with_next (N : BridgeEquivInterface) (A B : Type)
+  (e : Eqv A B) (Af : isFibrant A)
   : isFibrant B
   ≔ [
 | .trr.p ↦ b0 ↦ e.1 .to (Af.2 .trr (e.0 .fro b0))
@@ -22,8 +22,8 @@ def transfer_with_next (N : NextIso) (A B : Type) (e : Eqv A B)
       (N.0 A.0 A.1 A.2 B.0 B.1 B.2 e.0 e.1 e.2 b0 b1)
       (Af.2 .id (e.0 .fro b0) (e.1 .fro b1))]
 
-def transfer_compare_with_next (N : NextIso) (A B : Type) (e : Eqv A B)
-  (Af : isFibrant A)
+def transfer_compare_with_next (N : BridgeEquivInterface) (A B : Type)
+  (e : Eqv A B) (Af : isFibrant A)
   : FibIsoWithNext N A B e Af (transfer_with_next N A B e Af)
   ≔ [
 | .trr.p ↦ a0 ↦

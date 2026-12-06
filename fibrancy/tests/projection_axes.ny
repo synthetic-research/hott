@@ -1,16 +1,16 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/boundary_axes"
 import "../comparison/comparison_tower"
-import "../comparison/comparison_steps_uniform"
-import "../comparison/fibre_step"
-import "../comparison/backward_step"
-import "../examples/direction_fill"
-import "../examples/back_direction_fill"
+import "../comparison/observation_families"
+import "../comparison/forward"
+import "../comparison/backward"
+import "../examples/forward_direction_fill"
+import "../examples/backward_direction_fill"
 
 {` Rotate before selecting the distinguished direction. These are
 projected successors, not a reconstruction of the full filler. `}
@@ -52,21 +52,21 @@ def backward_rotated_successor (k n : Dim) (f : FillAt n BackwardFamily)
 
 def projection_forward_square
   (r : BoundaryBase (boundary_family ForwardFamily))
-  : SquareState
+  : ForwardSquareState
   ≔ (
-  r0 ≔ forward_step_relative (r .s0),
-  r1 ≔ forward_step_relative (r .s1),
-  r2 ≔ rel forward_step_relative (r .s2),
+  r0 ≔ forward_boundary_of_base (r .s0),
+  r1 ≔ forward_boundary_of_base (r .s1),
+  r2 ≔ rel forward_boundary_of_base (r .s2),
   z0 ≔ r .z0,
   z1 ≔ r .z1)
 
 def projection_backward_square
   (r : BoundaryBase (boundary_family BackwardFamily))
-  : BackSquareState
+  : BackwardSquareState
   ≔ (
-  r0 ≔ backward_step_relative (r .s0),
-  r1 ≔ backward_step_relative (r .s1),
-  r2 ≔ rel backward_step_relative (r .s2),
+  r0 ≔ backward_boundary_of_base (r .s0),
+  r1 ≔ backward_boundary_of_base (r .s1),
+  r2 ≔ rel backward_boundary_of_base (r .s2),
   z0 ≔ r .z0,
   z1 ≔ r .z1)
 
@@ -77,30 +77,34 @@ def forward_square_projection_type
   (q : BoundaryBase (boundary_family ForwardFamily))
   : eq Type (ForwardProjection (suc. zero.) q)
       (let r ≔ projection_forward_square q in
-       Br Step (r .r2) (encode_step (r .r0) (r .z0))
-         (encode_step (r .r1) (r .z1)))
+       Br ForwardObservations (r .r2)
+         (forward_observations (r .r0) (r .z0))
+         (forward_observations (r .r1) (r .z1)))
   ≔ rfl.
 
 def backward_square_projection_type
   (q : BoundaryBase (boundary_family BackwardFamily))
   : eq Type (BackwardProjection (suc. zero.) q)
       (let r ≔ projection_backward_square q in
-       Br BackStep (r .r2) (encode_back (r .r0) (r .z0))
-         (encode_back (r .r1) (r .z1)))
+       Br BackwardObservations (r .r2)
+         (backward_observations (r .r0) (r .z0))
+         (backward_observations (r .r1) (r .z1)))
   ≔ rfl.
 
 def forward_square_rotated_type
   (q : BoundaryBase (boundary_family ForwardFamily))
   : eq Type (ForwardRotatedProjection (suc. zero.) (suc. zero.) q)
-      (let r ≔ swap_square (projection_forward_square q) in
-       Br Step (r .r2) (encode_step (r .r0) (r .z0))
-         (encode_step (r .r1) (r .z1)))
+      (let r ≔ forward_swap_square (projection_forward_square q) in
+       Br ForwardObservations (r .r2)
+         (forward_observations (r .r0) (r .z0))
+         (forward_observations (r .r1) (r .z1)))
   ≔ rfl.
 
 def backward_square_rotated_type
   (q : BoundaryBase (boundary_family BackwardFamily))
   : eq Type (BackwardRotatedProjection (suc. zero.) (suc. zero.) q)
-      (let r ≔ back_swap_square (projection_backward_square q) in
-       Br BackStep (r .r2) (encode_back (r .r0) (r .z0))
-         (encode_back (r .r1) (r .z1)))
+      (let r ≔ backward_swap_square (projection_backward_square q) in
+       Br BackwardObservations (r .r2)
+         (backward_observations (r .r0) (r .z0))
+         (backward_observations (r .r1) (r .z1)))
   ≔ rfl.

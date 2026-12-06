@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
@@ -11,12 +11,12 @@ import "../boundary/direct_fresh_parameters"
 import "../boundary/boundary_decoration"
 import "fresh_child_uniform"
 import "fresh_local_uniform"
-import "comparison_steps_uniform"
-import "../comparison/comparison_tower"
-import "../foundations/bridge_iso"
-import "../foundations/local"
-import "../boundary/generic_local"
-import "../comparison/long_spec"
+import "observation_families"
+import "comparison_tower"
+import "../foundations/bridge_equivalence"
+import "../foundations/dependent_equality"
+import "../boundary/compatible_sections"
+import "forward_specs"
 import "abstract_back_family"
 import "abstract_back_grid"
 import "../boundary/parameter_selection"
@@ -60,15 +60,15 @@ def back_cube_fresh_base (q0 q1 : BackCubeBoundary)
 
 def BackCubeRight : Type
   ≔ (x : Cell BackCubeBoundary)
-    → (boundary_n back_d3 ActualFamily) .fibre
-        (direct_fresh_boundary back_d3 AbstractBackwardFamily ActualFamily
-           abstract_back_right x)
+    → (boundary_n back_d3 CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary back_d3 AbstractBackwardFamily
+           CompatibleSectionFamily abstract_back_right x)
 
 def BackCubeLeft : Type
   ≔ (x : Cell BackCubeBoundary)
-    → (boundary_n back_d3 ActualFamily) .fibre
-        (direct_fresh_boundary back_d3 AbstractBackwardFamily ActualFamily
-           abstract_back_left x)
+    → (boundary_n back_d3 CompatibleSectionFamily) .fibre
+        (direct_fresh_boundary back_d3 AbstractBackwardFamily
+           CompatibleSectionFamily abstract_back_left x)
 
 def back_cube_direct_child_a (x : Cell BackCubeBoundary)
   (b : ParameterAt back_d3 AbstractBackwardFamily (s ↦ s .A) (x .lo))
@@ -249,12 +249,14 @@ def back_cube_recursive_code (f : FillAt back_d2 AbstractBackwardFamily)
       (back_cube_recursive_first f q right left) rfl.
 
 def back_cube_right : BackCubeRight
-  ≔ direct_fresh_fill back_d3 AbstractBackwardFamily ActualFamily
-      abstract_back_right (actual_fill_n back_d3)
+  ≔ direct_fresh_fill back_d3 AbstractBackwardFamily
+      CompatibleSectionFamily abstract_back_right
+      (compatible_section_fill_n back_d3)
 
 def back_cube_left : BackCubeLeft
-  ≔ direct_fresh_fill back_d3 AbstractBackwardFamily ActualFamily
-      abstract_back_left (actual_fill_n back_d3)
+  ≔ direct_fresh_fill back_d3 AbstractBackwardFamily
+      CompatibleSectionFamily abstract_back_left
+      (compatible_section_fill_n back_d3)
 
 def back_abstract_cube_fill (f : FillAt back_d2 AbstractBackwardFamily)
   : FillAt back_d3 AbstractBackwardFamily
