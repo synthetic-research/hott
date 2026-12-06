@@ -38,9 +38,7 @@ def face(n, i, b):
 def replace(n, w, lo, hi, preserve):
     # Last axis is marked. Keep the new entire endpoint cells.
     return {
-        e: (lo if e[-1] == 0 else hi)[e[:-1]]
-        if e[-1] != 2
-        else (w[e] if preserve else 0)
+        e: (lo if e[-1] == 0 else hi)[e[:-1]] if e[-1] != 2 else (w[e] if preserve else 0)
         for e in edges(n + 1)
     }
 
@@ -69,8 +67,11 @@ def check():
                     for a in cube_maps(m, n):
                         da = (*a, m + 2)
                         assert restrict(da, m + 1, z) == replace(
-                            m, restrict(da, m + 1, w),
-                            restrict(a, m, lo), restrict(a, m, hi), preserve
+                            m,
+                            restrict(da, m + 1, w),
+                            restrict(a, m, lo),
+                            restrict(a, m, hi),
+                            preserve,
                         )
                         replacement_cases += 1
             ends = [restrict(face(n + 1, n, b), n, w) for b in (0, 1)]

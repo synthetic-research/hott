@@ -34,6 +34,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [Stratified type-code universe](XXXVII-STRATIFIED-UNIVERSE.md)
 
 - [Checkpoint XXXVIII (direct boundary extension)](CHECKPOINT-XXXVIII.md)
+  - [XXXVIII-B: Relative observation requests](XXXVIII-RELATIVE-OBSERVATION-REQUESTS.md)
 
 ## Names
 
