@@ -27,17 +27,17 @@ def ForwardActionFamily : Family ≔ (
   base ≔ ForwardActionState,
   fibre ≔ r ↦
     Pair
-      (FibIso (r .state .A) (r .state .B) (r .state .e) (r .state .Af)
-         (r .old))
+      (FibrancyComparison (r .state .A) (r .state .B) (r .state .e)
+         (r .state .Af) (r .old))
       (w ↦
-       FibIso (r .state .B) (r .state .B) (id_eqv (r .state .B)) (r .old)
-         (r .new)))
+       FibrancyComparison (r .state .B) (r .state .B)
+         (id_eqv (r .state .B)) (r .old) (r .new)))
 
 def forward_action : FamMap ForwardActionFamily ForwardFamily ≔ (
   base ≔ r ↦ r .state,
   fibre ≔ r z ↦ (
     r .new,
-    fib_postcompose (r .state .A) (r .state .B) (r .state .e)
+    comparison_postcompose (r .state .A) (r .state .B) (r .state .e)
       (r .state .Af) (r .old) (r .new) (z .fst) (z .snd)))
 
 def forward_action_first : FamMap ForwardActionFamily FibrancyFamily ≔ (
@@ -45,7 +45,7 @@ def forward_action_first : FamMap ForwardActionFamily FibrancyFamily ≔ (
   fibre ≔ r z ↦ r .new)
 
 def BackwardActionState : Type ≔ sig (
-  state : BackState,
+  state : BackwardState,
   old : isFibrant (state .A),
   new : isFibrant (state .A) )
 
@@ -53,18 +53,18 @@ def BackwardActionFamily : Family ≔ (
   base ≔ BackwardActionState,
   fibre ≔ r ↦
     Pair
-      (FibIso (r .state .A) (r .state .B) (r .state .e) (r .old)
-         (r .state .Bf))
+      (FibrancyComparison (r .state .A) (r .state .B) (r .state .e)
+         (r .old) (r .state .Bf))
       (w ↦
-       FibIso (r .state .A) (r .state .A) (id_eqv (r .state .A)) (r .new)
-         (r .old)))
+       FibrancyComparison (r .state .A) (r .state .A)
+         (id_eqv (r .state .A)) (r .new) (r .old)))
 
 def backward_action : FamMap BackwardActionFamily BackwardFamily ≔ (
   base ≔ r ↦ r .state,
   fibre ≔ r z ↦ (
     r .new,
-    fib_precompose (r .state .A) (r .state .B) (r .state .e) (r .new)
-      (r .old) (r .state .Bf) (z .snd) (z .fst)))
+    comparison_precompose (r .state .A) (r .state .B) (r .state .e)
+      (r .new) (r .old) (r .state .Bf) (z .snd) (z .fst)))
 
 def backward_action_first : FamMap BackwardActionFamily FibrancyFamily ≔ (
   base ≔ r ↦ r .state .A,

@@ -19,33 +19,37 @@ import "../comparison/diagonal_lifts"
 
 {` An unconditional instance, using the local packages whose full
 relative fibre representation was already proved. `}
-def actual_lift_presentation : ClosedLiftPresentation LocalSpec Actual ≔ [
+def compatible_section_lift_presentation
+  : ClosedLiftPresentation SectionSpec CompatibleSection
+  ≔ [
 | .right.p ↦ s0 s1 s2 a ↦
-    let b ≔ selected_actual s1 in
-    (b, total_actual_bridge_by_rel s0 s1 s2 a b .centre)
+    let b ≔ selected_compatible_section s1 in
+    (b, hereditary_compatible_section_bridge_by_rel s0 s1 s2 a b .centre)
 | .left.p ↦ s0 s1 s2 b ↦
-    let a ≔ selected_actual s0 in
-    (a, total_actual_bridge_by_rel s0 s1 s2 a b .centre)
+    let a ≔ selected_compatible_section s0 in
+    (a, hereditary_compatible_section_bridge_by_rel s0 s1 s2 a b .centre)
 | .next.p ↦ s0 s1 s2 a b ↦ (
     bridge_spec s0 s1 s2 a b,
-    actual_bridge_eqv s0 s1 s2 a b)]
+    compatible_section_bridge_eqv s0 s1 s2 a b)]
 
-def actual_presented_fibrant (s : LocalSpec) : isFibrant (Actual s)
-  ≔ fibrant_presented LocalSpec Actual actual_lift_presentation s
+def compatible_section_presented_fibrant (s : SectionSpec)
+  : isFibrant (CompatibleSection s)
+  ≔ fibrant_presented SectionSpec CompatibleSection
+      compatible_section_lift_presentation s
 
 {` Actual depth-zero lift operations, including arbitrary comparison
 witnesses on the prescribed side, use the checked bridge fillers. `}
 def forward_lifts0 : LiftOps (ForwardFamily .base) (ForwardFamily .fibre)
   ≔ lifts_from_two_depths ForwardFamily zero. forward_centre
       (r ↦
-       canonical
+       fill_forward_boundary
          (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1))
 
 def backward_lifts0
   : LiftOps (BackwardFamily .base) (BackwardFamily .fibre)
   ≔ lifts_from_two_depths BackwardFamily zero. backward_centre
       (r ↦
-       back_canonical
+       fill_backward_boundary
          (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1))
 
 {` At arbitrary tower states, the fixed-signature interpreter computes

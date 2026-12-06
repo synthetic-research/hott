@@ -17,7 +17,7 @@ import "backward"
 presentation. This is the exact missing uniform filling interface. `}
 def ForwardFamily : Family ≔ (base ≔ ForwardState, fibre ≔ ForwardFibre)
 
-def BackwardFamily : Family ≔ (base ≔ BackState, fibre ≔ BackFibre)
+def BackwardFamily : Family ≔ (base ≔ BackwardState, fibre ≔ BackwardFibre)
 
 def forward_tower_presentation (f : AllFillers ForwardFamily)
   : ClosedPresentation (TowerBase ForwardFamily) (TowerFibre ForwardFamily)
@@ -32,50 +32,58 @@ def backward_tower_presentation (f : AllFillers BackwardFamily)
 | .choose ↦ tower_choose BackwardFamily f
 | .next.p ↦ tower_next BackwardFamily]
 
-def forward_total_from_fillers (f : AllFillers ForwardFamily)
-  : AllTotal ForwardFamily
+def forward_hereditary_from_fillers (f : AllFillers ForwardFamily)
+  : AllHereditary ForwardFamily
   ≔ s ↦
-    total_presented (TowerBase ForwardFamily) (TowerFibre ForwardFamily)
-      (forward_tower_presentation f) (n ≔ zero., s ≔ s)
+    hereditary_presented (TowerBase ForwardFamily)
+      (TowerFibre ForwardFamily) (forward_tower_presentation f)
+      (n ≔ zero., s ≔ s)
 
-def backward_total_from_fillers (f : AllFillers BackwardFamily)
-  : AllTotal BackwardFamily
+def backward_hereditary_from_fillers (f : AllFillers BackwardFamily)
+  : AllHereditary BackwardFamily
   ≔ s ↦
-    total_presented (TowerBase BackwardFamily) (TowerFibre BackwardFamily)
-      (backward_tower_presentation f) (n ≔ zero., s ≔ s)
+    hereditary_presented (TowerBase BackwardFamily)
+      (TowerFibre BackwardFamily) (backward_tower_presentation f)
+      (n ≔ zero., s ≔ s)
 
 def ComparisonFillers : Type ≔ sig (
   forward : AllFillers ForwardFamily,
   backward : AllFillers BackwardFamily )
 
-def fib_total_from_fillers (f : ComparisonFillers) (A B : Type)
-  (e : Eqv A B)
-  : FibTotal11 A B e
+def comparison_hereditary11_from_fillers (f : ComparisonFillers)
+  (A B : Type) (e : Eqv A B)
+  : ComparisonHereditary11 A B e
   ≔ (
   cr ≔ Af ↦
-    forward_total_from_fillers (f .forward) (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af),
+    forward_hereditary_from_fillers (f .forward)
+      (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af),
   cl ≔ Bf ↦
-    backward_total_from_fillers (f .backward)
+    backward_hereditary_from_fillers (f .backward)
       (A ≔ A, B ≔ B, e ≔ e, Bf ≔ Bf))
 
-def fib_bisim_from_fillers (f : ComparisonFillers) (A B : Type)
+def comparison_bisim_from_fillers (f : ComparisonFillers) (A B : Type)
   (e : Eqv A B)
-  : isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
-  ≔ fib_bisim_from_total A B e (fib_total_from_fillers f A B e)
+  : isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
+  ≔ comparison_bisim_from_hereditary11 A B e
+      (comparison_hereditary11_from_fillers f A B e)
 
-def FibBisimulation : Type
+def ComparisonBisimulation : Type
   ≔ (A B : Type) (e : Eqv A B)
-    → isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
+    → isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
 
-def fillers_from_fib_bisim (b : FibBisimulation) : ComparisonFillers ≔ (
+def fillers_from_comparison_bisim (b : ComparisonBisimulation)
+  : ComparisonFillers
+  ≔ (
   forward ≔
-    all_fillers_from_total ForwardFamily
+    all_fillers_from_hereditary ForwardFamily
       (s ↦
-       fib_total_from_bisim (s .A) (s .B) (s .e) (b (s .A) (s .B) (s .e))
+       comparison_hereditary11_from_bisim (s .A) (s .B) (s .e)
+           (b (s .A) (s .B) (s .e))
        .cr (s .Af)),
   backward ≔
-    all_fillers_from_total BackwardFamily
+    all_fillers_from_hereditary BackwardFamily
       (s ↦
-       fib_total_from_bisim (s .A) (s .B) (s .e) (b (s .A) (s .B) (s .e))
+       comparison_hereditary11_from_bisim (s .A) (s .B) (s .e)
+           (b (s .A) (s .B) (s .e))
        .cl (s .Bf)))
 

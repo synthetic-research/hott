@@ -54,8 +54,8 @@ def slice_presentation : ClosedPresentation SliceState Slice ≔ [
     slice_child s0 s1 s2 u v,
     slice_child_eqv s0 s1 s2 u v)]
 
-def slice_total (s : SliceState) : Total (Slice s)
-  ≔ total_presented SliceState Slice slice_presentation s
+def slice_hereditary (s : SliceState) : Hereditary (Slice s)
+  ≔ hereditary_presented SliceState Slice slice_presentation s
 
 {` Dual construction with the source endpoint held fixed. `}
 def TargetSliceState : Type ≔ sig (
@@ -107,6 +107,7 @@ def target_slice_presentation
     target_slice_child s0 s1 s2 u v,
     target_slice_child_eqv s0 s1 s2 u v)]
 
-def target_slice_total (s : TargetSliceState) : Total (TargetSlice s)
-  ≔ total_presented TargetSliceState TargetSlice target_slice_presentation
-      s
+def target_slice_hereditary (s : TargetSliceState)
+  : Hereditary (TargetSlice s)
+  ≔ hereditary_presented TargetSliceState TargetSlice
+      target_slice_presentation s

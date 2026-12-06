@@ -22,9 +22,9 @@ the direct packed domain, by equality of the entire type maps. `}
 def forward_package_domain_law (n : Dim)
   : eq ((boundary_n n ForwardSectionPackage) .base → Type)
       (s ↦ (forward_package_rep_n n .base s) .snd .snd .I)
-      (domain_n n ForwardSectionPackage (s ↦ s .snd .snd .I))
+      (DomainAt n ForwardSectionPackage (s ↦ s .snd .snd .I))
   ≔
-  let A ≔ ActualFamily in
+  let A ≔ CompatibleSectionFamily in
   let C ≔ SectionFamily ForwardFamily in
   let D ≔ ProductFamily A C in
   let E ≔ ForwardSectionPackage in
@@ -36,79 +36,85 @@ def forward_package_domain_law (n : Dim)
   let h : Y → Z ≔ s ↦ product_rep_n n A C .base s .snd in
   let U : X → Type
     ≔ s ↦ (section_rep_n n ForwardFamily .base (h (g s))) .I in
-  let V : X → Type ≔ s ↦ domain_n n C I (h (g s)) in
-  let W : X → Type ≔ s ↦ domain_n n D (t ↦ I (t .snd)) (g s) in
-  let T : X → Type ≔ domain_n n E (s ↦ s .snd .snd .I) in
+  let V : X → Type ≔ s ↦ DomainAt n C I (h (g s)) in
+  let W : X → Type ≔ s ↦ DomainAt n D (t ↦ I (t .snd)) (g s) in
+  let T : X → Type ≔ DomainAt n E (s ↦ s .snd .snd .I) in
   eq.cat (X → Type) U V T
     (outer.ap (Z → Type) (X → Type) (F s ↦ F (h (g s)))
-       (s ↦ (section_rep_n n ForwardFamily .base s) .I) (domain_n n C I)
+       (s ↦ (section_rep_n n ForwardFamily .base s) .I) (DomainAt n C I)
        (section_domain_n n ForwardFamily))
     (eq.cat (X → Type) V W T
        (outer.ap (Y → Type) (X → Type) (F s ↦ F (g s))
-          (s ↦ domain_n n C I (h s)) (domain_n n D (t ↦ I (t .snd)))
+          (s ↦ DomainAt n C I (h s)) (DomainAt n D (t ↦ I (t .snd)))
           (product_domain_right_n n A C I))
        (product_domain_right_n n A D (t ↦ I (t .snd))))
 
 def forward_input_domain_law (n : Dim)
-  : eq ((boundary_n n ForwardStepFamily) .base → Type)
-      (forward_step_input n) (domain_n n ForwardStepFamily ChildInput)
+  : eq ((boundary_n n ForwardObservationFamily) .base → Type)
+      (ForwardObservationInput n)
+      (DomainAt n ForwardObservationFamily ForwardChildInput)
   ≔
-  let G ≔ ForwardStepFamily in
+  let G ≔ ForwardObservationFamily in
   let H ≔ ForwardSectionPackage in
   let I : H .base → Type ≔ s ↦ s .snd .snd .I in
   let X ≔ (boundary_n n G) .base in
   let Y ≔ (boundary_n n H) .base in
   let m : X → Y ≔ rep_n n G H forward_section_rep .base in
-  let J : X → Type ≔ s ↦ domain_n n H I (m s) in
-  eq.cat (X → Type) (forward_step_input n) J (domain_n n G ChildInput)
+  let J : X → Type ≔ s ↦ DomainAt n H I (m s) in
+  eq.cat (X → Type) (ForwardObservationInput n) J
+    (DomainAt n G ForwardChildInput)
     (outer.ap (Y → Type) (X → Type) (F s ↦ F (m s))
        (s ↦ (forward_package_rep_n n .base s) .snd .snd .I)
-       (domain_n n H I) (forward_package_domain_law n))
+       (DomainAt n H I) (forward_package_domain_law n))
     (domain_rep_n n G H forward_section_rep I)
 
-def child_input_fibrant (r : RelativeState) : isFibrant (ChildInput r)
+def child_input_fibrant (r : ForwardBoundary)
+  : isFibrant (ForwardChildInput r)
   ≔ fibrant_pair (r .s0 .B) (r .s1 .B) (r .z0 .fst) (r .z1 .fst)
 
-def forward_step_input_fibrant (n : Dim)
-  : (s : (boundary_n n ForwardStepFamily) .base)
-    → isFibrant (forward_step_input n s)
+def forward_observation_input_fibrant (n : Dim)
+  : (s : (boundary_n n ForwardObservationFamily) .base)
+    → isFibrant (ForwardObservationInput n s)
   ≔
-  let X ≔ (boundary_n n ForwardStepFamily) .base in
-  let D ≔ domain_n n ForwardStepFamily ChildInput in
+  let X ≔ (boundary_n n ForwardObservationFamily) .base in
+  let D ≔ DomainAt n ForwardObservationFamily ForwardChildInput in
   outer.tr (X → Type) (F ↦ (s : X) → isFibrant (F s)) D
-    (forward_step_input n)
-    (eq.inv (X → Type) (forward_step_input n) D
+    (ForwardObservationInput n)
+    (eq.inv (X → Type) (ForwardObservationInput n) D
        (forward_input_domain_law n))
-    (domain_fibrant_n n ForwardStepFamily ChildInput child_input_fibrant)
+    (domain_fibrant_n n ForwardObservationFamily ForwardChildInput
+       child_input_fibrant)
 
-def forward_source_slice_total (n : Dim)
-  (s0 s1 : (boundary_n n ForwardStepFamily) .base)
-  (s2 : Br ((boundary_n n ForwardStepFamily) .base) s0 s1)
-  (b : forward_step_input n s1)
-  : Total
-      (SourceInput (forward_step_input n s0) (forward_step_input n s1)
-         (rel (forward_step_input n) s2) b)
-  ≔ slice_total
-      (A ≔ forward_step_input n s0,
-       B ≔ forward_step_input n s1,
-       R ≔ rel (forward_step_input n) s2,
-       Af ≔ forward_step_input_fibrant n s0,
-       Bf ≔ forward_step_input_fibrant n s1,
-       Rf ≔ rel (forward_step_input_fibrant n) s2,
+def forward_source_slice_hereditary (n : Dim)
+  (s0 s1 : (boundary_n n ForwardObservationFamily) .base)
+  (s2 : Br ((boundary_n n ForwardObservationFamily) .base) s0 s1)
+  (b : ForwardObservationInput n s1)
+  : Hereditary
+      (SourceInput (ForwardObservationInput n s0)
+         (ForwardObservationInput n s1)
+         (rel (ForwardObservationInput n) s2) b)
+  ≔ slice_hereditary
+      (A ≔ ForwardObservationInput n s0,
+       B ≔ ForwardObservationInput n s1,
+       R ≔ rel (ForwardObservationInput n) s2,
+       Af ≔ forward_observation_input_fibrant n s0,
+       Bf ≔ forward_observation_input_fibrant n s1,
+       Rf ≔ rel (forward_observation_input_fibrant n) s2,
        b ≔ b)
 
-def forward_target_slice_total (n : Dim)
-  (s0 s1 : (boundary_n n ForwardStepFamily) .base)
-  (s2 : Br ((boundary_n n ForwardStepFamily) .base) s0 s1)
-  (a : forward_step_input n s0)
-  : Total
-      (TargetInput (forward_step_input n s0) (forward_step_input n s1)
-         (rel (forward_step_input n) s2) a)
-  ≔ target_slice_total
-      (A ≔ forward_step_input n s0,
-       B ≔ forward_step_input n s1,
-       R ≔ rel (forward_step_input n) s2,
-       Af ≔ forward_step_input_fibrant n s0,
-       Bf ≔ forward_step_input_fibrant n s1,
-       Rf ≔ rel (forward_step_input_fibrant n) s2,
+def forward_target_slice_hereditary (n : Dim)
+  (s0 s1 : (boundary_n n ForwardObservationFamily) .base)
+  (s2 : Br ((boundary_n n ForwardObservationFamily) .base) s0 s1)
+  (a : ForwardObservationInput n s0)
+  : Hereditary
+      (TargetInput (ForwardObservationInput n s0)
+         (ForwardObservationInput n s1)
+         (rel (ForwardObservationInput n) s2) a)
+  ≔ target_slice_hereditary
+      (A ≔ ForwardObservationInput n s0,
+       B ≔ ForwardObservationInput n s1,
+       R ≔ rel (ForwardObservationInput n) s2,
+       Af ≔ forward_observation_input_fibrant n s0,
+       Bf ≔ forward_observation_input_fibrant n s1,
+       Rf ≔ rel (forward_observation_input_fibrant n) s2,
        a ≔ a)

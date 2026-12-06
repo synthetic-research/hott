@@ -21,37 +21,39 @@ import "tower_lifts"
 {` Retain the entire reverse projected Step with its two different
 packed input domains, and derive their fibrancy from the supplied
 mathematical witnesses on the boundary. `}
-def BackStepPackageAt (n : Dim) : Family
-  ≔ ProductFamily (boundary_n n ActualFamily)
-      (ProductFamily (boundary_n n ActualFamily)
+def BackwardObservationPackageAt (n : Dim) : Family
+  ≔ ProductFamily (boundary_n n CompatibleSectionFamily)
+      (ProductFamily (boundary_n n CompatibleSectionFamily)
          (SplitFamily (boundary_n n BackwardFamily)))
 
-def BackStepRep (n : Dim) : Type ≔ sig (
-  rep : Rep (boundary_n n BackwardStepFamily) (BackStepPackageAt n),
-  af : (s : (boundary_n n BackwardStepFamily) .base)
+def BackwardObservationRep (n : Dim) : Type ≔ sig (
+  rep : Rep (boundary_n n BackwardObservationFamily)
+          (BackwardObservationPackageAt n),
+  af : (s : (boundary_n n BackwardObservationFamily) .base)
        → isFibrant ((rep .base s) .snd .snd .A),
-  bf : (s : (boundary_n n BackwardStepFamily) .base)
+  bf : (s : (boundary_n n BackwardObservationFamily) .base)
        → isFibrant ((rep .base s) .snd .snd .B) )
 
-def back_step_rep_n (n : Dim) : BackStepRep n ≔ match n [
+def backward_observation_rep_n (n : Dim) : BackwardObservationRep n
+  ≔ match n [
 | zero. ↦ (
-    rep ≔ backward_step_rep,
+    rep ≔ backward_observation_rep,
     af ≔ r ↦ fibrant_pair (r .s0 .B) (r .s1 .B) (r .s0 .Bf) (r .s1 .Bf),
     bf ≔ r ↦ fibrant_pair (r .s0 .A) (r .s1 .A) (r .z0 .fst) (r .z1 .fst))
 | suc. k ↦
-    let G ≔ boundary_n k BackwardStepFamily in
-    let U ≔ boundary_n k ActualFamily in
+    let G ≔ boundary_n k BackwardObservationFamily in
+    let U ≔ boundary_n k CompatibleSectionFamily in
     let V ≔ boundary_n k BackwardFamily in
     let W ≔ SplitFamily V in
-    let H ≔ BackStepPackageAt k in
+    let H ≔ BackwardObservationPackageAt k in
     let X
       ≔ ProductFamily (boundary_family U)
           (boundary_family (ProductFamily U W)) in
     let Y
       ≔ ProductFamily (boundary_family U)
           (ProductFamily (boundary_family U) (boundary_family W)) in
-    let Z ≔ BackStepPackageAt (suc. k) in
-    let a ≔ back_step_rep_n k in
+    let Z ≔ BackwardObservationPackageAt (suc. k) in
+    let a ≔ backward_observation_rep_n k in
     let p
       ≔ rep_compose (boundary_family G) (boundary_family H) X
           (rep_boundary G H (a .rep))
@@ -81,16 +83,16 @@ def back_step_rep_n (n : Dim) : BackStepRep n ≔ match n [
        fibrant_inputs (I (r .s0)) (I (r .s1)) (rel I (r .s2))
          (a .bf (r .s0)) (a .bf (r .s1)) (rel (a .bf) (r .s2)))]
 
-def back_package_right (n : Dim)
+def backward_package_right (n : Dim)
   (c : (s : (boundary_n n BackwardFamily) .base)
        → isFibrant ((boundary_n n BackwardFamily) .fibre s))
-  (s0 s1 : (BackStepPackageAt n) .base)
-  (s2 : Br ((BackStepPackageAt n) .base) s0 s1)
+  (s0 s1 : (BackwardObservationPackageAt n) .base)
+  (s2 : Br ((BackwardObservationPackageAt n) .base) s0 s1)
   (af0 : isFibrant (s0 .snd .snd .A)) (af1 : isFibrant (s1 .snd .snd .A))
   (af2 : Br isFibrant (s2 .snd .snd .A) af0 af1)
-  : RightAt (BackStepPackageAt n) s0 s1 s2
+  : RightLiftAt (BackwardObservationPackageAt n) s0 s1 s2
   ≔ a ↦
-  let k ≔ actual_lifts_n n in
+  let k ≔ compatible_section_lifts_n n in
   let r ≔ k .right (s0 .fst) (s1 .fst) (s2 .fst) (a .fst) in
   let t
     ≔ k .right (s0 .snd .fst) (s1 .snd .fst) (s2 .snd .fst) (a .snd .fst)
@@ -100,16 +102,16 @@ def back_package_right (n : Dim)
         (s1 .snd .snd) (s2 .snd .snd) af0 af1 af2 (a .snd .snd) in
   ((r .fst, (t .fst, i .fst)), (r .snd, (t .snd, i .snd)))
 
-def back_package_left (n : Dim)
+def backward_package_left (n : Dim)
   (c : (s : (boundary_n n BackwardFamily) .base)
        → isFibrant ((boundary_n n BackwardFamily) .fibre s))
-  (s0 s1 : (BackStepPackageAt n) .base)
-  (s2 : Br ((BackStepPackageAt n) .base) s0 s1)
+  (s0 s1 : (BackwardObservationPackageAt n) .base)
+  (s2 : Br ((BackwardObservationPackageAt n) .base) s0 s1)
   (af0 : isFibrant (s0 .snd .snd .A)) (af1 : isFibrant (s1 .snd .snd .A))
   (af2 : Br isFibrant (s2 .snd .snd .A) af0 af1)
-  : LeftAt (BackStepPackageAt n) s0 s1 s2
+  : LeftLiftAt (BackwardObservationPackageAt n) s0 s1 s2
   ≔ b ↦
-  let k ≔ actual_lifts_n n in
+  let k ≔ compatible_section_lifts_n n in
   let r ≔ k .left (s0 .fst) (s1 .fst) (s2 .fst) (b .fst) in
   let t
     ≔ k .left (s0 .snd .fst) (s1 .snd .fst) (s2 .snd .fst) (b .snd .fst) in
@@ -121,20 +123,20 @@ def back_package_left (n : Dim)
 {` Both directions choose the opposite split section and its bridge
 with no outer function extensionality or contractible-input hypothesis.
 Pointwise full fibrancy, not merely ordinary lifts, is the input. `}
-def backward_step_fibrant_lifts (n : Dim)
+def backward_observation_fibrant_lifts (n : Dim)
   (c : (s : (boundary_n n BackwardFamily) .base)
        → isFibrant ((boundary_n n BackwardFamily) .fibre s))
-  : LiftOps ((boundary_n n BackwardStepFamily) .base)
-      ((boundary_n n BackwardStepFamily) .fibre)
+  : LiftOps ((boundary_n n BackwardObservationFamily) .base)
+      ((boundary_n n BackwardObservationFamily) .fibre)
   ≔
-  let u ≔ back_step_rep_n n in
-  let G ≔ boundary_n n BackwardStepFamily in
-  let H ≔ BackStepPackageAt n in
+  let u ≔ backward_observation_rep_n n in
+  let G ≔ boundary_n n BackwardObservationFamily in
+  let H ≔ BackwardObservationPackageAt n in
   (right ≔ s0 s1 s2 ↦
      rep_right_at G H (u .rep) s0 s1 s2
-       (back_package_right n c (u .rep .base s0) (u .rep .base s1)
+       (backward_package_right n c (u .rep .base s0) (u .rep .base s1)
           (rel (u .rep .base) s2) (u .af s0) (u .af s1) (rel (u .af) s2)),
    left ≔ s0 s1 s2 ↦
      rep_left_at G H (u .rep) s0 s1 s2
-       (back_package_left n c (u .rep .base s0) (u .rep .base s1)
+       (backward_package_left n c (u .rep .base s0) (u .rep .base s1)
           (rel (u .rep .base) s2) (u .af s0) (u .af s1) (rel (u .af) s2)))

@@ -108,8 +108,8 @@ def split_boundary_shape (G : Family) (r : BoundaryBase (SplitFamily G))
      let e2 ≔ s2 .rep a2 in
      compose_eqv (Y2 (e0 .fro w0) (e1 .fro w1)) (rel Pair X2 P2 w0 w1)
        (Pair (X2 (w0 .fst) (w1 .fst)) (x ↦ P2 x (w0 .snd) (w1 .snd)))
-       (next Y0 Y1 Y2 (Pair X0 P0) (Pair X1 P1) (rel Pair X2 P2) e0 e1 e2
-          w0 w1)
+       (bridge_equiv Y0 Y1 Y2 (Pair X0 P0) (Pair X1 P1) (rel Pair X2 P2) e0
+          e1 e2 w0 w1)
        (pair_bridge_eqv X0 X1 X2 P0 P1 P2 (w0 .fst) (w1 .fst) (w0 .snd)
           (w1 .snd)))
 

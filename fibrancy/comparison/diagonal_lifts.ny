@@ -67,14 +67,14 @@ def ComparisonDiagonalLifts : Type ≔ sig (
   backward : DiagonalLifts BackwardFamily )
 
 def diagonal_comparison_bisim (l : ComparisonDiagonalLifts)
-  : FibBisimulation
+  : ComparisonBisimulation
   ≔ tower_lifts_to_bisim
       (forward ≔ diagonal_tower_lifts ForwardFamily (l .forward),
        backward ≔ diagonal_tower_lifts BackwardFamily (l .backward))
 
-def diagonal_comparison_from_bisim (b : FibBisimulation)
+def diagonal_comparison_from_bisim (b : ComparisonBisimulation)
   : ComparisonDiagonalLifts
   ≔
-  let f ≔ fillers_from_fib_bisim b in
+  let f ≔ fillers_from_comparison_bisim b in
   (forward ≔ diagonal_from_fillers ForwardFamily (f .forward),
    backward ≔ diagonal_from_fillers BackwardFamily (f .backward))

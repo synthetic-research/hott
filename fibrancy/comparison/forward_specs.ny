@@ -6,11 +6,11 @@ import "../foundations/fibrancy_transfer"
 import "observations"
 import "../boundary/compatible_sections"
 
-def right_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
+def forward_right_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1)
-  : LocalSpec
+  : SectionSpec
   ≔ (
   A ≔ A0,
   B ≔ B0,
@@ -23,28 +23,31 @@ def right_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
          (e2 .to (Af2 .liftr a)) (z .snd)),
   c ≔ a ↦ local_right A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a,
   selected ≔ b ↦ (
-    (rel transfer A2 B2 e2 Af2) .trr b,
-    (rel transfer A2 B2 e2 Af2) .liftr b),
+    (rel forward_transfer A2 B2 e2 Af2) .trr b,
+    (rel forward_transfer A2 B2 e2 Af2) .liftr b),
   witness ≔ a ↦ (
-    (rel transfer_compare A2 B2 e2 Af2) .trr a,
-    (rel transfer_compare A2 B2 e2 Af2) .liftr a))
+    (rel forward_comparison A2 B2 e2 Af2) .trr a,
+    (rel forward_comparison A2 B2 e2 Af2) .liftr a))
 
-def right_actual_at (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
+def forward_right_section (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  : Actual (right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  : CompatibleSection
+      (forward_right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2)
   ≔ (
   obs ≔ b ↦ (Bf2 .trr b, Bf2 .liftr b),
   wit ≔ a ↦ (w2 .trr a, w2 .liftr a))
 
-def left_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
+def forward_left_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1)
-  : LocalSpec
+  : SectionSpec
   ≔ (
   A ≔ A1,
   B ≔ B1,
@@ -57,19 +60,22 @@ def left_spec (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
          (e2 .to (Af2 .liftl a)) (z .snd)),
   c ≔ a ↦ local_left A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 a,
   selected ≔ b ↦ (
-    (rel transfer A2 B2 e2 Af2) .trl b,
-    (rel transfer A2 B2 e2 Af2) .liftl b),
+    (rel forward_transfer A2 B2 e2 Af2) .trl b,
+    (rel forward_transfer A2 B2 e2 Af2) .liftl b),
   witness ≔ a ↦ (
-    (rel transfer_compare A2 B2 e2 Af2) .trl a,
-    (rel transfer_compare A2 B2 e2 Af2) .liftl a))
+    (rel forward_comparison A2 B2 e2 Af2) .trl a,
+    (rel forward_comparison A2 B2 e2 Af2) .liftl a))
 
-def left_actual_at (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
+def forward_left_section (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  : Actual (left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  : CompatibleSection
+      (forward_left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2)
   ≔ (
   obs ≔ b ↦ (Bf2 .trl b, Bf2 .liftl b),
   wit ≔ a ↦ (w2 .trl a, w2 .liftl a))

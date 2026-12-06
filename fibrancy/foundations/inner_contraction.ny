@@ -9,16 +9,16 @@ def InnerContr (A : Type) : Type ≔ sig (
   centre : A,
   contract : (a : A) → Br A a centre )
 
-def total_inner (A : Type) (t : Total A) : InnerContr A ≔ (
-  centre ≔ t .centre,
-  contract ≔ a ↦ (rel t .id a (t .centre)) .centre)
+def inner_contr_from_hereditary (A : Type) (t : Hereditary A)
+  : InnerContr A
+  ≔ (centre ≔ t .centre, contract ≔ a ↦ (rel t .id a (t .centre)) .centre)
 
-def total_fibrant (A : Type) (t : Total A) : isFibrant A ≔ [
+def fibrant_from_hereditary (A : Type) (t : Hereditary A) : isFibrant A ≔ [
 | .trr.p ↦ a ↦ t.1 .centre
 | .trl.p ↦ a ↦ t.0 .centre
 | .liftr.p ↦ a ↦ (t.2 .id a (t.1 .centre)) .centre
 | .liftl.p ↦ a ↦ (t.2 .id (t.0 .centre) a) .centre
-| .id.p ↦ a b ↦ total_fibrant (A.2 a b) (t.2 .id a b)]
+| .id.p ↦ a b ↦ fibrant_from_hereditary (A.2 a b) (t.2 .id a b)]
 
 {` A supplied lift and the chosen backward lift have inner-identified sources. `}
 def lift_source (A0 A1 : Type) (A2 : Br Type A0 A1) (f0 : isFibrant A0)
@@ -45,11 +45,13 @@ def inner_contr_bridge (A0 A1 : Type) (A2 : Br Type A0 A1)
        (f2 .id (c0 .centre) (c1 .centre)) Df u (c2 .centre)
        (sym (c2 .contract u)))
 
-def inner_total (A : Type) (f : isFibrant A) (c : InnerContr A) : Total A
+def hereditary_from_inner_contr (A : Type) (f : isFibrant A)
+  (c : InnerContr A)
+  : Hereditary A
   ≔ [
 | .centre ↦ c .centre
 | .id.p ↦ a b ↦
-    inner_total (A.2 a b) (f.2 .id a b)
+    hereditary_from_inner_contr (A.2 a b) (f.2 .id a b)
       (inner_contr_bridge A.0 A.1 A.2 f.0 f.1 f.2 c.0 c.1 c.2 a b)]
 
 {` Groupoid operations of the fibrant inner layer, written using the
@@ -69,12 +71,12 @@ def inner_inverse (A : Type) (f : isFibrant A) (x y : A) (p : Br A x y)
 
 {` Observational retractions preserve Total if the target is fibrant.
 There is no outer inverse law on the underlying representations. `}
-def total_inner_retract (A B : Type) (f : A → B) (g : B → A)
-  (h : (b : B) → Br B (f (g b)) b) (t : Total A) (Bf : isFibrant B)
-  : Total B
+def hereditary_inner_retract (A B : Type) (f : A → B) (g : B → A)
+  (h : (b : B) → Br B (f (g b)) b) (t : Hereditary A) (Bf : isFibrant B)
+  : Hereditary B
   ≔
-  let c ≔ total_inner A t in
-  inner_total B Bf
+  let c ≔ inner_contr_from_hereditary A t in
+  hereditary_from_inner_contr B Bf
     (centre ≔ f (c .centre),
      contract ≔ b ↦
        inner_concat B Bf b (f (g b)) (f (c .centre))

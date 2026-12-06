@@ -40,7 +40,8 @@ def code_triangle (X : Type) (P : X → Type) (t : Pair X P)
 
 {` The actual local path uses tuple equality at the image input. The
 image law is essential: a chosen inverse input need not be judgmental. `}
-def local_pair_path_image (s : LocalSpec) (u v : Actual s) (a : s .A)
+def local_pair_path_image (s : SectionSpec) (u v : CompatibleSection s)
+  (a : s .A)
   : eq (eq (s .O (s .e .to a)) (u .obs (s .e .to a)) (v .obs (s .e .to a)))
       (local_pair_path s u v (s .e .to a))
       (eq.cat (s .O (s .e .to a)) (u .obs (s .e .to a))
@@ -64,10 +65,13 @@ def common_source_right_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (Bf2 : Br isFibrant B2 Bf0 Bf1) (Cf0 : isFibrant B0) (Cf1 : isFibrant B1)
-  (Cf2 : Br isFibrant B2 Cf0 Cf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (v0 : FibIso A0 B0 e0 Af0 Cf0) (v1 : FibIso A1 B1 e1 Af1 Cf1)
-  (v2 : Br FibIso A2 B2 e2 Af2 Cf2 v0 v1) (a : A0)
+  (Cf2 : Br isFibrant B2 Cf0 Cf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  (v0 : FibrancyComparison A0 B0 e0 Af0 Cf0)
+  (v1 : FibrancyComparison A1 B1 e1 Af1 Cf1)
+  (v2 : Br FibrancyComparison A2 B2 e2 Af2 Cf2 v0 v1) (a : A0)
   : let X ≔ B1 in
     let P : X → Type ≔ (y ↦ B2 (e0 .to a) y) in
     let t : Pair X P ≔ (e1 .to (Af2 .trr a), e2 .to (Af2 .liftr a)) in
@@ -82,15 +86,15 @@ def common_source_right_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   let X ≔ B1 in
   let P : X → Type ≔ (y ↦ B2 (e0 .to a) y) in
   let t : Pair X P ≔ (e1 .to (Af2 .trr a), e2 .to (Af2 .liftr a)) in
-  let s ≔ right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 in
+  let s ≔ forward_right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 in
   let u
-    ≔ right_actual_at A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 Bf2 w0
-        w1 w2 in
+    ≔ forward_right_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
+        Bf2 w0 w1 w2 in
   let v
-    ≔ right_actual_at A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1 Cf2 v0
-        v1 v2 in
-  let U ≔ actual_tuple s u a in
-  let V ≔ actual_tuple s v a in
+    ≔ forward_right_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1
+        Cf2 v0 v1 v2 in
+  let U ≔ compatible_section_tuple s u a in
+  let V ≔ compatible_section_tuple s v a in
   let W ≔ selected_tuple s a in
   let D ≔ PairCode X P t (V .fst) in
   let F : eq (Pair X P) (U .fst) (V .fst) → D
@@ -112,10 +116,13 @@ def common_source_left_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
   (Bf2 : Br isFibrant B2 Bf0 Bf1) (Cf0 : isFibrant B0) (Cf1 : isFibrant B1)
-  (Cf2 : Br isFibrant B2 Cf0 Cf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (v0 : FibIso A0 B0 e0 Af0 Cf0) (v1 : FibIso A1 B1 e1 Af1 Cf1)
-  (v2 : Br FibIso A2 B2 e2 Af2 Cf2 v0 v1) (a : A1)
+  (Cf2 : Br isFibrant B2 Cf0 Cf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  (v0 : FibrancyComparison A0 B0 e0 Af0 Cf0)
+  (v1 : FibrancyComparison A1 B1 e1 Af1 Cf1)
+  (v2 : Br FibrancyComparison A2 B2 e2 Af2 Cf2 v0 v1) (a : A1)
   : let X ≔ B0 in
     let P : X → Type ≔ (y ↦ B2 y (e1 .to a)) in
     let t : Pair X P ≔ (e0 .to (Af2 .trl a), e2 .to (Af2 .liftl a)) in
@@ -130,15 +137,15 @@ def common_source_left_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   let X ≔ B0 in
   let P : X → Type ≔ (y ↦ B2 y (e1 .to a)) in
   let t : Pair X P ≔ (e0 .to (Af2 .trl a), e2 .to (Af2 .liftl a)) in
-  let s ≔ left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 in
+  let s ≔ forward_left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 in
   let u
-    ≔ left_actual_at A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 Bf2 w0
-        w1 w2 in
+    ≔ forward_left_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
+        Bf2 w0 w1 w2 in
   let v
-    ≔ left_actual_at A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1 Cf2 v0
-        v1 v2 in
-  let U ≔ actual_tuple s u a in
-  let V ≔ actual_tuple s v a in
+    ≔ forward_left_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1
+        Cf2 v0 v1 v2 in
+  let U ≔ compatible_section_tuple s u a in
+  let V ≔ compatible_section_tuple s v a in
   let W ≔ selected_tuple s a in
   let D ≔ PairCode X P t (V .fst) in
   let F : eq (Pair X P) (U .fst) (V .fst) → D
@@ -191,35 +198,38 @@ def common_target_right_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Cf0 : isFibrant A0) (Cf1 : isFibrant A1)
   (Cf2 : Br isFibrant A2 Cf0 Cf1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (v0 : FibIso A0 B0 e0 Cf0 Bf0) (v1 : FibIso A1 B1 e1 Cf1 Bf1)
-  (v2 : Br FibIso A2 B2 e2 Cf2 Bf2 v0 v1) (a : A0)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  (v0 : FibrancyComparison A0 B0 e0 Cf0 Bf0)
+  (v1 : FibrancyComparison A1 B1 e1 Cf1 Bf1)
+  (v2 : Br FibrancyComparison A2 B2 e2 Cf2 Bf2 v0 v1) (a : A0)
   : let X ≔ B1 in
     let P : X → Type ≔ (y ↦ B2 (e0 .to a) y) in
     let t : Pair X P ≔ (Bf2 .trr (e0 .to a), Bf2 .liftr (e0 .to a)) in
     let u : Pair X P ≔ (e1 .to (Af2 .trr a), e2 .to (Af2 .liftr a)) in
     eq (PairCode X P u t)
       (pre_right A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1 Cf2 Bf0 Bf1
-         Bf2 (fib_common_target A0 B0 e0 Af0 Cf0 Bf0 w0 v0)
-         (fib_common_target A1 B1 e1 Af1 Cf1 Bf1 w1 v1)
-         (rel fib_common_target A2 B2 e2 Af2 Cf2 Bf2 w2 v2) v0 v1 v2 a)
-      (w2 .trr a, w2 .liftr a)
+         Bf2 (comparison_common_target A0 B0 e0 Af0 Cf0 Bf0 w0 v0)
+         (comparison_common_target A1 B1 e1 Af1 Cf1 Bf1 w1 v1)
+         (rel comparison_common_target A2 B2 e2 Af2 Cf2 Bf2 w2 v2) v0 v1 v2
+         a) (w2 .trr a, w2 .liftr a)
   ≔
   let X ≔ B1 in
   let P : X → Type ≔ (y ↦ B2 (e0 .to a) y) in
   let D ≔ Pair A1 (y ↦ A2 a y) in
   let F : D → Pair X P ≔ z ↦ (e1 .to (z .fst), e2 .to (z .snd)) in
   let t : Pair X P ≔ (Bf2 .trr (e0 .to a), Bf2 .liftr (e0 .to a)) in
-  let s ≔ reverse_right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Bf0 Bf1 Bf2 in
+  let s ≔ backward_right_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Bf0 Bf1 Bf2 in
   let u
-    ≔ reverse_right_actual A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
+    ≔ backward_right_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
         Bf2 w0 w1 w2 in
   let v
-    ≔ reverse_right_actual A0 A1 B0 B1 A2 B2 e0 e1 e2 Cf0 Cf1 Cf2 Bf0 Bf1
+    ≔ backward_right_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Cf0 Cf1 Cf2 Bf0 Bf1
         Bf2 v0 v1 v2 in
-  let U ≔ actual_tuple s u a in
-  let V ≔ actual_tuple s v a in
+  let U ≔ compatible_section_tuple s u a in
+  let V ≔ compatible_section_tuple s v a in
   let W ≔ selected_tuple s a in
   let C ≔ PairCode X P (F (U .fst)) t in
   let H : eq D (U .fst) (V .fst) → C
@@ -250,35 +260,38 @@ def common_target_left_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Cf0 : isFibrant A0) (Cf1 : isFibrant A1)
   (Cf2 : Br isFibrant A2 Cf0 Cf1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (v0 : FibIso A0 B0 e0 Cf0 Bf0) (v1 : FibIso A1 B1 e1 Cf1 Bf1)
-  (v2 : Br FibIso A2 B2 e2 Cf2 Bf2 v0 v1) (a : A1)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1)
+  (v0 : FibrancyComparison A0 B0 e0 Cf0 Bf0)
+  (v1 : FibrancyComparison A1 B1 e1 Cf1 Bf1)
+  (v2 : Br FibrancyComparison A2 B2 e2 Cf2 Bf2 v0 v1) (a : A1)
   : let X ≔ B0 in
     let P : X → Type ≔ (y ↦ B2 y (e1 .to a)) in
     let t : Pair X P ≔ (Bf2 .trl (e1 .to a), Bf2 .liftl (e1 .to a)) in
     let u : Pair X P ≔ (e0 .to (Af2 .trl a), e2 .to (Af2 .liftl a)) in
     eq (PairCode X P u t)
       (pre_left A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Cf0 Cf1 Cf2 Bf0 Bf1
-         Bf2 (fib_common_target A0 B0 e0 Af0 Cf0 Bf0 w0 v0)
-         (fib_common_target A1 B1 e1 Af1 Cf1 Bf1 w1 v1)
-         (rel fib_common_target A2 B2 e2 Af2 Cf2 Bf2 w2 v2) v0 v1 v2 a)
-      (w2 .trl a, w2 .liftl a)
+         Bf2 (comparison_common_target A0 B0 e0 Af0 Cf0 Bf0 w0 v0)
+         (comparison_common_target A1 B1 e1 Af1 Cf1 Bf1 w1 v1)
+         (rel comparison_common_target A2 B2 e2 Af2 Cf2 Bf2 w2 v2) v0 v1 v2
+         a) (w2 .trl a, w2 .liftl a)
   ≔
   let X ≔ B0 in
   let P : X → Type ≔ (y ↦ B2 y (e1 .to a)) in
   let D ≔ Pair A0 (y ↦ A2 y a) in
   let F : D → Pair X P ≔ z ↦ (e0 .to (z .fst), e2 .to (z .snd)) in
   let t : Pair X P ≔ (Bf2 .trl (e1 .to a), Bf2 .liftl (e1 .to a)) in
-  let s ≔ reverse_left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Bf0 Bf1 Bf2 in
+  let s ≔ backward_left_spec A0 A1 B0 B1 A2 B2 e0 e1 e2 Bf0 Bf1 Bf2 in
   let u
-    ≔ reverse_left_actual A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
+    ≔ backward_left_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
         Bf2 w0 w1 w2 in
   let v
-    ≔ reverse_left_actual A0 A1 B0 B1 A2 B2 e0 e1 e2 Cf0 Cf1 Cf2 Bf0 Bf1
+    ≔ backward_left_section A0 A1 B0 B1 A2 B2 e0 e1 e2 Cf0 Cf1 Cf2 Bf0 Bf1
         Bf2 v0 v1 v2 in
-  let U ≔ actual_tuple s u a in
-  let V ≔ actual_tuple s v a in
+  let U ≔ compatible_section_tuple s u a in
+  let V ≔ compatible_section_tuple s v a in
   let W ≔ selected_tuple s a in
   let C ≔ PairCode X P (F (U .fst)) t in
   let H : eq D (U .fst) (V .fst) → C

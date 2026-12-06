@@ -21,263 +21,313 @@ import "relative_identity_comparison"
 import "identity_action_tower"
 
 {` The complete calibration, including both first witnesses. `}
-def IdentityFibre (A : Type) : Type
+def IdentityComparisonFibre (A : Type) : Type
   ≔ Pair (isFibrant A)
-      (f ↦ Pair (isFibrant A) (g ↦ FibIso A A (id_eqv A) f g))
+      (f ↦ Pair (isFibrant A) (g ↦ FibrancyComparison A A (id_eqv A) f g))
 
-def IdentityFamily : Family ≔ (base ≔ Type, fibre ≔ IdentityFibre)
+def IdentityComparisonFamily : Family ≔ (
+  base ≔ Type,
+  fibre ≔ IdentityComparisonFibre)
 
-def calibration_first : FamMap IdentityFamily FibrancyFamily ≔ (
-  base ≔ A ↦ A,
-  fibre ≔ A z ↦ z .fst)
+def identity_comparison_source
+  : FamMap IdentityComparisonFamily FibrancyFamily
+  ≔ (base ≔ A ↦ A, fibre ≔ A z ↦ z .fst)
 
-def calibration_second : FamMap IdentityFamily FibrancyFamily ≔ (
-  base ≔ A ↦ A,
-  fibre ≔ A z ↦ z .snd .fst)
+def identity_comparison_target
+  : FamMap IdentityComparisonFamily FibrancyFamily
+  ≔ (base ≔ A ↦ A, fibre ≔ A z ↦ z .snd .fst)
 
-def forward_calibration : FamMap (TwinFamily ForwardFamily) IdentityFamily
+def forward_identity_comparison
+  : FamMap (FibrewiseSelfProduct ForwardFamily) IdentityComparisonFamily
   ≔ (
   base ≔ s ↦ s .B,
   fibre ≔ s z ↦ (
     z .fst .fst,
     (z .snd .fst,
-     fib_common_source (s .A) (s .B) (s .e) (s .Af) (z .fst .fst)
+     comparison_common_source (s .A) (s .B) (s .e) (s .Af) (z .fst .fst)
        (z .snd .fst) (z .fst .snd) (z .snd .snd))))
 
-def backward_calibration
-  : FamMap (TwinFamily BackwardFamily) IdentityFamily
+def backward_identity_comparison
+  : FamMap (FibrewiseSelfProduct BackwardFamily) IdentityComparisonFamily
   ≔ (
   base ≔ s ↦ s .A,
   fibre ≔ s z ↦ (
     z .snd .fst,
     (z .fst .fst,
-     fib_common_target (s .A) (s .B) (s .e) (z .snd .fst) (z .fst .fst)
-       (s .Bf) (z .snd .snd) (z .fst .snd))))
+     comparison_common_target (s .A) (s .B) (s .e) (z .snd .fst)
+       (z .fst .fst) (s .Bf) (z .snd .snd) (z .fst .snd))))
 
 {` The full higher action takes independently prescribed witnesses
 at the SAME higher boundary, retaining both complete first values. `}
-def forward_calibration_n (n : Dim)
-  : FamMap (TwinFamily (boundary_n n ForwardFamily))
-      (boundary_n n IdentityFamily)
-  ≔ twin_apply_n n ForwardFamily IdentityFamily forward_calibration
+def forward_identity_comparison_n (n : Dim)
+  : FamMap (FibrewiseSelfProduct (boundary_n n ForwardFamily))
+      (boundary_n n IdentityComparisonFamily)
+  ≔ fibrewise_apply_n n ForwardFamily IdentityComparisonFamily
+      forward_identity_comparison
 
-def backward_calibration_n (n : Dim)
-  : FamMap (TwinFamily (boundary_n n BackwardFamily))
-      (boundary_n n IdentityFamily)
-  ≔ twin_apply_n n BackwardFamily IdentityFamily backward_calibration
+def backward_identity_comparison_n (n : Dim)
+  : FamMap (FibrewiseSelfProduct (boundary_n n BackwardFamily))
+      (boundary_n n IdentityComparisonFamily)
+  ≔ fibrewise_apply_n n BackwardFamily IdentityComparisonFamily
+      backward_identity_comparison
 
-def forward_calibration_first_n (n : Dim)
+def forward_identity_comparison_first_n (n : Dim)
   : let G ≔ boundary_n n ForwardFamily in
-    let H ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n IdentityComparisonFamily in
     let K ≔ boundary_n n FibrancyFamily in
-    eq (FamMap (TwinFamily G) K)
-      (map_compose (TwinFamily G) H K (forward_calibration_n n)
-         (map_n n IdentityFamily FibrancyFamily calibration_first))
-      (map_compose (TwinFamily G) G K (twin_first G)
+    eq (FamMap (FibrewiseSelfProduct G) K)
+      (map_compose (FibrewiseSelfProduct G) H K
+         (forward_identity_comparison_n n)
+         (map_n n IdentityComparisonFamily FibrancyFamily
+            identity_comparison_source))
+      (map_compose (FibrewiseSelfProduct G) G K (fibrewise_first G)
          (map_n n ForwardFamily FibrancyFamily forward_first))
-  ≔ twin_apply_first_n n ForwardFamily IdentityFamily FibrancyFamily
-      forward_calibration calibration_first forward_first rfl.
+  ≔ fibrewise_apply_first_n n ForwardFamily IdentityComparisonFamily
+      FibrancyFamily forward_identity_comparison identity_comparison_source
+      forward_first rfl.
 
-def forward_calibration_second_n (n : Dim)
+def forward_identity_comparison_second_n (n : Dim)
   : let G ≔ boundary_n n ForwardFamily in
-    let H ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n IdentityComparisonFamily in
     let K ≔ boundary_n n FibrancyFamily in
-    eq (FamMap (TwinFamily G) K)
-      (map_compose (TwinFamily G) H K (forward_calibration_n n)
-         (map_n n IdentityFamily FibrancyFamily calibration_second))
-      (map_compose (TwinFamily G) G K (twin_second G)
+    eq (FamMap (FibrewiseSelfProduct G) K)
+      (map_compose (FibrewiseSelfProduct G) H K
+         (forward_identity_comparison_n n)
+         (map_n n IdentityComparisonFamily FibrancyFamily
+            identity_comparison_target))
+      (map_compose (FibrewiseSelfProduct G) G K (fibrewise_second G)
          (map_n n ForwardFamily FibrancyFamily forward_first))
-  ≔ twin_apply_second_n n ForwardFamily IdentityFamily FibrancyFamily
-      forward_calibration calibration_second forward_first rfl.
+  ≔ fibrewise_apply_second_n n ForwardFamily IdentityComparisonFamily
+      FibrancyFamily forward_identity_comparison identity_comparison_target
+      forward_first rfl.
 
-def backward_calibration_first_n (n : Dim)
+def backward_identity_comparison_first_n (n : Dim)
   : let G ≔ boundary_n n BackwardFamily in
-    let H ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n IdentityComparisonFamily in
     let K ≔ boundary_n n FibrancyFamily in
-    eq (FamMap (TwinFamily G) K)
-      (map_compose (TwinFamily G) H K (backward_calibration_n n)
-         (map_n n IdentityFamily FibrancyFamily calibration_first))
-      (map_compose (TwinFamily G) G K (twin_second G)
+    eq (FamMap (FibrewiseSelfProduct G) K)
+      (map_compose (FibrewiseSelfProduct G) H K
+         (backward_identity_comparison_n n)
+         (map_n n IdentityComparisonFamily FibrancyFamily
+            identity_comparison_source))
+      (map_compose (FibrewiseSelfProduct G) G K (fibrewise_second G)
          (map_n n BackwardFamily FibrancyFamily backward_first))
-  ≔ twin_apply_second_n n BackwardFamily IdentityFamily FibrancyFamily
-      backward_calibration calibration_first backward_first rfl.
+  ≔ fibrewise_apply_second_n n BackwardFamily IdentityComparisonFamily
+      FibrancyFamily backward_identity_comparison
+      identity_comparison_source backward_first rfl.
 
-def backward_calibration_second_n (n : Dim)
+def backward_identity_comparison_second_n (n : Dim)
   : let G ≔ boundary_n n BackwardFamily in
-    let H ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n IdentityComparisonFamily in
     let K ≔ boundary_n n FibrancyFamily in
-    eq (FamMap (TwinFamily G) K)
-      (map_compose (TwinFamily G) H K (backward_calibration_n n)
-         (map_n n IdentityFamily FibrancyFamily calibration_second))
-      (map_compose (TwinFamily G) G K (twin_first G)
+    eq (FamMap (FibrewiseSelfProduct G) K)
+      (map_compose (FibrewiseSelfProduct G) H K
+         (backward_identity_comparison_n n)
+         (map_n n IdentityComparisonFamily FibrancyFamily
+            identity_comparison_target))
+      (map_compose (FibrewiseSelfProduct G) G K (fibrewise_first G)
          (map_n n BackwardFamily FibrancyFamily backward_first))
-  ≔ twin_apply_first_n n BackwardFamily IdentityFamily FibrancyFamily
-      backward_calibration calibration_second backward_first rfl.
+  ≔ fibrewise_apply_first_n n BackwardFamily IdentityComparisonFamily
+      FibrancyFamily backward_identity_comparison
+      identity_comparison_target backward_first rfl.
 
 {` The self-cancellation code and its actual recursive observational
 normalization are retained together, not an assumed equality of codata. `}
-def NormalizationFibre (A : Type) : Type
+def SelfComparisonCoherenceFibre (A : Type) : Type
   ≔ Pair (isFibrant A)
       (f ↦
-       Pair (Code (IdentityCodeState A f f))
-         (k ↦ CodeObsEq (IdentityCodeState A f f) k (fib_id_compare A f)))
+       Pair (Comparison (IdentityComparisonState A f f))
+         (k ↦
+          ComparisonObsEq (IdentityComparisonState A f f) k
+            (comparison_refl A f)))
 
-def NormalizationFamily : Family ≔ (
+def SelfComparisonCoherenceFamily : Family ≔ (
   base ≔ Type,
-  fibre ≔ NormalizationFibre)
+  fibre ≔ SelfComparisonCoherenceFibre)
 
-def normalization_raw : FamMap NormalizationFamily IdentityFamily ≔ (
+def self_comparison_coherence_raw
+  : FamMap SelfComparisonCoherenceFamily IdentityComparisonFamily
+  ≔ (base ≔ A ↦ A, fibre ≔ A z ↦ (z .fst, (z .fst, z .snd .fst)))
+
+def self_comparison_coherence_refl
+  : FamMap SelfComparisonCoherenceFamily IdentityComparisonFamily
+  ≔ (
   base ≔ A ↦ A,
-  fibre ≔ A z ↦ (z .fst, (z .fst, z .snd .fst)))
+  fibre ≔ A z ↦ (z .fst, (z .fst, comparison_refl A (z .fst))))
 
-def normalization_identity : FamMap NormalizationFamily IdentityFamily ≔ (
-  base ≔ A ↦ A,
-  fibre ≔ A z ↦ (z .fst, (z .fst, fib_id_compare A (z .fst))))
-
-def forward_normalization : FamMap ForwardFamily NormalizationFamily ≔ (
+def forward_self_comparison_coherence
+  : FamMap ForwardFamily SelfComparisonCoherenceFamily
+  ≔ (
   base ≔ s ↦ s .B,
-  fibre ≔ s z ↦ (z .fst, (forward_self_code s z, forward_self_obs s z)))
+  fibre ≔ s z ↦ (
+    z .fst,
+    (forward_self_comparison s z, forward_self_comparison_obs s z)))
 
-def backward_normalization : FamMap BackwardFamily NormalizationFamily ≔ (
+def backward_self_comparison_coherence
+  : FamMap BackwardFamily SelfComparisonCoherenceFamily
+  ≔ (
   base ≔ s ↦ s .A,
-  fibre ≔ s z ↦ (z .fst, (backward_self_code s z, backward_self_obs s z)))
+  fibre ≔ s z ↦ (
+    z .fst,
+    (backward_self_comparison s z, backward_self_comparison_obs s z)))
 
 {` Composition with the normalization projection respects the entire
 boundary map. The result supplies the compatible normalization data
 on all the prescribed diagonal faces, not new normalized fillers. `}
-def forward_calibration_diagonal_n (n : Dim)
+def forward_identity_comparison_diagonal_n (n : Dim)
   : let G ≔ boundary_n n ForwardFamily in
-    let H ≔ boundary_n n NormalizationFamily in
-    let K ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+    let K ≔ boundary_n n IdentityComparisonFamily in
     eq (FamMap G K)
-      (map_compose G (TwinFamily G) K (twin_diagonal G)
-         (forward_calibration_n n))
+      (map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+         (forward_identity_comparison_n n))
       (map_compose G H K
-         (map_n n ForwardFamily NormalizationFamily forward_normalization)
-         (map_n n NormalizationFamily IdentityFamily normalization_raw))
+         (map_n n ForwardFamily SelfComparisonCoherenceFamily
+            forward_self_comparison_coherence)
+         (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+            self_comparison_coherence_raw))
   ≔
   let G ≔ boundary_n n ForwardFamily in
-  let H ≔ boundary_n n NormalizationFamily in
-  let K ≔ boundary_n n IdentityFamily in
+  let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+  let K ≔ boundary_n n IdentityComparisonFamily in
   let x
-    ≔ map_compose G (TwinFamily G) K (twin_diagonal G)
-        (forward_calibration_n n) in
+    ≔ map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+        (forward_identity_comparison_n n) in
   let y
-    ≔ map_n n ForwardFamily IdentityFamily
-        (map_compose ForwardFamily (TwinFamily ForwardFamily)
-           IdentityFamily (twin_diagonal ForwardFamily) forward_calibration)
-    in
+    ≔ map_n n ForwardFamily IdentityComparisonFamily
+        (map_compose ForwardFamily (FibrewiseSelfProduct ForwardFamily)
+           IdentityComparisonFamily (fibrewise_diagonal ForwardFamily)
+           forward_identity_comparison) in
   let z
     ≔ map_compose G H K
-        (map_n n ForwardFamily NormalizationFamily forward_normalization)
-        (map_n n NormalizationFamily IdentityFamily normalization_raw) in
+        (map_n n ForwardFamily SelfComparisonCoherenceFamily
+           forward_self_comparison_coherence)
+        (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+           self_comparison_coherence_raw) in
   eq.cat (FamMap G K) x y z
-    (twin_apply_diagonal_n n ForwardFamily IdentityFamily
-       forward_calibration)
-    (map_compose_n n ForwardFamily NormalizationFamily IdentityFamily
-       forward_normalization normalization_raw)
+    (fibrewise_apply_diagonal_n n ForwardFamily IdentityComparisonFamily
+       forward_identity_comparison)
+    (map_compose_n n ForwardFamily SelfComparisonCoherenceFamily
+       IdentityComparisonFamily forward_self_comparison_coherence
+       self_comparison_coherence_raw)
 
 {` Every prescribed boundary face now carries the compatible
 normalization data obtained from the original comparison boundary. `}
-def forward_calibration_base_path (n : Dim)
+def forward_identity_comparison_base_path (n : Dim)
   (s : (boundary_n n ForwardFamily) .base)
-  : eq ((boundary_n n IdentityFamily) .base)
-      (forward_calibration_n n .base s)
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n ForwardFamily NormalizationFamily forward_normalization)
-            .base s))
+  : eq ((boundary_n n IdentityComparisonFamily) .base)
+      (forward_identity_comparison_n n .base s)
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n ForwardFamily SelfComparisonCoherenceFamily
+             forward_self_comparison_coherence) .base s))
   ≔
   let G ≔ boundary_n n ForwardFamily in
-  let H ≔ boundary_n n NormalizationFamily in
-  let K ≔ boundary_n n IdentityFamily in
+  let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+  let K ≔ boundary_n n IdentityComparisonFamily in
   outer.ap (FamMap G K) (K .base) (m ↦ m .base s)
-    (map_compose G (TwinFamily G) K (twin_diagonal G)
-       (forward_calibration_n n))
+    (map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+       (forward_identity_comparison_n n))
     (map_compose G H K
-       (map_n n ForwardFamily NormalizationFamily forward_normalization)
-       (map_n n NormalizationFamily IdentityFamily normalization_raw))
-    (forward_calibration_diagonal_n n)
+       (map_n n ForwardFamily SelfComparisonCoherenceFamily
+          forward_self_comparison_coherence)
+       (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw))
+    (forward_identity_comparison_diagonal_n n)
 
-def forward_calibration_aligned (n : Dim)
+def forward_identity_comparison_aligned (n : Dim)
   (s : (boundary_n n ForwardFamily) .base)
   (u v : (boundary_n n ForwardFamily) .fibre s)
-  : (boundary_n n IdentityFamily) .fibre
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n ForwardFamily NormalizationFamily forward_normalization)
-            .base s))
-  ≔ outer.tr ((boundary_n n IdentityFamily) .base)
-      ((boundary_n n IdentityFamily) .fibre)
-      (forward_calibration_n n .base s)
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n ForwardFamily NormalizationFamily forward_normalization)
-            .base s)) (forward_calibration_base_path n s)
-      (forward_calibration_n n .fibre s (u, v))
+  : (boundary_n n IdentityComparisonFamily) .fibre
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n ForwardFamily SelfComparisonCoherenceFamily
+             forward_self_comparison_coherence) .base s))
+  ≔ outer.tr ((boundary_n n IdentityComparisonFamily) .base)
+      ((boundary_n n IdentityComparisonFamily) .fibre)
+      (forward_identity_comparison_n n .base s)
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n ForwardFamily SelfComparisonCoherenceFamily
+             forward_self_comparison_coherence) .base s))
+      (forward_identity_comparison_base_path n s)
+      (forward_identity_comparison_n n .fibre s (u, v))
 
-def backward_calibration_diagonal_n (n : Dim)
+def backward_identity_comparison_diagonal_n (n : Dim)
   : let G ≔ boundary_n n BackwardFamily in
-    let H ≔ boundary_n n NormalizationFamily in
-    let K ≔ boundary_n n IdentityFamily in
+    let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+    let K ≔ boundary_n n IdentityComparisonFamily in
     eq (FamMap G K)
-      (map_compose G (TwinFamily G) K (twin_diagonal G)
-         (backward_calibration_n n))
+      (map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+         (backward_identity_comparison_n n))
       (map_compose G H K
-         (map_n n BackwardFamily NormalizationFamily backward_normalization)
-         (map_n n NormalizationFamily IdentityFamily normalization_raw))
+         (map_n n BackwardFamily SelfComparisonCoherenceFamily
+            backward_self_comparison_coherence)
+         (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+            self_comparison_coherence_raw))
   ≔
   let G ≔ boundary_n n BackwardFamily in
-  let H ≔ boundary_n n NormalizationFamily in
-  let K ≔ boundary_n n IdentityFamily in
+  let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+  let K ≔ boundary_n n IdentityComparisonFamily in
   let x
-    ≔ map_compose G (TwinFamily G) K (twin_diagonal G)
-        (backward_calibration_n n) in
+    ≔ map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+        (backward_identity_comparison_n n) in
   let y
-    ≔ map_n n BackwardFamily IdentityFamily
-        (map_compose BackwardFamily (TwinFamily BackwardFamily)
-           IdentityFamily (twin_diagonal BackwardFamily)
-           backward_calibration) in
+    ≔ map_n n BackwardFamily IdentityComparisonFamily
+        (map_compose BackwardFamily (FibrewiseSelfProduct BackwardFamily)
+           IdentityComparisonFamily (fibrewise_diagonal BackwardFamily)
+           backward_identity_comparison) in
   let z
     ≔ map_compose G H K
-        (map_n n BackwardFamily NormalizationFamily backward_normalization)
-        (map_n n NormalizationFamily IdentityFamily normalization_raw) in
+        (map_n n BackwardFamily SelfComparisonCoherenceFamily
+           backward_self_comparison_coherence)
+        (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+           self_comparison_coherence_raw) in
   eq.cat (FamMap G K) x y z
-    (twin_apply_diagonal_n n BackwardFamily IdentityFamily
-       backward_calibration)
-    (map_compose_n n BackwardFamily NormalizationFamily IdentityFamily
-       backward_normalization normalization_raw)
+    (fibrewise_apply_diagonal_n n BackwardFamily IdentityComparisonFamily
+       backward_identity_comparison)
+    (map_compose_n n BackwardFamily SelfComparisonCoherenceFamily
+       IdentityComparisonFamily backward_self_comparison_coherence
+       self_comparison_coherence_raw)
 
 {` Every prescribed boundary face now carries the compatible
 normalization data obtained from the original comparison boundary. `}
-def backward_calibration_base_path (n : Dim)
+def backward_identity_comparison_base_path (n : Dim)
   (s : (boundary_n n BackwardFamily) .base)
-  : eq ((boundary_n n IdentityFamily) .base)
-      (backward_calibration_n n .base s)
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n BackwardFamily NormalizationFamily
-             backward_normalization) .base s))
+  : eq ((boundary_n n IdentityComparisonFamily) .base)
+      (backward_identity_comparison_n n .base s)
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n BackwardFamily SelfComparisonCoherenceFamily
+             backward_self_comparison_coherence) .base s))
   ≔
   let G ≔ boundary_n n BackwardFamily in
-  let H ≔ boundary_n n NormalizationFamily in
-  let K ≔ boundary_n n IdentityFamily in
+  let H ≔ boundary_n n SelfComparisonCoherenceFamily in
+  let K ≔ boundary_n n IdentityComparisonFamily in
   outer.ap (FamMap G K) (K .base) (m ↦ m .base s)
-    (map_compose G (TwinFamily G) K (twin_diagonal G)
-       (backward_calibration_n n))
+    (map_compose G (FibrewiseSelfProduct G) K (fibrewise_diagonal G)
+       (backward_identity_comparison_n n))
     (map_compose G H K
-       (map_n n BackwardFamily NormalizationFamily backward_normalization)
-       (map_n n NormalizationFamily IdentityFamily normalization_raw))
-    (backward_calibration_diagonal_n n)
+       (map_n n BackwardFamily SelfComparisonCoherenceFamily
+          backward_self_comparison_coherence)
+       (map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw))
+    (backward_identity_comparison_diagonal_n n)
 
-def backward_calibration_aligned (n : Dim)
+def backward_identity_comparison_aligned (n : Dim)
   (s : (boundary_n n BackwardFamily) .base)
   (u v : (boundary_n n BackwardFamily) .fibre s)
-  : (boundary_n n IdentityFamily) .fibre
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n BackwardFamily NormalizationFamily
-             backward_normalization) .base s))
-  ≔ outer.tr ((boundary_n n IdentityFamily) .base)
-      ((boundary_n n IdentityFamily) .fibre)
-      (backward_calibration_n n .base s)
-      ((map_n n NormalizationFamily IdentityFamily normalization_raw) .base
-         ((map_n n BackwardFamily NormalizationFamily
-             backward_normalization) .base s))
-      (backward_calibration_base_path n s)
-      (backward_calibration_n n .fibre s (u, v))
+  : (boundary_n n IdentityComparisonFamily) .fibre
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n BackwardFamily SelfComparisonCoherenceFamily
+             backward_self_comparison_coherence) .base s))
+  ≔ outer.tr ((boundary_n n IdentityComparisonFamily) .base)
+      ((boundary_n n IdentityComparisonFamily) .fibre)
+      (backward_identity_comparison_n n .base s)
+      ((map_n n SelfComparisonCoherenceFamily IdentityComparisonFamily
+          self_comparison_coherence_raw) .base
+         ((map_n n BackwardFamily SelfComparisonCoherenceFamily
+             backward_self_comparison_coherence) .base s))
+      (backward_identity_comparison_base_path n s)
+      (backward_identity_comparison_n n .fibre s (u, v))

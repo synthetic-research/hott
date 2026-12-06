@@ -54,17 +54,17 @@ def split_pairs_left_bridge (G : Family) (s0 s1 : SplitShape G)
   outer.tr (PairAt G s1 a.1) (x ↦ (rel (PairAt G) s2 a.2) q x)
     (p .to (p .fro v)) v (p .to_fro v) ((s2 .rep a.2) .to (w a.2))
 
-def split_rebase_right (G : Family) (l : LiftOps (G .base) (G .fibre))
-  (h : FixedTransport G) (s0 s1 : SplitShape G)
+def split_right_lift (G : Family) (l : LiftOps (G .base) (G .fibre))
+  (h : FixedEndpointTransport G) (s0 s1 : SplitShape G)
   (s2 : Br (SplitShape G) s0 s1) (af0 : isFibrant (s0 .A))
   (af1 : isFibrant (s1 .A)) (af2 : Br isFibrant (s2 .A) af0 af1)
-  : RightAt (SplitFamily G) s0 s1 s2
+  : RightLiftAt (SplitFamily G) s0 s1 s2
   ≔ f ↦
   let w
     ≔ section_right_inner G l h (split_section_shape G s0)
         (split_section_shape G s1) (rel (split_section_shape G) s2)
         (b ↦
-         slice_total
+         slice_hereditary
            (A ≔ s0 .A,
             B ≔ s1 .A,
             R ≔ s2 .A,
@@ -86,17 +86,17 @@ def split_rebase_right (G : Family) (l : LiftOps (G .base) (G .fibre))
         (split_right_pairs G s0 s1 s2 f k p) in
   (g, split_boundary_eqv G r .to v)
 
-def split_rebase_left (G : Family) (l : LiftOps (G .base) (G .fibre))
-  (h : FixedTransport G) (s0 s1 : SplitShape G)
+def split_left_lift (G : Family) (l : LiftOps (G .base) (G .fibre))
+  (h : FixedEndpointTransport G) (s0 s1 : SplitShape G)
   (s2 : Br (SplitShape G) s0 s1) (af0 : isFibrant (s0 .A))
   (af1 : isFibrant (s1 .A)) (af2 : Br isFibrant (s2 .A) af0 af1)
-  : LeftAt (SplitFamily G) s0 s1 s2
+  : LeftLiftAt (SplitFamily G) s0 s1 s2
   ≔ g ↦
   let w
     ≔ section_left_inner G l h (split_section_shape G s0)
         (split_section_shape G s1) (rel (split_section_shape G) s2)
         (a ↦
-         target_slice_total
+         target_slice_hereditary
            (A ≔ s0 .A,
             B ≔ s1 .A,
             R ≔ s2 .A,

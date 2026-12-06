@@ -43,7 +43,8 @@ def fibrant_presented_over (S : Type) (T : S → Type)
     let k ≔ m.2 .next s.0 s.1 s.2 u v in
     fibrant_presented_over S.0 T.0 m.0 (k .fst) (X.2 a b)
       (compose_eqv (T.0 (k .fst)) (T.2 s.2 u v) (X.2 a b) (k .snd)
-         (next (T.0 s.0) (T.1 s.1) (T.2 s.2) X.0 X.1 X.2 e.0 e.1 e.2 a b))]
+         (bridge_equiv (T.0 s.0) (T.1 s.1) (T.2 s.2) X.0 X.1 X.2 e.0 e.1
+            e.2 a b))]
 
 def fibrant_presented (S : Type) (T : S → Type)
   (m : ClosedLiftPresentation S T) (s : S)

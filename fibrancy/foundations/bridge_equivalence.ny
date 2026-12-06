@@ -113,7 +113,7 @@ def pair_graph_round (A : Type) (P Q : A → Type) (f : (a : A) → P a → Q a)
   : eq (Pair A Q) (a, q) (a, q')
   ≔ match p [ rfl. ↦ rfl. ]
 
-def next (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type)
+def bridge_equiv (A0 A1 : Type) (A2 : Br Type A0 A1) (B0 B1 : Type)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (b0 : B0) (b1 : B1)
   : Eqv (A2 (e0 .fro b0) (e1 .fro b1)) (B2 b0 b1)

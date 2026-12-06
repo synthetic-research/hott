@@ -56,7 +56,7 @@ def sigma_eqv (X Y : Type) (P : X → Type) (Q : Y → Type) (e : Eqv X Y)
   let f : D → E ≔ z ↦ (e .to (z .fst), F (z .fst) .to (z .snd)) in
   from_fibre D E f
     (v ↦
-     let R ≔ ReverseFibre X Y P Q e F (v .fst) (v .snd) in
+     let R ≔ BackwardObsFibre X Y P Q e F (v .fst) (v .snd) in
      let S ≔ Fibre D E f v in
      retract_contr R S
        (z ↦
@@ -64,7 +64,7 @@ def sigma_eqv (X Y : Type) (P : X → Type) (Q : Y → Type) (e : Eqv X Y)
          pair_decode Y Q (f (z .fst)) v (z .snd .fst) (z .snd .snd)))
        (z ↦ (z .fst, pair_encode Y Q (f (z .fst)) v (z .snd)))
        (fibre_round D Y Q f v)
-       (reverse_fibre_contr X Y P Q e F (v .fst) (v .snd)))
+       (backward_obs_fibre_contr X Y P Q e F (v .fst) (v .snd)))
 
 def Inputs (A0 A1 : Type) (A2 : Br Type A0 A1) : Type
   ≔ Pair (Pair A0 (a ↦ A1)) (z ↦ A2 (z .fst) (z .snd))
@@ -78,9 +78,9 @@ def input_eqv (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
       (sigma_eqv A0 B0 (a ↦ A1) (b ↦ B1) e0 (a ↦ e1))
       (z ↦ point_eqv A0 A1 B0 B1 A2 B2 e0 e1 e2 (z .fst) (z .snd))
 
-def bridge_spec (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
-  (v0 : Actual s0) (v1 : Actual s1)
-  : LocalSpec
+def bridge_spec (s0 s1 : SectionSpec) (s2 : Br SectionSpec s0 s1)
+  (v0 : CompatibleSection s0) (v1 : CompatibleSection s1)
+  : SectionSpec
   ≔ (
   A ≔ Inputs (s0 .A) (s1 .A) (s2 .A),
   B ≔ Inputs (s0 .B) (s1 .B) (s2 .B),
@@ -103,25 +103,29 @@ def bridge_spec (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
   witness ≔ a ↦
     local_cross_lift s0 s1 s2 v0 v1 (a .fst .fst) (a .fst .snd) (a .snd))
 
-def pack_actual (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
-  (v0 : Actual s0) (v1 : Actual s1) (v2 : Br Actual s2 v0 v1)
-  : Actual (bridge_spec s0 s1 s2 v0 v1)
+def pack_compatible_section (s0 s1 : SectionSpec)
+  (s2 : Br SectionSpec s0 s1) (v0 : CompatibleSection s0)
+  (v1 : CompatibleSection s1) (v2 : Br CompatibleSection s2 v0 v1)
+  : CompatibleSection (bridge_spec s0 s1 s2 v0 v1)
   ≔ (obs ≔ b ↦ v2 .obs (b .snd), wit ≔ a ↦ v2 .wit (a .snd))
 
-def unpack_actual (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
-  (v0 : Actual s0) (v1 : Actual s1)
-  (u : Actual (bridge_spec s0 s1 s2 v0 v1))
-  : Br Actual s2 v0 v1
+def unpack_compatible_section (s0 s1 : SectionSpec)
+  (s2 : Br SectionSpec s0 s1) (v0 : CompatibleSection s0)
+  (v1 : CompatibleSection s1)
+  (u : CompatibleSection (bridge_spec s0 s1 s2 v0 v1))
+  : Br CompatibleSection s2 v0 v1
   ≔ (
   obs ≔ b ⤇ u .obs ((b.0, b.1), b.2),
   wit ≔ a ⤇ u .wit ((a.0, a.1), a.2))
 
-def actual_bridge_eqv (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
-  (v0 : Actual s0) (v1 : Actual s1)
-  : Eqv (Actual (bridge_spec s0 s1 s2 v0 v1)) (Br Actual s2 v0 v1)
+def compatible_section_bridge_eqv (s0 s1 : SectionSpec)
+  (s2 : Br SectionSpec s0 s1) (v0 : CompatibleSection s0)
+  (v1 : CompatibleSection s1)
+  : Eqv (CompatibleSection (bridge_spec s0 s1 s2 v0 v1))
+      (Br CompatibleSection s2 v0 v1)
   ≔ (
-  to ≔ unpack_actual s0 s1 s2 v0 v1,
-  fro ≔ pack_actual s0 s1 s2 v0 v1,
+  to ≔ unpack_compatible_section s0 s1 s2 v0 v1,
+  fro ≔ pack_compatible_section s0 s1 s2 v0 v1,
   fro_to ≔ u ↦ rfl.,
   to_fro ≔ v ↦ rfl.,
   to_fro_to ≔ u ↦ rfl.)
@@ -148,53 +152,64 @@ def compose_eqv (A B C : Type) (e : Eqv A B) (d : Eqv B C) : Eqv A C ≔
           (cat_left C (f (z .fst)) c (z .snd)))
        (sigma_contr X P (eqv_fibre B C d c) (z ↦ eqv_fibre A B e (z .fst))))
 
-def Total (A : Type) : Type ≔ codata [
+def Hereditary (A : Type) : Type ≔ codata [
 | x .centre : A
-| x .id.p : (a0 : A.0) (a1 : A.1) → Total (A.2 a0 a1) ]
+| x .id.p : (a0 : A.0) (a1 : A.1) → Hereditary (A.2 a0 a1) ]
 
-def selected_actual (s : LocalSpec) : Actual s ≔ (
+def selected_compatible_section (s : SectionSpec) : CompatibleSection s ≔ (
   obs ≔ s .selected,
   wit ≔ s .witness)
 
 {` Keep the outer equivalence in the corecursive state rather than apply
 a transport to the result of the recursive call. `}
-def total_actual_over (s : LocalSpec) (X : Type) (e : Eqv (Actual s) X)
-  : Total X
+def hereditary_compatible_section_over (s : SectionSpec) (X : Type)
+  (e : Eqv (CompatibleSection s) X)
+  : Hereditary X
   ≔ [
-| .centre ↦ e .to (selected_actual s)
+| .centre ↦ e .to (selected_compatible_section s)
 | .id.p ↦ x0 x1 ↦
-    total_actual_over (bridge_spec s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1))
-      (X.2 x0 x1)
+    hereditary_compatible_section_over
+      (bridge_spec s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1)) (X.2 x0 x1)
       (compose_eqv
-         (Actual (bridge_spec s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1)))
-         (Br Actual s.2 (e.0 .fro x0) (e.1 .fro x1)) (X.2 x0 x1)
-         (actual_bridge_eqv s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1))
-         (next (Actual s.0) (Actual s.1) (rel Actual s.2) X.0 X.1 X.2 e.0
-            e.1 e.2 x0 x1))]
+         (CompatibleSection
+            (bridge_spec s.0 s.1 s.2 (e.0 .fro x0) (e.1 .fro x1)))
+         (Br CompatibleSection s.2 (e.0 .fro x0) (e.1 .fro x1)) (X.2 x0 x1)
+         (compatible_section_bridge_eqv s.0 s.1 s.2 (e.0 .fro x0)
+            (e.1 .fro x1))
+         (bridge_equiv (CompatibleSection s.0) (CompatibleSection s.1)
+            (rel CompatibleSection s.2) X.0 X.1 X.2 e.0 e.1 e.2 x0 x1))]
 
-def total_actual (s : LocalSpec) : Total (Actual s)
-  ≔ total_actual_over s (Actual s) (id_eqv (Actual s))
+def hereditary_compatible_section (s : SectionSpec)
+  : Hereditary (CompatibleSection s)
+  ≔ hereditary_compatible_section_over s (CompatibleSection s)
+      (id_eqv (CompatibleSection s))
 
 {` The family-level form, over genuinely nondegenerate specification bridges. `}
-def total_actual_bridge (s0 s1 : LocalSpec) (s2 : Br LocalSpec s0 s1)
-  (v0 : Actual s0) (v1 : Actual s1)
-  : Total (Br Actual s2 v0 v1)
-  ≔ total_actual_over (bridge_spec s0 s1 s2 v0 v1) (Br Actual s2 v0 v1)
-      (actual_bridge_eqv s0 s1 s2 v0 v1)
+def hereditary_compatible_section_bridge (s0 s1 : SectionSpec)
+  (s2 : Br SectionSpec s0 s1) (v0 : CompatibleSection s0)
+  (v1 : CompatibleSection s1)
+  : Hereditary (Br CompatibleSection s2 v0 v1)
+  ≔ hereditary_compatible_section_over (bridge_spec s0 s1 s2 v0 v1)
+      (Br CompatibleSection s2 v0 v1)
+      (compatible_section_bridge_eqv s0 s1 s2 v0 v1)
 
-def total_actual_bridge_by_rel (s0 s1 : LocalSpec)
-  (s2 : Br LocalSpec s0 s1) (v0 : Actual s0) (v1 : Actual s1)
-  : Total (Br Actual s2 v0 v1)
-  ≔ (rel total_actual s2) .id v0 v1
+def hereditary_compatible_section_bridge_by_rel (s0 s1 : SectionSpec)
+  (s2 : Br SectionSpec s0 s1) (v0 : CompatibleSection s0)
+  (v1 : CompatibleSection s1)
+  : Hereditary (Br CompatibleSection s2 v0 v1)
+  ≔ (rel hereditary_compatible_section s2) .id v0 v1
 
 {` An arbitrary nondegenerate square: the four edge observations are
 independent inputs, with only their prescribed corners shared. `}
-def square_actual (s00 s01 s10 s11 : LocalSpec)
-  (s02 : Br LocalSpec s00 s01) (s12 : Br LocalSpec s10 s11)
-  (s20 : Br LocalSpec s00 s10) (s21 : Br LocalSpec s01 s11)
-  (s22 : Br (Br LocalSpec) s02 s12 s20 s21) (v00 : Actual s00)
-  (v01 : Actual s01) (v10 : Actual s10) (v11 : Actual s11)
-  (v02 : Br Actual s02 v00 v01) (v12 : Br Actual s12 v10 v11)
-  (v20 : Br Actual s20 v00 v10) (v21 : Br Actual s21 v01 v11)
-  : Total (Actual⁽ᵖᵖ⁾ s22 v02 v12 v20 v21)
-  ≔ (rel total_actual_bridge_by_rel s02 s12 s22 v02 v12) .id v20 v21
+def square_compatible_section (s00 s01 s10 s11 : SectionSpec)
+  (s02 : Br SectionSpec s00 s01) (s12 : Br SectionSpec s10 s11)
+  (s20 : Br SectionSpec s00 s10) (s21 : Br SectionSpec s01 s11)
+  (s22 : Br (Br SectionSpec) s02 s12 s20 s21) (v00 : CompatibleSection s00)
+  (v01 : CompatibleSection s01) (v10 : CompatibleSection s10)
+  (v11 : CompatibleSection s11) (v02 : Br CompatibleSection s02 v00 v01)
+  (v12 : Br CompatibleSection s12 v10 v11)
+  (v20 : Br CompatibleSection s20 v00 v10)
+  (v21 : Br CompatibleSection s21 v01 v11)
+  : Hereditary (CompatibleSection⁽ᵖᵖ⁾ s22 v02 v12 v20 v21)
+  ≔ (rel hereditary_compatible_section_bridge_by_rel s02 s12 s22 v02 v12)
+      .id v20 v21

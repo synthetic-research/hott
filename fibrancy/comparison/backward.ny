@@ -15,52 +15,55 @@ import "../boundary/weak_compatible_sections"
 import "../boundary/hereditary_retract"
 import "eta_assembly"
 
-def BackState : Type ≔ sig (
+def BackwardState : Type ≔ sig (
   A : Type,
   B : Type,
   e : Eqv A B,
   Bf : isFibrant B )
 
-def BackFibre (s : BackState) : Type
-  ≔ Pair (isFibrant (s .A)) (a ↦ FibIso (s .A) (s .B) (s .e) a (s .Bf))
+def BackwardFibre (s : BackwardState) : Type
+  ≔ Pair (isFibrant (s .A))
+      (a ↦ FibrancyComparison (s .A) (s .B) (s .e) a (s .Bf))
 
-def BackRelativeState : Type ≔ sig (
-  s0 : BackState,
-  s1 : BackState,
-  s2 : Br BackState s0 s1,
-  z0 : BackFibre s0,
-  z1 : BackFibre s1 )
+def BackwardBoundary : Type ≔ sig (
+  s0 : BackwardState,
+  s1 : BackwardState,
+  s2 : Br BackwardState s0 s1,
+  z0 : BackwardFibre s0,
+  z1 : BackwardFibre s1 )
 
-def BackRelative (r : BackRelativeState) : Type
-  ≔ Br BackFibre (r .s2) (r .z0) (r .z1)
+def BackwardBoundaryFibre (r : BackwardBoundary) : Type
+  ≔ Br BackwardFibre (r .s2) (r .z0) (r .z1)
 
-def back_right (r : BackRelativeState) : LocalSpec ≔
+def backward_right (r : BackwardBoundary) : SectionSpec ≔
   let s0 ≔ r .s0 in
   let s1 ≔ r .s1 in
   let s2 ≔ r .s2 in
-  reverse_right_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B)
+  backward_right_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B)
     (s0 .e) (s1 .e) (s2 .e) (s0 .Bf) (s1 .Bf) (s2 .Bf)
 
-def back_left (r : BackRelativeState) : LocalSpec ≔
+def backward_left (r : BackwardBoundary) : SectionSpec ≔
   let s0 ≔ r .s0 in
   let s1 ≔ r .s1 in
   let s2 ≔ r .s2 in
-  reverse_left_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B) (s0 .e)
-    (s1 .e) (s2 .e) (s0 .Bf) (s1 .Bf) (s2 .Bf)
+  backward_left_spec (s0 .A) (s1 .A) (s0 .B) (s1 .B) (s2 .A) (s2 .B)
+    (s0 .e) (s1 .e) (s2 .e) (s0 .Bf) (s1 .Bf) (s2 .Bf)
 
-def BackAInput (r : BackRelativeState) : Type
+def BackwardAInput (r : BackwardBoundary) : Type
   ≔ Pair (r .s0 .A) (a ↦ r .s1 .A)
 
-def BackBInput (r : BackRelativeState) : Type
+def BackwardBInput (r : BackwardBoundary) : Type
   ≔ Pair (r .s0 .B) (b ↦ r .s1 .B)
 
-def back_input_eqv (r : BackRelativeState)
-  : Eqv (BackBInput r) (BackAInput r)
+def backward_input_eqv (r : BackwardBoundary)
+  : Eqv (BackwardBInput r) (BackwardAInput r)
   ≔ sigma_eqv (r .s0 .B) (r .s0 .A) (b ↦ r .s1 .B) (a ↦ r .s1 .A)
       (inverse_eqv (r .s0 .A) (r .s0 .B) (r .s0 .e))
       (b ↦ inverse_eqv (r .s1 .A) (r .s1 .B) (r .s1 .e))
 
-def back_child (r : BackRelativeState) (b : BackBInput r) : BackState ≔
+def backward_child (r : BackwardBoundary) (b : BackwardBInput r)
+  : BackwardState
+  ≔
   let s0 ≔ r .s0 in
   let s1 ≔ r .s1 in
   let s2 ≔ r .s2 in
@@ -69,39 +72,42 @@ def back_child (r : BackRelativeState) (b : BackBInput r) : BackState ≔
   (A ≔ s2 .A (s0 .e .fro b0) (s1 .e .fro b1),
    B ≔ s2 .B b0 b1,
    e ≔
-     next (s0 .A) (s1 .A) (s2 .A) (s0 .B) (s1 .B) (s2 .B) (s0 .e) (s1 .e)
-       (s2 .e) b0 b1,
+     bridge_equiv (s0 .A) (s1 .A) (s2 .A) (s0 .B) (s1 .B) (s2 .B) (s0 .e)
+       (s1 .e) (s2 .e) b0 b1,
    Bf ≔ s2 .Bf .id b0 b1)
 
-def BackChildObs (r : BackRelativeState) (a : BackAInput r) : Type
+def BackwardChildObs (r : BackwardBoundary) (a : BackwardAInput r) : Type
   ≔ isFibrant (r .s2 .A (a .fst) (a .snd))
 
-def BackChildCode (r : BackRelativeState) (b : BackBInput r)
-  (o : BackChildObs r (back_input_eqv r .to b))
+def BackwardChildComparison (r : BackwardBoundary) (b : BackwardBInput r)
+  (o : BackwardChildObs r (backward_input_eqv r .to b))
   : Type
   ≔
-  let s ≔ back_child r b in
-  FibIso (s .A) (s .B) (s .e) o (s .Bf)
+  let s ≔ backward_child r b in
+  FibrancyComparison (s .A) (s .B) (s .e) o (s .Bf)
 
-def BackChildSection (r : BackRelativeState) : Type ≔ sig (
-  obs : (a : BackAInput r) → BackChildObs r a,
-  wit : (b : BackBInput r)
-        → BackChildCode r b (obs (back_input_eqv r .to b)) )
+def BackwardChildSection (r : BackwardBoundary) : Type ≔ sig (
+  obs : (a : BackwardAInput r) → BackwardChildObs r a,
+  wit : (b : BackwardBInput r)
+        → BackwardChildComparison r b (obs (backward_input_eqv r .to b)) )
 
-def back_child_spec (r : BackRelativeState)
-  (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
-  : WeakSpec
+def backward_child_spec (r : BackwardBoundary)
+  (c : (b : BackwardBInput r)
+       → Hereditary (BackwardFibre (backward_child r b)))
+  : WeakSectionSpec
   ≔ (
-  A ≔ BackBInput r,
-  B ≔ BackAInput r,
-  e ≔ back_input_eqv r,
-  O ≔ BackChildObs r,
-  Code ≔ BackChildCode r,
+  A ≔ BackwardBInput r,
+  B ≔ BackwardAInput r,
+  e ≔ backward_input_eqv r,
+  O ≔ BackwardChildObs r,
+  Code ≔ BackwardChildComparison r,
   c ≔ c)
 
-def child_section_eqv (r : BackRelativeState)
-  (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
-  : Eqv (WeakActual (back_child_spec r c)) (BackChildSection r)
+def child_section_eqv (r : BackwardBoundary)
+  (c : (b : BackwardBInput r)
+       → Hereditary (BackwardFibre (backward_child r b)))
+  : Eqv (WeakCompatibleSection (backward_child_spec r c))
+      (BackwardChildSection r)
   ≔ (
   to ≔ u ↦ (obs ≔ u .obs, wit ≔ u .wit),
   fro ≔ v ↦ (obs ≔ v .obs, wit ≔ v .wit),
@@ -109,30 +115,35 @@ def child_section_eqv (r : BackRelativeState)
   to_fro ≔ v ↦ rfl.,
   to_fro_to ≔ u ↦ rfl.)
 
-def total_child_section (r : BackRelativeState)
-  (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
-  : Total (BackChildSection r)
-  ≔ total_transfer (WeakActual (back_child_spec r c)) (BackChildSection r)
-      (child_section_eqv r c) (total_weak (back_child_spec r c))
+def hereditary_backward_child_section (r : BackwardBoundary)
+  (c : (b : BackwardBInput r)
+       → Hereditary (BackwardFibre (backward_child r b)))
+  : Hereditary (BackwardChildSection r)
+  ≔ hereditary_transfer (WeakCompatibleSection (backward_child_spec r c))
+      (BackwardChildSection r) (child_section_eqv r c)
+      (hereditary_weak_compatible_section (backward_child_spec r c))
 
-def BackStep (r : BackRelativeState) : Type ≔ sig (
-  lr : Actual (back_right r),
-  ll : Actual (back_left r),
-  child : BackChildSection r )
+def BackwardObservations (r : BackwardBoundary) : Type ≔ sig (
+  right : CompatibleSection (backward_right r),
+  left : CompatibleSection (backward_left r),
+  children : BackwardChildSection r )
 
-def encode_back (r : BackRelativeState) (z : BackRelative r) : BackStep r
+def backward_observations (r : BackwardBoundary)
+  (z : BackwardBoundaryFibre r)
+  : BackwardObservations r
   ≔ (
-  lr ≔ (
+  right ≔ (
     obs ≔ a ↦ (z .fst .trr a, z .fst .liftr a),
     wit ≔ a ↦ (z .snd .trr a, z .snd .liftr a)),
-  ll ≔ (
+  left ≔ (
     obs ≔ a ↦ (z .fst .trl a, z .fst .liftl a),
     wit ≔ a ↦ (z .snd .trl a, z .snd .liftl a)),
-  child ≔ (
+  children ≔ (
     obs ≔ a ↦ z .fst .id (a .fst) (a .snd),
     wit ≔ b ↦ z .snd .id (b .fst) (b .snd)))
 
-def back_canonical (r : BackRelativeState) : BackRelative r ≔
+def fill_backward_boundary (r : BackwardBoundary) : BackwardBoundaryFibre r
+  ≔
   let s0 ≔ r .s0 in
   let s1 ≔ r .s1 in
   let s2 ≔ r .s2 in
@@ -145,109 +156,139 @@ def back_canonical (r : BackRelativeState) : BackRelative r ≔
      (s0 .e) (s1 .e) (s2 .e) (z0 .fst) (z1 .fst) (s0 .Bf) (s1 .Bf) (s2 .Bf)
      (z0 .snd) (z1 .snd))
 
-def decode_back_fst (r : BackRelativeState) (u : BackStep r)
+def assemble_backward_observations_fst (r : BackwardBoundary)
+  (u : BackwardObservations r)
   : Br isFibrant (r .s2 .A) (r .z0 .fst) (r .z1 .fst)
   ≔ [
-| .trr.1 ↦ a ↦ u .lr .obs a .fst
-| .trl.1 ↦ a ↦ u .ll .obs a .fst
-| .liftr.1 ↦ a ↦ u .lr .obs a .snd
-| .liftl.1 ↦ a ↦ u .ll .obs a .snd
-| .id.1 ↦ a c ↦ u .child .obs (a, c)
-| .trr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .trr.1 a.2
-| .trl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .trl.1 a.2
-| .liftr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .liftr.1 a.2
-| .liftl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .fst) .liftl.1 a.2
-| .id.p ⤇ a c ⤇ sym ((rel back_canonical r.2) .fst) .id.1 a.2 c.2]
+| .trr.1 ↦ a ↦ u .right .obs a .fst
+| .trl.1 ↦ a ↦ u .left .obs a .fst
+| .liftr.1 ↦ a ↦ u .right .obs a .snd
+| .liftl.1 ↦ a ↦ u .left .obs a .snd
+| .id.1 ↦ a c ↦ u .children .obs (a, c)
+| .trr.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .fst) .trr.1 a.2
+| .trl.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .fst) .trl.1 a.2
+| .liftr.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .fst) .liftr.1 a.2
+| .liftl.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .fst) .liftl.1 a.2
+| .id.p ⤇ a c ⤇ sym ((rel fill_backward_boundary r.2) .fst) .id.1 a.2 c.2]
 
-def decode_back_snd (r : BackRelativeState) (u : BackStep r)
-  : Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (decode_back_fst r u)
-      (r .s2 .Bf) (r .z0 .snd) (r .z1 .snd)
+def assemble_backward_observations_snd (r : BackwardBoundary)
+  (u : BackwardObservations r)
+  : Br FibrancyComparison (r .s2 .A) (r .s2 .B) (r .s2 .e)
+      (assemble_backward_observations_fst r u) (r .s2 .Bf) (r .z0 .snd)
+      (r .z1 .snd)
   ≔ [
-| .trr.1 ↦ a ↦ u .lr .wit a .fst
-| .trl.1 ↦ a ↦ u .ll .wit a .fst
-| .liftr.1 ↦ a ↦ u .lr .wit a .snd
-| .liftl.1 ↦ a ↦ u .ll .wit a .snd
-| .id.1 ↦ b c ↦ u .child .wit (b, c)
-| .trr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .trr.1 a.2
-| .trl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .trl.1 a.2
-| .liftr.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .liftr.1 a.2
-| .liftl.p ⤇ a ⤇ sym ((rel back_canonical r.2) .snd) .liftl.1 a.2
-| .id.p ⤇ b c ⤇ sym ((rel back_canonical r.2) .snd) .id.1 b.2 c.2]
+| .trr.1 ↦ a ↦ u .right .wit a .fst
+| .trl.1 ↦ a ↦ u .left .wit a .fst
+| .liftr.1 ↦ a ↦ u .right .wit a .snd
+| .liftl.1 ↦ a ↦ u .left .wit a .snd
+| .id.1 ↦ b c ↦ u .children .wit (b, c)
+| .trr.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .snd) .trr.1 a.2
+| .trl.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .snd) .trl.1 a.2
+| .liftr.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .snd) .liftr.1 a.2
+| .liftl.p ⤇ a ⤇ sym ((rel fill_backward_boundary r.2) .snd) .liftl.1 a.2
+| .id.p ⤇ b c ⤇ sym ((rel fill_backward_boundary r.2) .snd) .id.1 b.2 c.2]
 
-def decode_back (r : BackRelativeState) (u : BackStep r) : BackRelative r
-  ≔ (decode_back_fst r u, decode_back_snd r u)
+def assemble_backward_observations (r : BackwardBoundary)
+  (u : BackwardObservations r)
+  : BackwardBoundaryFibre r
+  ≔ (
+  assemble_backward_observations_fst r u,
+  assemble_backward_observations_snd r u)
 
-def back_round (r : BackRelativeState) (u : BackStep r)
-  : eq (BackStep r) (encode_back r (decode_back r u)) u
+def backward_observations_assemble (r : BackwardBoundary)
+  (u : BackwardObservations r)
+  : eq (BackwardObservations r)
+      (backward_observations r (assemble_backward_observations r u)) u
   ≔ rfl.
 
-def BackStepCode (r : BackRelativeState) : Type
-  ≔ Pair (Actual (back_right r))
-      (x ↦ Pair (Actual (back_left r)) (y ↦ BackChildSection r))
+def BackwardObservationProduct (r : BackwardBoundary) : Type
+  ≔ Pair (CompatibleSection (backward_right r))
+      (x ↦
+       Pair (CompatibleSection (backward_left r))
+         (y ↦ BackwardChildSection r))
 
-def back_step_code_eqv (r : BackRelativeState)
-  : Eqv (BackStepCode r) (BackStep r)
+def backward_observation_product_eqv (r : BackwardBoundary)
+  : Eqv (BackwardObservationProduct r) (BackwardObservations r)
   ≔ (
-  to ≔ u ↦ (lr ≔ u .fst, ll ≔ u .snd .fst, child ≔ u .snd .snd),
-  fro ≔ v ↦ (v .lr, (v .ll, v .child)),
+  to ≔ u ↦ (right ≔ u .fst, left ≔ u .snd .fst, children ≔ u .snd .snd),
+  fro ≔ v ↦ (v .right, (v .left, v .children)),
   fro_to ≔ u ↦ rfl.,
   to_fro ≔ v ↦ rfl.,
   to_fro_to ≔ u ↦ rfl.)
 
-def total_back_step (r : BackRelativeState)
-  (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
-  : Total (BackStep r)
-  ≔ total_transfer (BackStepCode r) (BackStep r) (back_step_code_eqv r)
-      (total_sigma (Actual (back_right r))
-         (x ↦ Pair (Actual (back_left r)) (y ↦ BackChildSection r))
-         (total_actual (back_right r))
+def hereditary_backward_observations (r : BackwardBoundary)
+  (c : (b : BackwardBInput r)
+       → Hereditary (BackwardFibre (backward_child r b)))
+  : Hereditary (BackwardObservations r)
+  ≔ hereditary_transfer (BackwardObservationProduct r)
+      (BackwardObservations r) (backward_observation_product_eqv r)
+      (hereditary_sigma (CompatibleSection (backward_right r))
          (x ↦
-          total_sigma (Actual (back_left r)) (y ↦ BackChildSection r)
-            (total_actual (back_left r)) (y ↦ total_child_section r c)))
+          Pair (CompatibleSection (backward_left r))
+            (y ↦ BackwardChildSection r))
+         (hereditary_compatible_section (backward_right r))
+         (x ↦
+          hereditary_sigma (CompatibleSection (backward_left r))
+            (y ↦ BackwardChildSection r)
+            (hereditary_compatible_section (backward_left r))
+            (y ↦ hereditary_backward_child_section r c)))
 
-def total_back_step_from_relative (r : BackRelativeState)
-  (t : Total (BackRelative r))
-  : Total (BackStep r)
-  ≔ total_retract (BackRelative r) (BackStep r) (encode_back r)
-      (decode_back r) (back_round r) t
+def hereditary_backward_observations_from_fibre (r : BackwardBoundary)
+  (t : Hereditary (BackwardBoundaryFibre r))
+  : Hereditary (BackwardObservations r)
+  ≔ hereditary_retract (BackwardBoundaryFibre r) (BackwardObservations r)
+      (backward_observations r) (assemble_backward_observations r)
+      (backward_observations_assemble r) t
 
-def BackEta : Type
-  ≔ (r : BackRelativeState) (z : BackRelative r)
-    → eq (BackRelative r) (decode_back r (encode_back r z)) z
+def BackwardObservationEta : Type
+  ≔ (r : BackwardBoundary) (z : BackwardBoundaryFibre r)
+    → eq (BackwardBoundaryFibre r)
+        (assemble_backward_observations r (backward_observations r z)) z
 
-def total_back_relative (r : BackRelativeState) (eta : BackEta)
-  (c : (b : BackBInput r) → Total (BackFibre (back_child r b)))
-  : Total (BackRelative r)
-  ≔ total_retract (BackStep r) (BackRelative r) (decode_back r)
-      (encode_back r) (eta r) (total_back_step r c)
+def hereditary_backward_fibre (r : BackwardBoundary)
+  (eta : BackwardObservationEta)
+  (c : (b : BackwardBInput r)
+       → Hereditary (BackwardFibre (backward_child r b)))
+  : Hereditary (BackwardBoundaryFibre r)
+  ≔ hereditary_retract (BackwardObservations r) (BackwardBoundaryFibre r)
+      (assemble_backward_observations r) (backward_observations r) (eta r)
+      (hereditary_backward_observations r c)
 
 {` Conditional nested corecursion, with the same productivity caveat as the forward theorem. `}
-def total_backward_assuming_eta (eta : BackEta) (s : BackState)
-  : Total (BackFibre s)
+def hereditary_backward_from_observation_eta (eta : BackwardObservationEta)
+  (s : BackwardState)
+  : Hereditary (BackwardFibre s)
   ≔ [
 | .centre ↦ (
-    back_transfer (s .A) (s .B) (s .e) (s .Bf),
-    back_compare (s .A) (s .B) (s .e) (s .Bf))
+    backward_transfer (s .A) (s .B) (s .e) (s .Bf),
+    backward_comparison (s .A) (s .B) (s .e) (s .Bf))
 | .id.p ↦ z0 z1 ↦
-    let r : BackRelativeState ≔ (
+    let r : BackwardBoundary ≔ (
       s0 ≔ s.0,
       s1 ≔ s.1,
       s2 ≔ s.2,
       z0 ≔ z0,
       z1 ≔ z1) in
-    total_back_relative r eta.0
-      (b ↦ total_backward_assuming_eta eta.0 (back_child r b))]
+    hereditary_backward_fibre r eta.0
+      (b ↦
+       hereditary_backward_from_observation_eta eta.0 (backward_child r b))]
 
 import "outer_criterion"
 
-def fib_total11_assuming_eta (eta : FibreEta) (beta : BackEta) (A B : Type)
-  (e : Eqv A B)
-  : FibTotal11 A B e
+def comparison_hereditary11_from_observation_eta
+  (eta : ForwardObservationEta) (beta : BackwardObservationEta)
+  (A B : Type) (e : Eqv A B)
+  : ComparisonHereditary11 A B e
   ≔ (
-  cr ≔ Af ↦ total_forward_assuming_eta eta (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af),
-  cl ≔ Bf ↦ total_backward_assuming_eta beta (A ≔ A, B ≔ B, e ≔ e, Bf ≔ Bf))
+  cr ≔ Af ↦
+    hereditary_forward_from_observation_eta eta
+      (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af),
+  cl ≔ Bf ↦
+    hereditary_backward_from_observation_eta beta
+      (A ≔ A, B ≔ B, e ≔ e, Bf ≔ Bf))
 
-def fib_bisim_assuming_eta (eta : FibreEta) (beta : BackEta) (A B : Type)
-  (e : Eqv A B)
-  : isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
-  ≔ fib_bisim_from_total A B e (fib_total11_assuming_eta eta beta A B e)
+def comparison_bisim_from_observation_eta (eta : ForwardObservationEta)
+  (beta : BackwardObservationEta) (A B : Type) (e : Eqv A B)
+  : isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
+  ≔ comparison_bisim_from_hereditary11 A B e
+      (comparison_hereditary11_from_observation_eta eta beta A B e)

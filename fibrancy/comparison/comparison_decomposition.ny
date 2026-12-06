@@ -21,13 +21,13 @@ def forward_first : FamMap ForwardFamily FibrancyFamily ≔ (
 
 def forward_dep_split : DepSplit ForwardFamily FibrancyFamily ≔ (
   base ≔ s ↦ s .B,
-  code ≔ s ↦ FibIso (s .A) (s .B) (s .e) (s .Af),
+  code ≔ s ↦ FibrancyComparison (s .A) (s .B) (s .e) (s .Af),
   equiv ≔ s ↦ id_eqv (ForwardFibre s))
 
 def backward_dep_split : DepSplit BackwardFamily FibrancyFamily ≔ (
   base ≔ s ↦ s .A,
-  code ≔ s a ↦ FibIso (s .A) (s .B) (s .e) a (s .Bf),
-  equiv ≔ s ↦ id_eqv (BackFibre s))
+  code ≔ s a ↦ FibrancyComparison (s .A) (s .B) (s .e) a (s .Bf),
+  equiv ≔ s ↦ id_eqv (BackwardFibre s))
 
 def forward_first_law
   : eq (FamMap ForwardFamily FibrancyFamily)
@@ -62,7 +62,7 @@ def ForwardCodeAt (n : Dim) (s : (boundary_n n ForwardFamily) .base)
   ≔ ForwardSplit n .code s v
 
 def BackwardCodeAt (n : Dim) (s : (boundary_n n BackwardFamily) .base)
-  (v : BackFirstAt n s)
+  (v : BackwardFirstAt n s)
   : Type
   ≔ BackwardSplit n .code s v
 
@@ -73,7 +73,7 @@ def forward_unpack (n : Dim) (s : (boundary_n n ForwardFamily) .base)
 
 def backward_unpack (n : Dim) (s : (boundary_n n BackwardFamily) .base)
   : Eqv ((boundary_n n BackwardFamily) .fibre s)
-      (Pair (BackFirstAt n s) (BackwardCodeAt n s))
+      (Pair (BackwardFirstAt n s) (BackwardCodeAt n s))
   ≔ BackwardSplit n .equiv s
 
 def forward_unpack_first (n : Dim) (s : (boundary_n n ForwardFamily) .base)
@@ -85,8 +85,8 @@ def forward_unpack_first (n : Dim) (s : (boundary_n n ForwardFamily) .base)
 def backward_unpack_first (n : Dim)
   (s : (boundary_n n BackwardFamily) .base)
   (z : (boundary_n n BackwardFamily) .fibre s)
-  : eq (BackFirstAt n s) (backward_unpack n s .to z .fst)
-      (back_first_value n s z)
+  : eq (BackwardFirstAt n s) (backward_unpack n s .to z .fst)
+      (backward_first_value n s z)
   ≔ BackwardSplit n .first s z
 
 def forward_pack_first (n : Dim) (s : (boundary_n n ForwardFamily) .base)
@@ -100,9 +100,9 @@ def forward_pack_first (n : Dim) (s : (boundary_n n ForwardFamily) .base)
       s v c
 
 def backward_pack_first (n : Dim) (s : (boundary_n n BackwardFamily) .base)
-  (v : BackFirstAt n s) (c : BackwardCodeAt n s v)
-  : eq (BackFirstAt n s)
-      (back_first_value n s (backward_unpack n s .fro (v, c))) v
+  (v : BackwardFirstAt n s) (c : BackwardCodeAt n s v)
+  : eq (BackwardFirstAt n s)
+      (backward_first_value n s (backward_unpack n s .fro (v, c))) v
   ≔ over_pack_first (boundary_n n BackwardFamily)
       (boundary_n n FibrancyFamily)
       (map_n n BackwardFamily FibrancyFamily backward_first)

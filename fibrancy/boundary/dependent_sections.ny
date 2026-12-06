@@ -102,7 +102,7 @@ def section_unjoin (G H : Family) (m : FamMap G H) (d : OverSplit G H m)
 
 {` Pointwise round trip of the entire witness, including the fresh
 observations, not just a round trip on the first projection. `}
-def pair_rebase (X : Type) (P : X → Type) (t : Pair X P) (v : X)
+def pair_transport_eq (X : Type) (P : X → Type) (t : Pair X P) (v : X)
   (p : eq X (t .fst) v)
   : eq (Pair X P) t (v, outer.tr X P (t .fst) v p (t .snd))
   ≔ match p [ rfl. ↦ rfl. ]
@@ -122,4 +122,4 @@ def section_join_round (G H : Family) (m : FamMap G H)
   let w : Y ≔ (v, outer.tr X P (t .fst) v p (t .snd)) in
   eq.cat (G .fibre s) (e .fro w) (e .fro t) (z s)
     (outer.ap Y (G .fibre s) (e .fro) w t
-       (eq.inv Y t w (pair_rebase X P t v p))) (e .fro_to (z s))
+       (eq.inv Y t w (pair_transport_eq X P t v p))) (e .fro_to (z s))

@@ -11,49 +11,52 @@ import "section_lifts"
 
 {` Keep an endpoint state and witness fixed throughout the transport.
 These are subfamilies of the actual full relative boundary family. `}
-def RightBoundary (G : Family) (s : G .base) (b : G .fibre s) : Type
+def FixedTargetBoundary (G : Family) (s : G .base) (b : G .fibre s) : Type
   ≔ sig (
   source : G .base,
   edge : Br (G .base) source s,
   value : G .fibre source )
 
-def LeftBoundary (G : Family) (s : G .base) (a : G .fibre s) : Type ≔ sig (
+def FixedSourceBoundary (G : Family) (s : G .base) (a : G .fibre s) : Type
+  ≔ sig (
   target : G .base,
   edge : Br (G .base) s target,
   value : G .fibre target )
 
 def right_boundary (G : Family) (s : G .base) (b : G .fibre s)
-  (r : RightBoundary G s b)
+  (r : FixedTargetBoundary G s b)
   : BoundaryBase G
   ≔ (s0 ≔ r .source, s1 ≔ s, s2 ≔ r .edge, z0 ≔ r .value, z1 ≔ b)
 
 def left_boundary (G : Family) (s : G .base) (a : G .fibre s)
-  (r : LeftBoundary G s a)
+  (r : FixedSourceBoundary G s a)
   : BoundaryBase G
   ≔ (s0 ≔ s, s1 ≔ r .target, s2 ≔ r .edge, z0 ≔ a, z1 ≔ r .value)
 
-def RightRelative (G : Family) (s : G .base) (b : G .fibre s) : Family ≔ (
-  base ≔ RightBoundary G s b,
+def FixedTargetFamily (G : Family) (s : G .base) (b : G .fibre s) : Family
+  ≔ (
+  base ≔ FixedTargetBoundary G s b,
   fibre ≔ r ↦ BoundaryFibre G (right_boundary G s b r))
 
-def LeftRelative (G : Family) (s : G .base) (a : G .fibre s) : Family ≔ (
-  base ≔ LeftBoundary G s a,
+def FixedSourceFamily (G : Family) (s : G .base) (a : G .fibre s) : Family
+  ≔ (
+  base ≔ FixedSourceBoundary G s a,
   fibre ≔ r ↦ BoundaryFibre G (left_boundary G s a r))
 
 {` Only backwards transport of the relative witness along the actual
 bridge of these fixed-endpoint states is required. Retain its entire
 higher lift, rather than just the new relative witness. `}
-def FixedRebase (G : Family) : Type ≔ sig (
-  right : (s : G .base) (b : G .fibre s) (r t : RightBoundary G s b)
-          (p : Br (RightBoundary G s b) r t)
-          → LeftAt (RightRelative G s b) r t p,
-  left : (s : G .base) (a : G .fibre s) (r t : LeftBoundary G s a)
-         (p : Br (LeftBoundary G s a) r t)
-         → LeftAt (LeftRelative G s a) r t p )
+def FixedEndpointLift (G : Family) : Type ≔ sig (
+  right : (s : G .base) (b : G .fibre s) (r t : FixedTargetBoundary G s b)
+          (p : Br (FixedTargetBoundary G s b) r t)
+          → LeftLiftAt (FixedTargetFamily G s b) r t p,
+  left : (s : G .base) (a : G .fibre s) (r t : FixedSourceBoundary G s a)
+         (p : Br (FixedSourceBoundary G s a) r t)
+         → LeftLiftAt (FixedSourceFamily G s a) r t p )
 
-def rebase_from_relative_lifts (G : Family)
+def fixed_endpoint_lift_from_relative_lifts (G : Family)
   (l : LiftOps (BoundaryBase G) (BoundaryFibre G))
-  : FixedRebase G
+  : FixedEndpointLift G
   ≔ (
   right ≔ s b r t p ↦
     l .left (right_boundary G s b r) (right_boundary G s b t)
@@ -64,23 +67,26 @@ def rebase_from_relative_lifts (G : Family)
 
 {` Only the transported relative witness is consumed by the section
 algorithm. No higher lift for that witness is required. `}
-def FixedTransport (G : Family) : Type ≔ sig (
-  right : (s : G .base) (b : G .fibre s) (r t : RightBoundary G s b)
-          (p : Br (RightBoundary G s b) r t) →
-          (RightRelative G s b) .fibre t
-          → (RightRelative G s b) .fibre r,
-  left : (s : G .base) (a : G .fibre s) (r t : LeftBoundary G s a)
-         (p : Br (LeftBoundary G s a) r t) → (LeftRelative G s a) .fibre t
-         → (LeftRelative G s a) .fibre r )
+def FixedEndpointTransport (G : Family) : Type ≔ sig (
+  right : (s : G .base) (b : G .fibre s) (r t : FixedTargetBoundary G s b)
+          (p : Br (FixedTargetBoundary G s b) r t) →
+          (FixedTargetFamily G s b) .fibre t
+          → (FixedTargetFamily G s b) .fibre r,
+  left : (s : G .base) (a : G .fibre s) (r t : FixedSourceBoundary G s a)
+         (p : Br (FixedSourceBoundary G s a) r t) →
+         (FixedSourceFamily G s a) .fibre t
+         → (FixedSourceFamily G s a) .fibre r )
 
-def transport_from_rebase (G : Family) (h : FixedRebase G)
-  : FixedTransport G
+def fixed_endpoint_transport_from_lift (G : Family)
+  (h : FixedEndpointLift G)
+  : FixedEndpointTransport G
   ≔ (
   right ≔ s b r t p w ↦ h .right s b r t p w .fst,
   left ≔ s a r t p w ↦ h .left s a r t p w .fst)
 
-def transport_from_relative_fill (G : Family) (f : FillAt (suc. zero.) G)
-  : FixedTransport G
+def fixed_endpoint_transport_from_relative_fill (G : Family)
+  (f : FillAt (suc. zero.) G)
+  : FixedEndpointTransport G
   ≔ (
   right ≔ s b r t p w ↦ f (right_boundary G s b r),
   left ≔ s a r t p w ↦ f (left_boundary G s a r))
@@ -90,7 +96,7 @@ relative transport. No isFibrant of the pointwise output is an input. `}
 def section_right_inner_value (G : Family)
   (l : LiftOps (G .base) (G .fibre)) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
-  (t : (b : s1 .I) → Total (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
+  (t : (b : s1 .I) → Hereditary (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
   (f : SectionValue G s0)
   : SectionValue G s1
   ≔ b ↦
@@ -98,10 +104,10 @@ def section_right_inner_value (G : Family)
   section_right_point G l s0 s1 s2 b v (f (v .fst)) .fst
 
 def section_right_inner (G : Family) (l : LiftOps (G .base) (G .fibre))
-  (h : FixedTransport G) (s0 s1 : SectionShape G)
+  (h : FixedEndpointTransport G) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
-  (t : (b : s1 .I) → Total (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
-  : RightAt (SectionFamily G) s0 s1 s2
+  (t : (b : s1 .I) → Hereditary (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
+  : RightLiftAt (SectionFamily G) s0 s1 s2
   ≔ f ↦
   let g ≔ section_right_inner_value G l s0 s1 s2 t f in
   (g,
@@ -112,7 +118,7 @@ def section_right_inner (G : Family) (l : LiftOps (G .base) (G .fibre))
      let p ≔ (rel (t b) .id u v) .centre in
      let k
        : SourceInput (s0 .I) (s1 .I) (s2 .I) b
-         → RightBoundary G (s1 .state b) (g b) ≔ z ↦ (
+         → FixedTargetBoundary G (s1 .state b) (g b) ≔ z ↦ (
        source ≔ s0 .state (z .fst),
        edge ≔ s2 .state (z .snd),
        value ≔ f (z .fst)) in
@@ -122,7 +128,7 @@ def section_right_inner (G : Family) (l : LiftOps (G .base) (G .fibre))
 def section_left_inner_value (G : Family)
   (l : LiftOps (G .base) (G .fibre)) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
-  (t : (a : s0 .I) → Total (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
+  (t : (a : s0 .I) → Hereditary (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
   (g : SectionValue G s1)
   : SectionValue G s0
   ≔ a ↦
@@ -130,10 +136,10 @@ def section_left_inner_value (G : Family)
   section_left_point G l s0 s1 s2 a v (g (v .fst)) .fst
 
 def section_left_inner (G : Family) (l : LiftOps (G .base) (G .fibre))
-  (h : FixedTransport G) (s0 s1 : SectionShape G)
+  (h : FixedEndpointTransport G) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1)
-  (t : (a : s0 .I) → Total (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
-  : LeftAt (SectionFamily G) s0 s1 s2
+  (t : (a : s0 .I) → Hereditary (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
+  : LeftLiftAt (SectionFamily G) s0 s1 s2
   ≔ g ↦
   let f ≔ section_left_inner_value G l s0 s1 s2 t g in
   (f,
@@ -144,7 +150,7 @@ def section_left_inner (G : Family) (l : LiftOps (G .base) (G .fibre))
      let p ≔ (rel (t a) .id u v) .centre in
      let k
        : TargetInput (s0 .I) (s1 .I) (s2 .I) a
-         → LeftBoundary G (s0 .state a) (f a) ≔ z ↦ (
+         → FixedSourceBoundary G (s0 .state a) (f a) ≔ z ↦ (
        target ≔ s1 .state (z .fst),
        edge ≔ s2 .state (z .snd),
        value ≔ g (z .fst)) in

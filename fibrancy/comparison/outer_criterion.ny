@@ -46,20 +46,23 @@ def bisim_outer11 (A B : Type) (R : A → B → Type) (e : Outer11 A B R)
          r0 a1 b1 r1)]
 
 {` Sufficient condition for the exact higher field, not a proof of the condition. `}
-def FibOuter11 (A B : Type) (e : Eqv A B) : Type
-  ≔ Outer11 (isFibrant A) (isFibrant B) (FibIso A B e)
+def ComparisonOuter11 (A B : Type) (e : Eqv A B) : Type
+  ≔ Outer11 (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
 
-def fib_bisim_from11 (A B : Type) (e : Eqv A B) (c : FibOuter11 A B e)
-  : isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
-  ≔ bisim_outer11 (isFibrant A) (isFibrant B) (FibIso A B e) c
+def comparison_bisim_from_outer11 (A B : Type) (e : Eqv A B)
+  (c : ComparisonOuter11 A B e)
+  : isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
+  ≔ bisim_outer11 (isFibrant A) (isFibrant B) (FibrancyComparison A B e) c
 
 {` Keep the checked ordinary fields; use only the higher field of the auxiliary construction. `}
-def fib_bisim_with_lifts (A B : Type) (e : Eqv A B) (c : FibOuter11 A B e)
-  : isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
+def comparison_bisim_from_outer11_lifts (A B : Type) (e : Eqv A B)
+  (c : ComparisonOuter11 A B e)
+  : isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
   ≔ [
-| .trr ↦ transfer A B e
-| .liftr ↦ transfer_compare A B e
-| .trl ↦ back_transfer A B e
-| .liftl ↦ back_compare A B e
+| .trr ↦ forward_transfer A B e
+| .liftr ↦ forward_comparison A B e
+| .trl ↦ backward_transfer A B e
+| .liftl ↦ backward_comparison A B e
 | .id.p ↦ a0 b0 w0 a1 b1 w1 ↦
-    (rel fib_bisim_from11 A.2 B.2 e.2 c.2) .id a0 b0 w0 a1 b1 w1]
+    (rel comparison_bisim_from_outer11 A.2 B.2 e.2 c.2) .id a0 b0 w0 a1 b1
+      w1]

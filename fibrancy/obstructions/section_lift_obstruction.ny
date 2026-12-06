@@ -75,8 +75,8 @@ def collapse_section_shape (X : Type) : SectionShape DiscreteOutput ≔ (
   state ≔ a ↦ ())
 
 def no_section_right_lift
-  (l : RightAt (SectionFamily DiscreteOutput) (collapse_section_shape Dim)
-         (collapse_section_shape Unit)
+  (l : RightLiftAt (SectionFamily DiscreteOutput)
+         (collapse_section_shape Dim) (collapse_section_shape Unit)
          (rel collapse_section_shape collapse))
   : Empty
   ≔

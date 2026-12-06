@@ -13,40 +13,40 @@ import "../comparison/comparison_decomposition"
 {` The code has the original FibIso boundary type, with the prescribed
 second witnesses, at both concrete regression depths. No historical
 choice of a canonical first filler is needed. `}
-def forward_bridge_code (r : BoundaryBase ForwardFamily)
+def ForwardBridgeCode (r : BoundaryBase ForwardFamily)
   (v : ForwardFirstAt (suc. zero.) r)
   : Type
-  ≔ Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v (r .z0 .snd)
-      (r .z1 .snd)
+  ≔ Br FibrancyComparison (r .s2 .A) (r .s2 .B) (r .s2 .e) (r .s2 .Af) v
+      (r .z0 .snd) (r .z1 .snd)
 
-def backward_bridge_code (r : BoundaryBase BackwardFamily)
-  (v : BackFirstAt (suc. zero.) r)
+def BackwardBridgeCode (r : BoundaryBase BackwardFamily)
+  (v : BackwardFirstAt (suc. zero.) r)
   : Type
-  ≔ Br FibIso (r .s2 .A) (r .s2 .B) (r .s2 .e) v (r .s2 .Bf) (r .z0 .snd)
-      (r .z1 .snd)
+  ≔ Br FibrancyComparison (r .s2 .A) (r .s2 .B) (r .s2 .e) v (r .s2 .Bf)
+      (r .z0 .snd) (r .z1 .snd)
 
 def forward_bridge_code_law (r : BoundaryBase ForwardFamily)
   (v : ForwardFirstAt (suc. zero.) r)
-  : eq Type (ForwardCodeAt (suc. zero.) r v) (forward_bridge_code r v)
+  : eq Type (ForwardCodeAt (suc. zero.) r v) (ForwardBridgeCode r v)
   ≔ rfl.
 
 def backward_bridge_code_law (r : BoundaryBase BackwardFamily)
-  (v : BackFirstAt (suc. zero.) r)
-  : eq Type (BackwardCodeAt (suc. zero.) r v) (backward_bridge_code r v)
+  (v : BackwardFirstAt (suc. zero.) r)
+  : eq Type (BackwardCodeAt (suc. zero.) r v) (BackwardBridgeCode r v)
   ≔ rfl.
 
 def forward_square_code_law
   (r : BoundaryBase (boundary_family ForwardFamily))
   (v : ForwardFirstAt (suc. (suc. zero.)) r)
   : eq Type (ForwardCodeAt (suc. (suc. zero.)) r v)
-      (rel forward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd))
+      (rel ForwardBridgeCode (r .s2) v (r .z0 .snd) (r .z1 .snd))
   ≔ rfl.
 
 def backward_square_code_law
   (r : BoundaryBase (boundary_family BackwardFamily))
-  (v : BackFirstAt (suc. (suc. zero.)) r)
+  (v : BackwardFirstAt (suc. (suc. zero.)) r)
   : eq Type (BackwardCodeAt (suc. (suc. zero.)) r v)
-      (rel backward_bridge_code (r .s2) v (r .z0 .snd) (r .z1 .snd))
+      (rel BackwardBridgeCode (r .s2) v (r .z0 .snd) (r .z1 .snd))
   ≔ rfl.
 
 {` The forward map of each decomposition really projects the actual
@@ -64,7 +64,7 @@ def backward_square_unpack_law
   (r : BoundaryBase (boundary_family BackwardFamily))
   (z : BoundaryFibre (boundary_family BackwardFamily) r)
   : eq
-      (Pair (BackFirstAt (suc. (suc. zero.)) r)
+      (Pair (BackwardFirstAt (suc. (suc. zero.)) r)
          (BackwardCodeAt (suc. (suc. zero.)) r))
       (backward_unpack (suc. (suc. zero.)) r .to z) (z .fst, z .snd)
   ≔ rfl.

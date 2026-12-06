@@ -15,17 +15,17 @@ import "endpoint_replacement"
 
 {` The base retains the old and new endpoints over identical mathematical
 states. Only the existing complete relative witness is the input fibre. `}
-def ForwardEndpointPatchState : Type ≔ sig (
-  r : RelativeState,
+def ForwardEndpointReplacementState : Type ≔ sig (
+  r : ForwardBoundary,
   v0 : ForwardFibre (r .s0),
   v1 : ForwardFibre (r .s1) )
 
-def ForwardEndpointPatchFamily : Family ≔ (
-  base ≔ ForwardEndpointPatchState,
-  fibre ≔ p ↦ RelativeFibre (p .r))
+def ForwardEndpointReplacementFamily : Family ≔ (
+  base ≔ ForwardEndpointReplacementState,
+  fibre ≔ p ↦ ForwardBoundaryFibre (p .r))
 
 def forward_endpoint_old
-  : FamMap ForwardEndpointPatchFamily (boundary_family ForwardFamily)
+  : FamMap ForwardEndpointReplacementFamily (boundary_family ForwardFamily)
   ≔ (
   base ≔ p ↦ (
     s0 ≔ p .r .s0,
@@ -36,7 +36,7 @@ def forward_endpoint_old
   fibre ≔ p w ↦ w)
 
 def forward_endpoint_new
-  : FamMap ForwardEndpointPatchFamily (boundary_family ForwardFamily)
+  : FamMap ForwardEndpointReplacementFamily (boundary_family ForwardFamily)
   ≔ (
   base ≔ p ↦ (
     s0 ≔ p .r .s0,
@@ -46,74 +46,83 @@ def forward_endpoint_new
     z1 ≔ p .v1),
   fibre ≔ p w ↦ forward_replace (p .r) w (p .v0) (p .v1))
 
-def forward_longitudinal
-  : FamMap (boundary_family ForwardFamily) (StepPackage ForwardFamily)
+def forward_observation_package_map
+  : FamMap (boundary_family ForwardFamily)
+      (ObservationPackage ForwardFamily)
   ≔ (
-  base ≔ r ↦ forward_step_rep .base (forward_step_relative r),
+  base ≔ r ↦ forward_observation_rep .base (forward_boundary_of_base r),
   fibre ≔ r w ↦
-    forward_step_rep
-      .fibre (forward_step_relative r)
-      .fro (encode_step (forward_step_relative r) w))
+    forward_observation_rep
+      .fibre (forward_boundary_of_base r)
+      .fro (forward_observations (forward_boundary_of_base r) w))
 
-def forward_endpoint_step_law
-  : eq (FamMap ForwardEndpointPatchFamily (StepPackage ForwardFamily))
-      (map_compose ForwardEndpointPatchFamily
-         (boundary_family ForwardFamily) (StepPackage ForwardFamily)
-         forward_endpoint_old forward_longitudinal)
-      (map_compose ForwardEndpointPatchFamily
-         (boundary_family ForwardFamily) (StepPackage ForwardFamily)
-         forward_endpoint_new forward_longitudinal)
+def forward_endpoint_observations_law
+  : eq
+      (FamMap ForwardEndpointReplacementFamily
+         (ObservationPackage ForwardFamily))
+      (map_compose ForwardEndpointReplacementFamily
+         (boundary_family ForwardFamily) (ObservationPackage ForwardFamily)
+         forward_endpoint_old forward_observation_package_map)
+      (map_compose ForwardEndpointReplacementFamily
+         (boundary_family ForwardFamily) (ObservationPackage ForwardFamily)
+         forward_endpoint_new forward_observation_package_map)
   ≔ rfl.
 
-def forward_endpoint_patch_n (n : Dim)
-  : FamMap (boundary_n n ForwardEndpointPatchFamily)
+def forward_endpoint_replacement_n (n : Dim)
+  : FamMap (boundary_n n ForwardEndpointReplacementFamily)
       (boundary_n n (boundary_family ForwardFamily))
-  ≔ map_n n ForwardEndpointPatchFamily (boundary_family ForwardFamily)
-      forward_endpoint_new
+  ≔ map_n n ForwardEndpointReplacementFamily
+      (boundary_family ForwardFamily) forward_endpoint_new
 
 {` Equality of the entire longitudinal map, not just pointwise equality
 of a first projection. All additional boundary axes are retained. `}
-def forward_endpoint_step_n (n : Dim)
-  : let G ≔ ForwardEndpointPatchFamily in
+def forward_endpoint_observations_n (n : Dim)
+  : let G ≔ ForwardEndpointReplacementFamily in
     let H ≔ boundary_family ForwardFamily in
-    let K ≔ StepPackage ForwardFamily in
+    let K ≔ ObservationPackage ForwardFamily in
     eq (FamMap (boundary_n n G) (boundary_n n K))
       (map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
          (map_n n G H forward_endpoint_old)
-         (map_n n H K forward_longitudinal))
+         (map_n n H K forward_observation_package_map))
       (map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
-         (forward_endpoint_patch_n n) (map_n n H K forward_longitudinal))
+         (forward_endpoint_replacement_n n)
+         (map_n n H K forward_observation_package_map))
   ≔
-  let G ≔ ForwardEndpointPatchFamily in
+  let G ≔ ForwardEndpointReplacementFamily in
   let H ≔ boundary_family ForwardFamily in
-  let K ≔ StepPackage ForwardFamily in
+  let K ≔ ObservationPackage ForwardFamily in
   let D ≔ FamMap (boundary_n n G) (boundary_n n K) in
   let u
     ≔ map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
         (map_n n G H forward_endpoint_old)
-        (map_n n H K forward_longitudinal) in
+        (map_n n H K forward_observation_package_map) in
   let v
     ≔ map_n n G K
-        (map_compose G H K forward_endpoint_old forward_longitudinal) in
+        (map_compose G H K forward_endpoint_old
+           forward_observation_package_map) in
   let w
     ≔ map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
-        (forward_endpoint_patch_n n) (map_n n H K forward_longitudinal) in
+        (forward_endpoint_replacement_n n)
+        (map_n n H K forward_observation_package_map) in
   eq.cat D u v w
     (eq.inv D v u
-       (map_compose_n n G H K forward_endpoint_old forward_longitudinal))
-    (map_compose_n n G H K forward_endpoint_new forward_longitudinal)
+       (map_compose_n n G H K forward_endpoint_old
+          forward_observation_package_map))
+    (map_compose_n n G H K forward_endpoint_new
+       forward_observation_package_map)
 
-def BackwardEndpointPatchState : Type ≔ sig (
-  r : BackRelativeState,
-  v0 : BackFibre (r .s0),
-  v1 : BackFibre (r .s1) )
+def BackwardEndpointReplacementState : Type ≔ sig (
+  r : BackwardBoundary,
+  v0 : BackwardFibre (r .s0),
+  v1 : BackwardFibre (r .s1) )
 
-def BackwardEndpointPatchFamily : Family ≔ (
-  base ≔ BackwardEndpointPatchState,
-  fibre ≔ p ↦ BackRelative (p .r))
+def BackwardEndpointReplacementFamily : Family ≔ (
+  base ≔ BackwardEndpointReplacementState,
+  fibre ≔ p ↦ BackwardBoundaryFibre (p .r))
 
 def backward_endpoint_old
-  : FamMap BackwardEndpointPatchFamily (boundary_family BackwardFamily)
+  : FamMap BackwardEndpointReplacementFamily
+      (boundary_family BackwardFamily)
   ≔ (
   base ≔ p ↦ (
     s0 ≔ p .r .s0,
@@ -124,7 +133,8 @@ def backward_endpoint_old
   fibre ≔ p w ↦ w)
 
 def backward_endpoint_new
-  : FamMap BackwardEndpointPatchFamily (boundary_family BackwardFamily)
+  : FamMap BackwardEndpointReplacementFamily
+      (boundary_family BackwardFamily)
   ≔ (
   base ≔ p ↦ (
     s0 ≔ p .r .s0,
@@ -134,61 +144,70 @@ def backward_endpoint_new
     z1 ≔ p .v1),
   fibre ≔ p w ↦ backward_replace (p .r) w (p .v0) (p .v1))
 
-def backward_longitudinal
-  : FamMap (boundary_family BackwardFamily) (StepPackage BackwardFamily)
+def backward_observation_package_map
+  : FamMap (boundary_family BackwardFamily)
+      (ObservationPackage BackwardFamily)
   ≔ (
-  base ≔ r ↦ backward_step_rep .base (backward_step_relative r),
+  base ≔ r ↦ backward_observation_rep .base (backward_boundary_of_base r),
   fibre ≔ r w ↦
-    backward_step_rep
-      .fibre (backward_step_relative r)
-      .fro (encode_back (backward_step_relative r) w))
+    backward_observation_rep
+      .fibre (backward_boundary_of_base r)
+      .fro (backward_observations (backward_boundary_of_base r) w))
 
-def backward_endpoint_step_law
-  : eq (FamMap BackwardEndpointPatchFamily (StepPackage BackwardFamily))
-      (map_compose BackwardEndpointPatchFamily
-         (boundary_family BackwardFamily) (StepPackage BackwardFamily)
-         backward_endpoint_old backward_longitudinal)
-      (map_compose BackwardEndpointPatchFamily
-         (boundary_family BackwardFamily) (StepPackage BackwardFamily)
-         backward_endpoint_new backward_longitudinal)
+def backward_endpoint_observations_law
+  : eq
+      (FamMap BackwardEndpointReplacementFamily
+         (ObservationPackage BackwardFamily))
+      (map_compose BackwardEndpointReplacementFamily
+         (boundary_family BackwardFamily)
+         (ObservationPackage BackwardFamily) backward_endpoint_old
+         backward_observation_package_map)
+      (map_compose BackwardEndpointReplacementFamily
+         (boundary_family BackwardFamily)
+         (ObservationPackage BackwardFamily) backward_endpoint_new
+         backward_observation_package_map)
   ≔ rfl.
 
-def backward_endpoint_patch_n (n : Dim)
-  : FamMap (boundary_n n BackwardEndpointPatchFamily)
+def backward_endpoint_replacement_n (n : Dim)
+  : FamMap (boundary_n n BackwardEndpointReplacementFamily)
       (boundary_n n (boundary_family BackwardFamily))
-  ≔ map_n n BackwardEndpointPatchFamily (boundary_family BackwardFamily)
-      backward_endpoint_new
+  ≔ map_n n BackwardEndpointReplacementFamily
+      (boundary_family BackwardFamily) backward_endpoint_new
 
 {` Equality of the entire longitudinal map, not just pointwise equality
 of a first projection. All additional boundary axes are retained. `}
-def backward_endpoint_step_n (n : Dim)
-  : let G ≔ BackwardEndpointPatchFamily in
+def backward_endpoint_observations_n (n : Dim)
+  : let G ≔ BackwardEndpointReplacementFamily in
     let H ≔ boundary_family BackwardFamily in
-    let K ≔ StepPackage BackwardFamily in
+    let K ≔ ObservationPackage BackwardFamily in
     eq (FamMap (boundary_n n G) (boundary_n n K))
       (map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
          (map_n n G H backward_endpoint_old)
-         (map_n n H K backward_longitudinal))
+         (map_n n H K backward_observation_package_map))
       (map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
-         (backward_endpoint_patch_n n) (map_n n H K backward_longitudinal))
+         (backward_endpoint_replacement_n n)
+         (map_n n H K backward_observation_package_map))
   ≔
-  let G ≔ BackwardEndpointPatchFamily in
+  let G ≔ BackwardEndpointReplacementFamily in
   let H ≔ boundary_family BackwardFamily in
-  let K ≔ StepPackage BackwardFamily in
+  let K ≔ ObservationPackage BackwardFamily in
   let D ≔ FamMap (boundary_n n G) (boundary_n n K) in
   let u
     ≔ map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
         (map_n n G H backward_endpoint_old)
-        (map_n n H K backward_longitudinal) in
+        (map_n n H K backward_observation_package_map) in
   let v
     ≔ map_n n G K
-        (map_compose G H K backward_endpoint_old backward_longitudinal) in
+        (map_compose G H K backward_endpoint_old
+           backward_observation_package_map) in
   let w
     ≔ map_compose (boundary_n n G) (boundary_n n H) (boundary_n n K)
-        (backward_endpoint_patch_n n) (map_n n H K backward_longitudinal)
-    in
+        (backward_endpoint_replacement_n n)
+        (map_n n H K backward_observation_package_map) in
   eq.cat D u v w
     (eq.inv D v u
-       (map_compose_n n G H K backward_endpoint_old backward_longitudinal))
-    (map_compose_n n G H K backward_endpoint_new backward_longitudinal)
+       (map_compose_n n G H K backward_endpoint_old
+          backward_observation_package_map))
+    (map_compose_n n G H K backward_endpoint_new
+       backward_observation_package_map)
 

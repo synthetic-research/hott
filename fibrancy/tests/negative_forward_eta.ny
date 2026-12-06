@@ -1,4 +1,4 @@
 import "../foundations/outer_fragment"
 import "../comparison/forward"
 
-def bad_forward_eta (r : RelativeState) (z : RelativeFibre r) : eq (RelativeFibre r) (decode_step r (encode_step r z)) z ≔ rfl.
+def bad_forward_eta (r : ForwardBoundary) (z : ForwardBoundaryFibre r) : eq (ForwardBoundaryFibre r) (assemble_forward_observations r (forward_observations r z)) z ≔ rfl.

@@ -31,20 +31,23 @@ def boundary_n (n : Dim) (G : Family) : Family ≔ match n [
 def AllFillers (G : Family) : Type
   ≔ (n : Dim) (s : (boundary_n n G) .base) → (boundary_n n G) .fibre s
 
-def AllTotal (G : Family) : Type ≔ (s : G .base) → Total (G .fibre s)
+def AllHereditary (G : Family) : Type
+  ≔ (s : G .base) → Hereditary (G .fibre s)
 
-def boundary_total (G : Family) (t : AllTotal G)
-  : AllTotal (boundary_family G)
+def boundary_hereditary (G : Family) (t : AllHereditary G)
+  : AllHereditary (boundary_family G)
   ≔ r ↦ (rel t (r .s2)) .id (r .z0) (r .z1)
 
-def boundary_total_n (n : Dim) (G : Family) (t : AllTotal G)
-  : AllTotal (boundary_n n G)
+def boundary_hereditary_n (n : Dim) (G : Family) (t : AllHereditary G)
+  : AllHereditary (boundary_n n G)
   ≔ match n [
 | zero. ↦ t
-| suc. k ↦ boundary_total (boundary_n k G) (boundary_total_n k G t)]
+| suc. k ↦
+    boundary_hereditary (boundary_n k G) (boundary_hereditary_n k G t)]
 
-def all_fillers_from_total (G : Family) (t : AllTotal G) : AllFillers G
-  ≔ n s ↦ boundary_total_n n G t s .centre
+def all_fillers_from_hereditary (G : Family) (t : AllHereditary G)
+  : AllFillers G
+  ≔ n s ↦ boundary_hereditary_n n G t s .centre
 
 {` A varying dimension index is not assumed to be definitionally
 constant. Eliminate its bridge by induction on its constructors. `}

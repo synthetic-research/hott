@@ -33,7 +33,7 @@ def pair_code_left_unit (X : Type) (P : X → Type) (a b : X) (u : P a)
 
 {` The identity comparison can relate a full method-forwarding copy
 without asserting outer equality or an outer codata eta principle. `}
-def copy_fib (A : Type) (x : isFibrant A) : isFibrant A ≔ [
+def copy_fibrancy (A : Type) (x : isFibrant A) : isFibrant A ≔ [
 | .trr.p ↦ x.2 .trr
 | .trl.p ↦ x.2 .trl
 | .liftr.p ↦ x.2 .liftr
@@ -41,18 +41,20 @@ def copy_fib (A : Type) (x : isFibrant A) : isFibrant A ≔ [
 | .id.p ↦ x.2 .id]
 
 def copy_compare (A : Type) (x : isFibrant A)
-  : FibIso A A (id_eqv A) x (copy_fib A x)
+  : FibrancyComparison A A (id_eqv A) x (copy_fibrancy A x)
   ≔ [
 | .trr.p ↦ a ↦ rfl.
 | .trl.p ↦ a ↦ rfl.
 | .liftr.p ↦ a ↦ rfl.
 | .liftl.p ↦ a ↦ rfl.
-| .id.p ↦ a b ↦ fib_id_compare (A.2 a b) (x.2 .id a b)]
+| .id.p ↦ a b ↦ comparison_refl (A.2 a b) (x.2 .id a b)]
 
-def forward_copy_rebase (s : ForwardState) (z : ForwardFibre s)
-  : FibIso (s .A) (s .B) (s .e) (s .Af) (copy_fib (s .B) (z .fst))
-  ≔ fib_postcompose (s .A) (s .B) (s .e) (s .Af) (z .fst)
-      (copy_fib (s .B) (z .fst)) (z .snd) (copy_compare (s .B) (z .fst))
+def forward_copy_comparison (s : ForwardState) (z : ForwardFibre s)
+  : FibrancyComparison (s .A) (s .B) (s .e) (s .Af)
+      (copy_fibrancy (s .B) (z .fst))
+  ≔ comparison_postcompose (s .A) (s .B) (s .e) (s .Af) (z .fst)
+      (copy_fibrancy (s .B) (z .fst)) (z .snd)
+      (copy_compare (s .B) (z .fst))
 
 {` The tower action operates on the actual full relative witness.
 These conversions have arbitrary prescribed input boundary codes. `}
@@ -73,16 +75,17 @@ def post_right_unit (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (a : A0)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1) (a : A0)
   : eq
       (PairCode B1 (y ↦ B2 (e0 .to a) y)
          (e1 .to (Af2 .trr a), e2 .to (Af2 .liftr a))
          (Bf2 .trr (e0 .to a), Bf2 .liftr (e0 .to a)))
       (post_right A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 Bf2 Bf0
-         Bf1 Bf2 w0 w1 w2 (fib_id_compare B0 Bf0) (fib_id_compare B1 Bf1)
-         (rel fib_id_compare B2 Bf2) a) (w2 .trr a, w2 .liftr a)
+         Bf1 Bf2 w0 w1 w2 (comparison_refl B0 Bf0) (comparison_refl B1 Bf1)
+         (rel comparison_refl B2 Bf2) a) (w2 .trr a, w2 .liftr a)
   ≔ pair_code_right_unit B1 (y ↦ B2 (e0 .to a) y) (e1 .to (Af2 .trr a))
       (Bf2 .trr (e0 .to a)) (e2 .to (Af2 .liftr a)) (Bf2 .liftr (e0 .to a))
       (w2 .trr a) (w2 .liftr a)
@@ -91,16 +94,17 @@ def post_left_unit (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (a : A1)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1) (a : A1)
   : eq
       (PairCode B0 (y ↦ B2 y (e1 .to a))
          (e0 .to (Af2 .trl a), e2 .to (Af2 .liftl a))
          (Bf2 .trl (e1 .to a), Bf2 .liftl (e1 .to a)))
       (post_left A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1 Bf2 Bf0 Bf1
-         Bf2 w0 w1 w2 (fib_id_compare B0 Bf0) (fib_id_compare B1 Bf1)
-         (rel fib_id_compare B2 Bf2) a) (w2 .trl a, w2 .liftl a)
+         Bf2 w0 w1 w2 (comparison_refl B0 Bf0) (comparison_refl B1 Bf1)
+         (rel comparison_refl B2 Bf2) a) (w2 .trl a, w2 .liftl a)
   ≔ pair_code_right_unit B0 (y ↦ B2 y (e1 .to a)) (e0 .to (Af2 .trl a))
       (Bf2 .trl (e1 .to a)) (e2 .to (Af2 .liftl a)) (Bf2 .liftl (e1 .to a))
       (w2 .trl a) (w2 .liftl a)

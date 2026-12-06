@@ -7,43 +7,49 @@ import "forward"
 import "../boundary/hereditary_retract"
 
 {` The proved retraction is in the direction from RelativeFibre to Step. `}
-def total_step_from_relative (r : RelativeState)
-  (t : Total (RelativeFibre r))
-  : Total (Step r)
-  ≔ total_retract (RelativeFibre r) (Step r) (encode_step r)
-      (decode_step r) (step_round r) t
+def hereditary_forward_observations_from_fibre (r : ForwardBoundary)
+  (t : Hereditary (ForwardBoundaryFibre r))
+  : Hereditary (ForwardObservations r)
+  ≔ hereditary_retract (ForwardBoundaryFibre r) (ForwardObservations r)
+      (forward_observations r) (assemble_forward_observations r)
+      (forward_observations_assemble r) t
 
 {` The missing round trip is an explicit hypothesis, not an axiom. `}
-def FibreEta : Type
-  ≔ (r : RelativeState) (z : RelativeFibre r)
-    → eq (RelativeFibre r) (decode_step r (encode_step r z)) z
+def ForwardObservationEta : Type
+  ≔ (r : ForwardBoundary) (z : ForwardBoundaryFibre r)
+    → eq (ForwardBoundaryFibre r)
+        (assemble_forward_observations r (forward_observations r z)) z
 
-def total_relative_from_step (r : RelativeState) (eta : FibreEta)
-  (t : Total (Step r))
-  : Total (RelativeFibre r)
-  ≔ total_retract (Step r) (RelativeFibre r) (decode_step r)
-      (encode_step r) (eta r) t
+def hereditary_forward_fibre_from_observations (r : ForwardBoundary)
+  (eta : ForwardObservationEta) (t : Hereditary (ForwardObservations r))
+  : Hereditary (ForwardBoundaryFibre r)
+  ≔ hereditary_retract (ForwardObservations r) (ForwardBoundaryFibre r)
+      (assemble_forward_observations r) (forward_observations r) (eta r) t
 
-def total_relative_from_children (r : RelativeState) (eta : FibreEta)
-  (c : (b : ChildInput r) → Total (ChildFamily r b))
-  : Total (RelativeFibre r)
-  ≔ total_relative_from_step r eta (total_step r c)
+def hereditary_forward_fibre_from_children (r : ForwardBoundary)
+  (eta : ForwardObservationEta)
+  (c : (b : ForwardChildInput r) → Hereditary (ForwardChildFamily r b))
+  : Hereditary (ForwardBoundaryFibre r)
+  ≔ hereditary_forward_fibre_from_observations r eta
+      (hereditary_forward_observations r c)
 
 {` Conditional nested corecursion.  The compiler does not verify productivity.
 A stronger soundness/productivity argument is required before treating
 this as a metatheoretic proof. `}
-def total_forward_assuming_eta (eta : FibreEta) (s : ForwardState)
-  : Total (ForwardFibre s)
+def hereditary_forward_from_observation_eta (eta : ForwardObservationEta)
+  (s : ForwardState)
+  : Hereditary (ForwardFibre s)
   ≔ [
 | .centre ↦ (
-    transfer (s .A) (s .B) (s .e) (s .Af),
-    transfer_compare (s .A) (s .B) (s .e) (s .Af))
+    forward_transfer (s .A) (s .B) (s .e) (s .Af),
+    forward_comparison (s .A) (s .B) (s .e) (s .Af))
 | .id.p ↦ z0 z1 ↦
-    let r : RelativeState ≔ (
+    let r : ForwardBoundary ≔ (
       s0 ≔ s.0,
       s1 ≔ s.1,
       s2 ≔ s.2,
       z0 ≔ z0,
       z1 ≔ z1) in
-    total_relative_from_children r eta.0
-      (b ↦ total_forward_assuming_eta eta.0 (long_child r b))]
+    hereditary_forward_fibre_from_children r eta.0
+      (b ↦
+       hereditary_forward_from_observation_eta eta.0 (forward_child r b))]

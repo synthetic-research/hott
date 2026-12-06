@@ -50,7 +50,7 @@ def split_from_pairs (G : Family) (s : SplitShape G)
 def split_from_pairs_path (G : Family) (s : SplitShape G)
   (h : PairedSection G s) (a : s .A)
   : eq (PairAt G s a) (h a) (split_at G s (split_from_pairs G s h) a)
-  ≔ pair_rebase (s .O (s .e .to a)) (s .Code a) (h a)
+  ≔ pair_transport_eq (s .O (s .e .to a)) (s .Code a) (h a)
       (paired_obs G s h (s .e .to a))
       (eq.inv (s .O (s .e .to a)) (paired_obs G s h (s .e .to a))
          (h a .fst) (paired_obs_path G s h a))
@@ -66,7 +66,7 @@ def split_pi_state (G : Family)
   P ≔ PairAt G s,
   Af ≔ af,
   Pf ≔ a ↦
-    transfer (G .fibre (s .state a)) (PairAt G s a) (s .rep a)
+    forward_transfer (G .fibre (s .state a)) (PairAt G s a) (s .rep a)
       (c (s .state a)))
 
 {` Given a paired section bridge, rebase just the freely chosen
@@ -111,7 +111,7 @@ def split_fibrant_right (G : Family)
   (c : (x : G .base) → isFibrant (G .fibre x)) (s0 s1 : SplitShape G)
   (s2 : Br (SplitShape G) s0 s1) (af0 : isFibrant (s0 .A))
   (af1 : isFibrant (s1 .A)) (af2 : Br isFibrant (s2 .A) af0 af1)
-  : RightAt (SplitFamily G) s0 s1 s2
+  : RightLiftAt (SplitFamily G) s0 s1 s2
   ≔ f ↦
   let p0 ≔ split_pi_state G c s0 af0 in
   let p1 ≔ split_pi_state G c s1 af1 in
@@ -133,7 +133,7 @@ def split_fibrant_left (G : Family)
   (c : (x : G .base) → isFibrant (G .fibre x)) (s0 s1 : SplitShape G)
   (s2 : Br (SplitShape G) s0 s1) (af0 : isFibrant (s0 .A))
   (af1 : isFibrant (s1 .A)) (af2 : Br isFibrant (s2 .A) af0 af1)
-  : LeftAt (SplitFamily G) s0 s1 s2
+  : LeftLiftAt (SplitFamily G) s0 s1 s2
   ≔ g ↦
   let p0 ≔ split_pi_state G c s0 af0 in
   let p1 ≔ split_pi_state G c s1 af1 in

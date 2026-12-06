@@ -70,7 +70,7 @@ def 𝕄_spec_isBisim (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1) : Type ≔
           → isBisim (s0 .B r0 a0) (s1 .B r1 a1) (s2 .B r0 r1 r2 a0 a1 a2) )
 
 {` Type of upstream M_bisim (up to the b2 .R field above), not its unfinished body. `}
-def Claim : Type
+def IndexedBisimulationPrinciple : Type
   ≔ (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1)
     (sb : 𝕄_spec_isBisim s0 s1 s2) (r0 : s0 .R) (r1 : s1 .R)
     (r2 : s2 .R r0 r1)
@@ -78,22 +78,25 @@ def Claim : Type
         (x0 x1 ↦ 𝕄 (corr_𝕄_spec s0 s1 s2) (r0, r1, r2, x0, x1))
 
 {` Only a forward comparison is requested; no selected transport or higher fields. `}
-def ForwardClaim : Type
+def IndexedForwardLifting : Type
   ≔ (s0 s1 : 𝕄_spec) (s2 : 𝕄_spec_corr s0 s1)
     (sb : 𝕄_spec_isBisim s0 s1 s2) (r0 : s0 .R) (r1 : s1 .R)
     (r2 : s2 .R r0 r1) (x : 𝕄 s0 r0)
     → Pair (𝕄 s1 r1) (y ↦ 𝕄 (corr_𝕄_spec s0 s1 s2) (r0, r1, r2, x, y))
 
-def forget_claim (claim : Claim) : ForwardClaim ≔ s0 s1 s2 sb r0 r1 r2 x ↦
+def forward_lifting_from_bisimulation
+  (claim : IndexedBisimulationPrinciple)
+  : IndexedForwardLifting
+  ≔ s0 s1 s2 sb r0 r1 r2 x ↦
   let beta ≔ claim s0 s1 s2 sb r0 r1 r2 in
   (beta .trr x, beta .liftr x)
 
 def I : Type ≔ sig ()
 
-def total_i : Total I ≔ total_contr I ((), z ↦ rfl.)
+def hereditary_i : Hereditary I ≔ hereditary_from_contr I ((), z ↦ rfl.)
 
 def ibisim : isBisim I I (a b ↦ I)
-  ≔ all_bisim I I (a b ↦ I) total_i total_i (a b ↦ total_i)
+  ≔ all_bisim I I (a b ↦ I) hereditary_i hereditary_i (a b ↦ hereditary_i)
 
 def plain (A B : Type) : 𝕄_spec ≔ (
   R ≔ I,
@@ -121,7 +124,7 @@ def expose_m (B : Type) (b : B) : 𝕄 (plain B B) () ≔ [
 | .recv ↦ b
 | .send ↦ c ↦ constant_m B c]
 
-def forward_collision (claim : ForwardClaim) (B C : Type)
+def forward_collision (claim : IndexedForwardLifting) (B C : Type)
   (S : B → C → Type) (sb : isBisim B C S) (b b' : B) (c : C) (r : S b c)
   (r' : S b' c)
   : eq B b b'
@@ -132,10 +135,12 @@ def forward_collision (claim : ForwardClaim) (B C : Type)
   branch_collision B C S (d ↦ z .fst .send d .recv)
     (u v q ↦ z .snd .send ((u, v), q) .recv) b b' c r r'
 
-def indexed_collision (claim : Claim) (B C : Type) (S : B → C → Type)
-  (sb : isBisim B C S) (b b' : B) (c : C) (r : S b c) (r' : S b' c)
+def indexed_collision (claim : IndexedBisimulationPrinciple) (B C : Type)
+  (S : B → C → Type) (sb : isBisim B C S) (b b' : B) (c : C) (r : S b c)
+  (r' : S b' c)
   : eq B b b'
-  ≔ forward_collision (forget_claim claim) B C S sb b b' c r r'
+  ≔ forward_collision (forward_lifting_from_bisimulation claim) B C S sb b
+      b' c r r'
 
 {` Reverse lifting with strict labels in C rather than B. `}
 def right_corr_diag (B C : Type) (S : B → C → Type)
@@ -150,8 +155,9 @@ def right_bisim (B C : Type) (S : B → C → Type) (sb : isBisim B C S)
   : 𝕄_spec_isBisim (plain C B) (plain C C) (right_corr_diag B C S)
   ≔ (R ≔ ibisim, A ≔ _ _ _ ↦ diagonal_bisim C, B ≔ _ _ _ _ _ _ ↦ sb)
 
-def indexed_collision_right (claim : Claim) (B C : Type) (S : B → C → Type)
-  (sb : isBisim B C S) (b : B) (c c' : C) (r : S b c) (r' : S b c')
+def indexed_collision_right (claim : IndexedBisimulationPrinciple)
+  (B C : Type) (S : B → C → Type) (sb : isBisim B C S) (b : B) (c c' : C)
+  (r : S b c) (r' : S b c')
   : eq C c c'
   ≔
   let beta
@@ -168,8 +174,8 @@ def OuterInverse (B C : Type) (f : B → C) (g : C → B) : Type ≔ sig (
   gf : (b : B) → eq B (g (f b)) b,
   fg : (c : C) → eq C (f (g c)) c )
 
-def collapse_bisim (claim : Claim) (B C : Type) (S : B → C → Type)
-  (sb : isBisim B C S)
+def collapse_bisim (claim : IndexedBisimulationPrinciple) (B C : Type)
+  (S : B → C → Type) (sb : isBisim B C S)
   : OuterInverse B C (sb .trr) (sb .trl)
   ≔ (
   gf ≔ b ↦
@@ -179,15 +185,19 @@ def collapse_bisim (claim : Claim) (B C : Type) (S : B → C → Type)
     indexed_collision_right claim B C S sb (sb .trl c)
       (sb .trr (sb .trl c)) c (sb .liftr (sb .trl c)) (sb .liftl c))
 
-def collapse_total (claim : Claim) (A : Type) (ta : Total A) : Contr A ≔
-  let beta ≔ all_bisim A I (a b ↦ I) ta total_i (a b ↦ total_i) in
+def contr_from_hereditary (claim : IndexedBisimulationPrinciple) (A : Type)
+  (ta : Hereditary A)
+  : Contr A
+  ≔
+  let beta
+    ≔ all_bisim A I (a b ↦ I) ta hereditary_i (a b ↦ hereditary_i) in
   (centre ≔ ta .centre,
    contract ≔ a ↦
      indexed_collision claim A I (a b ↦ I) beta a (ta .centre) () () ())
 
 {` The claimed theorem would force the support to be the graph of its forward map. No witness uniqueness is asserted. `}
-def support_to_graph (claim : Claim) (B C : Type) (S : B → C → Type)
-  (sb : isBisim B C S) (b : B) (c : C) (r : S b c)
+def support_to_graph (claim : IndexedBisimulationPrinciple) (B C : Type)
+  (S : B → C → Type) (sb : isBisim B C S) (b : B) (c : C) (r : S b c)
   : eq C (sb .trr b) c
   ≔ indexed_collision_right claim B C S sb b (sb .trr b) c (sb .liftr b) r
 

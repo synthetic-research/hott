@@ -1,4 +1,4 @@
 import "../foundations/outer_fragment"
 import "../comparison/backward"
 
-def back_fibre_round (r : BackRelativeState) (z : BackRelative r) : eq (BackRelative r) (decode_back r (encode_back r z)) z ≔ rfl.
+def bad_backward_eta (r : BackwardBoundary) (z : BackwardBoundaryFibre r) : eq (BackwardBoundaryFibre r) (assemble_backward_observations r (backward_observations r z)) z ≔ rfl.

@@ -28,10 +28,12 @@ def SourceInput (I0 I1 : Type) (R : Br Type I0 I1) (b : I1) : Type
 def TargetInput (I0 I1 : Type) (R : Br Type I0 I1) (a : I0) : Type
   ≔ Pair I1 (b ↦ R a b)
 
-def RightAt (G : Family) (s0 s1 : G .base) (s2 : Br (G .base) s0 s1) : Type
+def RightLiftAt (G : Family) (s0 s1 : G .base) (s2 : Br (G .base) s0 s1)
+  : Type
   ≔ (a : G .fibre s0) → Pair (G .fibre s1) (b ↦ rel (G .fibre) s2 a b)
 
-def LeftAt (G : Family) (s0 s1 : G .base) (s2 : Br (G .base) s0 s1) : Type
+def LeftLiftAt (G : Family) (s0 s1 : G .base) (s2 : Br (G .base) s0 s1)
+  : Type
   ≔ (b : G .fibre s1) → Pair (G .fibre s0) (a ↦ rel (G .fibre) s2 a b)
 
 {` The right lift picks one related source input for every target
@@ -40,7 +42,7 @@ source-input fibre aligns the bridge at every actual source input. `}
 def section_right_point (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1) (b : s1 .I)
   (u : SourceInput (s0 .I) (s1 .I) (s2 .I) b)
-  : RightAt G (s0 .state (u .fst)) (s1 .state b) (s2 .state (u .snd))
+  : RightLiftAt G (s0 .state (u .fst)) (s1 .state b) (s2 .state (u .snd))
   ≔ l .right (s0 .state (u .fst)) (s1 .state b) (s2 .state (u .snd))
 
 def section_right_value (G : Family) (l : LiftOps (G .base) (G .fibre))
@@ -55,7 +57,7 @@ def section_right_value (G : Family) (l : LiftOps (G .base) (G .fibre))
 def section_right (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1)
   (c : (b : s1 .I) → Contr (SourceInput (s0 .I) (s1 .I) (s2 .I) b))
-  : RightAt (SectionFamily G) s0 s1 s2
+  : RightLiftAt (SectionFamily G) s0 s1 s2
   ≔ f ↦ (
   section_right_value G l s0 s1 s2 c f,
   i ⤇
@@ -72,7 +74,7 @@ def section_right (G : Family) (l : LiftOps (G .base) (G .fibre))
 def section_left_point (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1) (a : s0 .I)
   (u : TargetInput (s0 .I) (s1 .I) (s2 .I) a)
-  : LeftAt G (s0 .state a) (s1 .state (u .fst)) (s2 .state (u .snd))
+  : LeftLiftAt G (s0 .state a) (s1 .state (u .fst)) (s2 .state (u .snd))
   ≔ l .left (s0 .state a) (s1 .state (u .fst)) (s2 .state (u .snd))
 
 def section_left_value (G : Family) (l : LiftOps (G .base) (G .fibre))
@@ -87,7 +89,7 @@ def section_left_value (G : Family) (l : LiftOps (G .base) (G .fibre))
 def section_left (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1)
   (c : (a : s0 .I) → Contr (TargetInput (s0 .I) (s1 .I) (s2 .I) a))
-  : LeftAt (SectionFamily G) s0 s1 s2
+  : LeftLiftAt (SectionFamily G) s0 s1 s2
   ≔ g ↦ (
   section_left_value G l s0 s1 s2 c g,
   i ⤇
@@ -144,8 +146,8 @@ the actual prescribed witness by a chosen one. Only the given endpoint
 is corrected by outer equality. `}
 def rep_right_at (G H : Family) (u : Rep G H) (s0 s1 : G .base)
   (s2 : Br (G .base) s0 s1)
-  (l : RightAt H (u .base s0) (u .base s1) (rel (u .base) s2))
-  : RightAt G s0 s1 s2
+  (l : RightLiftAt H (u .base s0) (u .base s1) (rel (u .base) s2))
+  : RightLiftAt G s0 s1 s2
   ≔ a ↦
   let e0 ≔ u .fibre s0 in
   let e1 ≔ u .fibre s1 in
@@ -157,8 +159,8 @@ def rep_right_at (G H : Family) (u : Rep G H) (s0 s1 : G .base)
 
 def rep_left_at (G H : Family) (u : Rep G H) (s0 s1 : G .base)
   (s2 : Br (G .base) s0 s1)
-  (l : LeftAt H (u .base s0) (u .base s1) (rel (u .base) s2))
-  : LeftAt G s0 s1 s2
+  (l : LeftLiftAt H (u .base s0) (u .base s1) (rel (u .base) s2))
+  : LeftLiftAt G s0 s1 s2
   ≔ b ↦
   let e0 ≔ u .fibre s0 in
   let e1 ≔ u .fibre s1 in

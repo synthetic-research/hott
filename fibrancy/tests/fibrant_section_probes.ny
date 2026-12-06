@@ -20,11 +20,11 @@ import "../comparison/forward_observation_fibrant"
 {` The chosen slice inhabitants compute to the actual transport/lift
 pair, also for nondegenerate input relations. `}
 def slice_centre_law (s : SliceState)
-  : eq (Slice s) (slice_total s .centre) (slice_choose s)
+  : eq (Slice s) (slice_hereditary s .centre) (slice_choose s)
   ≔ rfl.
 
 def target_slice_centre_law (s : TargetSliceState)
-  : eq (TargetSlice s) (target_slice_total s .centre)
+  : eq (TargetSlice s) (target_slice_hereditary s .centre)
       (target_slice_choose s)
   ≔ rfl.
 
@@ -48,11 +48,12 @@ def pi_left_law (s0 s1 : PiState) (s2 : Br PiState s0 s1) (g : PiType s1)
 {` XXIII's input projection really is the packed input at depths zero
 and one. At variable depth the theorem uses outer equality. `}
 def input_zero_law
-  : eq (RelativeState → Type) (forward_step_input zero.) ChildInput
+  : eq (ForwardBoundary → Type) (ForwardObservationInput zero.)
+      ForwardChildInput
   ≔ rfl.
 
 def input_bridge_law
-  : eq ((boundary_n (suc. zero.) ForwardStepFamily) .base → Type)
-      (forward_step_input (suc. zero.))
-      (pack_domain ForwardStepFamily ChildInput)
+  : eq ((boundary_n (suc. zero.) ForwardObservationFamily) .base → Type)
+      (ForwardObservationInput (suc. zero.))
+      (PackedDomain ForwardObservationFamily ForwardChildInput)
   ≔ rfl.

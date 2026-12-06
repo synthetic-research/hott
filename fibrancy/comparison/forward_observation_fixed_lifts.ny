@@ -16,22 +16,22 @@ import "tower_lifts"
 
 {` A same-depth ordinary comparison lift and restricted relative transport
 suffice for the full projected package, with no full output fibrancy. `}
-def forward_step_right_rebase (n : Dim)
+def forward_observation_right_from_fixed (n : Dim)
   (l : LiftOps ((boundary_n n ForwardFamily) .base)
          ((boundary_n n ForwardFamily) .fibre))
-  (h : FixedTransport (boundary_n n ForwardFamily))
-  (s0 s1 : (boundary_n n ForwardStepFamily) .base)
-  (s2 : Br ((boundary_n n ForwardStepFamily) .base) s0 s1)
-  : RightAt (boundary_n n ForwardStepFamily) s0 s1 s2
+  (h : FixedEndpointTransport (boundary_n n ForwardFamily))
+  (s0 s1 : (boundary_n n ForwardObservationFamily) .base)
+  (s2 : Br ((boundary_n n ForwardObservationFamily) .base) s0 s1)
+  : RightLiftAt (boundary_n n ForwardObservationFamily) s0 s1 s2
   ≔
-  let m ≔ forward_step_lift_rep n in
+  let m ≔ forward_observation_lift_rep n in
   let q0 ≔ m .base s0 in
   let q1 ≔ m .base s1 in
   let q2 ≔ rel (m .base) s2 in
-  rep_right_at (boundary_n n ForwardStepFamily) (ForwardStepPackageAt n) m
-    s0 s1 s2
+  rep_right_at (boundary_n n ForwardObservationFamily)
+    (ForwardObservationPackageAt n) m s0 s1 s2
     (a ↦
-     let k ≔ actual_lifts_n n in
+     let k ≔ compatible_section_lifts_n n in
      let r ≔ k .right (q0 .fst) (q1 .fst) (q2 .fst) (a .fst) in
      let t
        ≔ k .right (q0 .snd .fst) (q1 .snd .fst) (q2 .snd .fst)
@@ -39,25 +39,25 @@ def forward_step_right_rebase (n : Dim)
      let i
        ≔ section_right_inner (boundary_n n ForwardFamily) l h
            (q0 .snd .snd) (q1 .snd .snd) (q2 .snd .snd)
-           (forward_source_slice_total n s0 s1 s2) (a .snd .snd) in
+           (forward_source_slice_hereditary n s0 s1 s2) (a .snd .snd) in
      ((r .fst, (t .fst, i .fst)), (r .snd, (t .snd, i .snd))))
 
-def forward_step_left_rebase (n : Dim)
+def forward_observation_left_from_fixed (n : Dim)
   (l : LiftOps ((boundary_n n ForwardFamily) .base)
          ((boundary_n n ForwardFamily) .fibre))
-  (h : FixedTransport (boundary_n n ForwardFamily))
-  (s0 s1 : (boundary_n n ForwardStepFamily) .base)
-  (s2 : Br ((boundary_n n ForwardStepFamily) .base) s0 s1)
-  : LeftAt (boundary_n n ForwardStepFamily) s0 s1 s2
+  (h : FixedEndpointTransport (boundary_n n ForwardFamily))
+  (s0 s1 : (boundary_n n ForwardObservationFamily) .base)
+  (s2 : Br ((boundary_n n ForwardObservationFamily) .base) s0 s1)
+  : LeftLiftAt (boundary_n n ForwardObservationFamily) s0 s1 s2
   ≔
-  let m ≔ forward_step_lift_rep n in
+  let m ≔ forward_observation_lift_rep n in
   let q0 ≔ m .base s0 in
   let q1 ≔ m .base s1 in
   let q2 ≔ rel (m .base) s2 in
-  rep_left_at (boundary_n n ForwardStepFamily) (ForwardStepPackageAt n) m
-    s0 s1 s2
+  rep_left_at (boundary_n n ForwardObservationFamily)
+    (ForwardObservationPackageAt n) m s0 s1 s2
     (b ↦
-     let k ≔ actual_lifts_n n in
+     let k ≔ compatible_section_lifts_n n in
      let r ≔ k .left (q0 .fst) (q1 .fst) (q2 .fst) (b .fst) in
      let t
        ≔ k .left (q0 .snd .fst) (q1 .snd .fst) (q2 .snd .fst) (b .snd .fst)
@@ -65,15 +65,15 @@ def forward_step_left_rebase (n : Dim)
      let i
        ≔ section_left_inner (boundary_n n ForwardFamily) l h (q0 .snd .snd)
            (q1 .snd .snd) (q2 .snd .snd)
-           (forward_target_slice_total n s0 s1 s2) (b .snd .snd) in
+           (forward_target_slice_hereditary n s0 s1 s2) (b .snd .snd) in
      ((r .fst, (t .fst, i .fst)), (r .snd, (t .snd, i .snd))))
 
-def forward_step_rebase_lifts (n : Dim)
+def forward_observation_lifts_from_fixed (n : Dim)
   (l : LiftOps ((boundary_n n ForwardFamily) .base)
          ((boundary_n n ForwardFamily) .fibre))
-  (h : FixedTransport (boundary_n n ForwardFamily))
-  : LiftOps ((boundary_n n ForwardStepFamily) .base)
-      ((boundary_n n ForwardStepFamily) .fibre)
+  (h : FixedEndpointTransport (boundary_n n ForwardFamily))
+  : LiftOps ((boundary_n n ForwardObservationFamily) .base)
+      ((boundary_n n ForwardObservationFamily) .fibre)
   ≔ (
-  right ≔ forward_step_right_rebase n l h,
-  left ≔ forward_step_left_rebase n l h)
+  right ≔ forward_observation_right_from_fixed n l h,
+  left ≔ forward_observation_left_from_fixed n l h)
