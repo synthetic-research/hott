@@ -46,6 +46,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXIX-E: Proof-carrying dependent universe actions](XXXIX-UNIVERSE-ACTION.md)
   - [XXXIX-F: Structural synthesis of dependent actions](XXXIX-STRUCTURAL-ACTIONS.md)
   - [XXXIX-G: Weak-inverse dependent product transport](XXXIX-WEAK-PI.md)
+  - [XXXIX-H: Coherent changes of dependent domain](XXXIX-COHERENT-PI.md)
 
 ## Names
 

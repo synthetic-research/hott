@@ -40,7 +40,8 @@ def adjoints(f):
         for c in range(3):
             eps = tuple((c - b) % 3 for b in fg.offset)
             eta = tuple(
-                (pow(f.scale, -1, 3) * (-eps[f.obj[i]] - f.offset[g.obj[f.obj[i]]] + f.offset[i])) % 3
+                (pow(f.scale, -1, 3) * (-eps[f.obj[i]] - f.offset[g.obj[f.obj[i]]] + f.offset[i]))
+                % 3
                 for i in range(f.source)
             )
             yield g, eta, eps
@@ -51,7 +52,9 @@ def arrows(n):
 
 
 def natural(f, g, h):
-    return all((g.arrow(i, j, l) + h[i] - h[j] - f.arrow(i, j, l)) % 3 == 0 for i, j, l in arrows(f.source))
+    return all(
+        (g.arrow(i, j, l) + h[i] - h[j] - f.arrow(i, j, l)) % 3 == 0 for i, j, l in arrows(f.source)
+    )
 
 
 @dataclass(frozen=True)
@@ -69,7 +72,9 @@ class Section:
 
 
 def sections(f):
-    for x, a, b in product(product(range(3), repeat=f.source), range(3), product(range(3), repeat=f.source - 1)):
+    for x, a, b in product(
+        product(range(3), repeat=f.source), range(3), product(range(3), repeat=f.source - 1)
+    ):
         yield Section(f, x, a, (0, *b))
 
 
@@ -89,15 +94,29 @@ def transport(h, adj):
 
 def section_natural(h, k, g, components):
     # Natural vertical transformation h -> k, with k precomposed by g.
-    return all((k.arrow(g.obj[i], g.obj[j], g.arrow(i, j, l)) + components[i] - components[j] - h.arrow(i, j, l)) % 3 == 0 for i, j, l in arrows(g.source))
+    return all(
+        (
+            k.arrow(g.obj[i], g.obj[j], g.arrow(i, j, l))
+            + components[i]
+            - components[j]
+            - h.arrow(i, j, l)
+        )
+        % 3
+        == 0
+        for i, j, l in arrows(g.source)
+    )
 
 
 def comparison(f, a, b):
     g, _, eps = a
     gg, eta2, eps2 = b
-    alpha = tuple((eta2[g.obj[y]] + gg.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 for y in range(f.target))
+    alpha = tuple(
+        (eta2[g.obj[y]] + gg.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 for y in range(f.target)
+    )
     assert natural(g, gg, alpha)
-    assert all((f.arrow(g.obj[y], gg.obj[y], alpha[y]) + eps2[y]) % 3 == eps[y] for y in range(f.target))
+    assert all(
+        (f.arrow(g.obj[y], gg.obj[y], alpha[y]) + eps2[y]) % 3 == eps[y] for y in range(f.target)
+    )
     return alpha
 
 
@@ -122,12 +141,16 @@ def check():
                     ev = tuple(h.arrow(i, g.obj[f.obj[i]], eta[i]) for i in range(r))
                     assert section_natural(h, t, f, ev)
                     evaluations += 1
-                    nonstrict += any(h.labels[i] != t.labels[f.obj[i]] or ev[i] != 0 for i in range(r))
+                    nonstrict += any(
+                        h.labels[i] != t.labels[f.obj[i]] or ev[i] != 0 for i in range(r)
+                    )
             for a, b in product(invs, repeat=2):
                 alpha = comparison(f, a, b)
                 for h in sections(f):
                     t, tt = transport(h, a), transport(h, b)
-                    components = tuple(h.arrow(a[0].obj[y], b[0].obj[y], alpha[y]) for y in range(s))
+                    components = tuple(
+                        h.arrow(a[0].obj[y], b[0].obj[y], alpha[y]) for y in range(s)
+                    )
                     assert section_natural(t, tt, identity(s), components)
                     choices += 1
                     for i in range(r):
@@ -149,7 +172,9 @@ def check():
     h = next(sections(f))
     t = transport(h, (g, eta, eps))
     assert t.labels != tuple(h.labels[i] for i in g.obj)
-    print(f"{triangles} triangle components; {evaluations} evaluation comparisons ({nonstrict} nonliteral)")
+    print(
+        f"{triangles} triangle components; {evaluations} evaluation comparisons ({nonstrict} nonliteral)"
+    )
     print(f"{choices} inverse-choice comparisons; {coherence} comparison cocycles")
     print(f"{compatibility} evaluation/choice compatibility checks")
     print("counit omission changes dependent object; weak inverse choices coherently compared")
