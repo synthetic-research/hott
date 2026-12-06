@@ -45,7 +45,12 @@ Open: transport along the hereditarily inhabited input slices, which can change 
 - **Forward cube.** From a dimension-two full comparison section, all twenty methods of the first fibrancy component of an arbitrary forward cube check, with unconditional fresh local providers and a recursive fresh child ([comparison/cube_recursive_first.ny](fibrancy/comparison/cube_recursive_first.ny)). Parameterising the comparison type over the bridge equivalence (`FibrancyComparisonWithBridgeEquiv`) and carrying that parameter in the mathematical state gives a complete closed forward filler at dimension three, `forward_cube_fill : FillAt d3 ForwardFamily` ([comparison/abstract_forward_fill.ny](fibrancy/comparison/abstract_forward_fill.ny)). `FibrancyComparison` keeps its name and signature as the specialisation to `bridge_equiv`.
 - **Backward cube.** The same parameterisation, with no further foundational change, gives the complete closed backward filler `backward_cube_fill : FillAt backward_d3 BackwardFamily` ([comparison/abstract_backward_fill.ny](fibrancy/comparison/abstract_backward_fill.ny)). Outer path induction defines the relative child equivalence, and a contractible complete grid over fixed source inputs aligns the first component before each recursive comparison call. Both comparison families therefore have checked fillers through dimension three.
 
-Open: extension at a prescribed bridge above dimension zero for the comparison families, a successor construction uniform in the dimension, and independent metatheory.
+### Dimension-uniform conditional reduction
+
+- **Unital endpoint replacement.** [unital_replacement.ny](fibrancy/boundary/unital_replacement.ny) proves that a full outer self-replacement unit closes under the boundary-family transformation and gives an internal successor at every `Dim`. [unital_successor.ny](fibrancy/comparison/unital_successor.ny) specialises this to the actual comparison replacement algorithms, deriving all fillers and bisimulation from `ForwardReplacementUnit` and `BackwardReplacementUnit` as explicit parameters. Neither unit is established.
+- **Native identity patch.** [native_identity_patch.ny](fibrancy/comparison/native_identity_patch.ny) verifies present and fresh local computations and exact recursive fresh-child forwarding. [The full native conversion probe](fibrancy/tests/negative_native_identity_patch.ny) is rejected. This does not refute propositional outer equality.
+
+Open: the specialised unit hypotheses or another unconditional dimension-uniform construction, and independent metatheory. [Checkpoint XXXVII](research/checkpoints/CHECKPOINT-XXXVII.md) investigates extensionality and independence.
 
 ## Established results and available theory
 

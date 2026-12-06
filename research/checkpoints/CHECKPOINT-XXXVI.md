@@ -504,3 +504,33 @@ The positive module is independent of this negative probe.
 compiler is unavailable locally. No new extensionality
 hypothesis, changed existing expectation, or all-dimensional
 comparison filler is claimed.
+
+## XXXVI conclusion — verified conditional reduction
+
+Run 47636581171 at 24e9ebfc checked 169/169 expected outcomes
+on pinned Narya 900e3a04 and reproduced 49/49 archived cases.
+The positive native identity-patch module and the specific
+negative conversion probe both passed their expectations.
+The report is artifact 15982700952; archived replay 15982701210.
+Only the new module's layout failed; all reported hunks are
+applied in the following commit, with a whitespace-only check.
+
+The checked theorem is conditional on ForwardReplacementUnit
+and BackwardReplacementUnit for the EXISTING algorithms.
+comparison_fillers_from_units and comparison_bisim_from_units
+consume these as ordinary parameters. No axiom is declared.
+This is an internal dimension-uniform result, not a family of
+externally generated comatches. It does not establish the
+hypotheses. AllFillers, the diagonal lift criterion and
+ComparisonBisimulation are mutually derivable in the checked
+development; this equivalence is not a necessity proof for the
+particular replacement unit. The generic unital obstruction
+rules out an unrestricted generic successor from the weaker
+lower-dimensional hypotheses, not a specialised solution.
+
+The local unit computations and exact recursive fresh-child
+computation pass, but the full native identity-patch reflexivity
+probe is rejected. No proof of propositional nonderivability is
+available. We stop enumerating higher dimensions. XXXVI is
+closed as a conditional reduction; XXXVII investigates the
+semantic and metatheoretic strength of its assumptions.
