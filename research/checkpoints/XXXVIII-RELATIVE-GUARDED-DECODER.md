@@ -739,3 +739,97 @@ this increment was prepared. One new positive module,
 No new native axiom or hole. Exact-head verification
 required. Native realization, full substitution and
 computational univalence remain open.
+
+
+## 11. XXXVIII-J — residual crossing and adjacent face intersection
+
+Run 47659816372 at 68955c78 passed all 188 registered mathematical
+outcomes, including the six fresh crossing rfl probes. Lint was
+still running at initial inspection.
+
+### General marked-cell restriction
+
+A useful abstraction is not specific to fresh degeneracy.
+Let x:Cell((boundary_n (suc n) G).base) be ANY complete
+marked base cell, and p its DirectFreshParam. Define x_e
+by restricting all three parts of x (lo, hi, mid) to their
+outer residual face e. The actual complete fibre over x_e
+is already given by (x.lo.z_e, (x.hi.z_e, x.mid.z_e)).
+This is prescribed data from x itself, not the interior
+of x or an independently chosen lower-dimensional filler.
+
+The candidate generic rfl laws in guarded_present_crossings.ny
+say that the outer residual face of direct_fresh_param_boundary
+on x,p has precisely the base of the lower-dimensional
+evaluation on x_e,p_e, and that its prescribed witness is
+the actual evaluation of the complete fibre above. The
+parameter p_e is the corresponding endpoint of p. These
+are independent of the existence of a missing complete
+witness over x. They specialize to fresh degeneracy but
+also to any selected present cell via clause_cell. The
+two present_clause_*_crossing probes instantiate the witness
+equations for an arbitrary bounded present index at dimension
+suc(suc n). The residual dimension is suc n, and its
+outer residual face has dimension n. No local contraction
+or equality of whole completed interiors is required.
+
+The present statement is deliberately in the coordinate
+system AFTER moving the marked axis to the outside. It
+does not yet identify the corresponding selected axis on
+the original restricted cube for every permutation.
+In particular, a substitution fixing the marked variable
+itself is not a residual substitution beta+id; the
+present slot has disappeared and there is no general
+law identifying a present field with a fresh field.
+Do not demand that invalid commuting square.
+
+present_outer_identity checks the existing saturating
+selector at zero by case analysis on the dimension; both
+cases should reduce to identity. This is an equality of
+explicit maps, not judgemental identity at a neutral n
+or function extensionality.
+
+### Actual adjacent face intersections
+
+The four machine_intersection probes take an arbitrary
+boundary r at dimension suc(suc n). Restrict its outer
+face a and then the outer face b of that face; alternatively
+swap the two adjacent axes and restrict b then a.
+Both resulting states must be judgementally reuse of the
+same supplied intersection witness r.s_a.z_b. The base
+is r.s_a.s_b, so these are typed rfl tests at arbitrary
+residual n. No native interior is supplied or generated.
+This checks the actual intersection data, not just
+equality of terminal observations. It is a local cubical
+face identity, not all permutation/degeneracy relations.
+
+### Towards a substitution calculus
+
+An external substitution on a request is represented
+by a tuple of constants and distinct variables, not a
+word of face/permutation generators. Composition is literal
+tuple substitution. The residual-mark factorisation of
+XXXVIII-C transports a selected partial injection and
+the residual substitution; the marked image J is fixed
+under residual restriction. For a finite face union, the
+normal form of XXXVIII-I dispatches to reuse if this tuple
+lands on a prescribed face, using the common subobject
+point if multiple faces apply. Thus there is no need for
+a search over possible face decompositions or equality
+of complete recursive objects in this external syntax.
+Canonical tuple composition provides decidable equality
+of cube substitutions, not equality of their semantic
+action on arbitrary terms.
+
+The new native probes test the residual-face and
+adjacent-intersection fragment of this scheme. Extending
+the coordinate correspondence to every bounded axis,
+proving permutation and degeneracy laws, and checking
+the higher action of a relative program are separate
+obligations. The generated machine still lacks a
+native realization; merely adding a restriction
+operation does not make its datatype the final
+coalgebra or an interpretation of native higher codata.
+
+One new expected-accept module, 189 outcomes; no changed
+expectations or new axioms/holes. Pinned CI required.
