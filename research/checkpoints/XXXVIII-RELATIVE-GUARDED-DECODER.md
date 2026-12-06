@@ -592,3 +592,150 @@ realization rule is proposed.
 One new expected-accept module, 187 registered cases;
 all previous expectations unchanged. Pinned compiler
 verification required. No new axiom or proof hole.
+
+
+## 10. XXXVIII-I — prescribed face computation and crossing normal forms
+
+### Native explicit face operation
+
+The observation-only machine of section 9 does not have the
+right boundary reduction merely by virtue of being an indexed
+datatype. The higher action of its generate constructor is
+not a reuse constructor. Consequently do not use that action
+as the intended face restriction of a generated higher object.
+
+Define an explicit restriction operation on the machine:
+for a positive-dimensional state r and a bounded axis i,
+permute the prescribed boundary by present_axis_in, and
+choose either endpoint s_e with its actual witness z_e.
+Both generated and reused states restrict to reuse(z_e).
+No missing interior is inspected and no chosen canonical
+witness substitutes for the prescribed one. This computes
+a lower-dimensional machine state at the exact selected
+boundary. machine_face_modes_agree is a reflexivity probe
+for this fact; it is not a general outer equality of modes.
+
+A fresh child request leaves dimension unchanged. Its
+outer residual faces can be computed by restricting the
+complete parameter grid to p.fst or p.snd.fst. The first
+new crossing test compares the *base* of the selected face
+of the child state with the child base computed on that
+face. The second compares the *prescribed witness* of
+that child face with actual evaluation on the corresponding
+input face witness. These are for arbitrary decorated
+family maps G->H in the precise existing interface, not
+just the comparison families. They are proposed judgemental
+computations tested by rfl, not consequences of local
+contractibility. Their intended derivation is the one-step
+unfolding of direct_interchange and dec_apply_n at suc n:
+both maps take the supplied endpoint of the entire fresh
+cell and of its decorated parameter grid.
+
+Finally machine_fresh_low_crossing and its high counterpart
+test equality of the two resulting machine states for
+arbitrary machine x: restrict after taking a fresh child,
+or restrict first and take the fresh child with the
+restricted parameter. Both must reduce to reuse of the
+same actual native child of the prescribed face, rather
+than merely to equal terminal tuples. The outer face
+operation uses r.s0/r.s1 directly: at neutral n the
+implementation of present_axis_in n zero is not assumed
+judgementally the identity.
+
+These are candidate native probes in guarded_machine_faces.ny.
+They require pinned CI. They cover an arbitrary internal
+residual dimension, the outer residual axis, both endpoints
+and a fresh child transition. They do not cover a present
+child transition, a fresh request restricted along arbitrary
+inner axes, permutations, degeneracies, iterated face
+intersections, or all generalized requests. The external
+decoder and this native machine are still different objects.
+
+### External normal forms for the relative state quotient
+
+The relative pushout of section 2 has a useful elementary
+normal form. Work componentwise in the presheaf slice.
+For u:Q->P mono and v:Q->Z, a point of C=P+_Q Z can be
+represented uniquely as either
+    gen(p), p not in image(u)
+or
+    reuse(z), z in Z.
+Indeed the pushout identifies precisely each u(q) with
+v(q); injectivity of u makes the representative q unique
+for each point in the image. Distinct Z points are never
+identified. No decision procedure for equality of Z is
+obtained: reuse keeps the actual value. A generated point
+can restrict to a boundary point; in that case restriction
+must switch to reuse(v(q')) for the unique q' at the new
+context. Reused points restrict by the original restriction
+of Z. Identity and composition hold because membership of
+the subpresheaf is restriction-stable, u is natural and v
+is natural. This is a typed pointwise description of the
+pushout, not a native datatype with these restriction laws.
+
+For the free request states P=sum D^k A, Q=sum D^k B of
+section 1, D in fact preserves pullbacks, although the
+earlier substitution proof did not need that stronger fact.
+j^* preserves limits pointwise, q_C^* preserves pullbacks,
+and Sigma_c is postcomposition: pullbacks of arrows in
+E/I_C are the same underlying pullbacks in E/S, with their
+induced base maps. Thus D^k preserves pullbacks. Coproduct
+along the same length index preserves these pullback
+squares, since the summands are disjoint and stable.
+For a substituted context h:A'->A and pulled-back B',
+membership of a free request in the prescribed subobject
+is exactly membership of its image in Q. The normal-form
+case distinction therefore commutes with context
+substitution (using the corresponding boundary evaluator).
+For a representable and finite face union the membership
+test is decidable on the initial cube substitution
+(XXXVIII-C), and the unique preimage is recovered by
+factoring through that face union as a subobject. If
+several faces apply they represent the same point of B,
+not distinct tagged exits. This makes the gen-to-reuse
+switch a concrete operation on request states; it does not
+decide equality of reused mathematical values.
+
+### Local crossing certificate obligations
+
+In the binary semicartesian cube category every substitution
+is generated by insertion of constants (faces), omission
+of input variables (degeneracies), and permutations:
+remove the constant output positions, project onto the
+distinct surviving variables in their output order, and
+insert those constants again. For a natural prescribed
+answer on B and a candidate interior answer, the
+restriction equations for these generators imply the
+equations for every composite. At each step the answer
+in the new context is selected by its boundary membership.
+After the first crossing the remaining steps are within B,
+so only prescribed-answer naturality is needed. This is
+a reduction of the shapes of equations, not a finite
+decision procedure for arbitrary answer functions. There
+are unbounded contexts and dependent input grids; to
+obtain decidable checking, a restricted local language
+must give structurally recursive proof certificates for
+those generator equations, or finite data from which
+they follow.
+
+For terminal local families the crossing equation is
+forced as an equality of semantic maps. The native
+probes above are instead testing a specific judgemental
+crossing computation for the *actual* dependent child
+state and prescribed witness. That is a more useful
+calibration than asserting equality of two completed
+interiors. Do not infer general judgemental naturality
+from terminal semantic fibres.
+
+### Verification and limits
+
+At the preceding head 9eb5d0f5, run 47659230953 lint reported
+canonical layouts for indexed_observation_clauses.ny and
+guarded_clause_machine.ny, but required formatting changes.
+Apply exact formatter hunks with a token-preservation
+check. The mathematical check job was still running when
+this increment was prepared. One new positive module,
+188 expected outcomes; no old expectation changed.
+No new native axiom or hole. Exact-head verification
+required. Native realization, full substitution and
+computational univalence remain open.

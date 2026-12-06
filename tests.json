@@ -190,6 +190,7 @@
       "comparison/mixed_observation_requests.ny": {"flags": "parametric"},
       "comparison/indexed_observation_clauses.ny": {"flags": "parametric"},
       "comparison/guarded_clause_machine.ny": {"flags": "parametric"},
+      "comparison/guarded_machine_faces.ny": {"flags": "parametric"},
       "obstructions/trace_separation.ny": {"flags": "parametric"},
       "obstructions/marked_axis_probes.ny": {"flags": "parametric"},
       "obstructions/named_square_code.ny": {"flags": "parametric"},
