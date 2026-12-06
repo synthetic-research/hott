@@ -294,3 +294,9 @@ The Root/Joint reflection obstructions must remain valid.
 Avoid interpreting this finite trace agreement as proof of
 outer codata eta or as an independence model. 173 expected
 cases; no axiom, proof hole or changed existing expectation.
+
+Subsequent layout job 146048381895 accepted all 162 expected-accept
+sources (including XXXVII-D/E); only canonical layout in
+local_tuple_agreement.ny failed. All reported hunks are applied
+with a whole-file whitespace-only check. Full expected-outcome
+check/replay still running at preparation of the follow-up commit.
