@@ -181,6 +181,7 @@
       "obstructions/observation_reflection.ny": {"flags": "parametric"},
       "comparison/unit_reflection.ny": {"flags": "parametric"},
       "comparison/local_tuple_agreement.ny": {"flags": "parametric"},
+      "comparison/recursive_tuple_trace.ny": {"flags": "parametric"},
       "tests/negative_native_identity_patch.ny": {"flags": "parametric", "rejects": {"probe": "bad_native_identity_patch", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}}
     }
   }

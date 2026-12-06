@@ -241,3 +241,56 @@ The new module is independent of the candidate
 unit_reflection module. 172 registered cases; pending
 pinned-compiler verification. No axioms, holes, changed
 existing expectations, or independence result claimed.
+
+## XXXVII-F — finite recursive tuple traces (candidate)
+
+The XXXVII-E check and layout jobs at 658a9dcc were still
+running during preparation. This experiment depends on its
+new local_tuple_agreement module; both require verification.
+No claim of a checked result is made from an ongoing run.
+
+Define a finite observation trace of k successive actual
+child evaluations followed by a right or left local tuple
+evaluation, with n additional retained boundary axes.
+TraceDepth k n is the internal dimension k+1+n. At each
+successor step the checked shift_rep exposes a distinguished
+axis, and the child evaluator uses the supplied endpoint
+witnesses, actual interior witness and a complete compatible
+parameter grid. The backward child map retains the inverse
+image choices and their paths. No child is replaced by a
+selected filler. The parameter type for the rest of the
+trace is indexed by the actual new boundary, which depends
+only on the original boundary and the choices, not on the
+missing interior value. TraceInput, trace_end and trace_value
+are ordinary structural recursions on k, using dec_apply_n
+for the higher action.
+
+The terminal observation is a complete transport/lift/code
+tuple. By the contractibility result of XXXVII-E its
+relative fibre at the resulting prescribed boundary is
+outer-contractible. Thus two complete witnesses at the same
+original boundary, evaluated on the SAME trace, yield
+outer-equal terminal tuples. Four candidate instances use
+the actual forward/backward child maps and actual right/left
+tuple maps. No filler or extensionality hypothesis.
+
+The dimension accounting is essential: a child observation
+consumes a distinguished axis. This theorem does not say
+that an arbitrary sequence of native higher methods can be
+evaluated at a fixed dimension, or that two entire child
+witnesses are equal. It covers these finite traces at any
+internal length and residual dimension, not a complete
+description of all possible discriminators. Different
+prescribed faces or different choices are not silently
+identified. In particular the theorem does not prove the
+actual self-patch reflects equality, nor does agreement on
+all finite traces imply outer equality. A sound equality
+coinduction rule would still need to justify that last step.
+
+Next mathematical question: whether a coinduction principle
+with precisely these higher observations, or an enriched
+trace language, is sound in a model of the actual fragment.
+The Root/Joint reflection obstructions must remain valid.
+Avoid interpreting this finite trace agreement as proof of
+outer codata eta or as an independence model. 173 expected
+cases; no axiom, proof hole or changed existing expectation.
