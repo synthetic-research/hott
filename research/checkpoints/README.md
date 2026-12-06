@@ -47,6 +47,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXIX-F: Structural synthesis of dependent actions](XXXIX-STRUCTURAL-ACTIONS.md)
   - [XXXIX-G: Weak-inverse dependent product transport](XXXIX-WEAK-PI.md)
   - [XXXIX-H: Coherent changes of dependent domain](XXXIX-COHERENT-PI.md)
+  - [XXXIX-I: Varying dependent families](XXXIX-VARYING-PI.md)
 
 ## Names
 

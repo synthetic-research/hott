@@ -18,13 +18,16 @@ class Map:
     def after(self, f):
         assert f.s == self.r
         return Map(
-            f.r, self.s, tuple(self.obj[i] for i in f.obj), self.a * f.a % 3,
+            f.r,
+            self.s,
+            tuple(self.obj[i] for i in f.obj),
+            self.a * f.a % 3,
             tuple(self.arrow(f.obj[0], i, x) for i, x in zip(f.obj, f.b, strict=True)),
         )
 
 
 def maps(r, s):
-    for obj, a, b in product(product(range(s), repeat=r), (1, 2), product(range(3), repeat=r-1)):
+    for obj, a, b in product(product(range(s), repeat=r), (1, 2), product(range(3), repeat=r - 1)):
         yield Map(r, s, obj, a, (0, *b))
 
 
@@ -56,7 +59,9 @@ def adjoints(f):
                 for i in range(f.r)
             )
             assert natural(identity(f.r), g.after(f), eta)
-            assert all((eta[g.obj[y]] + g.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 == 0 for y in range(f.s))
+            assert all(
+                (eta[g.obj[y]] + g.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 == 0 for y in range(f.s)
+            )
             yield g, eta, eps
 
 
@@ -72,22 +77,32 @@ class Section:
 
 
 def sections(f):
-    for x, a, b in product(product(range(3), repeat=f.r), range(3), product(range(3), repeat=f.r-1)):
+    for x, a, b in product(
+        product(range(3), repeat=f.r), range(3), product(range(3), repeat=f.r - 1)
+    ):
         yield Section(f, x, a, (0, *b))
 
 
 def pull(h, f):
-    return Section(h.base.after(f), tuple(h.labels[i] for i in f.obj), h.a * f.a % 3,
-                   tuple(h.arrow(f.obj[0], i, b) for i, b in zip(f.obj, f.b, strict=True)))
+    return Section(
+        h.base.after(f),
+        tuple(h.labels[i] for i in f.obj),
+        h.a * f.a % 3,
+        tuple(h.arrow(f.obj[0], i, b) for i, b in zip(f.obj, f.b, strict=True)),
+    )
 
 
 def extend(h, f, adj, target):
     g, _, eps = adj
     assert h.base == target.after(f)
-    return Section(target,
-                   tuple((h.labels[g.obj[y]] + target.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 for y in range(f.s)),
-                   h.a * g.a % 3,
-                   tuple(h.arrow(g.obj[0], i, b) for i, b in zip(g.obj, g.b, strict=True)))
+    return Section(
+        target,
+        tuple(
+            (h.labels[g.obj[y]] + target.arrow(f.obj[g.obj[y]], y, eps[y])) % 3 for y in range(f.s)
+        ),
+        h.a * g.a % 3,
+        tuple(h.arrow(g.obj[0], i, b) for i, b in zip(g.obj, g.b, strict=True)),
+    )
 
 
 def change(h, fp, theta):
@@ -99,24 +114,40 @@ def change(h, fp, theta):
 def mate(f, fp, theta, adj, adjp):
     g, _, eps = adj
     gp, _, ep = adjp
-    alpha = tuple(pow(fp.a, -1, 3) * (eps[y] - ep[y] - theta[g.obj[y]] - fp.b[gp.obj[y]] + fp.b[g.obj[y]]) % 3 for y in range(f.s))
+    alpha = tuple(
+        pow(fp.a, -1, 3) * (eps[y] - ep[y] - theta[g.obj[y]] - fp.b[gp.obj[y]] + fp.b[g.obj[y]]) % 3
+        for y in range(f.s)
+    )
     assert natural(g, gp, alpha)
-    assert all((ep[y] + fp.arrow(g.obj[y], gp.obj[y], alpha[y]) + theta[g.obj[y]] - eps[y]) % 3 == 0 for y in range(f.s))
+    assert all(
+        (ep[y] + fp.arrow(g.obj[y], gp.obj[y], alpha[y]) + theta[g.obj[y]] - eps[y]) % 3 == 0
+        for y in range(f.s)
+    )
     return alpha
 
 
 def vertical(h, j, c):
     assert h.base == j.base
-    return all((j.arrow(i, k, l) + c[i] - c[k] - h.arrow(i, k, l)) % 3 == 0
-               for i, k, l in product(range(h.base.r), range(h.base.r), range(3)))
+    return all(
+        (j.arrow(i, k, l) + c[i] - c[k] - h.arrow(i, k, l)) % 3 == 0
+        for i, k, l in product(range(h.base.r), range(h.base.r), range(3))
+    )
 
 
 def composite(f, h, adj, adjh):
     g, eta, eps = adj
     k, nu, delta = adjh
-    return (g.after(k),
-            tuple((eta[x] + g.arrow(f.obj[x], k.obj[h.obj[f.obj[x]]], nu[f.obj[x]])) % 3 for x in range(f.r)),
-            tuple((delta[z] + h.arrow(f.obj[g.obj[k.obj[z]]], k.obj[z], eps[k.obj[z]])) % 3 for z in range(h.s)))
+    return (
+        g.after(k),
+        tuple(
+            (eta[x] + g.arrow(f.obj[x], k.obj[h.obj[f.obj[x]]], nu[f.obj[x]])) % 3
+            for x in range(f.r)
+        ),
+        tuple(
+            (delta[z] + h.arrow(f.obj[g.obj[k.obj[z]]], k.obj[z], eps[k.obj[z]])) % 3
+            for z in range(h.s)
+        ),
+    )
 
 
 def check():
@@ -146,8 +177,14 @@ def check():
                     for psi in cells(fp, fpp):
                         d = next(adjoints(fpp))
                         beta = mate(fp, fpp, psi, b, d)
-                        gamma = mate(f, fpp, tuple((x+y)%3 for x,y in zip(theta,psi,strict=True)), a, d)
-                        assert tuple((x+y)%3 for x,y in zip(alpha,beta,strict=True)) == gamma
+                        gamma = mate(
+                            f,
+                            fpp,
+                            tuple((x + y) % 3 for x, y in zip(theta, psi, strict=True)),
+                            a,
+                            d,
+                        )
+                        assert tuple((x + y) % 3 for x, y in zip(alpha, beta, strict=True)) == gamma
                         cocycles += 1
     # Composites use the actual pulled-back target action, not identity.
     for f, h in product(maps(1, 2), maps(2, 1)):
