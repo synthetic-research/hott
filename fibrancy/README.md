@@ -48,8 +48,8 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 28 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 44 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 31 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 45 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 16 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 108 modules are registered for verification; none was discarded.
+All 112 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -144,6 +144,20 @@ All 108 modules are registered for verification; none was discarded.
 - [Full-fibre code patches](comparison/relative_code_patch.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/code_patch_probes.ny) verify present method and child conversions, actual unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
 
 - [Fibrancy bridge patch](comparison/fibrancy_bridge_patch.ny) constructs a replacement bridge and its relative identity code with the prescribed endpoint identity comparisons, in both orientations. [Full endpoint replacement](comparison/endpoint_patch.ny) applies this to the actual forward and reverse fibres without an independent relative identity-code input, retaining all ten present methods of the first and comparison components. [Endpoint patch tower](comparison/endpoint_patch_tower.ny) proves preservation of the entire longitudinal Step projection map at arbitrary additional boundary depth. These constructions hold over fixed mathematical states and an existing relative witness; the replacement first bridge is chosen. They do not construct transport along varying mathematical states or arbitrary independent higher face substitutions.
+
+- [Replacement packing](boundary/endpoint_pack.ny), [axis and product
+  conversion](boundary/endpoint_axes.ny), and
+  [exact endpoint requests](boundary/endpoint_request.ny): construct the
+  compatible patch input from a supplied complete relative witness and
+  independently chosen new endpoint values at arbitrary depth. Both
+  projections are recovered by outer equalities of complete family maps.
+  [Comparison specialization](comparison/endpoint_pack_comparison.ny)
+  uses XXVIII's patch maps. The resulting bridge has the exact requested
+  endpoints, but its base bridge is chosen, not held fixed. The
+  bridge-depth side conversions identify the other faces as images under
+  the unchanged-endpoint patch, not as the original codata values.
+  Local verification of the generic modules and an adapter check with
+  the historical decoder are distinguished from exact-head CI in XXIX.
 
 ## Verification and history
 

@@ -24,6 +24,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXVIII](research/checkpoints/CHECKPOINT-XXVIII.md) constructs the new relative fibrancy bridge and its compatible identity comparison together, starting from an existing bridge and the two endpoint identity comparisons over fixed mathematical states. This eliminates the independent relative identity-code input of XXVII for that case. Both full comparison endpoint replacements retain every present observation, with the entire longitudinal Step projection preserved through arbitrary additional boundary axes. The new relative first bridge is chosen, not independently prescribed; the additional boundary data must belong to the patch domain. Transport along the actual Total input slices can change the underlying comparison states, and remains unresolved.
 
+[Checkpoint XXIX](research/checkpoints/CHECKPOINT-XXIX.md) supplies the compatible endpoint patch input uniformly from an existing complete relative witness and independently prescribed replacement endpoint values. Complete axis and product pack/unpack maps have outer roundtrip laws; the resulting operation is expressed directly at the ordinary outermost boundary axis, recovering both exact requested endpoint states and witnesses at arbitrary internal dimension. It chooses a new base bridge. In particular the bridge-depth side laws expose the other two faces as patches with unchanged endpoint values, not necessarily the original faces. The fixed-base-bridge lifting problem remains open.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |

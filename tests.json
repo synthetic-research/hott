@@ -137,6 +137,10 @@
       "comparison/fibrancy_bridge_patch.ny": {"flags": "parametric"},
       "comparison/endpoint_patch.ny": {"flags": "parametric"},
       "comparison/endpoint_patch_tower.ny": {"flags": "parametric"},
+      "boundary/endpoint_pack.ny": {"flags": "parametric"},
+      "boundary/endpoint_axes.ny": {"flags": "parametric"},
+      "boundary/endpoint_request.ny": {"flags": "parametric"},
+      "comparison/endpoint_pack_comparison.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }
