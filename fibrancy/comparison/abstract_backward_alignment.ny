@@ -226,7 +226,7 @@ def abstract_backward_aligned_first_path (n : Dim)
     (abstract_backward_grid_path n x b)
 
 {` Turn the common-codomain path into a path in the required state's
-first fibre. The comparison recursion may consume this prescribed first
+first fibre. The comparison recursion may consume this given first
 component as state; no comparison witness is transported by this
 construction. `}
 def abstract_backward_required_child (n : Dim)
@@ -309,19 +309,18 @@ def abstract_backward_required_first_path (n : Dim)
     (outer.ap (AbstractBackwardFixedValue n x a) D g t t'
        (abstract_backward_aligned_first_path n x b f))
 
-def AbstractBackwardPrescribedFirst (n : Dim)
-  (f : AbstractBackwardFirstFill n)
+def AbstractBackwardGivenFirst (n : Dim) (f : AbstractBackwardFirstFill n)
   : Type
   ≔ sig (
   state : (boundary_n n AbstractBackwardFamily) .base,
   first : AbstractBackwardFirstAt n state,
   path : eq (AbstractBackwardFirstAt n state) (f state) first )
 
-def abstract_backward_fresh_prescribed_first (n : Dim)
+def abstract_backward_fresh_given_first (n : Dim)
   (f : AbstractBackwardFirstFill n)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))
   (b : AbstractBackwardGridB n x)
-  : AbstractBackwardPrescribedFirst n f
+  : AbstractBackwardGivenFirst n f
   ≔ (
   state ≔ abstract_backward_required_child n x b,
   first ≔ abstract_backward_required_first n x b f,
@@ -376,9 +375,9 @@ def abstract_backward_grid_required_law (n : Dim)
       abstract_backward_inverse abstract_backward_required
       abstract_backward_choice (AbstractBackwardGridBase n x) b
 
-{` Evaluate the actual required B grid directly, including its two
+{` Evaluate the required B grid directly, including its two
 reflexivity paths, rather than selecting a new inverse-choice grid. `}
-def abstract_backward_actual_child (n : Dim)
+def abstract_backward_given_child (n : Dim)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))
   (b : AbstractBackwardGridB n x)
   : (boundary_n n AbstractBackwardFamily) .base
@@ -392,12 +391,12 @@ def abstract_backward_actual_child (n : Dim)
             (abstract_backward_required s b))
          (AbstractBackwardGridBase n x) b)
 
-def abstract_backward_actual_child_path (n : Dim)
+def abstract_backward_given_child_path (n : Dim)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))
   (b : AbstractBackwardGridB n x)
   : eq ((boundary_n n AbstractBackwardFamily) .base)
       (abstract_backward_required_child n x b)
-      (abstract_backward_actual_child n x b)
+      (abstract_backward_given_child n x b)
   ≔
   let P
     ≔ DirectFreshParam n AbstractBackwardFamily AbstractBackwardChoice x in
@@ -436,10 +435,10 @@ def abstract_backward_fresh_aligned_code (n : Dim)
   (f : AbstractBackwardFirstFill n) (g : AbstractBackwardCodeFill n f)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))
   (b : AbstractBackwardGridB n x)
-  : let r ≔ abstract_backward_fresh_prescribed_first n f x b in
+  : let r ≔ abstract_backward_fresh_given_first n f x b in
     AbstractBackwardCodeAt n (r .state) (r .first)
   ≔
-  let r ≔ abstract_backward_fresh_prescribed_first n f x b in
+  let r ≔ abstract_backward_fresh_given_first n f x b in
   abstract_backward_code_at n f g (r .state) (r .first) (r .path)
 
 {` Reconstruction at the required state with the selected aligned
@@ -451,7 +450,7 @@ def abstract_backward_fresh_aligned_fill (n : Dim)
   : (boundary_n n AbstractBackwardFamily) .fibre
       (abstract_backward_required_child n x b)
   ≔
-  let r ≔ abstract_backward_fresh_prescribed_first n f x b in
+  let r ≔ abstract_backward_fresh_given_first n f x b in
   abstract_backward_pack n (r .state) (r .first)
     (abstract_backward_fresh_aligned_code n f g x b)
 
@@ -459,11 +458,11 @@ def abstract_backward_fresh_aligned_fill_first (n : Dim)
   (f : AbstractBackwardFirstFill n) (g : AbstractBackwardCodeFill n f)
   (x : Cell ((boundary_n n AbstractBackwardFamily) .base))
   (b : AbstractBackwardGridB n x)
-  : let r ≔ abstract_backward_fresh_prescribed_first n f x b in
+  : let r ≔ abstract_backward_fresh_given_first n f x b in
     eq (AbstractBackwardFirstAt n (r .state))
       (abstract_backward_first_value n (r .state)
          (abstract_backward_fresh_aligned_fill n f g x b)) (r .first)
   ≔
-  let r ≔ abstract_backward_fresh_prescribed_first n f x b in
+  let r ≔ abstract_backward_fresh_given_first n f x b in
   abstract_backward_pack_first n (r .state) (r .first)
     (abstract_backward_fresh_aligned_code n f g x b)

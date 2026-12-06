@@ -200,7 +200,7 @@ def hereditary_compatible_section_bridge_by_rel (s0 s1 : SectionSpec)
   ≔ (rel hereditary_compatible_section s2) .id v0 v1
 
 {` An arbitrary nondegenerate square: the four edge observations are
-independent inputs, with only their prescribed corners shared. `}
+independent inputs, with only their given corners shared. `}
 def square_compatible_section (s00 s01 s10 s11 : SectionSpec)
   (s02 : Br SectionSpec s00 s01) (s12 : Br SectionSpec s10 s11)
   (s20 : Br SectionSpec s00 s10) (s21 : Br SectionSpec s01 s11)

@@ -237,15 +237,14 @@ def backward_required_first_path (n : Dim)
     (outer.ap (BackwardFixedValue n x a) D g t t'
        (backward_aligned_first_path n x b f))
 
-def BackwardPrescribedFirst (n : Dim) (f : BackwardFirstFill n) : Type
-  ≔ sig (
+def BackwardGivenFirst (n : Dim) (f : BackwardFirstFill n) : Type ≔ sig (
   state : (boundary_n n BackwardFamily) .base,
   first : BackwardFirstAt n state,
   path : eq (BackwardFirstAt n state) (f state) first )
 
-def backward_fresh_prescribed_first (n : Dim) (f : BackwardFirstFill n)
+def backward_fresh_given_first (n : Dim) (f : BackwardFirstFill n)
   (x : Cell ((boundary_n n BackwardFamily) .base)) (b : BackwardFreshB n x)
-  : BackwardPrescribedFirst n f
+  : BackwardGivenFirst n f
   ≔ (
   state ≔ backward_required_child n x b,
   first ≔ backward_required_first n x b f,

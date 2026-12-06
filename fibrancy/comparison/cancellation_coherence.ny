@@ -38,7 +38,7 @@ def code_triangle (X : Type) (P : X → Type) (t : Pair X P)
     code_right_unit X P (t .fst) (u .fst .fst) (t .snd) (u .fst .snd)
       (u .snd .fst) (u .snd .snd)]
 
-{` The actual local path uses tuple equality at the image input. The
+{` The local path uses tuple equality at the image input. The
 image law is essential: a chosen inverse input need not be judgmental. `}
 def local_pair_path_image (s : SectionSpec) (u v : CompatibleSection s)
   (a : s .A)
@@ -59,7 +59,7 @@ def local_pair_path_image (s : SectionSpec) (u v : CompatibleSection s)
     (path_at_image s u a) (path_at s v (s .e .to a)) (path_at_image s v a)
     (path_image_law s u a) (path_image_law s v a)
 
-{` Exact local cancellation triangle at an arbitrary actual right input. `}
+{` Exact local cancellation triangle at an arbitrary right input. `}
 def common_source_right_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
@@ -110,7 +110,7 @@ def common_source_right_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
        (local_pair_path_image s u v a))
     (code_triangle X P t U V W (tuple_path s u a) (tuple_path s v a))
 
-{` Exact local cancellation triangle at an arbitrary actual left input. `}
+{` Exact local cancellation triangle at an arbitrary left input. `}
 def common_source_left_triangle (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)

@@ -59,7 +59,7 @@ def replace_pair_self_reversed (X0 X1 : Type) (X2 : Br Type X0 X1)
   eq.cat Z (F k0 k1) (F i0 k1) w (outer.ap K0 Z (a ↦ F a k1) k0 i0 h0)
     (outer.ap K1 Z (F i0) k1 i1 h1)
 
-{` The following probes use the actual higher action of the existing
+{` The following probes use the higher action of the existing
 self-replacement first component, with an arbitrary nondegenerate
 bridge q of boundary data and arbitrary related witnesses w.
 The fresh direction becomes direction one after sym. The right

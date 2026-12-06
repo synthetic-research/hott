@@ -37,8 +37,8 @@ def compatible_section_presented_fibrant (s : SectionSpec)
   ≔ fibrant_presented SectionSpec CompatibleSection
       compatible_section_lift_presentation s
 
-{` Actual depth-zero lift operations, including arbitrary comparison
-witnesses on the prescribed side, use the checked bridge fillers. `}
+{` Depth-zero lift operations, including arbitrary comparison
+witnesses on the given side, use the checked bridge fillers. `}
 def forward_lifts0 : LiftOps (ForwardFamily .base) (ForwardFamily .fibre)
   ≔ lifts_from_two_depths ForwardFamily zero. forward_centre
       (r ↦
@@ -53,7 +53,7 @@ def backward_lifts0
          (s0 ≔ r .s0, s1 ≔ r .s1, s2 ≔ r .s2, z0 ≔ r .z0, z1 ≔ r .z1))
 
 {` At arbitrary tower states, the fixed-signature interpreter computes
-the supplied right/left operation. These check the actual types, not
+the supplied right/left operation. These check the types, not
 an analogous record of projected observations. `}
 def forward_tower_right_law (d : ForwardTowerLifts)
   (s0 s1 : TowerBase ForwardFamily)

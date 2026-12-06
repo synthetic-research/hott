@@ -9,7 +9,7 @@ import "parameter_factor"
 import "product_boundary"
 
 {` Decorate a boundary state with a replacement value over its image.
-The old fibre remains the actual original witness. `}
+The old fibre remains the original witness. `}
 def ReplacementFamily (G H : Family) (m : FamMap G H) : Family ≔ (
   base ≔ Pair (G .base) (s ↦ H .fibre (m .base s)),
   fibre ≔ s ↦ G .fibre (s .fst))
@@ -22,7 +22,7 @@ def replacement_new (G H : Family) (m : FamMap G H)
   : FamMap (ReplacementFamily G H m) H
   ≔ (base ≔ s ↦ m .base (s .fst), fibre ≔ s z ↦ s .snd)
 
-{` Both prescribed faces use their old image values. Only the new
+{` Both given faces use their old image values. Only the new
 interior value is supplied independently. `}
 def replacement_boundary (G H : Family) (m : FamMap G H)
   : FamMap
@@ -83,7 +83,7 @@ def replacement_pack_n (n : Dim) (G H : Family) (m : FamMap G H)
       (boundary_family K) (replacement_boundary U V (map_n k G H m))
       (map_boundary W K (replacement_pack_n k G H m))]
 
-{` These are equalities of whole family maps, including prescribed
+{` These are equalities of whole family maps, including given
 boundary values, not just pointwise equalities of interior values. `}
 def replacement_pack_old_n (n : Dim) (G H : Family) (m : FamMap G H)
   : eq (FamMap (ReplacementAt n G H m) (boundary_n n G))
@@ -137,7 +137,7 @@ def replacement_pack_new_n (n : Dim) (G H : Family) (m : FamMap G H)
 
 {` Apply a given replacement algorithm to the packed data. Its output
 boundary is the image of the packed data, not an independently
-prescribed boundary. `}
+given boundary. `}
 def replacement_apply_n (n : Dim) (G H K : Family) (m : FamMap G H)
   (p : FamMap (ReplacementFamily G H m) K)
   : FamMap (ReplacementAt n G H m) (boundary_n n K)

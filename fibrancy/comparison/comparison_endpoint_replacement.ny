@@ -9,7 +9,7 @@ import "identity_comparison"
 import "backward_specs"
 import "comparison_composition"
 
-{` Rebase the entire local proof pair across arbitrary actual code
+{` Rebase the entire local proof pair across arbitrary code
 states. No outer equality of the higher codata is used. `}
 def replace_bridge_endpoints (X0 X1 : Type) (X2 : Br Type X0 X1)
   (u0 v0 : X0) (u1 v1 : X1) (p0 : eq X0 u0 v0) (p1 : eq X1 u1 v1)
@@ -17,11 +17,11 @@ def replace_bridge_endpoints (X0 X1 : Type) (X2 : Br Type X0 X1)
   : X2 v0 v1
   ≔ tr2 X0 X1 X2 u0 v0 u1 v1 p0 p1 w
 
-{` Replace both prescribed endpoint CODES of a full relative witness
+{` Replace both given endpoint CODES of a full relative witness
 while keeping the entire bridge of mathematical data fixed. The
-present methods are copied from the supplied witness. Fresh local
+existing-axis methods are copied from the supplied witness. Fresh local
 methods use the given outer proof-pair equalities, and the fresh
-identity method recurses directly on the actual child code bridge. `}
+identity method recurses directly on the child code bridge. `}
 def replace_comparison_endpoints (s0 s1 : ComparisonState)
   (s2 : Br ComparisonState s0 s1) (u0 : Comparison s0) (u1 : Comparison s1)
   (v0 : Comparison s0) (v1 : Comparison s1) (h0 : ComparisonObsEq s0 u0 v0)
@@ -88,7 +88,7 @@ def replace_comparison_endpoints (s0 s1 : ComparisonState)
 
 {` Given the relative identity comparison with the specified
 cancellation codes at its endpoints, composition followed by the
-observation rebase restores the independently prescribed endpoints. `}
+observation rebase restores the independently given endpoints. `}
 def post_cancel_relative (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
@@ -165,7 +165,7 @@ def pre_cancel_relative (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
     (pre_cancel_obs A1 B1 e1 Af1 Cf1 Bf1 w1 v1)
     (rel comparison_precompose A2 B2 e2 Af2 Cf2 Bf2 k2 v2)
 
-{` Observation equality gives an actual bridge of codes over the
+{` Observation equality gives a bridge of codes over the
 fixed, degenerate bridge of all mathematical data. `}
 def comparison_bridge_from_obs_eq (s : ComparisonState)
   (u v : Comparison s) (h : ComparisonObsEq s u v)

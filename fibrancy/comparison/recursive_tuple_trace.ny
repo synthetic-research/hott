@@ -12,8 +12,8 @@ import "fresh_child_uniform"
 import "observation_families"
 import "local_tuple_agreement"
 
-{` The child transition is evaluated on the actual complete bridge.
-Its base depends on the prescribed boundary and the chosen input,
+{` The child transition is evaluated on the complete bridge.
+Its base depends on the given boundary and the chosen input,
 not on the missing interior witness. `}
 def BoundaryCell (G : Family) (r : BoundaryBase G) : Cell (G .base) ≔ (
   lo ≔ r .s0,

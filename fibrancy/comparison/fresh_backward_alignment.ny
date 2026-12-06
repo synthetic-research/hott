@@ -162,7 +162,7 @@ def backward_fresh_child_path (n : Dim)
     (backward_fresh_selected_child n x a) (backward_fresh_required n x b)
     (backward_fresh_selected n x a) (backward_fresh_pick_path n x b)
 
-{` Recover the actual required B grid and reflexivity paths, not just
+{` Recover the required B grid and reflexivity paths, not just
 an arbitrary grid over the same A data. `}
 def backward_fresh_required_grid_law (n : Dim)
   (x : Cell ((boundary_n n BackwardFamily) .base)) (b : BackwardFreshB n x)

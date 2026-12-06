@@ -80,7 +80,7 @@ def dep_split_first_n (n : Dim) (G H : Family) (d : DepSplit G H)
       (map_boundary U V) (split_first_map U V (dep_split_n k G H d))
       (map_n k G H (split_first_map G H d)) (dep_split_first_n k G H d)]
 
-{` Reindex the decomposition over the actual projected map, rather
+{` Reindex the decomposition over the projected map, rather
 than identifying its boundary base judgmentally at variable depth. `}
 def OverSplit (G H : Family) (m : FamMap G H) : Type ≔ sig (
   code : (s : G .base) → H .fibre (m .base s) → Type,

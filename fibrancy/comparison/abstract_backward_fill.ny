@@ -9,7 +9,7 @@ import "abstract_backward_square"
 import "abstract_backward_cube"
 import "cube_dimensions"
 
-{` The actual backward sections provide all lower-depth inputs. `}
+{` The backward sections provide all lower-depth inputs. `}
 def abstract_backward_fill1 : FillAt (suc. zero.) AbstractBackwardFamily
   ≔ abstract_backward_bridge_fill abstract_backward_centre
 

@@ -11,7 +11,7 @@ import "forward"
 import "backward"
 import "inner_criterion"
 
-{` The forward centre is a section respecting the actual child
+{` The forward centre is a section respecting the child
 transition, on an arbitrary mathematical state bridge. `}
 def forward_centre_child_law (s0 s1 : ForwardState)
   (q : Br ForwardState s0 s1) (b0 : s0 .B) (b1 : s1 .B)
@@ -31,7 +31,7 @@ def backward_centre_pair_at (s : BackwardState) (Af : isFibrant (s .A))
       (Af, backward_comparison_at (s .A) (s .B) (s .e) (s .Bf) Af p)
   ≔ match p [ rfl. ↦ rfl. ]
 
-{` The backward comparison's child uses the actual path of
+{` The backward comparison's child uses the path of
 inverse-image selections from backward_comparison_at. Do not
 assume the selected and required first witnesses convertible. `}
 def backward_centre_child_law (s0 s1 : BackwardState)

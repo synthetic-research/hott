@@ -58,7 +58,7 @@ def backward_uniform_selection_hereditary (n : Dim)
       (pack_base_n n BackwardRequiredParam BackwardSelectionFamily
          backward_required_to_choice x)
 
-{` Conversion checks against the actual XVI row and grid types. `}
+{` Conversion checks against the XVI row and grid types. `}
 def backward_row_cell (r : BackwardChoiceRowParam)
   : Cell BackwardChoiceParam
   ≔ (lo ≔ r .p0, hi ≔ r .p1, mid ≔ r .p2)

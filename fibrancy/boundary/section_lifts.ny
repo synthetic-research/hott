@@ -9,7 +9,7 @@ import "boundary_tower"
 import "boundary_rep"
 import "../comparison/tower_lifts"
 
-{` A section of actual pointwise witnesses. No target witness or
+{` A section of pointwise witnesses. No target witness or
 higher filler is included in its shape. `}
 def SectionShape (G : Family) : Type ≔ sig (
   I : Type,
@@ -38,7 +38,7 @@ def LeftLiftAt (G : Family) (s0 s1 : G .base) (s2 : Br (G .base) s0 s1)
 
 {` The right lift picks one related source input for every target
 input, then uses pointwise lifting. Contractibility of the whole
-source-input fibre aligns the bridge at every actual source input. `}
+source-input fibre aligns the bridge at every source input. `}
 def section_right_point (G : Family) (l : LiftOps (G .base) (G .fibre))
   (s0 s1 : SectionShape G) (s2 : Br (SectionShape G) s0 s1) (b : s1 .I)
   (u : SourceInput (s0 .I) (s1 .I) (s2 .I) b)
@@ -103,7 +103,7 @@ def section_left (G : Family) (l : LiftOps (G .base) (G .fibre))
       (eq.inv (TargetInput (s0 .I) (s1 .I) (s2 .I) a) v u (c a .contract v))
       (section_left_point G l s0 s1 s2 a u (g (u .fst)) .snd))
 
-{` Distribute a boundary over a section, carrying both prescribed
+{` Distribute a boundary over a section, carrying both given
 endpoint sections into the pointwise boundary state. `}
 def section_boundary_shape (G : Family)
   (r : BoundaryBase (SectionFamily G))
@@ -142,7 +142,7 @@ def section_rep_n (n : Dim) (G : Family)
       (section_boundary_rep (boundary_n k G))]
 
 {` Full fibrewise representations pull a lift back without replacing
-the actual prescribed witness by a chosen one. Only the given endpoint
+the given witness by a chosen one. Only the given endpoint
 is corrected by outer equality. `}
 def rep_right_at (G H : Family) (u : Rep G H) (s0 s1 : G .base)
   (s2 : Br (G .base) s0 s1)

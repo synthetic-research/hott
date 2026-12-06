@@ -2,7 +2,7 @@ import "root_eta"
 import "../foundations/outer_fragment"
 import "../foundations/dependent_equality"
 
-{` Both square values have the same ordinary present-axis projections.
+{` Both square values have the same ordinary existing-axis projections.
 Only the fresh observation differs. `}
 def fresh_good : Br Edge e e ≔ [
 | .root.1 ↦ rel Unit
@@ -15,11 +15,11 @@ def fresh_bad : Br Edge e e ≔ [
 | .root.p ↦ sig (
     x .ungel : Empty )]
 
-def fresh_present1
+def fresh_existing1
   : eq (Br Type Unit Unit) (fresh_good .root.1) (fresh_bad .root.1)
   ≔ rfl.
 
-def fresh_present2
+def fresh_existing2
   : eq (Br Type Unit Unit) (fresh_good .root.2) (fresh_bad .root.2)
   ≔ rfl.
 

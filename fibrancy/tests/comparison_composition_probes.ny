@@ -56,8 +56,8 @@ def forward_copy_comparison (s : ForwardState) (z : ForwardFibre s)
       (copy_fibrancy (s .B) (z .fst)) (z .snd)
       (copy_compare (s .B) (z .fst))
 
-{` The tower action operates on the actual full relative witness.
-These conversions have arbitrary prescribed input boundary codes. `}
+{` The tower action operates on the full relative witness.
+These conversions have arbitrary given input boundary codes. `}
 def forward_action_bridge_first (r : BoundaryBase ForwardActionFamily)
   (z : BoundaryFibre ForwardActionFamily r)
   : eq (Br isFibrant (r .s2 .state .B) (r .s0 .new) (r .s1 .new))
@@ -70,7 +70,7 @@ def backward_action_bridge_first (r : BoundaryBase BackwardActionFamily)
       (backward_action_n (suc. zero.) .fibre r z .fst) (r .s2 .new)
   ≔ rfl.
 
-{` Local proof-unit laws on actual nondegenerate comparison bridges. `}
+{` Local proof-unit laws on nondegenerate comparison bridges. `}
 def post_right_unit (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)

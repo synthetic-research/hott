@@ -107,7 +107,7 @@ def no_fixed_endpoint_lift (h : FixedEndpointLift TransportLiftFamily)
   let w ≔ h .right UnitState () rb rb rb_bridge rb_witness in
   (sym (w .snd)) .ok
 
-{` Stronger example: the prescribed opposite value has no relative
+{` Stronger example: the given opposite value has no relative
 witness at the source at all. Both axes still have the weak lifts. `}
 def dim_transport_lift : TransportLiftStructure Dim ≔ [
 | .trr.p ↦ a ↦ a

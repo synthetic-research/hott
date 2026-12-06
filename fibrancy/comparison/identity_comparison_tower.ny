@@ -57,7 +57,7 @@ def backward_identity_comparison
      comparison_common_target (s .A) (s .B) (s .e) (z .snd .fst)
        (z .fst .fst) (s .Bf) (z .snd .snd) (z .fst .snd))))
 
-{` The full higher action takes independently prescribed witnesses
+{` The full higher action takes independently given witnesses
 at the SAME higher boundary, retaining both complete first values. `}
 def forward_identity_comparison_n (n : Dim)
   : FamMap (FibrewiseSelfProduct (boundary_n n ForwardFamily))
@@ -131,7 +131,7 @@ def backward_identity_comparison_second_n (n : Dim)
       FibrancyFamily backward_identity_comparison
       identity_comparison_target backward_first rfl.
 
-{` The self-cancellation comparison and its actual recursive observational
+{` The self-cancellation comparison and its recursive observational
 coherence with comparison_refl are retained together, not an assumed equality of codata. `}
 def SelfComparisonCoherenceFibre (A : Type) : Type
   ≔ Pair (isFibrant A)
@@ -173,7 +173,7 @@ def backward_self_comparison_coherence
 
 {` Composition with the self-comparison coherence projection respects the
 entire boundary map. The result supplies the compatible self-comparison
-coherence data on all the prescribed diagonal faces, not new coherent
+coherence data on all the given diagonal faces, not new coherent
 fillers. `}
 def forward_identity_comparison_diagonal_n (n : Dim)
   : let G ≔ boundary_n n ForwardFamily in
@@ -212,7 +212,7 @@ def forward_identity_comparison_diagonal_n (n : Dim)
        IdentityComparisonFamily forward_self_comparison_coherence
        self_comparison_coherence_raw)
 
-{` Every prescribed boundary face now carries the compatible
+{` Every given boundary face now carries the compatible
 self-comparison coherence data obtained from the original comparison
 boundary. `}
 def forward_identity_comparison_base_path (n : Dim)
@@ -292,7 +292,7 @@ def backward_identity_comparison_diagonal_n (n : Dim)
        IdentityComparisonFamily backward_self_comparison_coherence
        self_comparison_coherence_raw)
 
-{` Every prescribed boundary face now carries the compatible
+{` Every given boundary face now carries the compatible
 self-comparison coherence data obtained from the original comparison
 boundary. `}
 def backward_identity_comparison_base_path (n : Dim)

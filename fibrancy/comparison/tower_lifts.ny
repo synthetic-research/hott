@@ -15,7 +15,7 @@ import "hereditary_criterion"
 import "../boundary/closed_lift_presentation"
 
 {` Two-sided ordinary lift operations on a fixed family. Only one endpoint
-witness is prescribed. The other endpoint is part of the output. `}
+witness is given. The other endpoint is part of the output. `}
 def LiftOps (S : Type) (T : S → Type) : Type ≔ sig (
   right : (s0 s1 : S) (s2 : Br S s0 s1) (a : T s0)
           → Pair (T s1) (b ↦ rel T s2 a b),

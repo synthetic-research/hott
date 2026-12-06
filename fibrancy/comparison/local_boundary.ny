@@ -406,7 +406,7 @@ def left_cross_coherence (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
        r0 q1 r1 (eq.inv (eq D0 (u0 .fst) (v0 .fst)) r0 q0 h0)
        (eq.inv (eq D1 (u1 .fst) (v1 .fst)) r1 q1 h1) (v2 .fst))
 
-{` The local comparison-code component, transported onto the actual
+{` The local comparison-code component, transported onto the
 reconstructed target observation rather than a separately chosen one. `}
 def RightImageCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   (z : RightPair B (e .to a))
@@ -446,7 +446,7 @@ def right_cross_lift (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
     (right_cross_coherence A0 A1 B0 B1 A2 B2 e0 e1 e2 Af0 Af1 Af2 Bf0 Bf1
        w0 w1 a0 a1 a2) (u .snd)
 
-{` The local comparison-code component, transported onto the actual
+{` The local comparison-code component, transported onto the
 reconstructed target observation rather than a separately chosen one. `}
 def LeftImageCode (A B : Type) (e : Eqv A B) (Af : isFibrant A) (a : A)
   (z : LeftPair B (e .to a))

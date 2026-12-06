@@ -9,7 +9,7 @@ import "joint_projection_obstruction"
 
 {` Uniform fibrewise injectivity for outer equality is much stronger
 than injectivity on closed vertices. Its higher action must be injective on
-complete relative values at fixed prescribed faces. `}
+complete relative values at fixed given faces. `}
 def FibrewiseInjective (G H : Family) (m : FamMap G H) : Type
   ≔ (s : G .base) (u v : G .fibre s) →
     eq (H .fibre (m .base s)) (m .fibre s u) (m .fibre s v)

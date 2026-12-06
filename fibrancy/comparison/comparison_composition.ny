@@ -83,7 +83,7 @@ def comparison_postcompose (A B : Type) (e : Eqv A B) (Af : isFibrant A)
       (Af.2 .id (e.0 .fro b0) (e.1 .fro b1)) (Bf.2 .id b0 b1)
       (Cf.2 .id b0 b1) (w.2 .id b0 b1) (v.2 .id b0 b1)]
 
-{` Precomposition uses the actual image of the complete source pair.
+{` Precomposition uses the image of the complete source pair.
 It transports its outer equality before composing the original code. `}
 def pre_right (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
@@ -165,7 +165,7 @@ def comparison_precompose (A B : Type) (e : Eqv A B) (Af Cf : isFibrant A)
       (v.2 .id (e.0 .fro b0) (e.1 .fro b1)) (w.2 .id b0 b1)]
 
 {` A common source can be cancelled without outer equality of codata.
-Conversely, rebase across the actual identity comparison. `}
+Conversely, rebase across the identity comparison. `}
 def identity_comparison_inverse (A : Type) (f g : isFibrant A)
   (w : FibrancyComparison A A (id_eqv A) f g)
   : FibrancyComparison A A (id_eqv A) g f

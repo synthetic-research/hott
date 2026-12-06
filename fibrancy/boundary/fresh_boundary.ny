@@ -13,8 +13,8 @@ def CompleteFamily (G : Family) : Family ≔ (
   base ≔ Cell (G .base),
   fibre ≔ CellFibre (G .base) (G .fibre))
 
-{` Interchange the complete fresh axis with one prescribed boundary axis.
-The two new endpoint witnesses include their actual fresh bridges. `}
+{` Interchange the complete fresh axis with one given boundary axis.
+The two new endpoint witnesses include their fresh bridges. `}
 def interchange_base (G : Family) (x : Cell (BoundaryBase G))
   : BoundaryBase (CompleteFamily G)
   ≔ (

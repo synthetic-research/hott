@@ -6,7 +6,7 @@ import "../comparison/backward_specs"
 import "hereditary_inhabitance"
 import "uniform_selection"
 
-{` A family and the transformation which adds one arbitrary prescribed
+{` A family and the transformation which adds one arbitrary given
 boundary. The witness data are part of the base of the new family. `}
 def Family : Type ≔ sig ( base : Type, fibre : base → Type )
 

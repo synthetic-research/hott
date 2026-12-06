@@ -17,7 +17,7 @@ def local_pair_path (s : SectionSpec) (u v : CompatibleSection s)
   ≔ eq.cat (s .O b) (u .obs b) (s .selected b) (v .obs b) (path_at s u b)
       (eq.inv (s .O b) (v .obs b) (s .selected b) (path_at s v b))
 
-{` The actual identity equivalence is stable under bridge_equiv, including
+{` The identity equivalence is stable under bridge_equiv, including
 its specified inverse laws. `}
 def bridge_equiv_id_law (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 : A0)
   (a1 : A1)
@@ -35,7 +35,7 @@ def comparison_refl (A : Type) (f : isFibrant A)
 | .liftl.p ↦ a ↦ rfl.
 | .id.p ↦ a b ↦ comparison_refl (A.2 a b) (f.2 .id a b)]
 
-{` Cancel a common source comparison at one actual bridge. `}
+{` Cancel a common source comparison at one bridge. `}
 def common_source_right (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
@@ -86,7 +86,7 @@ def common_source_left (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   pair_encode B0 (y ↦ B2 y b) (u .obs b) (v .obs b)
     (local_pair_path s u v b)
 
-{` The result is an actual identity FibrancyComparison, not an equality of the
+{` The result is an identity FibrancyComparison, not an equality of the
 fibrancy codata or a statement about a projected record. `}
 def comparison_common_source (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   (Bf Cf : isFibrant B) (w : FibrancyComparison A B e Af Bf)

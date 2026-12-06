@@ -16,7 +16,7 @@ import "../comparison/backward"
 import "../comparison/comparison_tower"
 import "../comparison/replacement_families"
 
-{` Present method conversion is checked against arbitrary actual
+{` Existing-axis method conversion is checked against arbitrary
 endpoint codes and their supplied observational equalities. `}
 def replace_right_law (s0 s1 : ComparisonState)
   (s2 : Br ComparisonState s0 s1) (u0 : Comparison s0) (u1 : Comparison s1)
@@ -48,7 +48,7 @@ def replace_child_law (s0 s1 : ComparisonState)
          b1) (w .id b0 b1)
   ≔ rfl.
 
-{` The replacement produces an actual bridge between a composed code
+{` The replacement produces a bridge between a composed code
 and the original; no outer eta or whole-code equality is needed. `}
 def post_unit_bridge (s : ComparisonState) (w : Comparison s)
   : Br Comparison (rel s)
@@ -66,7 +66,7 @@ def pre_unit_bridge (s : ComparisonState) (w : Comparison s)
       (comparison_precompose (s .A) (s .B) (s .e) (s .Af) (s .Af) (s .Bf)
          (comparison_refl (s .A) (s .Af)) w) w (pre_unit_obs s w)
 
-{` Full relative comparison examples, with the actual original
+{` Full relative comparison examples, with the original
 endpoints restored after composing with the identity code. `}
 def post_unit_relative (s0 s1 : ComparisonState)
   (s2 : Br ComparisonState s0 s1) (w0 : Comparison s0) (w1 : Comparison s1)
@@ -82,7 +82,7 @@ def post_unit_relative (s0 s1 : ComparisonState)
          (s2 .Bf) w2 (rel comparison_refl (s2 .B) (s2 .Bf)))
 
 {` Both full-fibre patch operations keep the chosen first witness,
-including the arbitrary prescribed relative bridge. `}
+including the arbitrary given relative bridge. `}
 def forward_replacement_projection (s : ForwardReplacementState)
   (z : ForwardReplacementFamily .fibre s)
   : eq (Br isFibrant (s .r .s2 .B) (s .r .z0 .fst) (s .r .z1 .fst))

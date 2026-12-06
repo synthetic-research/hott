@@ -15,7 +15,7 @@ import "backward"
 import "unital_successor"
 
 {` Separate two possible failures of the first-component unit. Even
-if the actual cancellation codes equal identity as whole native
+if the cancellation codes equal identity as whole native
 codes, the replacement using the two identity codes still has to
 equal the original native bridge. Neither equality is assumed in
 the definitions of the algorithms below. `}
@@ -142,7 +142,7 @@ def forward_first_unit_reduce (h : IdentityComparisonExtensionality)
              (r .s1 .Af) (r .z1 .fst) (r .z1 .snd))) (w .fst))
     (u A0 A1 A2 f0 f1 (w .fst))
 
-{` The dependent unit must use the actual first-component equality;
+{` The dependent unit must use the first-component equality;
 a comparison of codes at separately chosen first values is not enough. `}
 def ForwardCodeUnit (p : ForwardFirstUnit) : Type
   ≔ (r : ForwardBoundary) (w : ForwardBoundaryFibre r)
@@ -206,7 +206,7 @@ def backward_first_unit_reduce (h : IdentityComparisonExtensionality)
              (r .z1 .fst) (r .s1 .Bf) (r .z1 .snd))) (w .fst))
     (u A0 A1 A2 f0 f1 (w .fst))
 
-{` The dependent unit must use the actual first-component equality;
+{` The dependent unit must use the first-component equality;
 a comparison of codes at separately chosen first values is not enough. `}
 def BackwardCodeUnit (p : BackwardFirstUnit) : Type
   ≔ (r : BackwardBoundary) (w : BackwardBoundaryFibre r)

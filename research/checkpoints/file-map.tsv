@@ -1,6 +1,9 @@
 original_path	current_path	reason
-fibrancy/boundary/endpoint_request.ny	fibrancy/boundary/prescribed_endpoints.ny	"request" retired
+fibrancy/boundary/endpoint_request.ny	fibrancy/boundary/given_endpoints.ny	"request" retired
 fibrancy/boundary/generic_local.ny	fibrancy/boundary/compatible_sections.ny	holds SectionSpec and CompatibleSection
+fibrancy/boundary/prescribed_bridge.ny	fibrancy/boundary/given_bridge.ny	prescribed → given
+fibrancy/boundary/prescribed_endpoints.ny	fibrancy/boundary/given_endpoints.ny	prescribed → given
+fibrancy/boundary/present_axis_seeds.ny	fibrancy/boundary/existing_axis_seeds.ny	present → existing
 fibrancy/boundary/relative_rebase.ny	fibrancy/boundary/fixed_endpoint_transport.ny	holds FixedEndpointLift/Transport
 fibrancy/boundary/retract_total.ny	fibrancy/boundary/hereditary_retract.ny	Total → Hereditary
 fibrancy/boundary/split_rebase.ny	fibrancy/boundary/split_lifts.ny	holds split_right_lift/split_left_lift
@@ -20,6 +23,7 @@ fibrancy/comparison/abstract_bridge.ny	fibrancy/comparison/abstract_forward_brid
 fibrancy/comparison/abstract_cube.ny	fibrancy/comparison/abstract_forward_cube.ny	forward counterpart of abstract_backward_cube.ny
 fibrancy/comparison/abstract_next_family.ny	fibrancy/comparison/abstract_forward_family.ny	"next" retired; defines AbstractForwardFamily
 fibrancy/comparison/abstract_next_transfer.ny	fibrancy/comparison/abstract_forward_transfer.ny	"next" retired; forward counterpart of abstract_backward_transfer.ny
+fibrancy/comparison/abstract_present_seeds.ny	fibrancy/comparison/abstract_existing_seeds.ny	present → existing
 fibrancy/comparison/abstract_square.ny	fibrancy/comparison/abstract_forward_square.ny	forward counterpart of abstract_backward_square.ny
 fibrancy/comparison/back_transfer.ny	fibrancy/comparison/backward_transfer.ny	back → backward
 fibrancy/comparison/backward_step.ny	fibrancy/comparison/backward.ny	core backward definitions; avoids clashing with observations.ny
@@ -29,7 +33,7 @@ fibrancy/comparison/calibration_tower.ny	fibrancy/comparison/identity_comparison
 fibrancy/comparison/code_boundary_rebase.ny	fibrancy/comparison/comparison_endpoint_replacement.ny	Code → Comparison; rebase → replace
 fibrancy/comparison/code_observations.ny	fibrancy/comparison/comparison_observations.ny	Code → Comparison
 fibrancy/comparison/comparison_rebase.ny	fibrancy/comparison/comparison_composition.ny	holds pre/postcomposition and identity-comparison algebra
-fibrancy/comparison/comparison_requests.ny	fibrancy/comparison/prescribed_comparisons.ny	request retired
+fibrancy/comparison/comparison_requests.ny	fibrancy/comparison/given_comparisons.ny	request retired
 fibrancy/comparison/comparison_steps_uniform.ny	fibrancy/comparison/observation_families.ny	holds Forward/BackwardObservationFamily and ObservationPackage
 fibrancy/comparison/direct_back.ny	fibrancy/comparison/direct_backward.ny	file named after its content
 fibrancy/comparison/direct_bridge.ny	fibrancy/comparison/direct_forward.ny	file named after its content
@@ -41,10 +45,13 @@ fibrancy/comparison/forward_step_fibrant.ny	fibrancy/comparison/forward_observat
 fibrancy/comparison/forward_step_lifts.ny	fibrancy/comparison/forward_observation_lifts.ny	Step → Observations
 fibrancy/comparison/forward_step_rebase.ny	fibrancy/comparison/forward_observation_fixed_lifts.ny	rebase retired; lifts from fixed endpoints
 fibrancy/comparison/fresh_reverse_alignment.ny	fibrancy/comparison/fresh_backward_alignment.ny	reverse → backward
+fibrancy/comparison/guarded_present_crossings.ny	fibrancy/comparison/guarded_existing_crossings.ny	present → existing
 fibrancy/comparison/higher.ny	fibrancy/comparison/canonical_boundaries.ny	"higher" was opaque; the file's own heading
 fibrancy/comparison/long_spec.ny	fibrancy/comparison/forward_specs.ny	holds forward_right_spec/forward_left_spec
 fibrancy/comparison/native_identity_patch.ny	fibrancy/comparison/native_identity_replacement.ny	patch retired
 fibrancy/comparison/outer_unit_reduction.ny	fibrancy/comparison/replacement_unit_reduction.ny	reduces the replacement unit laws
+fibrancy/comparison/prescribed_comparison_bridge.ny	fibrancy/comparison/given_comparison_bridge.ny	prescribed → given
+fibrancy/comparison/prescribed_comparisons.ny	fibrancy/comparison/given_comparisons.ny	prescribed → given
 fibrancy/comparison/rebase_tower.ny	fibrancy/comparison/identity_action_tower.ny	action of identity comparisons on fillers
 fibrancy/comparison/relative_calibration.ny	fibrancy/comparison/relative_identity_comparison.ny	calibration → identity comparison
 fibrancy/comparison/relative_code_patch.ny	fibrancy/comparison/replacement_families.ny	holds Forward/BackwardReplacementFamily
@@ -66,6 +73,7 @@ fibrancy/foundations/bridge_iso.ny	fibrancy/foundations/bridge_equivalence.ny	ho
 fibrancy/foundations/inner_contract.ny	fibrancy/foundations/inner_contraction.ny	noun, like contraction.ny
 fibrancy/foundations/local.ny	fibrancy/foundations/dependent_equality.ny	holds eqd and compare_lift; "local" said nothing
 fibrancy/foundations/transfer.ny	fibrancy/foundations/fibrancy_transfer.ny	holds isFibrant, forward_transfer and FibrancyComparison
+fibrancy/obstructions/certificate_realization_gap.ny	fibrancy/obstructions/certificate_realisation_gap.ny	UK spelling
 fibrancy/obstructions/fresh_root_probe.ny	fibrancy/obstructions/joint_projection_obstruction.ny	proves no_joint_outer_left_inverse
 fibrancy/obstructions/observation_reflection.ny	fibrancy/obstructions/observation_injectivity.ny	FibreReflects → FibrewiseInjective
 fibrancy/obstructions/trace_reflection.ny	fibrancy/obstructions/trace_separation.ny	TraceReflectsAt → TraceSeparatesAt
