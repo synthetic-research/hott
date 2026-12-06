@@ -121,3 +121,63 @@ construction. No new test registration is needed because the renamed
 alignment module is already expected-accept. Typechecking/layout of
 the continuation still require exact-head CI; no local pinned
 executable was available. PR stays draft.
+
+## XXXVI-B — direct present-axis seeds (candidate)
+
+Run 47631446008 verified 160/160 expected outcomes using pinned Narya
+900e3a04, including the renamed alignment module and dependent request
+consumer. The lint job found only four layout hunks in that module;
+the exact reported layout changes are applied here. XXXVI-A's
+mathematical declarations are therefore checked at the preceding head
+c0447f51; no changed proof term is needed for that formatting repair.
+
+The previous rotated projections supply an ordinary observation
+package by choosing new projected values. The finite bridge, square
+and cube comatches instead use the actual higher action of the
+previous-depth section at each present direction. To express that
+specific strategy internally, boundary/present_axis_seeds.ny proposes
+a direct reversible axis selection, indexed by n and k. For k=0 the
+outermost axis is selected; k=1,...,n moves the corresponding inner
+axis to the outside while retaining the order of the other axes.
+Greater k saturates. Both directions act on the entire prescribed
+base and fibre; the two whole-map outer roundtrip laws are proposed
+by induction. The cube probes recover the finite middle and inner
+adjacent swaps.
+
+For a successor boundary q, the selected outermost base cell x
+retains the other prescribed faces. Its complete seed is
+
+    (f (x.lo), (f (x.hi), rel f (x.mid)))
+
+for f : FillAt n G. Direct interchange moves that complete axis
+inside the remaining n boundary axes. Applying map_n to the actual
+observation map evaluates the seed in the exact projected fibre.
+Alternatively applying dec_apply_n with the whole supplied parameter
+grid evaluates the actual child map. The same observation types admit
+projections of an actual successor witness if one is independently
+available; such a witness is not an input of the seed construction.
+
+comparison/abstract_present_seeds.ny specialises this to both
+parameterised comparison families. For each chosen present axis,
+one obtains the two linked local pairs and the identity-child
+function from only f. The forward bridge probes compare the seed
+with the ordinary native right and identity observations of the
+checked finite bridge, by conversion.
+
+This supplies the *present* data, not an interpreter turning an
+internal index into a native codata method label. In particular the
+projected base does not retain the two selected-axis endpoint values
+as constraints on these ordinary observations; they must still be
+respected by the fresh method and the full successor witness.
+Neither the joint ordinary observation projection nor a mere tuple
+of seeds has been proved to admit a reconstruction preserving all
+higher actions. The existing joint_projection_obstruction prevents
+asserting such a generic inverse. The remaining task is a specialised
+assembly of all present and fresh methods, including the recursive
+child and dependent alignment, at variable dimension.
+
+Both new modules are expected-accept candidates registered for CI.
+Their local typechecking and canonical layout are unverified because
+the pinned compiler is unavailable here. No axioms or weakened
+expectations, no finite dimension-four filler, no arbitrary-depth
+successor, and no productivity claim. The PR stays draft.

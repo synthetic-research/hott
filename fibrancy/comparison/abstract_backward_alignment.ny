@@ -399,8 +399,8 @@ def abstract_backward_actual_child_path (n : Dim)
       (abstract_backward_required_child n x b)
       (abstract_backward_actual_child n x b)
   ≔
-  let P ≔ DirectFreshParam n AbstractBackwardFamily
-      AbstractBackwardChoice x in
+  let P
+    ≔ DirectFreshParam n AbstractBackwardFamily AbstractBackwardChoice x in
   let S ≔ (boundary_n n AbstractBackwardFamily) .base in
   outer.ap P S
     (direct_fresh_param_boundary n AbstractBackwardFamily
@@ -411,10 +411,10 @@ def abstract_backward_actual_child_path (n : Dim)
        (abstract_backward_grid_required n x b))
     (param_map_n n AbstractBackwardComplete AbstractBackwardB
        AbstractBackwardChoice
-       (s b ↦ abstract_backward_choice s (abstract_backward_inverse s b)
-         (abstract_backward_required s b))
-       (AbstractBackwardGridBase n x) b)
-    (abstract_backward_grid_required_law n x b)
+       (s b ↦
+        abstract_backward_choice s (abstract_backward_inverse s b)
+          (abstract_backward_required s b)) (AbstractBackwardGridBase n x)
+       b) (abstract_backward_grid_required_law n x b)
 
 {` A conditional code section for a given canonical first section.
 The equality is eliminated before using the code section; this does
@@ -424,8 +424,8 @@ def AbstractBackwardCodeFill (n : Dim) (f : AbstractBackwardFirstFill n)
   ≔ (s : (boundary_n n AbstractBackwardFamily) .base)
     → AbstractBackwardCodeAt n s (f s)
 
-def abstract_backward_code_at (n : Dim)
-  (f : AbstractBackwardFirstFill n) (g : AbstractBackwardCodeFill n f)
+def abstract_backward_code_at (n : Dim) (f : AbstractBackwardFirstFill n)
+  (g : AbstractBackwardCodeFill n f)
   (s : (boundary_n n AbstractBackwardFamily) .base)
   (v : AbstractBackwardFirstAt n s)
   (p : eq (AbstractBackwardFirstAt n s) (f s) v)
@@ -462,8 +462,7 @@ def abstract_backward_fresh_aligned_fill_first (n : Dim)
   : let r ≔ abstract_backward_fresh_prescribed_first n f x b in
     eq (AbstractBackwardFirstAt n (r .state))
       (abstract_backward_first_value n (r .state)
-         (abstract_backward_fresh_aligned_fill n f g x b))
-      (r .first)
+         (abstract_backward_fresh_aligned_fill n f g x b)) (r .first)
   ≔
   let r ≔ abstract_backward_fresh_prescribed_first n f x b in
   abstract_backward_pack_first n (r .state) (r .first)

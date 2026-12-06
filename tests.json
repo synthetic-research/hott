@@ -169,7 +169,9 @@
       "comparison/abstract_backward_square.ny": {"flags": "parametric"},
       "comparison/abstract_backward_cube.ny": {"flags": "parametric"},
       "comparison/abstract_backward_fill.ny": {"flags": "parametric"},
-      "comparison/abstract_backward_alignment.ny": {"flags": "parametric"}
+      "comparison/abstract_backward_alignment.ny": {"flags": "parametric"},
+      "boundary/present_axis_seeds.ny": {"flags": "parametric"},
+      "comparison/abstract_present_seeds.ny": {"flags": "parametric"}
     }
   }
 }
