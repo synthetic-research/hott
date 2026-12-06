@@ -1,6 +1,6 @@
 # Computational HoTT research
 
-A formal investigation of computational univalent dependent type theory, or computational homotopy type theory (HoTT). Its candidate theory is higher observational type theory (HOTT), as implemented in Narya. This is a research development, not a completed proof assistant, a proof of consistency, or a claim that a particular geometric model is the final foundation.
+A formal investigation of computational univalent dependent type theory, or computational homotopy type theory (HoTT). Its objective is a computational formulation of HoTT in which identity and univalence have intrinsic computational rules, without a separately postulated interval or geometric shapes as the fundamental representation of identity. Its candidate theory is higher observational type theory (HOTT), as implemented in Narya. This is a research development, not a completed proof assistant, a proof of consistency, or a claim that a particular geometric model is the final foundation.
 
 ## Principal mathematical result
 
@@ -12,7 +12,7 @@ Both directions are checked in [diagonal_lifts.ny](fibrancy/comparison/diagonal_
 
 **Previous research target (paused):** construct `ComparisonDiagonalLifts`. At any internal dimension, for either comparison family, extend a given witness over an arbitrary bridge of boundary states, choosing the opposite witness and a complete compatible bridge together. The fixed-signature interpreter [closed_lift_presentation.ny](fibrancy/boundary/closed_lift_presentation.ny) interprets such lift data and full relative-fibre representations into `isFibrant` witnesses, without a variable-dimensional comatch. No new axiom or proof hole is introduced for the open target.
 
-Research proceeds under the [research protocol](research/PROTOCOL.md): each increment states its hypothesis and is approved before it starts. Numbered checkpoints are paused after XXXIX while a [retrospective](research/RETROSPECTIVE.md) of the whole investigation is written. No research direction is currently approved.
+Research proceeds under the [research protocol](research/PROTOCOL.md). Exploration is open, and an increment testing one hypothesis is approved before it starts. Formal research is suspended: numbered checkpoints stopped after XXXIX, and the [retrospective](research/RETROSPECTIVE.md) records the decision and the condition for resuming. No research direction is approved. Findings from exploration that are worth keeping are in the [reading notes](research/READING.md).
 
 ## Current theory
 
@@ -161,6 +161,8 @@ The single standard CI workflow replaces the earlier duplicate reference workflo
 On pull requests that change `verify.py`, the check job also replays the archived runs and preserves the replay report. Replay reads the sources and archived reports from the checkpoint-xv-import tag, independently of the current directory layout. It can also be run locally as described above.
 
 ## Open research obligations
+
+These remain open, and none is being pursued while the research is suspended.
 
 - Construct uniform one-sided lifts without assuming next-dimension full fillers. The earlier dimension-indexed observation, fresh and dependent assembly results are potential ingredients, not a proof of this target.
 - Unconditional specialised higher bisimulation, bridge-fibrancy representation comparison, and universe fibrancy. Neither `ForwardObservationEta` nor `BackwardObservationEta` is proved or refuted.
