@@ -509,3 +509,36 @@ result, or an internal proof of the units. The note
 explains precisely where a semantic validation must
 now concentrate. No new axiom, proof hole or test
 expectation; 174 cases unchanged.
+
+## XXXVII-I — Yoneda splitting and marked-axis degeneration
+
+Exact-head run 47640354079 at d795678f passed 174/174 expected
+mathematical outcomes and 49/49 archived replay cases on pinned
+Narya 900e3a04. XXXVII-G is checked (including the trace-reflection
+no-go). The sole layout failure was trace_reflection.ny; all
+reported hunks applied with a whole-file whitespace check.
+
+Section 7 of XXXVII-MARKED-AXIS-COALGEBRA.md gives the exact
+pointwise form of j_* in the proposed semicartesian semantics:
+j^* of a representable splits as a coproduct with one fresh
+summand and n present summands, by whether the last input
+variable is unused or occurs in a unique output position.
+Adjunction and Yoneda give the n+1 field factors of the
+right adjoint. Explicit restriction formulas cover every
+semicartesian substitution, including permutations, constants
+and deletion of a marked variable. In the deletion case a
+present field is obtained from the fresh field of the original
+cell, rather than an unrelated present field. This is an
+external theorem about the specified category, not a general
+semantic validation of native comatches.
+
+New marked_axis_probes.ny tests the predictions on the
+actual Root signature: fresh data through degeneracy, two
+different present/fresh values, symmetry, and discrimination
+of fresh_good/fresh_bad by the fresh observer's higher action.
+The latter squares have identical ordinary present fields.
+175 registered cases, the new probes are expected accepts
+pending exact-head pinned verification. No new axioms, holes
+or changed existing expectations. The formal native model,
+universe closure, recursive definitions and computational
+equality remain open.

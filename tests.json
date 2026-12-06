@@ -183,6 +183,7 @@
       "comparison/local_tuple_agreement.ny": {"flags": "parametric"},
       "comparison/recursive_tuple_trace.ny": {"flags": "parametric"},
       "obstructions/trace_reflection.ny": {"flags": "parametric"},
+      "obstructions/marked_axis_probes.ny": {"flags": "parametric"},
       "tests/negative_native_identity_patch.ny": {"flags": "parametric", "rejects": {"probe": "bad_native_identity_patch", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}}
     }
   }

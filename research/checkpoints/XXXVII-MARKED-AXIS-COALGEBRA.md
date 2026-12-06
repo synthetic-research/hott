@@ -306,3 +306,152 @@ independence require additional work.
 The marked-context endofunctor and the two-stage finality
 argument here are a proposed construction in this research,
 not results attributed to these references.
+
+## 7. XXXVII-I: exact pointwise form of the marked right adjoint
+
+This section supplies the missing calculation of the Kan extension
+at a generalized element. It concerns one marked axis, precisely
+the intrinsic dimension of every field in K and Q. It does not
+replace the right Kan extension by a product of only the ordinarily
+projectable fields.
+
+Use cube objects n with coordinates 1,...,n. A substitution
+alpha:m->n is an n-tuple whose entries are 0,1 or variables in
+[m], with no variable repeated. To avoid ambiguity, the constants
+0 and 1 are distinguished from variable indices. Composition is
+substitution. D m=m+1 with last coordinate marked. Let
+pi_n:D n->n forget the marked coordinate. For 1<=i<=n let
+sigma_i:D(n-1)->n be the permutation placing the last coordinate
+in position i, preserving the order of the other coordinates.
+
+For s in S(n), write y_(n,s) for the representable on el(S).
+At (m,t) in el(M_S), the restriction j^*y_(n,s) has elements
+alpha:D m->n with S(alpha)(s)=t. Exactly one of these disjoint
+cases occurs:
+
+* The last input variable is unused in alpha. Then alpha
+  = beta pi_m = pi_n D(beta) for a unique beta:m->n.
+  By the base condition this is a map of marked contexts to
+  (n,S(pi_n)s).
+* The last input variable occurs in precisely one output
+  position i. Remove that entry to obtain the unique
+  beta:m->n-1, so alpha=sigma_i D(beta). The base condition
+  gives a map of marked contexts to (n-1,S(sigma_i)s).
+
+The fact that a variable occurs at most once is essential;
+the formula need not hold for cube categories with diagonals
+or connections. Precomposing by D(gamma) preserves which case
+occurs (the marked variable is fixed and unmarked substitutions
+cannot introduce it elsewhere), and composes the corresponding
+beta. Thus the factorisation is natural in (m,t). It yields the
+actual coproduct of representables
+  j^* y_(n,s) =
+    y_(n,S(pi_n)s) + sum_(i=1)^n y_(n-1,S(sigma_i)s)
+in the marked slice's category of presheaves.
+By adjunction and Yoneda,
+  (j_*Y)(n,s) =
+    Y(n,S(pi_n)s) x product_(i=1)^n Y(n-1,S(sigma_i)s).
+All equalities here mean canonical external isomorphisms.
+The first factor is the fresh field at the degenerate marked
+extension of s; the remaining n factors are the present fields.
+A zero-dimensional generalized element has no projectable
+ordinary field but DOES have fresh data. There is no hidden
+extra arbitrary assignment on nonrepresentable contexts:
+Yoneda plus naturality determines it.
+
+### Restriction under every cube substitution
+
+For alpha:m->n and s'=S(alpha)s, let a cell at (n,s) be
+(y_*,y_1,...,y_n) in the displayed product. Its restriction
+to (m,s') is determined as follows (Y acts contravariantly
+along the specified maps of marked contexts):
+- Fresh component: restrict y_* along alpha, using
+  alpha pi_m=pi_n D(alpha).
+- Present component i of the m-cell: if alpha uses input
+  variable i in output j, remove that output and input to
+  obtain beta:m-1->n-1. The square
+  alpha sigma_i = sigma_j D(beta) proves that this component
+  is Y(beta)(y_j).
+- If alpha does not use input variable i, delete the unused
+  input to obtain beta:m-1->n. Now
+  alpha sigma_i = pi_n D(beta); the component is
+  Y(beta)(y_*), a restriction of the fresh field.
+
+The last case is the marked-axis degeneration law of this
+model: the new present field on a degenerate axis is obtained
+from fresh data, NOT by degenerating an unrelated present
+field. Identities and composition follow from uniqueness of
+the factorisations of the original cube maps, or directly
+from functoriality of the right Kan extension. Constants
+and permutations are included in alpha, not assumed away.
+For a permutation, each present factor is permuted and
+restricted in its remaining coordinates. In particular,
+one must not simply permute numerical labels without the
+induced unmarked symmetry.
+
+At a prescribed relative boundary, these same formulas
+specify the face constraints on the n+1 factors. For a
+face fixing an old axis i, the corresponding present field
+disappears from that face; the other present fields restrict
+by the appropriate face map, as does the fresh field.
+For an object interpreted as a fixed point X=j_*Y(X),
+the isomorphism transfers the formulas to its coalgebra
+fields. In the simultaneous signatures the field family
+Y(X) consists of the complete dependent local tuple sections
+and child sections; their restriction maps are those of
+the dependent products, not arbitrary coordinatewise
+assignments. No claim of independence of individual
+dependent proof codes is needed.
+
+### Native comparison with the calculation
+
+Narya's documentation, Higher datatypes and codatatypes
+(https://narya.readthedocs.io/en/latest/higher-types.html),
+describes n ordinary projections for a one-dimensional field
+and an additional higher comatch clause; at a higher comatch
+the parameter context is itself extended by the field
+dimension. This matches the n+1 factors exactly, including
+the fresh factor not visible by ordinary projection. The
+documented symmetry reduction is also the expected
+permutation law. This is evidence for the proposed
+interpretation, not a formal substitution theorem.
+
+The new expected-accept Narya module
+fibrancy/obstructions/marked_axis_probes.ny uses the actual
+Root signature. Define root_fresh_value x = (rel x).root;
+its higher action on an Edge is edge_fresh_value. An Edge
+with Unit in the present field and the empty Gel in its
+fresh field tests that the two components do not become
+identified by a marked degeneration. The generic probes
+predict that the old present axis of rel x is the
+degeneration of RootCode x, the new present axis is
+edge_fresh_value x, and a symmetry exchanges the positions.
+The final probes evaluate the two existing fresh_good/bad
+squares via the fresh observer's higher action, then
+transport into the empty Gel to discriminate them. This
+is a concrete prediction of the unused-variable case of
+the Yoneda splitting. It is distinct from the earlier
+Root/Joint ordinary observer collision. Compiler acceptance
+of these exact equations is pending; if the orientation
+or type of a probe differs, inspect the native rules before
+changing the expected statement.
+
+### What is still missing
+
+The pointwise formula and restriction laws are proved for
+the external marked-context construction itself. They
+address the earlier abstract Kan-extension/substitution gap:
+the candidate model now has an explicit interpretation of
+the extra field and of an axis being deleted. They do not
+prove that every native dependent comatch, arbitrary term
+substitution, recursive definition, universe and indexed
+datatype is interpreted correctly. In particular, native
+self-dependent field types must be represented by the
+actual dependent tuple and child data; the calculation
+for a presheaf Y does not by itself validate that
+translation. Corecursion, universe closure and outer
+equality elimination remain separate obligations.
+
+Thus this is a concrete extension of XXXVII-H's proposed
+model, not an unconditional consistency result, an outer
+eta axiom, or a proof of the specialised units in Narya.
