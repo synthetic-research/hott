@@ -1,16 +1,16 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/boundary_axes"
 import "../comparison/comparison_tower"
-import "../comparison/comparison_steps_uniform"
-import "../comparison/fibre_step"
-import "../comparison/backward_step"
-import "../examples/direction_fill"
-import "../examples/back_direction_fill"
+import "../comparison/observation_families"
+import "../comparison/forward"
+import "../comparison/backward"
+import "../examples/forward_direction_fill"
+import "../examples/backward_direction_fill"
 
 {` Rotate before selecting the distinguished direction. These are
 projected successors, not a reconstruction of the full filler. `}

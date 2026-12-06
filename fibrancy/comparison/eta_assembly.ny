@@ -1,10 +1,10 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "../boundary/uniform_local"
-import "fibre_step"
-import "../boundary/retract_total"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "../boundary/hereditary_inhabitance"
+import "forward"
+import "../boundary/hereditary_retract"
 
 {` The proved retraction is in the direction from RelativeFibre to Step. `}
 def total_step_from_relative (r : RelativeState)

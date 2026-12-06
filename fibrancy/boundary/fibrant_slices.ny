@@ -1,12 +1,12 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../foundations/inverse"
-import "../comparison/reverse_obs"
-import "uniform_local"
-import "total_presentation"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
+import "hereditary_presentation"
 import "section_lifts"
 
 {` The entire source slice of a fibrant relation is a new state,

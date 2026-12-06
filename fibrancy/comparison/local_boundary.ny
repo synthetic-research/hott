@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "observations"
 
 {` Right and left observation fibres on a degenerate fibrancy bridge. `}

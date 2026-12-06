@@ -1,6 +1,6 @@
 import "outer_fragment"
-import "local"
-import "bridge_iso"
+import "dependent_equality"
+import "bridge_equivalence"
 import "contraction"
 
 def ap_comp (A B C : Type) (f : A → B) (g : B → C) (x y : A) (p : eq A x y)

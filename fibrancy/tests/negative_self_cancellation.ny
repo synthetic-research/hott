@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../comparison/identity_comparison"
-import "../comparison/reverse_obs"
+import "../comparison/backward_specs"
 
 {` The observational normalization does not identify the whole code
 judgmentally with the identity comparison. `}

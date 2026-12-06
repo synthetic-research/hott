@@ -1,8 +1,8 @@
-import "../comparison/reverse_obs"
+import "../comparison/backward_specs"
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "uniform_local"
+import "../foundations/bridge_equivalence"
+import "hereditary_inhabitance"
 import "uniform_selection"
 import "boundary_tower"
 

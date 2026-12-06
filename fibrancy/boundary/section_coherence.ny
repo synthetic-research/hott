@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 import "../comparison/tower_lifts"
-import "uniform_local"
+import "hereditary_inhabitance"
 import "boundary_tower"
 import "section_lifts"
 

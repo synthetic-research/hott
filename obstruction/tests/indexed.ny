@@ -1,7 +1,7 @@
 import "branch_collision"
 import "outer11"
 import "tree_collision"
-import "total"
+import "hereditary"
 import "outer_fragment"
 
 {` M-type specification and correspondence from bisim.ny, with local aliases for

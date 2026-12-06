@@ -6,10 +6,10 @@ import "../boundary/boundary_rep"
 import "../boundary/parameter_factor"
 import "../boundary/product_boundary"
 import "../boundary/endpoint_pack"
-import "../boundary/endpoint_request"
+import "../boundary/prescribed_endpoints"
 import "comparison_tower"
-import "comparison_steps_uniform"
-import "endpoint_patch_tower"
+import "observation_families"
+import "endpoint_replacement_tower"
 
 {` The generic packer supplies the exact XXVIII patch domain. `}
 def forward_pack_adapter

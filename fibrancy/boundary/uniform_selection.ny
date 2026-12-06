@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../comparison/reverse_obs"
-import "uniform_local"
+import "../foundations/bridge_equivalence"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
 
 {` Contractibility is an internal hereditary-inhabitance criterion. The
 contraction itself, not a finite list of its higher actions, is carried

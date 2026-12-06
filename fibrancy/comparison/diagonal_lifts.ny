@@ -1,6 +1,6 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"

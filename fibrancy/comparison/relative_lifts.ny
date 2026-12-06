@@ -1,7 +1,7 @@
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "direct_bridge"
-import "direct_back"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "direct_forward"
+import "direct_backward"
 
 {` This packages exactly the four ordinary fields of the desired
 bisimulation on relative bridges. It does not supply its higher id field. `}

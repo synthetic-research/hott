@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 
 {` A local transport-and-lift observation is a dependent pair. The comparison
 records an outer path of its first component and a dependent outer path

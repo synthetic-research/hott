@@ -1,8 +1,8 @@
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
-import "back_transfer"
+import "../foundations/fibrancy_transfer"
+import "backward_transfer"
 
 def isBisim (A B : Type) (R : A → B → Type) : Type ≔ codata [
 | x .trr : A → B

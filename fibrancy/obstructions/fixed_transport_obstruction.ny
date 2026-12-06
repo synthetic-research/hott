@@ -1,9 +1,9 @@
 import "../boundary/boundary_tower"
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../boundary/uniform_selection"
-import "../boundary/relative_rebase"
+import "../boundary/fixed_endpoint_transport"
 import "../comparison/tower_lifts"
 import "root_eta"
 

@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
+import "../foundations/bridge_equivalence"
 import "../foundations/inverse"
-import "reverse_obs"
+import "backward_specs"
 
 def Selection (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)

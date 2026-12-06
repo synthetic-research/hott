@@ -1,5 +1,5 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 
 def Unit : Type ≔ sig ()
 

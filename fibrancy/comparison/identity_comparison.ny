@@ -1,13 +1,13 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "../boundary/generic_local"
-import "../boundary/uniform_local"
-import "back_transfer"
-import "reverse_obs"
-import "long_spec"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "../boundary/compatible_sections"
+import "../boundary/hereditary_inhabitance"
+import "backward_transfer"
+import "backward_specs"
+import "forward_specs"
 
 {` Two local choices of the complete transport/lift pair agree at each
 input by outer equality. No outer equality of the sections is used. `}

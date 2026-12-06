@@ -1,6 +1,6 @@
 import "outer_fragment"
 import "tree_collision"
-import "total"
+import "hereditary"
 import "outer11"
 
 def Bool : Type ≔ data [ t. | f. ]

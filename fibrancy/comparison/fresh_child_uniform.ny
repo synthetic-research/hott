@@ -1,16 +1,16 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
+import "../foundations/fibrancy_transfer"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/fresh_boundary"
 import "../boundary/boundary_decoration"
 import "comparison_tower"
-import "fibre_step"
-import "backward_step"
-import "../examples/back_direction_fill"
-import "../examples/back_cross_child"
+import "forward"
+import "backward"
+import "../examples/backward_direction_fill"
+import "../examples/backward_cross_child"
 
 {` Both maps retain the actual side witnesses. The reverse parameter
 includes the two inverse-image paths, not just their endpoints. `}

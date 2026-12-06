@@ -1,16 +1,16 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/transfer"
-import "reverse_obs"
+import "../foundations/fibrancy_transfer"
+import "backward_specs"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
 import "../boundary/fresh_boundary"
 import "comparison_tower"
-import "comparison_steps_uniform"
-import "fibre_step"
-import "backward_step"
-import "../examples/back_direction_fill"
+import "observation_families"
+import "forward"
+import "backward"
+import "../examples/backward_direction_fill"
 
 {` All four local observation maps are defined on a complete fresh cell;
 their bases ignore the unknown endpoint and interior fillers. `}

@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "../comparison/reverse_obs"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "../comparison/backward_specs"
 import "../comparison/identity_comparison"
-import "../comparison/comparison_rebase"
+import "../comparison/comparison_composition"
 
 {` Local path unit laws do not give judgmental eta of the whole code. `}
 def bad_comparison_unit (A B : Type) (e : Eqv A B) (Af : isFibrant A)

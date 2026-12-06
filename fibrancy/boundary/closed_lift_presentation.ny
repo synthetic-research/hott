@@ -1,10 +1,10 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/transfer"
-import "../foundations/bridge_iso"
-import "uniform_local"
-import "../comparison/reverse_obs"
+import "../foundations/fibrancy_transfer"
+import "../foundations/bridge_equivalence"
+import "hereditary_inhabitance"
+import "../comparison/backward_specs"
 
 {` Fixed higher signature. A representation of each relative fibre
 closes the fresh recursive state; right/left only prescribe ONE
