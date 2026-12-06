@@ -21,16 +21,16 @@ def marked_edge : Edge ≔ [
 | .root.1 ↦ Unit
 | .root.p ↦ Gel Unit Unit (a b ↦ Empty)]
 
-def marked_edge_present : eq Type (RootCode marked_edge) Unit ≔ rfl.
+def marked_edge_existing : eq Type (RootCode marked_edge) Unit ≔ rfl.
 
 def marked_edge_fresh
   : eq (Br Type Unit Unit) (edge_fresh_value marked_edge)
       (Gel Unit Unit (a b ↦ Empty))
   ≔ rfl.
 
-{` Predicted present and fresh components of the extension,
+{` Predicted existing-axis and fresh components of the extension,
 with the newly introduced coordinate last. `}
-def edge_degenerate_present (x : Edge)
+def edge_degenerate_existing (x : Edge)
   : eq (Br Type (RootCode x) (RootCode x)) ((rel x) .root.1)
       (rel (RootCode x))
   ≔ rfl.
@@ -60,7 +60,7 @@ def square_degenerate_fresh (x : Square)
   : eq SquareFreshType ((rel x) .root.3) (square_fresh_value x)
   ≔ rfl.
 
-{` Already at Edge, the actual fresh observer distinguishes
+{` Already at Edge, the fresh observer distinguishes
 ordinary-identical values. No higher universe alias elimination. `}
 def marked_edge_fresh_separates
   (q : eq (Br Type Unit Unit) (edge_fresh_value e)

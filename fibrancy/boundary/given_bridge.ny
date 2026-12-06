@@ -9,7 +9,7 @@ import "fixed_endpoint_transport"
 import "../comparison/tower_lifts"
 
 {` Replace one endpoint of an existing full relative witness, retaining
-exactly the prescribed base bridge and the other endpoint. `}
+exactly the given base bridge and the other endpoint. `}
 def FixedEndpointReplacement (G : Family) : Type ≔ sig (
   target : (r : BoundaryBase G) → BoundaryFibre G r →
            (b : G .fibre (r .s1))
@@ -18,8 +18,8 @@ def FixedEndpointReplacement (G : Family) : Type ≔ sig (
            (a : G .fibre (r .s0))
            → rel (G .fibre) (r .s2) a (r .z1) )
 
-{` A section at the current depth supplies a seed at the prescribed
-base bridge by its actual higher action. No next-depth filler is used. `}
+{` A section at the current depth supplies a seed at the given
+base bridge by its higher action. No next-depth filler is used. `}
 def seed_boundary (G : Family) (f : (s : G .base) → G .fibre s)
   (s0 s1 : G .base) (p : Br (G .base) s0 s1)
   : BoundaryBase G
@@ -43,7 +43,7 @@ def fill_successor_from_replacement (n : Dim) (G : Family) (f : FillAt n G)
   : FillAt (suc. n) G
   ≔ fill_with_endpoint_replacement (boundary_n n G) f h
 
-{` In the section algorithm, first lift at each actual input and then
+{` In the section algorithm, first lift at each input and then
 replace its opposite endpoint by the common chosen output. There is
 no transport along varying input states and no inner contraction. `}
 def section_right_replace_value (G : Family)
@@ -100,7 +100,7 @@ def section_left_replace (G : Family) (l : LiftOps (G .base) (G .fibre))
         z1 ≔ g i.1) (w .snd) (f i.0))
 
 {` For the previous fixed-transport interface, a local seed at the
-actual boundary suffices. The transported input is not consumed;
+boundary suffices. The transported input is not consumed;
 this is a witness construction, not a transport computation law. `}
 def fixed_transport_from_replacement (G : Family)
   (l : LiftOps (G .base) (G .fibre)) (h : FixedEndpointReplacement G)

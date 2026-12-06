@@ -12,7 +12,7 @@ import "self_cancellation"
 import "forward"
 import "backward"
 
-{` With a common prescribed boundary, both first bridges are fixed.
+{` With a common given boundary, both first bridges are fixed.
 The raw cancellation has self-cancellation codes on its endpoints. `}
 def forward_self_comparison (s : ForwardState) (u : ForwardFibre s)
   : Comparison (IdentityComparisonState (s .B) (u .fst) (u .fst))

@@ -9,7 +9,7 @@ import "forward"
 import "backward"
 
 {` At a degenerate marked extension, the tuple contains the
-actual transport, its dependent lift and both comparison codes.
+transport, its dependent lift and both comparison codes.
 The higher action of that evaluator must select the fresh axis
 of the higher native witness. The input bridge is arbitrary. `}
 def marked_forward_boundary (s : ForwardState) (w : ForwardFibre s)

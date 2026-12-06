@@ -10,7 +10,7 @@ import "closed_lift_presentation"
 import "fibrant_sigma"
 import "fibrant_slices"
 
-{` The fibre family is fibrant, with its actual higher action;
+{` The fibre family is fibrant, with its higher action;
 ordinary pointwise lift operations alone would not suffice. `}
 def PiState : Type ≔ sig (
   A : Type,

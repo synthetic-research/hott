@@ -83,7 +83,7 @@ def backward_unit_from_subsingleton
 {` A counterexample to UNRESTRICTED trace separation. Even nonempty
 constant local observations, with a total child map, need not
 separate native higher values. This does not instantiate either
-of the actual comparison families. `}
+of the comparison families. `}
 def TrivialTraceSpec : SectionSpec ≔ (
   A ≔ Unit,
   B ≔ Unit,

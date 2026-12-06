@@ -141,7 +141,7 @@ def backward_observe
 
 {` On an arbitrary successor boundary, supply the projected step in
 the distinguished direction. Shift represents the iteration order;
-map_n projects every prescribed face, not just the vertices. `}
+map_n projects every given face, not just the vertices. `}
 def ForwardProjection (n : Dim)
   (r : (boundary_n (suc. n) ForwardFamily) .base)
   : Type

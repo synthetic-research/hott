@@ -149,7 +149,7 @@ def post_cancel_obs (A B : Type) (e : Eqv A B) (Af : isFibrant A)
 
 {` The reverse cancellation's child is chosen at the image inputs.
 Use the full contractible inverse-input fibres to align this choice
-with the actual inverse images of the prescribed B inputs. `}
+with the inverse images of the given B inputs. `}
 def common_target_child_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
@@ -236,7 +236,7 @@ def pre_cancel_obs (A B : Type) (e : Eqv A B) (Af Cf : isFibrant A)
   ≔ pre_cancel_obs_at A B e Af Cf Bf w v
       (comparison_common_target A B e Af Cf Bf w v) rfl.
 
-{` Unit at every complete local observation and actual recursive child.
+{` Unit at every complete local observation and recursive child.
 This does not assert the rejected judgmental unit of the entire code. `}
 def post_unit_obs (s : ComparisonState) (w : Comparison s)
   : ComparisonObsEq s

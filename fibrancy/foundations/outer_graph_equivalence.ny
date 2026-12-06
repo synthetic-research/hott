@@ -4,7 +4,7 @@ import "bridge_equivalence"
 import "contraction"
 
 {` The graph conversion in bridge_equivalence already has one
-round trip. The converse is elimination of the actual higher
+round trip. The converse is elimination of the higher
 constructor of outer eq, not an assumption of proof irrelevance. `}
 def graph_round_back (A0 A1 : Type) (A2 : Br Type A0 A1) (x0 y0 : A0)
   (x1 y1 : A1) (p0 : eq A0 x0 y0) (p1 : eq A1 x1 y1) (u : A2 x0 x1)
@@ -28,7 +28,7 @@ def graph_bridge_eqv (A0 A1 : Type) (A2 : Br Type A0 A1) (x0 y0 : A0)
   to_fro ≔ graph_round A0 A1 A2 x0 y0 x1 y1 p0 p1 u v,
   to_fro_to ≔ p ↦ match p [ rfl. ⤇ rfl. ])
 
-{` At unchanged prescribed endpoints, higher outer equality
+{` At unchanged given endpoints, higher outer equality
 is equivalent to ordinary outer equality in the relative fibre.
 No fibrancy, endpoint replacement, or codata eta is needed. `}
 def fixed_face_eqv (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 : A0) (a1 : A1)
@@ -36,7 +36,7 @@ def fixed_face_eqv (A0 A1 : Type) (A2 : Br Type A0 A1) (a0 : A0) (a1 : A1)
   : Eqv (Br eq A2 u v rfl. rfl.) (eq (A2 a0 a1) u v)
   ≔ graph_bridge_eqv A0 A1 A2 a0 a0 a1 a1 rfl. rfl. u v
 
-{` The actual higher action of outer.tr at fixed endpoints
+{` The higher action of outer.tr at fixed endpoints
 agrees with transport in the relative fibre. The motive P2
 can depend on an arbitrary nondegenerate base bridge. `}
 def fixed_face_transport (A0 A1 : Type) (A2 : Br Type A0 A1)

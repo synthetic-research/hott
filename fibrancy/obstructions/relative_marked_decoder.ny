@@ -8,9 +8,9 @@ def MarkedDecoder : Type ≔ codata [
 | x .label.p : Type
 | x .child.p : MarkedDecoder ]
 
-{` The present child is an existing value. The fresh child is
-generated recursively at the actual child of each supplied face.
-Only the fresh local relation is chosen; neither face is replaced. `}
+{` The existing-axis child is a supplied value. The fresh child is
+constructed recursively at the child of each supplied face. Only the
+fresh local relation is chosen; neither face is replaced. `}
 def relative_marked_decode (x y : MarkedDecoder) (A : Type)
   (z : MarkedDecoder)
   : Br MarkedDecoder x y
@@ -32,14 +32,14 @@ def relative_marked_reuse (x y : MarkedDecoder) (A : Type)
 
 {` Test both axes of a nondegenerate action, not just degeneration
 of a closed generated value. The two axes have different roles. `}
-def relative_marked_present_label (x0 x1 y0 y1 : MarkedDecoder)
+def relative_marked_existing_label (x0 x1 y0 y1 : MarkedDecoder)
   (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
   (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)
   : eq (Br Type A0 A1) ((rel relative_marked_decode u v A2 z2) .label.1) A2
   ≔ rfl.
 
-def relative_marked_present_child (x0 x1 y0 y1 : MarkedDecoder)
+def relative_marked_existing_child (x0 x1 y0 y1 : MarkedDecoder)
   (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
   (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)

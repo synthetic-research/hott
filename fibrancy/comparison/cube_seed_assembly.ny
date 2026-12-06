@@ -29,8 +29,8 @@ def forward_cube_swap12 (q : ForwardCubeBoundary) : ForwardCubeBoundary ≔ (
 def forward_cube_swap23 (q : ForwardCubeBoundary) : ForwardCubeBoundary
   ≔ swap_boundary_base (boundary_family ForwardFamily) q
 
-{` A section at depth two gives a seed over the actual outermost base
-bridge. Its two selected square endpoints need not be the prescribed
+{` A section at depth two gives a seed over the outermost base
+bridge. Its two selected square endpoints need not be the given
 ones. Only its methods in that axis are used in the assembly. `}
 def forward_cube_seed (f : FillAt cube_dimension_two ForwardFamily)
   (q : ForwardCubeBoundary)
@@ -38,7 +38,7 @@ def forward_cube_seed (f : FillAt cube_dimension_two ForwardFamily)
       (f (q .s0)) (f (q .s1))
   ≔ rel f (q .s2)
 
-{` Rotate each present axis to the outside, take the higher action of
+{` Rotate each existing axis to the outside, take the higher action of
 the section, and rotate its selected methods back. The fresh methods
 are supplied by an existing first witness at the exact boundary. `}
 def forward_cube_seed_first (f : FillAt cube_dimension_two ForwardFamily)

@@ -8,7 +8,7 @@ import "../boundary/boundary_decoration"
 import "../boundary/parameter_factor"
 import "../boundary/direct_fresh_axes"
 import "../boundary/direct_fresh_parameters"
-import "../boundary/present_axis_seeds"
+import "../boundary/existing_axis_seeds"
 import "../boundary/compatible_sections"
 import "comparison_tower"
 import "fresh_child_uniform"
@@ -16,30 +16,29 @@ import "fresh_local_uniform"
 import "observation_families"
 import "local_tuple_agreement"
 
-{` Fresh marking is degeneration of the entire prescribed
-state, including all its faces. Present marking consumes
-one existing outermost direction. The fuel is the plan,
-not the boundary dimension. `}
-def RequestMark : Type ≔ data [ request_fresh. | request_present. ]
+{` Fresh marking is degeneration of the entire given state, including
+all its faces. Marking an existing axis consumes the outermost existing
+direction. The fuel is the plan, not the boundary dimension. `}
+def RequestMark : Type ≔ data [ request_fresh. | request_existing. ]
 
 def request_mark_depth (m : RequestMark) (n : Dim) : Dim ≔ match m [
 | request_fresh. ↦ n
-| request_present. ↦ suc. n]
+| request_existing. ↦ suc. n]
 
 def request_mark_cell (m : RequestMark) (n : Dim) (G : Family)
   (r : (boundary_n (request_mark_depth m n) G) .base)
   : Cell ((boundary_n n G) .base)
   ≔ match m [
 | request_fresh. ↦ (lo ≔ r, hi ≔ r, mid ≔ rel r)
-| request_present. ↦ present_cell n zero. G r]
+| request_existing. ↦ existing_cell n zero. G r]
 
-def request_mark_actual (m : RequestMark) (n : Dim) (G : Family)
+def request_mark_witness (m : RequestMark) (n : Dim) (G : Family)
   (r : (boundary_n (request_mark_depth m n) G) .base)
   (w : (boundary_n (request_mark_depth m n) G) .fibre r)
   : (CompleteFamily (boundary_n n G)) .fibre (request_mark_cell m n G r)
   ≔ match m [
 | request_fresh. ↦ (w, (w, rel w))
-| request_present. ↦ present_cell_actual n zero. G r w]
+| request_existing. ↦ existing_cell_witness n zero. G r w]
 
 def RequestParameter (m : RequestMark) (n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)
@@ -66,9 +65,9 @@ def request_step_value (mark : RequestMark) (n : Dim) (G H : Family)
   let x ≔ request_mark_cell mark n G r in
   let u ≔ direct_interchange n G in
   (dec_apply_n n (CompleteFamily G) H I m) .fibre (u .base x, p)
-    (u .fibre x (request_mark_actual mark n G r w))
+    (u .fibre x (request_mark_witness mark n G r w))
 
-{` The local request carries the source input of the actual
+{` The local request carries the source input of the
 complete tuple. Its dependent code is never selected separately. `}
 def RequestLocalInput (G : Family)
   (l : FamMap (CompleteFamily G) CompatibleSectionFamily)

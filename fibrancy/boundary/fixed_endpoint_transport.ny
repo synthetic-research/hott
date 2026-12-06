@@ -10,7 +10,7 @@ import "boundary_rep"
 import "section_lifts"
 
 {` Keep an endpoint state and witness fixed throughout the transport.
-These are subfamilies of the actual full relative boundary family. `}
+These are subfamilies of the full relative boundary family. `}
 def FixedTargetBoundary (G : Family) (s : G .base) (b : G .fibre s) : Type
   ≔ sig (
   source : G .base,
@@ -43,7 +43,7 @@ def FixedSourceFamily (G : Family) (s : G .base) (a : G .fibre s) : Family
   base ≔ FixedSourceBoundary G s a,
   fibre ≔ r ↦ BoundaryFibre G (left_boundary G s a r))
 
-{` Only backwards transport of the relative witness along the actual
+{` Only backwards transport of the relative witness along the
 bridge of these fixed-endpoint states is required. Retain its entire
 higher lift, rather than just the new relative witness. `}
 def FixedEndpointLift (G : Family) : Type ≔ sig (

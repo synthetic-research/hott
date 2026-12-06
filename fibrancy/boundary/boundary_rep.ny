@@ -8,7 +8,7 @@ import "boundary_tower"
 
 {` A representation map changes the boundary state but retains the whole
 fibre by outer equivalence. Unlike a bare projection, this is enough
-to pull back a filler with arbitrary prescribed endpoint witnesses. `}
+to pull back a filler with arbitrary given endpoint witnesses. `}
 def Rep (G H : Family) : Type ≔ sig (
   base : G .base → H .base,
   fibre : (s : G .base) → Eqv (H .fibre (base s)) (G .fibre s) )
@@ -59,7 +59,7 @@ def pull_fill_n (n : Dim) (G H : Family) (u : Rep G H) (f : FillAt n H)
   : FillAt n G
   ≔ pull_fill (boundary_n n G) (boundary_n n H) (rep_n n G H u) f
 
-{` General forward maps suffice to extract prescribed observations;
+{` General forward maps suffice to extract given observations;
 they are not used to pull a filler back into the original fibre. `}
 def FamMap (G H : Family) : Type ≔ sig (
   base : G .base → H .base,

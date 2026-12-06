@@ -17,7 +17,7 @@ import "../comparison/forward_observation_lifts"
 import "../comparison/observation_input_fibrancy"
 import "../comparison/forward_observation_fibrant"
 
-{` The chosen slice inhabitants compute to the actual transport/lift
+{` The chosen slice inhabitants compute to the transport/lift
 pair, also for nondegenerate input relations. `}
 def slice_centre_law (s : SliceState)
   : eq (Slice s) (slice_hereditary s .centre) (slice_choose s)

@@ -16,7 +16,7 @@ import "fresh_child_uniform"
 import "fresh_local_uniform"
 import "diagonal_lifts"
 
-{` A relation at a shared actual state; its proof may depend on
+{` A relation at a shared state; its proof may depend on
 the whole state and both programs, not a finite control index. `}
 def MachineRelation (G : Family) : Type
   ≔ (s : TowerBase G) → ClauseMachine G s → ClauseMachine G s → Type
@@ -26,7 +26,7 @@ def MachineGuard (G : Family) (I : (CompleteFamily G) .base → Type)
   (R : MachineRelation G)
   : Type
   ≔ (s : TowerBase G) (x y : ClauseMachine G s) → R s x y →
-    (mark : ClauseMark (s .n)) (p : ClauseParameter (s .n) mark G I (s .s))
+    (mark : MarkedAxis (s .n)) (p : ClauseParameter (s .n) mark G I (s .s))
     → R (clause_child_state (s .n) mark G I m (s .s) p)
         (machine_child G I m s x mark p) (machine_child G I m s y mark p)
 
@@ -35,10 +35,11 @@ def MachineLocalLaw (G : Family)
   (R : MachineRelation G)
   : Type
   ≔ (s : TowerBase G) (x y : ClauseMachine G s) → R s x y →
-    (mark : ClauseMark (s .n))
+    (mark : MarkedAxis (s .n))
     (p : ClauseParameter (s .n) mark G (RequestLocalInput G l) (s .s))
     → eq
-        ((boundary_n (clause_residual (s .n) mark) LocalTupleFamily) .fibre
+        ((boundary_n (remaining_dimension (s .n) mark) LocalTupleFamily)
+           .fibre
            (clause_base (s .n) mark G LocalTupleFamily
               (RequestLocalInput G l) (request_local_map G l) (s .s) p))
         (machine_local G l s x mark p) (machine_local G l s y mark p)
@@ -76,14 +77,14 @@ def certified_machine_run (k : Dim) (G : Family)
 
 def TotalMachineRelation (G : Family) : MachineRelation G ≔ s x y ↦ Unit
 
-{` Complete tuples are contractible at the actual boundary.
+{` Complete tuples are contractible at the boundary.
 Compare two arbitrary modes directly, without requiring a
 native interior to construct either answer. `}
 def total_machine_local (G : Family)
   (l : FamMap (CompleteFamily G) CompatibleSectionFamily)
   : MachineLocalLaw G l (TotalMachineRelation G)
   ≔ s x y w mark p ↦
-  let d ≔ clause_residual (s .n) mark in
+  let d ≔ remaining_dimension (s .n) mark in
   let t
     ≔ clause_base (s .n) mark G LocalTupleFamily (RequestLocalInput G l)
         (request_local_map G l) (s .s) p in
@@ -117,27 +118,29 @@ def backward_symbolic_certificate
   ≔ total_machine_certificate BackwardFamily BackwardFreshInput
       backward_child_map backward_cell_left backward_cell_right
 
-{` A realisation must produce the actual interior, and preserve
+{` A realisation must produce the interior, and preserve
 existing witnesses. This interface deliberately imposes no
 observation beta law. Even this weak interface is equivalent
 to all-dimensional filling as an inhabitation condition. `}
 def MachineRealisation (G : Family) : Type ≔ sig (
   realise : (s : TowerBase G) → ClauseMachine G s → TowerFibre G s,
-  reuse_law : (s : TowerBase G) (w : TowerFibre G s)
-              → eq (TowerFibre G s) (realise s (clause_reuse. w)) w )
+  witness_law : (s : TowerBase G) (w : TowerFibre G s)
+                → eq (TowerFibre G s) (realise s (machine_witness. w)) w )
 
 def realise_with_fillers (G : Family) (f : AllFillers G) (s : TowerBase G)
   (x : ClauseMachine G s)
   : TowerFibre G s
-  ≔ match x [ clause_generate. ↦ f (s .n) (s .s) | clause_reuse. w ↦ w ]
+  ≔ match x [
+| machine_canonical. ↦ f (s .n) (s .s)
+| machine_witness. w ↦ w]
 
 def realisation_from_fillers (G : Family) (f : AllFillers G)
   : MachineRealisation G
-  ≔ (realise ≔ realise_with_fillers G f, reuse_law ≔ s w ↦ rfl.)
+  ≔ (realise ≔ realise_with_fillers G f, witness_law ≔ s w ↦ rfl.)
 
 def fillers_from_realisation (G : Family) (h : MachineRealisation G)
   : AllFillers G
-  ≔ n r ↦ h .realise (n ≔ n, s ≔ r) clause_generate.
+  ≔ n r ↦ h .realise (n ≔ n, s ≔ r) machine_canonical.
 
 def ComparisonRealisations : Type ≔ sig (
   forward : MachineRealisation ForwardFamily,

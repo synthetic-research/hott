@@ -13,8 +13,8 @@ import "observation_families"
 import "local_tuple_agreement"
 import "recursive_tuple_trace"
 
-{` Compute the terminal local tuple from its entire prescribed
-boundary and actual trace parameters, without an interior witness. `}
+{` Compute the terminal local tuple from its entire given
+boundary and trace parameters, without an interior witness. `}
 def trace_tuple_centre (k n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)
   (m : FamMap (DecoratedFamily (CompleteFamily G) I) G)
@@ -42,7 +42,7 @@ def trace_tuple_centre_agrees (k n : Dim) (G : Family)
   boundary_contraction_n n LocalTupleFamily local_tuple_contr s
     .contract (trace_value k n G I m l r p w)
 
-{` The next request uses the actual child boundary. No seed or
+{` The next request uses the child boundary. No seed or
 chosen interior is used in computing that transition. `}
 def trace_tuple_centre_child (k n : Dim) (G : Family)
   (I : (CompleteFamily G) .base → Type)

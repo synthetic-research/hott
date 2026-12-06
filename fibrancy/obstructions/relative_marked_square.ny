@@ -4,7 +4,7 @@ import "relative_marked_decoder"
 
 {` Arbitrary compatible four edges, not edges constructed by applying
 the higher action of relative_marked_decode. The lower-dimensional
-child calls fill their actual projected boundaries. The fresh child
+child calls fill their projected boundaries. The fresh child
 is a guarded recursive call at the same dimension. `}
 def relative_marked_square_fill (x00 x01 x10 x11 : MarkedDecoder)
   (u : Br MarkedDecoder x00 x01) (v : Br MarkedDecoder x10 x11)
@@ -23,8 +23,8 @@ def relative_marked_square_fill (x00 x01 x10 x11 : MarkedDecoder)
       (x10.2 .child) (x11.2 .child) (u.2 .child.2) (v.2 .child.2)
       (w.2 .child.2) (t.2 .child.2) z.0]
 
-{` The present fields can instead be supplied independently at their
-actual dependent types. The fresh child still uses the four actual
+{` The existing-axis fields can instead be supplied independently at their
+dependent types. The fresh child still uses the four
 fresh child faces, rather than replacing the original boundary. `}
 def relative_marked_square_reuse (x00 x01 x10 x11 : MarkedDecoder)
   (u : Br MarkedDecoder x00 x01) (v : Br MarkedDecoder x10 x11)

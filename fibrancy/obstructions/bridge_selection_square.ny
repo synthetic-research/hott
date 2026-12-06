@@ -6,7 +6,7 @@ import "root_eta"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/boundary_rep"
-import "../boundary/prescribed_bridge"
+import "../boundary/given_bridge"
 import "../comparison/tower_lifts"
 
 def root_between (u v : Root) : Br Root u v ≔ [
@@ -136,7 +136,7 @@ def no_left_square
   : Empty
   ≔ (sym w) .ok (rfl., rfl.)
 
-{` The same prescribed base bridge admits a complete seed. The
+{` The same given base bridge admits a complete seed. The
 opposite endpoint may be changed freely, but the specified bad
 target cannot be lifted over this bridge at all. `}
 def good_label : BoundaryFibre PointedBridgeSelectionFamily sel_edge ≔ (
@@ -167,7 +167,7 @@ def no_dimension_two_fill
           z1 ≔ bad_label))
 
 {` At depth zero endpoint replacement is unconditional over every
-prescribed bridge. Its higher action exists as for any function. `}
+given bridge. Its higher action exists as for any function. `}
 def bridge_selection_replace0
   (r : BoundaryBase PointedBridgeSelectionFamily)
   (w : BoundaryFibre PointedBridgeSelectionFamily r)
@@ -200,7 +200,7 @@ def no_fixed_replacement1
   ≔ no_left_square good_label
       (h .target seed_boundary1 seed_square bad_label)
 
-{` The target is prescribed, the entire source witness may be chosen.
+{` The target is given, the entire source witness may be chosen.
 Even the existence of a full seed does not help. `}
 def no_seeded_left_extension
   (extend : (r

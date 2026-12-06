@@ -55,13 +55,16 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
 ## Names
 
 The notes use the names of their time. The vocabulary was revised after
-checkpoint XXX: [RENAMES.md](RENAMES.md) lists every renamed file, definition
-and record field, generated from [rename-map.tsv](rename-map.tsv) and
+checkpoint XXX: [RENAMES.md](RENAMES.md) lists every renamed file, definition,
+constructor and field, generated from [rename-map.tsv](rename-map.tsv) and
 [file-map.tsv](file-map.tsv). Definitions are keyed by the file that defined
 them as well as by name, because some names were defined in more than one
 file. Checkpoints XXXI–XXXVI were written in the earlier vocabulary and adopted
 the new one afterwards; the names they introduced are listed too, under the
 files that defined them before the rename. A later naming review renamed some
 definitions and files of checkpoints XXXI–XXXVII again; each earlier name is
-listed with its current one. The archived reports and the checkpoint-xv-import
+listed with its current one. The research vocabulary was later made plainer:
+prescribed became given, present (axis) existing, actual witness, residual
+remaining, and the clause machine's generate and reuse states canonical and
+witness. The archived reports and the checkpoint-xv-import
 tag keep the names they ran with.

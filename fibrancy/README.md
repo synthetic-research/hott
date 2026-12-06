@@ -12,7 +12,7 @@ The checked current criterion is mutual derivability, not an unconditional proof
 
 For either comparison family G, let S_n and F_n be the base and fibre of
 boundary_n(n,G). For every internal dimension n, arbitrary base bridge
-p : Br S_n s0 s1 and prescribed a : F_n(s0), the right operation returns
+p : Br S_n s0 s1 and given a : F_n(s0), the right operation returns
 a pair (b : F_n(s1), w : rel F_n p a b); the left operation is dual.
 The opposite witness is chosen, but every supplied face is retained.
 The still-open obligation is to construct these operations uniformly.
@@ -28,7 +28,7 @@ Do not use the conditional lifts_from_two_depths as a circular induction.
    [full fibre criterion](comparison/inner_criterion.ny), and
    [hereditary criterion](comparison/hereditary_criterion.ny).
 3. [Boundary tower](boundary/boundary_tower.ny) and
-   [comparison tower](comparison/comparison_tower.ny): arbitrary prescribed
+   [comparison tower](comparison/comparison_tower.ny): arbitrary given
    relative fibres are represented at successor dimension, with dimension
    bridges handled by constructor induction.
 4. [Fixed-signature interpreter](boundary/closed_lift_presentation.ny):
@@ -55,7 +55,7 @@ not establish logical minimality.
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
 
-These are subjects, not enforced architectural layers: imports follow actual
+These are subjects, not enforced architectural layers: imports follow
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
 All 160 fibrancy source cases are registered for verification; none was discarded.
@@ -64,7 +64,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
 
 - [Forward square](examples/forward_square_fill.ny) and
   [backward square](examples/backward_square_fill.ny): arbitrary compatible
-  prescribed faces, both complete components and directional conversion laws.
+  given faces, both complete components and directional conversion laws.
 - [Uniform selection](boundary/uniform_selection.ny) and
   [backward selection](comparison/backward_selection_uniform.ny): full compatible
   inverse-image choice grids with contraction.
@@ -74,7 +74,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   [backward alignment](comparison/fresh_first_factor.ny): internal constructions
   supporting an alternative assembler, not joint realisation or full filling.
 - [Dependent decomposition](comparison/comparison_decomposition.ny) and
-  [prescribed comparisons](comparison/prescribed_comparisons.ny): full
+  [given comparisons](comparison/given_comparisons.ny): full
   comparison fibres are equivalent to dependent pairs over their first
   observations; the backward path-aware comparison interface is conditional.
 - [Root obstruction](obstructions/root_eta.ny) and
@@ -85,7 +85,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
 
 - [One-sided section lifting](boundary/section_lifts.ny) and
   [forward observation lifting](comparison/forward_observation_lifts.ny): a constructive
-  restricted extension at arbitrary internal dimension, using the prescribed
+  restricted extension at arbitrary internal dimension, using the given
   source section and contractible related-input slices. Only the already
   unconditional compatible-section packages use next-dimension fillers;
   comparison lifts are supplied at the same dimension. The full comparison bridge is still open.
@@ -142,19 +142,19 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   distinguish pointwise proof-pair coherence from judgmental equality
   of the full higher codata. Arbitrary fixed-endpoint transport remains open.
 
-- [Cancellation coherence](comparison/cancellation_coherence.ny), [recursive comparison observations](comparison/comparison_observations.ny), and [comparison endpoint replacement](comparison/comparison_endpoint_replacement.ny): full dependent proof-pair cancellation triangles, recursive cancellation and unit laws, and reconstruction of a relative comparison with new prescribed endpoint comparisons over the original mathematical bridge. Forward and backward relative composition restore the independently prescribed comparisons given compatible relative identity-comparison data.
-- [Replacement families](comparison/replacement_families.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/comparison_replacement_probes.ny) verify present method and children conversions, unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
+- [Cancellation coherence](comparison/cancellation_coherence.ny), [recursive comparison observations](comparison/comparison_observations.ny), and [comparison endpoint replacement](comparison/comparison_endpoint_replacement.ny): full dependent proof-pair cancellation triangles, recursive cancellation and unit laws, and reconstruction of a relative comparison with new given endpoint comparisons over the original mathematical bridge. Forward and backward relative composition restore the independently given comparisons given compatible relative identity-comparison data.
+- [Replacement families](comparison/replacement_families.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/comparison_replacement_probes.ny) verify existing-axis method and children conversions, unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
 
-- [Fibrancy endpoint replacement](comparison/fibrancy_endpoint_replacement.ny) constructs a replacement bridge and its relative identity comparison with the prescribed endpoint identity comparisons, in both orientations. [Full endpoint replacement](comparison/endpoint_replacement.ny) applies this to the forward and backward fibres without an independent relative identity-comparison input, retaining all ten present methods of the first and comparison components. [Endpoint replacement tower](comparison/endpoint_replacement_tower.ny) proves preservation of the entire forward observation map at arbitrary additional boundary dimension. These constructions hold over fixed mathematical states and an existing relative witness; the replacement first bridge is chosen. They do not construct transport along varying mathematical states or arbitrary independent higher face substitutions.
+- [Fibrancy endpoint replacement](comparison/fibrancy_endpoint_replacement.ny) constructs a replacement bridge and its relative identity comparison with the given endpoint identity comparisons, in both orientations. [Full endpoint replacement](comparison/endpoint_replacement.ny) applies this to the forward and backward fibres without an independent relative identity-comparison input, retaining all ten existing-axis methods of the first and comparison components. [Endpoint replacement tower](comparison/endpoint_replacement_tower.ny) proves preservation of the entire forward observation map at arbitrary additional boundary dimension. These constructions hold over fixed mathematical states and an existing relative witness; the replacement first bridge is chosen. They do not construct transport along varying mathematical states or arbitrary independent higher face substitutions.
 
 - [Replacement packing](boundary/endpoint_pack.ny), [axis and product
   conversion](boundary/endpoint_axes.ny), and
-  [prescribed endpoints](boundary/prescribed_endpoints.ny): construct the
+  [given endpoints](boundary/given_endpoints.ny): construct the
   compatible replacement input from a supplied complete relative witness and
   independently chosen new endpoint values at arbitrary dimension. Both
   projections are recovered by outer equalities of complete family maps.
   [Comparison specialisation](comparison/endpoint_pack_comparison.ny)
-  uses XXVIII's replacement maps. The resulting bridge has the exact prescribed
+  uses XXVIII's replacement maps. The resulting bridge has the exact given
   endpoints, but its base bridge is chosen, not held fixed. The
   bridge-depth side conversions identify the other faces as images under
   the unchanged-endpoint replacement, not as the original codata values.
@@ -172,27 +172,27 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   [identity comparison tower](comparison/identity_comparison_tower.ny) give both
   first projection map laws and compatible self-comparison coherence data at
   arbitrary dimension. The arbitrary-dimension identity comparison still has
-  the raw cancellation boundary; self-comparison coherence on all prescribed
+  the raw cancellation boundary; self-comparison coherence on all given
   faces and fixed-bridge transport remain open.
 
-- [Prescribed-bridge extension](boundary/prescribed_bridge.ny) and
-  [comparison specialisation](comparison/prescribed_comparison_bridge.ny):
-  a current-dimension section supplies a seed at the prescribed base bridge.
+- [Given-bridge extension](boundary/given_bridge.ny) and
+  [comparison specialisation](comparison/given_comparison_bridge.ny):
+  a current-dimension section supplies a seed at the given base bridge.
   Local opposite-endpoint replacement permits section lifting with mere
-  chosen input-slice inhabitants. Both actual comparison families have
+  chosen input-slice inhabitants. Both comparison families have
   the replacement operation at dimension zero, without a full next-dimension
   filler as an additional input. The higher operation remains open.
 - [Bridge selection square obstruction](obstructions/bridge_selection_square.ny):
   complete global dimension-zero and dimension-one fillers, and fixed-base
   endpoint replacement at dimension zero, do not imply even a one-sided
-  extension at dimension one, with a full seed at the prescribed bridge and
+  extension at dimension one, with a full seed at the given bridge and
   the opposite endpoint free. This is not an obstruction for the
   specialised comparison families.
 
 - [Fresh endpoint grids](boundary/fresh_input_pair.ny) and
-  [actual child inputs](comparison/fresh_child_endpoints.ny):
+  [comparison child inputs](comparison/fresh_child_endpoints.ny):
   mutually inverse packing of two independent complete parameter grids,
-  natural under pointwise maps. The actual backward inverse-image input
+  natural under pointwise maps. The backward inverse-image input
   commutes with this packing at arbitrary dimension. These simplify
   the fresh identity method's input; evaluation still needs the earlier
   supplied comparison sections. The full cube attempt remains unchecked
@@ -204,7 +204,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   equivalence witnesses, with complete fresh parameter packing.
   [Recursive cube first](comparison/cube_recursive_first.ny) constructs
   all twenty first-component methods from a dimension-two section, with
-  actual local providers and recursive child. [Conditional seed assembly](comparison/cube_seed_assembly.ny)
+  local providers and recursive child. [Conditional seed assembly](comparison/cube_seed_assembly.ny)
   checks all forty methods using a supplied cube for the fresh methods.
   The independent recursive dependent comparison component has not yet
   completed within the local resource bound.
@@ -220,14 +220,14 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   [cube](comparison/abstract_forward_cube.ny) each construct both full recursive
   components. [Closed forward cube filler](comparison/abstract_forward_fill.ny)
   supplies the lower-dimension sections and pulls the full cube back to the
-  actual original forward family. This establishes dimension three, not
+  original forward family. This establishes dimension three, not
   arbitrary dimension or the backward cube. See checkpoint XXXIV for
   local verification and the foundational regression requirement.
 
 - [Parameterised backward transfer](comparison/abstract_backward_transfer.ny),
   [backward family](comparison/abstract_backward_family.ny) and
   [complete inverse-image grids](comparison/abstract_backward_grid.ny):
-  construct actual backward transfer and child comparisons for an
+  construct backward transfer and child comparisons for an
   arbitrary BridgeEquivInterface, retaining the fixed source input grid
   and the outer paths in the inverse fibres. The
   [backward bridge](comparison/abstract_backward_bridge.ny),
@@ -240,7 +240,7 @@ All 160 fibrancy source cases are registered for verification; none was discarde
   comparison families have full fillers through dimension three. No
   arbitrary-dimensional assembly theorem is inferred.
 
-- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both actual replacement units. [Native identity replacement](comparison/native_identity_replacement.ny) checks present and fresh computations, not full outer equality.
+- [Unital replacement](boundary/unital_replacement.ny) closes under the relative-boundary transformation. [Specialised successor](comparison/unital_successor.ny) gives all internal-dimensional fillers and bisimulation conditional on both replacement units. [Native identity replacement](comparison/native_identity_replacement.ny) checks existing-axis and fresh-axis computations, not full outer equality.
 - [Observation injectivity](obstructions/observation_injectivity.ny) and [replacement unit injectivity](comparison/replacement_unit_injectivity.ny) give dimension-uniform injectivity and conditional unit reductions. [Local tuple agreement](comparison/local_tuple_agreement.ny) and [recursive traces](comparison/recursive_tuple_trace.ny) give equality of specified complete local evaluations; [trace separation](obstructions/trace_separation.ny) is mutually derivable with the fibres being outer subsingletons at its indicated dimension and is refuted for a generic example. The specialised units remain open.
 - The [marked-axis](../research/checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md) and [stratified-universe](../research/checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) notes give external conditional semantics. [Marked dependent fields](comparison/marked_dependent_fields.ny), [corecursion equations](comparison/marked_corecursion.ny), and [outer graph equivalence](foundations/outer_graph_equivalence.ny) are checked native probes, not a complete native model or independent metatheory.
 
@@ -257,7 +257,7 @@ exact checked commit for one day. Its tar commit ID can be compared with
 the verification tree's commit. Obtain the compiler separately using the
 existing pins; the source archive contains no compiler binary. Every
 source is registered by its path relative to the suite root in tests.json.
-Accepted and rejected source files are checked against their actual
+Accepted and rejected source files are checked against their
 expectations. Historical checkpoint notes are in
 [research/checkpoints](../research/checkpoints/README.md). The archived JSON
 reports remain here with unchanged bytes; replay uses the original tagged

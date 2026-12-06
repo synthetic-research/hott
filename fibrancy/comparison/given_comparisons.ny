@@ -36,8 +36,8 @@ def backward_compare_path_section (n : Dim) (f : BackwardFirstFill n)
       (map_n n BackwardFamily FibrancyFamily backward_first)
       (BackwardSplit n) f c
 
-def backward_prescribed_code (n : Dim) (f : BackwardFirstFill n)
-  (c : BackwardPathCompare n f) (r : BackwardPrescribedFirst n f)
+def backward_given_code (n : Dim) (f : BackwardFirstFill n)
+  (c : BackwardPathCompare n f) (r : BackwardGivenFirst n f)
   : BackwardCodeAt n (r .state) (r .first)
   ≔ c (r .state) (r .first) (r .path)
 
@@ -48,8 +48,7 @@ def backward_fresh_code (n : Dim) (f : BackwardFirstFill n)
   (x : Cell ((boundary_n n BackwardFamily) .base)) (b : BackwardFreshB n x)
   : BackwardCodeAt n (backward_required_child n x b)
       (backward_required_first n x b f)
-  ≔ backward_prescribed_code n f c
-      (backward_fresh_prescribed_first n f x b)
+  ≔ backward_given_code n f c (backward_fresh_given_first n f x b)
 
 def ForwardSplitFill (n : Dim) : Type
   ≔ Pair (ForwardFirstFill n) (ForwardCompareFill n)

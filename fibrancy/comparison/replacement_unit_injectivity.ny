@@ -30,8 +30,8 @@ def left_inverse_from_injective (X Y : Type) (f : X → Y) (g : Y → X)
   ≔ h (g (f x)) x (k (f x))
 
 {` An outer unit of a self-replacement gives uniform injectivity of the
-ACTUAL self-replacement, not of an observation map that it need not factor
-through. Its higher action can therefore be tested using
+self-replacement itself, not of an observation map that it need not
+factor through. Its higher action can therefore be tested using
 boundary_injective_n. `}
 def self_replace_map (G : Family)
   (P : (s : G .base) → G .fibre s → G .fibre s)
@@ -110,7 +110,7 @@ def forward_self_replace_observations (r : ForwardBoundary)
       (forward_observations r w)
   ≔ forward_replace_observations_law r w (r .z0) (r .z1)
 
-{` The actual replacement has exactly the original ordinary observation
+{` The replacement has exactly the original ordinary observation
 package at unchanged endpoints. Hence injectivity suffices for its
 unit. This does not identify the replacement with assemble-observe. `}
 def forward_unit_from_injective
@@ -174,7 +174,7 @@ def backward_self_replace_observations (r : BackwardBoundary)
       (backward_observations r w)
   ≔ backward_replace_observations_law r w (r .z0) (r .z1)
 
-{` The actual replacement has exactly the original ordinary observation
+{` The replacement has exactly the original ordinary observation
 package at unchanged endpoints. Hence injectivity suffices for its
 unit. This does not identify the replacement with assemble-observe. `}
 def backward_unit_from_injective

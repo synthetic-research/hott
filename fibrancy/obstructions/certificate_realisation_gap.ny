@@ -13,7 +13,7 @@ import "bridge_selection_square"
 import "trace_separation"
 
 {` A family with genuine lower fillers but an unfillable
-prescribed square. Its deliberately forgetful observations
+given square. Its deliberately forgetful observations
 nevertheless admit a total symbolic guarded certificate. `}
 def SelectionCertificateInput
   (x : (CompleteFamily PointedBridgeSelectionFamily) .base)
@@ -50,7 +50,7 @@ def no_selection_machine_realisation
 
 {` A uniform algorithm cannot derive even the weak realisation
 from this certificate interface and depth-zero/one fillers.
-This is not a counterexample to actual comparison filling. `}
+This is not a counterexample to comparison filling. `}
 def no_generic_certificate_realiser
   (h : (G : Family) (I : (CompleteFamily G) .base → Type)
        (m : FamMap (DecoratedFamily (CompleteFamily G) I) G)

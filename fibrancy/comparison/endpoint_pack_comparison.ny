@@ -6,7 +6,7 @@ import "../boundary/boundary_rep"
 import "../boundary/parameter_factor"
 import "../boundary/product_boundary"
 import "../boundary/endpoint_pack"
-import "../boundary/prescribed_endpoints"
+import "../boundary/given_endpoints"
 import "comparison_tower"
 import "observation_families"
 import "endpoint_replacement_tower"
@@ -183,26 +183,26 @@ def backward_packed_bridge_sides
            (r .z1))
   ≔ rfl.
 
-{` The actual one-sided request now accepts independently chosen
+{` The one-sided request now accepts independently chosen
 replacement endpoints at the original two depth-n states. Its returned
 base bridge is chosen; the other comparison faces need not be fixed. `}
-def forward_prescribed_replace (n : Dim)
+def forward_given_replace (n : Dim)
   (r : BoundaryBase (boundary_n n ForwardFamily))
   (w : BoundaryFibre (boundary_n n ForwardFamily) r)
   (v0 : (boundary_n n ForwardFamily) .fibre (r .s0))
   (v1 : (boundary_n n ForwardFamily) .fibre (r .s1))
   : EndpointBridge (boundary_n n ForwardFamily) ((r .s0, r .s1), (v0, v1))
-  ≔ bridge_with_prescribed_endpoints n ForwardFamily forward_packed_replace
-      rfl. ((r, (v0, v1)), w)
+  ≔ bridge_with_given_endpoints n ForwardFamily forward_packed_replace rfl.
+      ((r, (v0, v1)), w)
 
-{` The actual one-sided request now accepts independently chosen
+{` The one-sided request now accepts independently chosen
 replacement endpoints at the original two depth-n states. Its returned
 base bridge is chosen; the other comparison faces need not be fixed. `}
-def backward_prescribed_replace (n : Dim)
+def backward_given_replace (n : Dim)
   (r : BoundaryBase (boundary_n n BackwardFamily))
   (w : BoundaryFibre (boundary_n n BackwardFamily) r)
   (v0 : (boundary_n n BackwardFamily) .fibre (r .s0))
   (v1 : (boundary_n n BackwardFamily) .fibre (r .s1))
   : EndpointBridge (boundary_n n BackwardFamily) ((r .s0, r .s1), (v0, v1))
-  ≔ bridge_with_prescribed_endpoints n BackwardFamily
-      backward_packed_replace rfl. ((r, (v0, v1)), w)
+  ≔ bridge_with_given_endpoints n BackwardFamily backward_packed_replace
+      rfl. ((r, (v0, v1)), w)

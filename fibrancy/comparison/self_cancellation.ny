@@ -25,8 +25,8 @@ def IdentityComparisonState (A : Type) (f g : isFibrant A)
   : ComparisonState
   ≔ (A ≔ A, B ≔ A, e ≔ id_eqv A, Af ≔ f, Bf ≔ g)
 
-{` The actual cancellation of a comparison with itself is related
-observationally to the actual identity comparison. `}
+{` The cancellation of a comparison with itself is related
+observationally to the identity comparison. `}
 def common_source_self_obs (A B : Type) (e : Eqv A B) (Af : isFibrant A)
   (Bf : isFibrant B) (w : FibrancyComparison A B e Af Bf)
   : ComparisonObsEq (IdentityComparisonState B Bf Bf)

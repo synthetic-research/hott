@@ -8,7 +8,7 @@ import "boundary_tower"
 import "section_lifts"
 
 {` The whole lift choice over one fixed target input, not just the
-chosen target value. The source section is prescribed throughout. `}
+chosen target value. The source section is given throughout. `}
 def RightChoice (G : Family) (s0 s1 : SectionShape G)
   (s2 : Br (SectionShape G) s0 s1) (f : SectionValue G s0) (b : s1 .I)
   (u : SourceInput (s0 .I) (s1 .I) (s2 .I) b)

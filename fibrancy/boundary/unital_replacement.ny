@@ -28,7 +28,7 @@ def unital_transverse_base (G : Family)
   : Br (BoundaryBase G) (q .s0) (q .s1)
   ≔ (s0 ≔ q .s2 .s0, s1 ≔ q .s2 .s1, s2 ≔ q .s2 .s2, z0 ≔ a, z1 ≔ b)
 
-{` Apply the actual higher action of replace. The resulting transverse
+{` Apply the higher action of replace. The resulting transverse
 faces are self-replacements, so the supplied unit corrects them by outer
 transport, not by new choices of mathematical bridges. `}
 def unital_transverse (G : Family) (h : UnitalEndpointReplacement G)
@@ -46,7 +46,7 @@ def unital_transverse (G : Family) (h : UnitalEndpointReplacement G)
   tr2 X Y Z u (q .z0) v (q .z1) (h .unit (q .s0) (q .z0))
     (h .unit (q .s1) (q .z1)) (rel (h .replace) (q .s2) w a b)
 
-{` The unit itself has an actual higher action. Its graph equality
+{` The unit itself has a higher action. Its graph equality
 says precisely that the above transverse correction returns the
 original interior when both supplied endpoint bridges are unchanged.
 This is the essential closure law for internal induction. `}

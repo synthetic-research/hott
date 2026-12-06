@@ -298,7 +298,7 @@ def backward_cross_selection_child (q0 q1 : BackwardSquareState)
     (rel backward_choice_from_fibre (r2 .p1) (g .snd .snd .snd .fst))
     (sym (backward_choice_from_fibre⁽ᵖᵖ⁾ (r2 .p2) (g .snd .snd .snd .snd)))
 
-{` Required selections use reflexivity, with exactly the prescribed B
+{` Required selections use reflexivity, with exactly the given B
 data. Taking the higher action of this point map keeps the whole
 required square coherent. `}
 def backward_choice_fibre_required (p : BackwardSpecState)
