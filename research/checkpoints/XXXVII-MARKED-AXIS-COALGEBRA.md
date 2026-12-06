@@ -599,3 +599,135 @@ requires an appropriate universe of codes (not an
 identification of all isomorphic semantic types).
 Native recursive definitions and the outer indexed-data
 eliminators still require independent validation.
+
+## 10. XXXVII-L: guarded corecursion as a coalgebra morphism
+
+This is an external soundness argument for a specified class of
+corecursive equations, not a proof that every definition accepted by
+Narya is productive or normalising.
+
+Let H be the marked functor of section 2, and Z its final coalgebra,
+with out:Z -> HZ an isomorphism. A state object P over S has
+an H-coalgebra structure exactly when the following are natural over
+the marked parameter contexts:
+  - right and left complete local tuple maps on j^*P and inputs;
+  - a transition to P over the actual child state c(input).
+By the adjunction, these are a single map gamma:P -> HP.
+If the local outputs are already defined independently of the
+recursive result and the recursive child is directly the recursive
+function on the transitioned state, its equations are
+  out f = H(f) gamma.
+Finality gives a unique natural solution f:P -> Z. Equivalently
+the finite-stage approximations are f_0:P->1 and
+f_(n+1)=H(f_n) gamma; these form a compatible cone, so f is
+obtained by the limit. The beta equations hold in the model
+because the coalgebra morphism equation holds. This proof includes
+all generalized input contexts; it is not a decreasing-cube-dimension
+argument. It does not construct a syntactic outer equality between
+two accepted definitions, and it does not justify equations in
+which the result is used to compute the transition or inspected
+before a guard.
+
+### Exact instantiations and limitations
+
+Read the actual source in fibrancy/foundations/fibrancy_transfer.ny,
+comparison/backward_transfer.ny, comparison/inner_criterion.ny and
+boundary/closed_lift_presentation.ny.
+
+1. forward_transfer: P consists of (A,B,e,Af), mapped to B.
+   The two local tuples are precisely the forward transport and
+   transported lift; the transition is forward_child_state, at
+   the two actual B inputs. Its .id.p is the direct recursive
+   call with that state. This has the displayed guarded form
+   for H_F. For forward_comparison use the same P mapped to the
+   expanded comparison state via the interpreted transfer.
+   The child's first fibrancy agrees by the transfer coalgebra
+   equation; its .id.p is the comparison on the same transition.
+   Thus the two-step interpretation gives the forward centre.
+2. backward_transfer: P=(A,B,e,Bf) over A, with source-indexed
+   child transition at the images e.to a0,a1 and the prescribed
+   source paths e.fro_to. This also has the directly guarded form.
+   For backward_comparison_at the state is larger:
+   (A,B,e,Bf,Af,h:backward_transfer(...)=Af).
+   In the diagonal equality interpretation h identifies Af with
+   the interpreted transfer. The branch on h is legitimate if
+   outer equality elimination has its standard diagonal semantics.
+   At target input b0,b1 the code explicitly builds the function
+   H of the two inverse-image fibres and the path p comparing
+   the required and contracted selections. The recursive call
+   receives the new Af and p as state. Neither computation of p
+   nor its type uses the recursive comparison result. The fixed
+   source first component, the child's base and both codes must
+   be aligned via this actual path, not assumed judgmentally
+   equal. The proposed model interprets the path by equality
+   of the selected values; this makes the transition lie over
+   the correct child base. This is conditional on interpretation
+   of transfer, path algebra and inverse-image contraction.
+3. fibrant_presented_over: P is the external dependent context
+   of (S,T,m,s,X,e), mapped to X, including the full
+   ClosedLiftPresentation m. The local outputs are the two
+   supplied one-sided choices transported by e, and the child
+   state is (S.0,T.0,m.0,k.fst,X.2 a b,composed equivalence),
+   exactly the .id.p body. Crucially k is obtained from m.2.next
+   and the transition retains its full equivalence, independent
+   of the recursively produced fibrancy witness. This is a
+   direct guarded coalgebra if the presentation and type
+   classifier are interpreted. It does not produce the
+   ClosedLiftPresentation needed for comparison fibrancy.
+
+The new expected-accept module marked_corecursion.ny tests
+the forward centre child equation on arbitrary base bridges,
+the backward complete dependent pair path (via ordinary path
+induction and the same ap_two/inverse-fibre contraction
+used in backward_comparison_at), and the interpreter child
+equation for arbitrary representation equivalences. These
+are local native tests of the claimed recursive transitions,
+not a proof of productivity or a general compiler soundness
+theorem. In particular direct_forward/direct_backward at
+prescribed boundaries and all their higher clauses still
+require separate semantic analysis; the centre equations
+do not by themselves establish arbitrary prescribed filling.
+
+### Named-square result and outstanding compiler anomaly
+
+The formatter of run 47643586160 reports no E0401 for the
+shared-name computation in named_square_code.ny; it reports
+only E0000 at the subsequent discriminator, even with the
+explicit higher universe in the transport motive. The module
+is not yet fully checked. Preserve the computation as an
+expected accept and record the exact failed discriminator
+below, rather than whitelist an internal compiler anomaly.
+This is not proof that the anomaly is caused by the alias,
+or that square separation has been established through
+that evaluator. The original negative conversion regression
+remains unchanged. The previous 177 outcomes are not changed.
+
+```text
+{` Use the explicit higher universe, not a type alias in the
+motive. Do not assume either a general eta or code extensionality. `}
+def named_empty_fresh_discriminate
+  (p : eq (Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾)
+        (square_fresh_value fresh_good) (square_fresh_value named_empty_fresh_square))
+  : Empty
+  ≔
+  let v : rel Unit () () ≔ () in
+  (outer.tr (Type⁽ᵖᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾ Unit⁽ᵖ⁾)
+      (Q ↦ Q v v v v) (square_fresh_value fresh_good)
+      (square_fresh_value named_empty_fresh_square) p ()) .ungel
+```
+
+Reported diagnostic: E0000, "anomaly: invalid type, has no
+instantiation arguments", lines 34–36, lint job 146063263259.
+This is a reproducible upstream question; no issue has been
+filed. The removed statement was an unverified experiment,
+not a previously accepted theorem. The shared-name result
+and new corecursion tests require exact-head verification.
+
+Remaining work: give a precise interpretation of native
+indexed outer equality/transport in arbitrary higher contexts
+(including this anomalous example), verify the full syntax
+and type-code universe semantics, and isolate which recursive
+definitions belong to the guarded class above. Even if all
+of this succeeds it establishes model validity for the
+indicated fragment, not syntactic normalization or
+computational outer extensionality.

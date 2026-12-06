@@ -628,3 +628,38 @@ conversion regression unchanged. 178 expected cases;
 new named-code module remains unverified. No new axiom,
 hole, changed previous expectation, or claim of
 independence or complete native semantic validation.
+
+## XXXVII-L — guarded corecursion and paired child laws (candidate)
+
+Run 47643586160's formatter reported only E0000 in the
+new named-square discriminator, now with the explicit
+higher universe (not a type alias). The shared-name
+conversion itself has no reported error, but no full-file
+success is claimed. Preserve that computation and remove
+the unverified anomalous discriminator, recording its
+exact source and diagnostic in section 10 of the semantic
+note. Do not mark a compiler anomaly expected-reject.
+Earlier negative conversion regression and all existing
+manifest expectations are unchanged. The full previous
+check was still running at preparation.
+
+New marked_corecursion.ny tests actual child equations for
+forward_centre and backward_centre on an arbitrary state
+bridge, the backward dependent total pair path by path
+induction using exactly the inverse-fibre selection path
+of backward_comparison_at, and fibrant_presented_over at
+arbitrary representation equivalences. The reverse probe
+does not identify selected and required witnesses by
+conversion alone. 179 cases, candidate pending pinned CI.
+
+The semantic note gives the guarded-coalgebra morphism
+criterion (direct local outputs and a state-only child
+transition), with a final-sequence argument and explicit
+instantiations for forward/backward transfer and comparison
+and the fixed-signature interpreter. The latter two carry
+the path and representation equivalence as state. Validity
+is conditional on interpretation of their input terms,
+outer equality and native codata. No claim of productivity
+for every accepted recursive definition, of a complete
+model, or of an unconditional comparison filler. No axiom
+or proof hole. No upstream issue filed.

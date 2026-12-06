@@ -186,6 +186,7 @@
       "obstructions/marked_axis_probes.ny": {"flags": "parametric"},
       "obstructions/named_square_code.ny": {"flags": "parametric"},
       "comparison/marked_dependent_fields.ny": {"flags": "parametric"},
+      "comparison/marked_corecursion.ny": {"flags": "parametric"},
       "tests/negative_named_square_fresh.ny": {"flags": "parametric", "rejects": {"probe": "bad_named_square_fresh", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},
       "tests/negative_native_identity_patch.ny": {"flags": "parametric", "rejects": {"probe": "bad_native_identity_patch", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}}
     }
