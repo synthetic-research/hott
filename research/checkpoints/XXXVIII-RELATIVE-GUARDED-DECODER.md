@@ -373,3 +373,94 @@ The scheme is our own application of these rules, not a
 theorem stated in the documentation. One new positive
 module registered, 185 total; no old expected outcome,
 axiom or proof hole changed. Verification pending.
+
+
+## 8. XXXVIII-G — internal clause-indexed interface
+
+The preceding schema generates a fixed number of copatterns at each
+external dimension. Here we instead internalise the *indexing and
+typing of those clauses*, without attempting a comatch at a neutral
+index. This is a smaller construction than a native assembler.
+
+Define ClauseAxis(n) inductively: at zero it has no constructor;
+at suc n it has outer(n) and inner(n,i) for i:ClauseAxis(n).
+By induction on n there are exactly n possible constructor
+indices at each closed numeral n, enumerated by clause_axis_number
+as 0,...,n-1. This is a syntactic constructor-count argument, not a
+canonicity theorem for all closed terms of the full calculus.
+ClauseMark(n) consists of fresh(n) and, when n=suc k, present(k,i)
+for i:ClauseAxis(suc k). Its residual dimension is n for fresh
+and k for present. Unlike the earlier saturating Dim selector,
+the typed present indices cannot denote an axis outside the
+declared dimension.
+
+For each arbitrary prescribed boundary r at dimension n, define
+clause_cell by a match on the *index*: fresh degenerates the entire
+state; present uses the actual axis permutation and present_cell.
+clause_actual_cell is the corresponding extraction on an existing
+interior. The parameter type is the complete DirectFreshParam at
+the residual dimension, and clause_base/value apply the existing
+decorated map through direct_interchange. Thus both result types
+and actual evaluation use the same base, and do not require
+unfolding a native codata type at an unknown dimension.
+
+For a complete local observation map l, ClauseLocalTable is a
+dependent function of the mark and its compatible input grid.
+Its result is the full dependent local tuple fibre at the
+residual boundary. canonical_clause_table uses the existing
+boundary contraction to compute every slot without an interior
+witness. actual_clause_table evaluates a supplied witness, and
+clause_table_agrees compares the two at every actual input.
+This is pointwise outer equality, not definitional equality,
+function extensionality, or a left inverse to an observation
+map. Four actual comparison tables instantiate the interface.
+
+For child clauses the result is a TowerBase G with the residual
+dimension and actual projected state. clause_child_actual evaluates
+an existing native witness; clause_present_child constructs that
+value using only a depth-n filler for a present clause at depth
+suc n. In particular it does not assume a filler at the current
+dimension. For a fresh clause the child state can be computed but
+its native value still requires guarded introduction at the same
+dimension. The two base beta probes show agreement with the
+prior outermost/fresh request steps.
+
+### What the indexed interface does and does not compile
+
+The finite field index is now internal, and complete input grids
+and result boundaries are typed at that index. A one-step program
+can return a local tuple or transition to a new typed child state.
+Finite execution can be fuelled by a request schedule, not the
+dimension. Extending schedules to these bounded arbitrary axes is
+the next evaluator task; this module does not replace RequestPlan.
+
+The local table alone does not specify a native codata value.
+There is no conversion from a function of ClauseMark to a native
+variable-dimensional comatch in this module. Coverage of the
+finite index type is not the same as proof of compatibility of
+all clauses under every higher substitution. In particular the
+present child supplied by a lower-dimensional filler uses a
+seed for the selected axis; its recursive higher actions must
+agree with any intended native decoder. The canonical tuple's
+pointwise outer path is not sufficient to assert those
+judgemental beta laws.
+
+A possible independent syntax must therefore separate
+(1) dimension-indexed requests and typed result states,
+(2) local answer rules with a crossing condition on all generalized
+restrictions, and (3) a genuinely guarded introduction whose
+observation computation exposes the selected typed slot.
+The external relative guarded decoder proves an interpretation
+for (3) in the proposed final object given (2), not a native
+decoder or arbitrary term conversion algorithm. A restricted
+computational calculus should implement these rules before
+attempting to identify its output with native Narya values.
+
+Narya indexed datatype and matching syntax:
+https://narya.readthedocs.io/en/latest/data-types.html
+The constructor-count and clause interface above are our own
+construction; they are not a result from the documentation.
+
+One new expected-accept module, 186 registered cases; all prior
+expectations preserved. Pinned compiler verification required.
+No new axiom, native introduction rule or proof hole.
