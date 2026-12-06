@@ -51,6 +51,7 @@
       "comparison/inner_criterion.ny": {"flags": "parametric"},
       "foundations/inverse.ny": {"flags": "parametric"},
       "foundations/dependent_equality.ny": {"flags": "parametric"},
+      "foundations/outer_graph_equivalence.ny": {"flags": "parametric"},
       "comparison/local_boundary.ny": {"flags": "parametric"},
       "comparison/forward_specs.ny": {"flags": "parametric"},
       "tests/negative_backward_eta.ny": {"flags": "parametric", "rejects": {"probe": "bad_backward_eta", "error": "E0401", "markers": ["unequal head terms", "does not equal"]}},

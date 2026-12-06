@@ -663,3 +663,30 @@ outer equality and native codata. No claim of productivity
 for every accepted recursive definition, of a complete
 model, or of an unconditional comparison filler. No axiom
 or proof hole. No upstream issue filed.
+
+## XXXVII-M — diagonal outer equality and graph coherence (candidate)
+
+Run 47644035452 was still in progress at preparation.
+Do not infer completion of the corecursion/named-square
+checks. The new expected-accept module
+foundations/outer_graph_equivalence.ny adds the reverse
+round trip for the actual graph conversion of higher
+outer eq, a coherent Eqv including the triangle, and
+a fixed-face dependent transport law for an arbitrary
+motive bridge. No new equality principle is assumed.
+180 registered cases, pending exact-head verification.
+
+Section 11 of the semantic note interprets the particular
+indexed outer eq family as the diagonal in the presheaf
+slice. The reflexive context is isomorphic to the full
+equality context; reindexing the branch along that
+isomorphism gives the external eliminator, substitution
+and beta laws. At the higher relative fibre the diagonal
+gives the graph conversion with actual endpoint transport,
+not an independent proof label. The result is conditional
+on interpretation of the type and context, not a model
+of every indexed datatype or a proof of completeness.
+A universe of codes with the actual higher decoding,
+generativity and size closure is still missing. Semantic
+equality of native codata is not syntactic derivability.
+No axiom, hole or changed existing expectation.

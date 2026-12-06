@@ -731,3 +731,86 @@ definitions belong to the guarded class above. Even if all
 of this succeeds it establishes model validity for the
 indicated fragment, not syntactic normalization or
 computational outer extensionality.
+
+## 11. XXXVII-M: outer equality as a diagonal family
+
+The following is an external interpretation of the particular
+indexed inductive family declared in foundations/outer_fragment.ny:
+  eq A a : A -> Type = data [rfl : eq A a a].
+It is not a general semantics of indexed higher datatypes.
+
+Let A be a family over a presheaf context Gamma. Regard it as
+an object of E/Gamma. Interpret the total equality family as
+the diagonal A -> A x_Gamma A. Over (gamma,a,b) at a stage n
+its fibre is the singleton if a=b as elements of A_n(gamma),
+and empty otherwise. Restriction is well-defined because
+presheaf restriction preserves equality. This construction
+is stable under base change, since diagonal and fibre product
+commute with pullback. The rfl section is the unique point
+of each diagonal fibre.
+
+For the eliminator with arbitrary dependent motive P over
+(gamma,a,b,p:eq a b), the inclusion of the reflexive context
+(gamma,a) into the equality context is an isomorphism of
+presheaves. Interpret the eliminator by pulling the given
+reflexive branch back along its inverse. This is natural
+under every substitution, and the beta law is the composite
+of the two inverse maps. It applies equally when the context
+contains higher cells of any dimension, and when A is a
+dependent codata family already interpreted in E. It does
+not rely on an extensionality rule for a syntactic codata
+projection.
+
+At a marked state bridge A2 over A0,A1, let endpoint equality
+witnesses p0,p1 relate x0 to y0 and x1 to y1. A fibre of the
+higher equality family is empty unless the endpoints agree
+and the two complete A2 cells agree; if they do it is a
+singleton. The usual two-endpoint transport tr2 identifies
+the fibre at (x0,x1) with that at (y0,y1). Thus there is a
+canonical isomorphism of proof families
+  Br eq A2 u v p0 p1
+    ~= eq (A2 y0 y1) (tr2 ... p0 p1 u) v.
+It is compatible with restriction and with dependent
+transport, since all these constructions come from diagonal
+pullback. For higher dimensions the same argument applies
+to any iterated relative fibre. This explains the graph
+conversion used in bridge_equiv and reflect_boundary.
+It is not a theorem that Narya judgmentally identifies
+both types, or that the equality proofs of every type
+are syntactically irrelevant.
+
+The new expected-accept module foundations/outer_graph_equivalence.ny
+tests the missing reverse round trip graph_round_back, the
+coherent Eqv with its triangle, and the higher action of
+outer.tr at unchanged endpoints with an arbitrary dependent
+motive bridge. The last test compares actual higher transport
+against transport in the fixed relative fibre, using the
+graph-unbridge of the supplied outer equality. The proof
+attempts use only the actual higher rfl constructor or
+ordinary path induction, not outer codata extensionality.
+These statements require exact-head verification.
+
+An important distinction: the diagonal interpretation of
+eq may validate equality of two nonconvertible native
+comatches if they denote the same complete natural family.
+That is sound as a model of intensional syntax; the converse
+("semantically equal implies syntactically provable equal")
+is a completeness claim and is not justified. In particular
+terminality of the combined comparison coalgebra in this
+model validates its outer contraction but does not construct
+a contraction term in Narya.
+
+Universe issue: the above works for an A already interpreted
+as an object, including a type-code presheaf U if available.
+It does not produce a strict, substitution-stable universe
+of codes closed under the required higher codata, indexed
+datatypes and dependent products. Separately generative
+canonical declarations must be interpreted as codes rather
+than indiscriminately equated because their decoded families
+are isomorphic. A construction of such a universe and its
+decoding relation, including the actual higher type-code
+operations and size closure, remains necessary before we
+can claim a model of the entire fragment. The E0000
+named-square transport anomaly is an implementation
+diagnostic, not a contradiction of the diagonal argument.
+No new axiom or computation rule is introduced.
