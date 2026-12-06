@@ -249,3 +249,127 @@ reported two layout hunks in relative_decoder.py; apply the exact
 formatter changes only. This commit registers one new positive
 native module (184 total); all previous expectations unchanged.
 No new axiom or proof hole. Exact-head verification is pending.
+
+
+## 7. XXXVIII-F — actual prescribed squares and the dimensional compiler
+
+Run 47657929957 at 6e10ac86 accepted all 184 registered outcomes,
+including relative_marked_decode and all six beta probes. Lint
+reported only four layout hunks in that module; apply them
+exactly, with a whitespace-only check.
+
+The new native relative_marked_square.ny takes an arbitrary
+compatible square boundary u=x02, v=x12, w=x20, t=x21 with all
+four corners explicit. None is constrained to be a decoder
+output. Following the numerical higher field rules in Narya's
+documentation, label.1 has type Br Type (w.label) (t.label);
+label.2 has type Br Type (u.label) (v.label), and analogously
+the child fields. In relative_marked_square_fill the present
+labels use Gel over these actual types and the present children
+call the verified bridge decoder between actual child faces.
+The fresh label uses an intrinsically two-dimensional record
+with a Unit field over its prescribed boundary of types. The
+fresh child recursively calls the same square constructor on
+the actual fresh children of all four higher edge arguments:
+u.2.child.2, v.2.child.2, w.2.child.2, t.2.child.2, with
+corners xij.2.child. The separate seed z has no required
+relation to these child faces; it is used at the depth-zero
+reuse position, not substituted for any prescribed face.
+
+relative_marked_square_reuse has the same actual arbitrary
+four-edge boundary, but all four present fields (two label
+bridges, two child bridges) are now supplied as independent
+inputs at their *dependent* types. The fresh child calls
+relative_marked_square_fill on the same actual projected
+boundary. Four beta probes require exact recovery of the
+supplied present fields. This is a candidate for a complete
+square with independent present reuse, not merely a higher
+action of the bridge constructor. Pinned CI is required.
+The fresh local choice is special to the Type-valued label;
+this is not a solution for arbitrary local families.
+
+### A syntax-directed dimensional compilation scheme
+
+This suggests a precise metalevel recursion for the small
+signature M=MarkedDecoder with label.p:Type and child.p:M.
+It is a different question from evaluating a finite request.
+Fix an external dimension n and an arbitrary compatible full
+boundary of an n-cell of M, plus a reusable zero-dimensional
+seed. Generate a comatch as follows.
+
+* n=0: for the label fresh field choose Unit; for the child
+  fresh field return the seed at its lower face. Alternatively
+  choose the seed itself as the entire output; this is the
+  base case used by the scheme below.
+* For n>=1, for each present axis i generate a label.i clause
+  with a canonical (n-1)-dimensional record type over the
+  actual projected boundary of types, having a single Unit
+  field (Unit itself at n=1).
+* For each present axis i generate a child.i clause by invoking
+  the lower-dimensional decoder on the boundary obtained by
+  projecting the same axis's child field on the incident faces
+  and retaining the seed. At n=1 this just reuses the seed.
+* The fresh label.p clause is the n-dimensional canonical
+  record over the actual fresh projected boundary in the
+  degenerated parameter context. Give its Unit field.
+* The fresh child.p clause calls the same n-dimensional
+  decoder on the boundary formed from the actual fresh child
+  of every face in the degenerated context, with seed.0.
+  This is guarded corecursion, not recursive elaboration at
+  a larger dimension.
+
+The boundary projections are typed by the higher-field rule:
+on any surviving face the projected field restricts to the
+corresponding face field; fresh fields of degenerated data
+are selected on the newly added axis. Thus the present child
+calls have precisely the projected (n-1)-boundary, and
+the fresh call has an n-boundary made of actual children.
+In a calculus admitting canonical higher records over
+arbitrary prescribed type boundaries and these comatch
+projection rules, induction on the external dimension
+checks the present clauses and the canonical label clauses;
+the fresh recursive call has the declared result type and
+is guarded. The same lower-dimensional scheme can be
+parameterised by explicitly supplied present fields for
+the outermost call, as in the reuse probe.
+
+This is a metalevel *schema*, conditional on those typing
+and guardedness rules in every dimension. It generates
+2(n+1) clauses per decoder, with a boundary of 3^n-1 cells
+(including all lower faces), and only finitely many definitions
+to reach any fixed n. Evaluation of finitely many observation
+steps can use the guarded child clauses without expanding
+an infinite tree. This is not a new judgmental equality
+principle, a proof of global productivity or decidable
+conversion, or a verified implementation of the schema for
+all n. In particular a host-language loop generating these
+comatches is not the native term (n:Dim)->FillAt n M.
+At a neutral internal index Narya does not expose the required
+comatch signature. A dimension-indexed eliminator or an
+independent syntax rule is still needed to cross that gap.
+
+The Type-labelled example isolates the distinction from the
+actual comparison signature. There the local clauses must
+return the complete dependent transport/lift and comparison
+codes, the child state changes according to the actual input
+grids and inverse-image paths, and the two comatches must
+agree on the dependent first witness. No theorem for that
+signature follows merely from the small schema. Its value
+is to locate the next design problem: a uniform typed
+clause-indexed introduction whose coverage and computation
+can be checked without constructing a native type from an
+unknown index, and whose boundary conversion is justified
+rather than assumed. The checked mixed-request evaluator
+can supply local answers, but is not such an introduction.
+
+Syntax references (consulted 2026-12-06):
+- https://narya.readthedocs.io/en/latest/higher-types.html
+  (higher field axes and fresh comatch context).
+- https://narya.readthedocs.io/en/latest/observational.html
+  (square boundary ordering and higher instantiation).
+- https://narya.readthedocs.io/en/latest/parametricity.html
+  (canonical higher record introduction and Gel).
+The scheme is our own application of these rules, not a
+theorem stated in the documentation. One new positive
+module registered, 185 total; no old expected outcome,
+axiom or proof hole changed. Verification pending.

@@ -33,24 +33,23 @@ def relative_marked_reuse (x y : MarkedDecoder) (A : Type)
 {` Test both axes of a nondegenerate action, not just degeneration
 of a closed generated value. The two axes have different roles. `}
 def relative_marked_present_label (x0 x1 y0 y1 : MarkedDecoder)
-  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1)
-  (A0 A1 : Type) (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
+  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
+  (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)
-  : eq (Br Type A0 A1) ((rel relative_marked_decode u v A2 z2) .label.1)
-      A2
+  : eq (Br Type A0 A1) ((rel relative_marked_decode u v A2 z2) .label.1) A2
   ≔ rfl.
 
 def relative_marked_present_child (x0 x1 y0 y1 : MarkedDecoder)
-  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1)
-  (A0 A1 : Type) (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
+  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
+  (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)
   : eq (Br MarkedDecoder z0 z1)
       ((rel relative_marked_decode u v A2 z2) .child.1) z2
   ≔ rfl.
 
 def relative_marked_fresh_label (x0 x1 y0 y1 : MarkedDecoder)
-  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1)
-  (A0 A1 : Type) (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
+  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
+  (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)
   : eq (Br Type (u .label) (v .label))
       ((rel relative_marked_decode u v A2 z2) .label.2)
@@ -58,8 +57,8 @@ def relative_marked_fresh_label (x0 x1 y0 y1 : MarkedDecoder)
   ≔ rfl.
 
 def relative_marked_fresh_child (x0 x1 y0 y1 : MarkedDecoder)
-  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1)
-  (A0 A1 : Type) (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
+  (u : Br MarkedDecoder x0 x1) (v : Br MarkedDecoder y0 y1) (A0 A1 : Type)
+  (A2 : Br Type A0 A1) (z0 z1 : MarkedDecoder)
   (z2 : Br MarkedDecoder z0 z1)
   : eq (Br MarkedDecoder (u .child) (v .child))
       ((rel relative_marked_decode u v A2 z2) .child.2)

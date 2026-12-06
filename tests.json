@@ -66,6 +66,7 @@
       "comparison/backward_specs.ny": {"flags": "parametric"},
       "obstructions/root_eta.ny": {"flags": "parametric"},
       "obstructions/relative_marked_decoder.ny": {"flags": "parametric"},
+      "obstructions/relative_marked_square.ny": {"flags": "parametric"},
       "comparison/selections.ny": {"flags": "parametric"},
       "examples/forward_square_fill.ny": {"flags": "parametric"},
       "boundary/hereditary_assembly.ny": {"flags": "parametric"},
