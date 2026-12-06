@@ -48,16 +48,16 @@ not establish logical minimality.
 | Directory | Content | Modules |
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
-| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 19 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 28 |
+| [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 32 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 48 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
-| [obstructions](obstructions/) | Proven nonmodal higher-codata reconstruction obstructions | 2 |
-| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 10 |
+| [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting and relative-transport obstructions | 4 |
+| [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
 
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 75 modules are checked; none was discarded.
+All 117 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -81,6 +81,97 @@ All 75 modules are checked; none was discarded.
   outer left inverse to the specified forgetful projection; not specialised
   eta refutations. [Method forwarding control](tests/negative_fib_copy_eta.ny)
   rejects judgmental eta, not propositional eta.
+
+- [One-sided section lifting](boundary/section_lifts.ny) and
+  [forward Step lifting](comparison/forward_step_lifts.ny): a constructive
+  restricted extension at arbitrary internal depth, using the prescribed
+  source section and contractible related-input slices. Only the already
+  unconditional Actual packages use next-depth fillers; comparison lifts
+  are supplied at the same depth. The full comparison bridge is still open.
+- [Section-lift obstruction](obstructions/section_lift_obstruction.ny):
+  pointwise two-way lifts and a pointwise section do not imply even a
+  right lift of ordinary or split sections along arbitrary input relations.
+  This does not refute the specialised comparison lifting problem.
+
+- [Fibrant slices](boundary/fibrant_slices.ny),
+  [dependent sums](boundary/fibrant_sigma.ny) and
+  [dependent functions](boundary/fibrant_pi.ny): hereditary inhabitance
+  of the complete related-input slices, and full fixed-signature
+  fibrancy constructions for dependent sums and functions.
+- [Actual Step inputs](comparison/step_input_fibrancy.ny) and
+  [choice coherence](boundary/section_coherence.ny): the forward
+  packed inputs are fibrant at every depth, and ordinary same-depth
+  comparison lifts give complete coherent choice squares. Their
+  opposite-output edges are inner bridges, not outer equalities.
+- [Forward](comparison/forward_step_fibrant.ny) and
+  [reverse](comparison/backward_step_fibrant.ny) projected Step
+  lifting: the outer-contractible-slice restriction is removed when
+  full pointwise comparison-fibre fibrancy is supplied. The reverse
+  uses [split section lifting](boundary/fibrant_split.ny), with
+  pointwise dependent pair equalities rather than outer function
+  extensionality. Deriving the necessary relative-output transport
+  from ordinary same-depth lifts, and assembling the full comparison
+  codata, remain open.
+
+- [Fixed-opposite transport](boundary/relative_rebase.ny) and
+  [split reconstruction](boundary/split_rebase.ny): the restricted
+  relative witness transport suffices for the actual
+  [forward](comparison/forward_step_rebase.ny) and
+  [reverse](comparison/backward_step_rebase.ny) projected Step extensions
+  given ordinary same-depth comparison lifts. At depth zero the
+  existing bridge fillers suffice for both, without the square fillers.
+- [Fixed-transport obstruction](obstructions/fixed_transport_obstruction.ny):
+  a family with ordinary two-way lifts, defined using weak fibrancy,
+  admits neither generic full fixed-opposite relative lifts nor even
+  arbitrary fixed-opposite witness transport. Its counterexamples do
+  not establish impossibility for the specialised comparison fibres or
+  for only the bridges induced by their Total input slices.
+
+- [Identity comparison](comparison/identity_comparison.ny),
+  [comparison rebasing](comparison/comparison_rebase.ny) and
+  [boundary actions](comparison/rebase_tower.ny): common-source and
+  common-target cancellation, reflexivity, inversion and composition
+  of identity comparisons, and pre-/postcomposition of an actual
+  FibIso without changing its equivalence. The full boundary action
+  preserves the specified new first witness at every internal depth.
+  This constructs the code at the composed boundary only. The
+  [local unit laws](tests/rebase_probes.ny) and
+  [whole-code conversion rejection](tests/negative_comparison_unit.ny)
+  distinguish pointwise proof-pair coherence from judgmental equality
+  of the full higher codata. Arbitrary fixed-opposite transport remains open.
+
+- [Cancellation coherence](comparison/cancellation_coherence.ny), [recursive code observations](comparison/code_observations.ny), and [endpoint-code replacement](comparison/code_boundary_rebase.ny): full dependent proof-pair cancellation triangles, recursive cancellation and unit laws, and reconstruction of a relative comparison with new prescribed endpoint codes over the original mathematical bridge. Forward and backward relative composition restore the independently prescribed codes given compatible relative identity-comparison data.
+- [Full-fibre code patches](comparison/relative_code_patch.ny) lift this replacement to arbitrary additional boundary axes with unchanged entire first-projection maps. [Probes](tests/code_patch_probes.ny) verify present method and child conversions, actual unit bridges, and first-projection preservation. These constructions do not supply the missing relative identity comparisons or establish fixed-opposite transport.
+
+- [Fibrancy bridge patch](comparison/fibrancy_bridge_patch.ny) constructs a replacement bridge and its relative identity code with the prescribed endpoint identity comparisons, in both orientations. [Full endpoint replacement](comparison/endpoint_patch.ny) applies this to the actual forward and reverse fibres without an independent relative identity-code input, retaining all ten present methods of the first and comparison components. [Endpoint patch tower](comparison/endpoint_patch_tower.ny) proves preservation of the entire longitudinal Step projection map at arbitrary additional boundary depth. These constructions hold over fixed mathematical states and an existing relative witness; the replacement first bridge is chosen. They do not construct transport along varying mathematical states or arbitrary independent higher face substitutions.
+
+- [Replacement packing](boundary/endpoint_pack.ny), [axis and product
+  conversion](boundary/endpoint_axes.ny), and
+  [exact endpoint requests](boundary/endpoint_request.ny): construct the
+  compatible patch input from a supplied complete relative witness and
+  independently chosen new endpoint values at arbitrary depth. Both
+  projections are recovered by outer equalities of complete family maps.
+  [Comparison specialization](comparison/endpoint_pack_comparison.ny)
+  uses XXVIII's patch maps. The resulting bridge has the exact requested
+  endpoints, but its base bridge is chosen, not held fixed. The
+  bridge-depth side conversions identify the other faces as images under
+  the unchanged-endpoint patch, not as the original codata values.
+  Local verification of the generic modules and an adapter check with
+  the historical decoder are distinguished from exact-head CI in XXIX.
+
+- [Self-cancellation](comparison/self_cancellation.ny) relates each actual
+  self-cancellation code to the identity comparison in CodeObsEq, with
+  a [negative whole-code conversion control](tests/negative_self_cancellation.ny).
+  [Relative calibration](comparison/relative_calibration.ny) constructs
+  the full relative identity comparison between the first bridges of
+  two independently supplied full comparison witnesses on the same
+  boundary, with literal identity endpoint codes and no chosen replacement
+  first bridge. [Shared-boundary packing](boundary/twin_boundary.ny) and
+  [calibration tower](comparison/calibration_tower.ny) give both first
+  projection map laws and compatible self-normalization data at arbitrary
+  depth. The arbitrary-depth calibration still has the raw cancellation
+  boundary; normalization of all prescribed faces and fixed-bridge
+  transport remain open.
 
 ## Verification and history
 
