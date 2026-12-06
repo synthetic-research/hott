@@ -49,7 +49,7 @@ not establish logical minimality.
 | --- | --- | ---: |
 | [foundations](foundations/) | Equality, equivalence, contractions, fibrancy and transfer infrastructure | 7 |
 | [boundary](boundary/) | General relative-boundary, dependent section, selection, representation and closed-presentation constructions | 36 |
-| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 58 |
+| [comparison](comparison/) | Specialised comparison theory, criteria and alternative uniform assembly constructions | 65 |
 | [examples](examples/) | Concrete directional, square and lift-interpreter constructions, with their supporting definitions | 9 |
 | [obstructions](obstructions/) | Proven nonmodal reconstruction, section-lifting, relative-transport and successor obstructions | 5 |
 | [tests](tests/) | Positive conversion regressions and expected compiler rejections | 17 |
@@ -57,7 +57,7 @@ not establish logical minimality.
 These are subjects, not enforced architectural layers: imports follow actual
 mathematical dependencies. An alternative construction is not an unsuccessful
 experiment merely because it lies outside the current principal import closure.
-All 132 modules are registered for verification; none was discarded.
+All 139 modules are registered for verification; none was discarded.
 
 ## Supporting results
 
@@ -220,6 +220,21 @@ All 132 modules are registered for verification; none was discarded.
   actual original forward family. This establishes depth three, not
   arbitrary dimension or the reverse cube. See checkpoint XXXIV for
   local verification and the foundational regression requirement.
+
+- [Parameterised reverse transfer](comparison/abstract_back_transfer.ny),
+  [reverse family](comparison/abstract_back_family.ny) and
+  [complete inverse-image grids](comparison/abstract_back_grid.ny):
+  construct actual reverse transfer and child comparisons for arbitrary
+  NextIso, retaining the fixed source input grid and the outer paths in
+  the inverse fibres. The [reverse bridge](comparison/abstract_back_bridge.ny),
+  [square](comparison/abstract_back_square.ny) and
+  [cube](comparison/abstract_back_cube.ny) check both dependent components,
+  using the outer equality of the two first witnesses as an input to
+  the recursive comparison. [Closed reverse cube filler](comparison/abstract_backward_fill.ny)
+  supplies the lower sections and specialises by the identity-fibre
+  representation to the original backward family. Both original
+  comparison families have full fillers through depth three. No
+  arbitrary-dimensional assembly theorem is inferred.
 
 ## Verification and history
 

@@ -161,6 +161,13 @@
       "comparison/abstract_square.ny": {"flags": "parametric"},
       "comparison/abstract_cube.ny": {"flags": "parametric"},
       "comparison/abstract_forward_fill.ny": {"flags": "parametric"},
+      "comparison/abstract_back_transfer.ny": {"flags": "parametric"},
+      "comparison/abstract_back_family.ny": {"flags": "parametric"},
+      "comparison/abstract_back_grid.ny": {"flags": "parametric"},
+      "comparison/abstract_back_bridge.ny": {"flags": "parametric"},
+      "comparison/abstract_back_square.ny": {"flags": "parametric"},
+      "comparison/abstract_back_cube.ny": {"flags": "parametric"},
+      "comparison/abstract_backward_fill.ny": {"flags": "parametric"},
       "boundary/weak_local.ny": {"flags": "parametric"}
     }
   }

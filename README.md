@@ -36,6 +36,8 @@ The [one-sided section-lift construction](research/checkpoints/CHECKPOINT-XXIII.
 
 [Checkpoint XXXIV](research/checkpoints/CHECKPOINT-XXXIV.md) obtains a complete closed forward depth-three filler, `forward_cube_fill : FillAt d3 ForwardFamily`, by parameterising the comparison type over the child-equivalence constructor and carrying that parameter in the mathematical state. Both recursive cube components check; parameterised fillers at depths zero, one and two supply its input, and an identity-fibre representation specialises back to the original family. The existing FibIso name and signature are retained as the specialisation to next; full regression CI is required for the foundational definition change. The reverse cube, dimension-uniform construction and independent metatheory remain open.
 
+[Checkpoint XXXV](research/checkpoints/CHECKPOINT-XXXV.md) constructs the complete closed reverse cube, `backward_cube_fill : FillAt back_d3 BackwardFamily`. The same NextIso parameterisation suffices, with no further foundational change: outer path induction defines the relative child equivalence, and a contractible complete grid over fixed source inputs aligns the first component before each recursive comparison call. Both full comparison families now have checked fillers through depth three. XXXIV regression CI passed all 152 cases. The arbitrary-dimensional successor and independent metatheory remain open.
+
 ## Established results and available theory
 
 | Development | Checked result and scope |
