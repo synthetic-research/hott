@@ -175,7 +175,8 @@
       "boundary/unital_replacement.ny": {"flags": "parametric"},
       "comparison/unital_successor.ny": {"flags": "parametric"},
       "obstructions/unital_replacement_obstruction.ny": {"flags": "parametric"},
-      "comparison/replacement_fresh_unit.ny": {"flags": "parametric"}
+      "comparison/replacement_fresh_unit.ny": {"flags": "parametric"},
+      "comparison/outer_unit_reduction.ny": {"flags": "parametric"}
     }
   }
 }

@@ -294,3 +294,52 @@ One new expected-accept module (166 cases). The pinned executable
 is unavailable locally; the candidate must pass exact-head CI.
 No new axiom, hole, changed expected outcome, finite higher filler,
 or claim of an unconditional comparison successor.
+
+## XXXVI-E — isolate outer unit from cancellation and native forwarding (candidate)
+
+XXXVI-D's lint job (47633259338) reports that Narya did not accept
+the parametric suite. At preparation time its individual check job
+was still running and its verification artifact was not available.
+The failed candidate is retained with its expected-accept registration;
+do not interpret this as a mathematical counterexample, and do not
+weaken the expectation. Diagnose the exact declaration once the
+individual report is available.
+
+The new independent module comparison/outer_unit_reduction.ny
+separates the two possible failures of the first-component unit.
+For arbitrary native fibrancy bridge w, define identity_patch
+and identity_patch_reversed by applying the actual replacement
+algorithms with both endpoint comparison codes comparison_refl.
+The two reduction lemmas eliminate *outer* paths of the input
+cancellation codes, reducing a self-patch to that identity patch.
+They do not claim that pointwise paths of local observations can
+be eliminated as paths of the codes.
+
+IdentityCodeOuterUnit is a restricted extensionality hypothesis:
+only a comparison with the identity code, over a fixed identity
+equivalence and a fixed fibrancy witness, is involved. Under this
+hypothesis the checked common_source_self_obs/common_target_self_obs
+supply the required outer paths for the actual cancellation codes.
+The separate IdentityPatchUnit and IdentityPatchUnitReversed
+hypotheses state outer unit of the complete native bridge with the
+identity cancellation codes. These are not the rejected judgmental
+eta law, and are not established merely by the cancellation reduction.
+
+The forward_first_unit_reduce and backward_first_unit_reduce
+candidates combine these two steps. The converse necessary condition
+(first projection of the full unit) is explicit. The dependent code
+unit is indexed by the actual first path, using eqd; a generic pair
+path elimination then reconstructs the full specialised unit. No
+choice of a different first witness or unproved equality of codes
+across different first values is used.
+
+This is a diagnostic sufficient reduction, not a proof of the
+extensionality or identity-patch hypotheses and not evidence that
+they are necessary individually. It is also independent of the
+unverified fresh local probes. The next decision should be whether
+a propositional native forwarding law is available in the current
+nonmodal fragment or whether the unital route is too strong.
+The dimension-uniform successor from XXXVI-C remains checked and
+conditional. New module expected-accept (167 registered cases);
+local pinned compiler unavailable. No new axiom, proof hole, or
+changed test expectation.
