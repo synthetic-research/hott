@@ -4,6 +4,7 @@ The principal entry point is [comparison/diagonal_lifts.ny](comparison/diagonal_
 The source import graph was audited before migration at
 [2abd92e](https://github.com/synthetic-research/hott/tree/2abd92e6550c147ed1bf07247a7264bb82a7a0163b75d6358b93aa8e848e471e).
 All 75 original source files are retained, and only import path strings change.
+Module names here are the current ones; the audit itself used the names of its time.
 The closure includes the entry point. The following is syntactic reachability,
 not a claim of minimal logical dependencies or a restriction on future proof
 development.
@@ -12,14 +13,14 @@ The 35 reachable modules (relative to fibrancy/) are:
 
 | Subject | Modules |
 | --- | --- |
-| foundations | bridge_iso, contraction, inner_contract, inverse, local, outer_fragment, transfer |
-| boundary | boundary_rep, boundary_tower, closed_lift_presentation, generic_local, retract_total, total_assembly, total_presentation, uniform_local, uniform_selection, weak_local |
-| comparison | back_transfer, backward_step, comparison_tower, diagonal_lifts, direct_back, direct_bridge, eta_assembly, fibre_step, inner_criterion, local_boundary, long_spec, observations, outer_criterion, reverse, reverse_obs, selections, total_criterion, tower_lifts |
+| foundations | bridge_equivalence, contraction, dependent_equality, fibrancy_transfer, inner_contraction, inverse, outer_fragment |
+| boundary | boundary_rep, boundary_tower, closed_lift_presentation, compatible_sections, hereditary_assembly, hereditary_inhabitance, hereditary_presentation, hereditary_retract, uniform_selection, weak_compatible_sections |
+| comparison | backward, backward_specs, backward_transfer, comparison_tower, diagonal_lifts, direct_backward, direct_forward, eta_assembly, forward, forward_specs, hereditary_criterion, inner_criterion, lift_alignment, local_boundary, observations, outer_criterion, selections, tower_lifts |
 
 Eight of these were introduced in PR #3: uniform_selection, boundary_tower,
-boundary_rep, total_presentation, comparison_tower, closed_lift_presentation,
-tower_lifts and diagonal_lifts. The earlier projected successor, fresh
-geometry, reverse alignment and dependent decomposition remain available.
+boundary_rep, hereditary_presentation, comparison_tower, closed_lift_presentation,
+tower_lifts and diagonal_lifts. The earlier observation families, fresh
+geometry, backward alignment and dependent decomposition remain available.
 The actual graph may change when the missing lifts are constructed.
 
 To regenerate the closure from the current source tree (from fibrancy/):

@@ -1,11 +1,11 @@
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
-import "../foundations/inner_contract"
-import "../comparison/reverse_obs"
-import "uniform_local"
-import "total_assembly"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
+import "../foundations/inner_contraction"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
+import "hereditary_assembly"
 import "closed_lift_presentation"
 import "fibrant_sigma"
 import "fibrant_slices"
@@ -59,7 +59,7 @@ def pi_right (s0 s1 : PiState) (s2 : Br PiState s0 s1) (f : PiType s0)
      let s ≔ pi_source_state s0 s1 s2 b in
      let u : Slice s ≔ (i.0, i.2) in
      let v ≔ slice_choose s in
-     let t ≔ slice_total s in
+     let t ≔ slice_hereditary s in
      let p ≔ (rel t .id u v) .centre in
      let H : (z : Slice s) → isFibrant (s2 .P (z .snd) (f (z .fst)) (g b))
        ≔ z ↦ (s2 .Pf (z .snd)) .id (f (z .fst)) (g b) in
@@ -81,7 +81,7 @@ def pi_left (s0 s1 : PiState) (s2 : Br PiState s0 s1) (g : PiType s1)
      let s ≔ pi_target_state s0 s1 s2 a in
      let u : TargetSlice s ≔ (i.1, i.2) in
      let v ≔ target_slice_choose s in
-     let t ≔ target_slice_total s in
+     let t ≔ target_slice_hereditary s in
      let p ≔ (rel t .id u v) .centre in
      let H
        : (z : TargetSlice s)

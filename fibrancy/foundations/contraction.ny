@@ -1,5 +1,5 @@
 import "outer_fragment"
-import "local"
+import "dependent_equality"
 
 def Pair (A : Type) (B : A → Type) : Type ≔ sig ( fst : A, snd : B fst )
 

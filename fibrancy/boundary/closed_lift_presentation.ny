@@ -1,10 +1,10 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/transfer"
-import "../foundations/bridge_iso"
-import "uniform_local"
-import "../comparison/reverse_obs"
+import "../foundations/fibrancy_transfer"
+import "../foundations/bridge_equivalence"
+import "hereditary_inhabitance"
+import "../comparison/backward_specs"
 
 {` Fixed higher signature. A representation of each relative fibre
 closes the fresh recursive state; right/left only prescribe ONE
@@ -43,7 +43,8 @@ def fibrant_presented_over (S : Type) (T : S → Type)
     let k ≔ m.2 .next s.0 s.1 s.2 u v in
     fibrant_presented_over S.0 T.0 m.0 (k .fst) (X.2 a b)
       (compose_eqv (T.0 (k .fst)) (T.2 s.2 u v) (X.2 a b) (k .snd)
-         (next (T.0 s.0) (T.1 s.1) (T.2 s.2) X.0 X.1 X.2 e.0 e.1 e.2 a b))]
+         (bridge_equiv (T.0 s.0) (T.1 s.1) (T.2 s.2) X.0 X.1 X.2 e.0 e.1
+            e.2 a b))]
 
 def fibrant_presented (S : Type) (T : S → Type)
   (m : ClosedLiftPresentation S T) (s : S)

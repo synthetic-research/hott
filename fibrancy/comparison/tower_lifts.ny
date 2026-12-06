@@ -1,17 +1,17 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "reverse_obs"
-import "../foundations/transfer"
-import "../boundary/uniform_local"
+import "../foundations/bridge_equivalence"
+import "backward_specs"
+import "../foundations/fibrancy_transfer"
+import "../boundary/hereditary_inhabitance"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "comparison_tower"
-import "../foundations/inner_contract"
+import "../foundations/inner_contraction"
 import "inner_criterion"
 import "outer_criterion"
-import "total_criterion"
+import "hereditary_criterion"
 import "../boundary/closed_lift_presentation"
 
 {` Two-sided ordinary lift operations on a fixed family. Only one endpoint
@@ -65,8 +65,8 @@ def TowerLiftPair : Type ≔ sig (
   backward : BackwardTowerLifts )
 
 def tower_lifts_to_bisim (d : TowerLiftPair) (A B : Type) (e : Eqv A B)
-  : isBisim (isFibrant A) (isFibrant B) (FibIso A B e)
-  ≔ fib_bisim_from_fibre_fibrancy A B e
+  : isBisim (isFibrant A) (isFibrant B) (FibrancyComparison A B e)
+  ≔ comparison_bisim_from_fibre_fibrancy A B e
       (fr ≔ Af ↦
          forward_presented_fibrant (d .forward)
            (n ≔ zero., s ≔ (A ≔ A, B ≔ B, e ≔ e, Af ≔ Af)),
@@ -96,8 +96,8 @@ def tower_lifts_from_fill (G : Family) (f : AllFillers G)
   : LiftOps (TowerBase G) (TowerFibre G)
   ≔ (right ≔ tower_right_from_fill G f, left ≔ tower_left_from_fill G f)
 
-def tower_lifts_from_bisim (b : FibBisimulation) : TowerLiftPair ≔
-  let f ≔ fillers_from_fib_bisim b in
+def tower_lifts_from_bisim (b : ComparisonBisimulation) : TowerLiftPair ≔
+  let f ≔ fillers_from_comparison_bisim b in
   (forward ≔ tower_lifts_from_fill ForwardFamily (f .forward),
    backward ≔ tower_lifts_from_fill BackwardFamily (f .backward))
 

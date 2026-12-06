@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../comparison/reverse_obs"
-import "../foundations/bridge_iso"
+import "../comparison/backward_specs"
+import "../foundations/bridge_equivalence"
 import "../boundary/uniform_selection"
 import "../boundary/boundary_tower"
 import "../boundary/split_sections"
@@ -75,8 +75,8 @@ def collapse_section_shape (X : Type) : SectionShape DiscreteOutput ≔ (
   state ≔ a ↦ ())
 
 def no_section_right_lift
-  (l : RightAt (SectionFamily DiscreteOutput) (collapse_section_shape Dim)
-         (collapse_section_shape Unit)
+  (l : RightLiftAt (SectionFamily DiscreteOutput)
+         (collapse_section_shape Dim) (collapse_section_shape Unit)
          (rel collapse_section_shape collapse))
   : Empty
   ≔

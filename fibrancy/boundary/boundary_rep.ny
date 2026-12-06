@@ -1,8 +1,8 @@
-import "../comparison/reverse_obs"
+import "../comparison/backward_specs"
 import "../foundations/outer_fragment"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "uniform_local"
+import "../foundations/bridge_equivalence"
+import "hereditary_inhabitance"
 import "uniform_selection"
 import "boundary_tower"
 
@@ -37,7 +37,7 @@ def rep_boundary (G H : Family) (u : Rep G H)
   ≔ (
   base ≔ rep_boundary_base G H u,
   fibre ≔ r ↦
-    next (H .fibre (u .base (r .s0))) (H .fibre (u .base (r .s1)))
+    bridge_equiv (H .fibre (u .base (r .s0))) (H .fibre (u .base (r .s1)))
       (rel (H .fibre) (rel (u .base) (r .s2))) (G .fibre (r .s0))
       (G .fibre (r .s1)) (rel (G .fibre) (r .s2)) (u .fibre (r .s0))
       (u .fibre (r .s1)) (rel (u .fibre) (r .s2)) (r .z0) (r .z1))

@@ -72,7 +72,7 @@ jobs:
       - name: Package private reproduction inputs
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
         run: |
-          tar -czf "$RUNNER_TEMP/narya-iteration-bundle.tar.gz" -C "$GITHUB_WORKSPACE" \
+          tar -czf "$RUNNER_TEMP/reproduction_bundle.tar.gz" -C "$GITHUB_WORKSPACE" \
             fibrancy native obstruction tests.json pins.json verify.py \
             -C "$(dirname "$NARYA")" "$(basename "$NARYA")"
 
@@ -80,8 +80,8 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduction_bundle && github.event.repository.private }}
         uses: actions/upload-artifact@v7
         with:
-          name: narya-iteration-bundle
-          path: ${{ runner.temp }}/narya-iteration-bundle.tar.gz
+          name: reproduction_bundle
+          path: ${{ runner.temp }}/reproduction_bundle.tar.gz
           if-no-files-found: error
           retention-days: 1
 

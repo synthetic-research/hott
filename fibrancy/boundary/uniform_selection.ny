@@ -1,17 +1,18 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../comparison/reverse_obs"
-import "uniform_local"
+import "../foundations/bridge_equivalence"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
 
 {` Contractibility is an internal hereditary-inhabitance criterion. The
 contraction itself, not a finite list of its higher actions, is carried
 through each recursive boundary. `}
-def total_contr (A : Type) (c : Contr A) : Total A ≔ [
+def hereditary_from_contr (A : Type) (c : Contr A) : Hereditary A ≔ [
 | .centre ↦ c .centre
 | .id.p ↦ x y ↦
-    total_contr (A.2 x y) (contr_bridge A.0 A.1 A.2 c.0 c.1 c.2 x y)]
+    hereditary_from_contr (A.2 x y)
+      (contr_bridge A.0 A.1 A.2 c.0 c.1 c.2 x y)]
 
 def ContractibleFamily : Type ≔ sig (
   base : Type,
@@ -72,17 +73,17 @@ def packed_section_path (n : Dim) (F : ContractibleFamily)
   ≔ section_path (pack_family_n n F) (pack_section_n n F s)
       (pack_section_n n F t) x
 
-def packed_total (n : Dim) (F : ContractibleFamily)
+def packed_hereditary (n : Dim) (F : ContractibleFamily)
   (x : (pack_family_n n F) .base)
-  : Total ((pack_family_n n F) .fibre x)
-  ≔ total_contr ((pack_family_n n F) .fibre x)
+  : Hereditary ((pack_family_n n F) .fibre x)
+  ≔ hereditary_from_contr ((pack_family_n n F) .fibre x)
       ((pack_family_n n F) .contraction x)
 
 {` Required sections may be indexed by a different source, e.g. B data
 mapped to the fixed A boundary by an inverse equivalence. `}
-def CellN (n : Dim) (A : Type) : Type ≔ match n [
+def CellAt (n : Dim) (A : Type) : Type ≔ match n [
 | zero. ↦ A
-| suc. k ↦ Cell (CellN k A)]
+| suc. k ↦ Cell (CellAt k A)]
 
 def cell_map (A B : Type) (f : A → B) (x : Cell A) : Cell B ≔ (
   lo ≔ f (x .lo),
@@ -91,14 +92,14 @@ def cell_map (A B : Type) (f : A → B) (x : Cell A) : Cell B ≔ (
 
 def pack_base_n (n : Dim) (A : Type) (F : ContractibleFamily)
   (f : A → F .base)
-  : CellN n A → (pack_family_n n F) .base
+  : CellAt n A → (pack_family_n n F) .base
   ≔ match n [
 | zero. ↦ f
 | suc. k ↦
-    cell_map (CellN k A) ((pack_family_n k F) .base) (pack_base_n k A F f)]
+    cell_map (CellAt k A) ((pack_family_n k F) .base) (pack_base_n k A F f)]
 
 def pack_over_n (n : Dim) (A : Type) (F : ContractibleFamily)
-  (f : A → F .base) (s : (x : A) → F .fibre (f x)) (x : CellN n A)
+  (f : A → F .base) (s : (x : A) → F .fibre (f x)) (x : CellAt n A)
   : (pack_family_n n F) .fibre (pack_base_n n A F f x)
   ≔ match n [
 | zero. ↦ s x
@@ -108,7 +109,7 @@ def pack_over_n (n : Dim) (A : Type) (F : ContractibleFamily)
 
 def packed_over_path (n : Dim) (A : Type) (F : ContractibleFamily)
   (f : A → F .base) (s : (x : A) → F .fibre (f x)) (t : Section F)
-  (x : CellN n A)
+  (x : CellAt n A)
   : eq ((pack_family_n n F) .fibre (pack_base_n n A F f x))
       (pack_over_n n A F f s x)
       (pack_section_n n F t (pack_base_n n A F f x))

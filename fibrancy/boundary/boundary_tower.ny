@@ -1,9 +1,9 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../comparison/reverse_obs"
-import "uniform_local"
+import "../foundations/bridge_equivalence"
+import "../comparison/backward_specs"
+import "hereditary_inhabitance"
 import "uniform_selection"
 
 {` A family and the transformation which adds one arbitrary prescribed
@@ -31,20 +31,23 @@ def boundary_n (n : Dim) (G : Family) : Family ≔ match n [
 def AllFillers (G : Family) : Type
   ≔ (n : Dim) (s : (boundary_n n G) .base) → (boundary_n n G) .fibre s
 
-def AllTotal (G : Family) : Type ≔ (s : G .base) → Total (G .fibre s)
+def AllHereditary (G : Family) : Type
+  ≔ (s : G .base) → Hereditary (G .fibre s)
 
-def boundary_total (G : Family) (t : AllTotal G)
-  : AllTotal (boundary_family G)
+def boundary_hereditary (G : Family) (t : AllHereditary G)
+  : AllHereditary (boundary_family G)
   ≔ r ↦ (rel t (r .s2)) .id (r .z0) (r .z1)
 
-def boundary_total_n (n : Dim) (G : Family) (t : AllTotal G)
-  : AllTotal (boundary_n n G)
+def boundary_hereditary_n (n : Dim) (G : Family) (t : AllHereditary G)
+  : AllHereditary (boundary_n n G)
   ≔ match n [
 | zero. ↦ t
-| suc. k ↦ boundary_total (boundary_n k G) (boundary_total_n k G t)]
+| suc. k ↦
+    boundary_hereditary (boundary_n k G) (boundary_hereditary_n k G t)]
 
-def all_fillers_from_total (G : Family) (t : AllTotal G) : AllFillers G
-  ≔ n s ↦ boundary_total_n n G t s .centre
+def all_fillers_from_hereditary (G : Family) (t : AllHereditary G)
+  : AllFillers G
+  ≔ n s ↦ boundary_hereditary_n n G t s .centre
 
 {` A varying dimension index is not assumed to be definitionally
 constant. Eliminate its bridge by induction on its constructors. `}
@@ -68,7 +71,7 @@ def tower_choose (G : Family) (f : AllFillers G) (s : TowerBase G)
   : TowerFibre G s
   ≔ f (s .n) (s .s)
 
-{` Diagonalize the dimension bridge only, not the mathematical base
+{` Diagonalise the dimension bridge only, not the mathematical base
 or the supplied endpoint witnesses. Those remain arbitrary. `}
 def TowerNext (G : Family) (n0 n1 : Dim) (d : Br Dim n0 n1) : Type
   ≔ (s0 : (boundary_n n0 G) .base) (s1 : (boundary_n n1 G) .base)

@@ -1,8 +1,8 @@
 import "../foundations/outer_fragment"
-import "../foundations/local"
+import "../foundations/dependent_equality"
 import "../foundations/contraction"
-import "../foundations/bridge_iso"
-import "../foundations/transfer"
+import "../foundations/bridge_equivalence"
+import "../foundations/fibrancy_transfer"
 
 {` A local transport-and-lift observation is a dependent pair. The comparison
 records an outer path of its first component and a dependent outer path
@@ -24,7 +24,7 @@ def obs_contract (X : Type) (P : X → Type) (x : X) (u : P x)
     obs_contract_path X P x (z .fst .fst) u (z .fst .snd) (z .snd .fst)
       (z .snd .snd))
 
-{` The exact forward local observation of FibIso, in its bridge dimension. `}
+{` The exact forward local observation of FibrancyComparison, in its bridge dimension. `}
 def local_right (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
@@ -59,14 +59,15 @@ def pi_contr (I : Type) (P : I → Type) (c : (i : I) → Contr (P i))
   centre ≔ i ↦ c i .centre,
   contract ≔ f ↦ ext I P f (i ↦ c i .centre) (i ↦ c i .contract (f i)))
 
-{` Specialise the contraction to the actual observation of an arbitrary bridge of FibIso. `}
+{` Specialise the contraction to the actual observation of an arbitrary bridge of FibrancyComparison. `}
 def observed_right_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (a : A0)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1) (a : A0)
   : eq
       (ObsFibre B1 (b ↦ B2 (e0 .to a) b) (e1 .to (Af2 .trr a))
          (e2 .to (Af2 .liftr a)))
@@ -81,9 +82,10 @@ def observed_left_path (A0 A1 B0 B1 : Type) (A2 : Br Type A0 A1)
   (B2 : Br Type B0 B1) (e0 : Eqv A0 B0) (e1 : Eqv A1 B1)
   (e2 : Br Eqv A2 B2 e0 e1) (Af0 : isFibrant A0) (Af1 : isFibrant A1)
   (Af2 : Br isFibrant A2 Af0 Af1) (Bf0 : isFibrant B0) (Bf1 : isFibrant B1)
-  (Bf2 : Br isFibrant B2 Bf0 Bf1) (w0 : FibIso A0 B0 e0 Af0 Bf0)
-  (w1 : FibIso A1 B1 e1 Af1 Bf1) (w2 : Br FibIso A2 B2 e2 Af2 Bf2 w0 w1)
-  (a : A1)
+  (Bf2 : Br isFibrant B2 Bf0 Bf1)
+  (w0 : FibrancyComparison A0 B0 e0 Af0 Bf0)
+  (w1 : FibrancyComparison A1 B1 e1 Af1 Bf1)
+  (w2 : Br FibrancyComparison A2 B2 e2 Af2 Bf2 w0 w1) (a : A1)
   : eq
       (ObsFibre B0 (b ↦ B2 b (e1 .to a)) (e0 .to (Af2 .trl a))
          (e2 .to (Af2 .liftl a)))
