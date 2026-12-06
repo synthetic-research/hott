@@ -50,6 +50,7 @@ The archived JSON reports and the tagged replay snapshot remain unchanged.
   - [XXXIX-I: Varying dependent families](XXXIX-VARYING-PI.md)
   - [XXXIX-J: Total-context equivalence and presentation paths](XXXIX-PRESENTATION-PATHS.md)
   - [XXXIX-K: Relative gluing and dependent elimination barrier](XXXIX-RELATIVE-GLUE.md)
+  - [XXXIX-L: Transportable local systems and universe obstruction](XXXIX-LOCAL-SYSTEMS.md)
 
 ## Names
 
