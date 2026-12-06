@@ -48,7 +48,7 @@ def fixed_face_transport (A0 A1 : Type) (A2 : Br Type A0 A1)
   (p : eq (A2 a0 a1) u v)
   (z0 : P0 a0) (z1 : P1 a1) (z : P2 u z0 z1)
   : eq (P2 v z0 z1)
-      (rel outer.tr A2 P2 (graph_unbridge A0 A1 A2
+      (rel outer.tr A2 P2 u v (graph_unbridge A0 A1 A2
         a0 a0 a1 a1 rfl. rfl. u v p) z)
       (outer.tr (A2 a0 a1) (t ↦ P2 t z0 z1) u v p z)
   ≔ match p [ rfl. ↦ rfl. ]

@@ -699,3 +699,34 @@ calculation had no reported errors in that job, but the whole
 suite was not accepted. No full verification is claimed. This
 is an import correction, with no change to proof statements or
 expectations. The previous check was still running before push.
+
+## XXXVII-N — stratified universe and size closure
+
+The formatter job 146065853582 of run 47644367644 reported
+one E0704 in outer_graph_equivalence.ny. The higher action
+of outer.tr was supplied the path before the two interior
+endpoint arguments. Supply u and v before graph_unbridge;
+the law and expectation are unchanged. No other error
+was reported, but the whole suite was not accepted and
+the full check was still in progress. 180 cases unchanged.
+
+New [XXXVII-STRATIFIED-UNIVERSE.md](XXXVII-STRATIFIED-UNIVERSE.md)
+develops the concrete small-family code universe, its
+marked relative decoding and size closure for the actual
+external coalgebra functors. The universe is necessarily
+stratified: Narya's own Built-in types documentation says
+that Type contains itself and the theory is inconsistent.
+No consistent model of the unrestricted current universe
+is claimed. The note gives the Hofmann–Streicher split
+classifier, higher relation-code assembly, and smallness
+of j_* via the finite Yoneda splitting, hence smallness
+of the K/Q final-sequence limits. A schematic level audit
+of actual declarations distinguishes the large base from
+small comparison fibres and marks Root's type-valued field
+at the next level. A complete mechanically checked level
+assignment of the dependency closure remains open.
+This is an external argument under inaccessible-universe
+and signature-interpretation assumptions, not an internal
+proof of comparison units, syntactic normalization,
+independence or universe fibrancy. No axiom, hole or
+changed test expectation.

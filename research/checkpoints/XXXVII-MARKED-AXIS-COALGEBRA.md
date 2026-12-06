@@ -814,3 +814,26 @@ can claim a model of the entire fragment. The E0000
 named-square transport anomaly is an implementation
 diagnostic, not a contradiction of the diagonal argument.
 No new axiom or computation rule is introduced.
+
+## 12. XXXVII-N: stratified code universe and size closure
+
+See [XXXVII-STRATIFIED-UNIVERSE.md](XXXVII-STRATIFIED-UNIVERSE.md).
+This note corrects the scope of the semantic construction:
+current Narya's documented Type:Type is inconsistent; the
+proposed model must be level-stratified. It constructs the
+Hofmann–Streicher small-family classifier using actual slice
+presheaves, its split decoding/substitution laws, explicit
+marked higher-code instantiation and a relation-code
+construction with the prescribed endpoint codes. It proves
+smallness of the marked functors using the finite Yoneda
+formula for j_* even over large state bases, and size
+closure of their inverse omega final sequences. It includes
+a declaration-level universe audit of the actual K/Q,
+comparison, tower, interpreter and Root signatures. The
+audit is a proposed level assignment, not elaboration of
+all source or a proof that Type:Type is harmless. The
+complete level-check of the dependency closure and actual
+native signature interpretation remain open. The semantics
+does not derive outer equality coinduction or inner universe
+fibrancy. Negative conversion probes do not require every
+nonconvertible pair to have distinct denotations.
