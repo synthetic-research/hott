@@ -37,7 +37,7 @@ Identities between types built from products, functions and sums behave like the
 Algebraic structure can supply homotopical filling for free, but only on shapes with enough structure.
 
 - **Established.**
-  - *Simplicial objects.* Simplicial groups are Kan complexes, a classical theorem usually attributed to Moore, which we have not checked in the original. Carboni, Kelly and Pedicchio generalise it: a regular category is Mal'tsev if and only if every simplicial object in it is Kan ([Carboni, Kelly and Pedicchio][ckp], as stated by [Duvieusart][duvieusart]). Kan is meant internally: each map from n-simplices to the object of horns is a regular epimorphism. In sets this says that every horn has a filler; it does not choose one.
+  - *Simplicial objects.* Simplicial groups are Kan complexes, a classical theorem usually attributed to Moore, which we have not checked in the original. Carboni, Kelly and Pedicchio generalise it: a regular category is Mal'tsev if and only if every simplicial object in it is Kan ([Carboni, Kelly and Pedicchio][ckp], as stated by [Duvieusart][duvieusart]). Kan is meant internally: each map from n-simplices to the object of horns is a regular epimorphism. In sets this says that every horn has a filler; it does not choose one. Fillers can still be chosen coherently in some cases: simplicial Mal'tsev algebras are *effective* Kan complexes ([van den Berg and Geerligs][van-den-berg-geerligs]), in the sense of [van den Berg and Faber][van-den-berg-faber], who equip a map with a structured collection of chosen lifts.
   - *Cubical objects.* Tonks's theorem assumes connections, extra degeneracies introduced by Brown and Higgins ([Brown and Higgins][brown-higgins]): cubical groups with connections are Kan ([Tonks][tonks]). We know both results through [nLab][nlab-connections], which also notes that cubical groups in general are not Kan. The theorem does not say that a cubical group must have connections to be Kan.
 - **Example.** Without connections the conclusion can fail. Let the n-cubes be ℤⁿ, let both faces in direction i delete the i-th coordinate, and let degeneracies insert 0. This is a cubical abelian group. Every square has equal opposite faces, so an open box whose opposite sides differ has no filler, and there are no connections.
 - **Our observation.** The cubes of Narya's parametric mode have faces, degeneracies and symmetries, but no diagonals or connections ([documentation][narya-param]).
@@ -62,10 +62,64 @@ Local data that agree often enough come from global data, up to an obstruction g
 
 ## Limits, colimits and truncation
 
-Homotopy limits preserve truncation; homotopy colimits need not.
+Homotopy limits preserve truncation at a fixed level; homotopy colimits need not.
 
 - **Established.** n-types are closed under dependent function types, and so under products ([HoTT book][hott-book], section 7.1). Colimits behave differently. The circle is the suspension of the booleans (section 6.5), the homotopy pushout of two points over a two-element set, and its loop space is the integers (section 8.1). The ordinary pushout of those sets is a single point.
-- **Our observation.** The cofree observation construction of [XXXIX-C](checkpoints/XXXIX-PATH-COALGEBRA.md) is a homotopy limit, which is why it cannot generate homotopy beyond the truncation level of its local data. Higher homotopy has to come from inputs that already carry it, or from homotopy colimits. In HOTT an identification of types is a type-valued correspondence, which already carries it, so XXXIX-C constrains the replacement we proposed, not HOTT.
+- **Our observation.** The level must be fixed: a limit of types whose truncation levels are unbounded need not be truncated. In spaces, the product of the Eilenberg–MacLane spaces K(ℤ, n) over all n ≥ 1 has homotopy group ℤ in every positive dimension, although each factor is truncated. The cofree observation construction of [XXXIX-C](checkpoints/XXXIX-PATH-COALGEBRA.md) is a homotopy limit, which is why it cannot generate homotopy beyond the truncation level of its local data. Higher homotopy has to come from inputs that already carry it, or from homotopy colimits, as in the next entry. In HOTT an identification of types is a type-valued correspondence, which already carries it, so XXXIX-C constrains the replacement we proposed, not HOTT.
+
+## Quotients that remember identifications
+
+Quotienting by a groupoid instead of an equivalence relation keeps the identifications as data, and iterated quotients of sets produce every truncated homotopy type.
+
+- **Established.**
+  - *The effective topos.* It is the exact completion of the category of partitioned assemblies ([Robinson and Rosolini][robinson-rosolini]). The construction factors in two steps: assemblies are the regular completion of partitioned assemblies, and the effective topos is the exact completion of assemblies ([Carboni][carboni]). We know both results through [Awodey and Emmenegger][awodey-emmenegger].
+  - *Higher exact completion.* Stefanich develops exact completions of regular ∞-categories, in which the quotients are of groupoid objects rather than of equivalence relations ([Stefanich][stefanich]). The exact completion of an abelian category is the connective half of its bounded derived ∞-category, and its hypercompletion is the connective half of the unbounded one (Theorem 1.0.4). For sheaves of sets on a site, the exact completion consists of the truncated hypercomplete sheaves of spaces, and the hypercompletion of all hypercomplete sheaves of spaces (introduction). An exact (n,1)-category is recovered as the (n−1)-truncated objects of its exact completion (Proposition 2.3.7).
+- **Example.** Regard a group G as a groupoid with one object. Its ordinary quotient is a point, but its homotopy quotient is the classifying space BG, whose loop space is G: the arrows survive as identifications.
+- **Our observation.**
+  - Assemblies are not exact. Give ℕ × Bool its standard realisers, and relate (n, b) to (n, c) for all n, b and c, but let a realiser of the relation between different booleans also carry whether the program with index n halts. This is an equivalence relation of assemblies: reflexivity and symmetry need no halting information, and in transitivity, if the two ends differ, one of the two given relations already carries it. The first projection to ℕ is its quotient, yet the relation is not the kernel pair of that map, because recovering its realisers from the kernel pair would decide the halting problem.
+  - With the one-point site, Stefanich's result says that the exact completion of sets consists of the truncated spaces, and its hypercompletion of all spaces. Quotients alone never reach an untruncated type such as the 2-sphere. In XXXIX-C a limit could not raise the truncation level; here quotients reach every finite level, and only the hypercompletion reaches the rest.
+
+## Changing the logic of a universe
+
+A topos has subtoposes in which more propositions hold, and on the effective topos they are classified by kinds of oracle.
+
+- **Established.**
+  - *Topologies.* A Lawvere–Tierney topology on a topos is an operation j on truth values that preserves truth and conjunction and is idempotent. Its sheaves form a topos, reflective in the original one through a sheafification functor that preserves finite limits ([Mac Lane and Moerdijk][mac-lane-moerdijk], chapter V).
+  - *The effective topos.* Its double-negation topology is the largest non-trivial one ([Hyland][hyland], as stated by [Lee and van Oosten][lee-van-oosten]), and its double-negation sheaves are the sets ([Hyland][hyland], as stated by [Kihara][kihara]). Writing `j_f` for the least topology that forces a function f from ℕ to ℕ to be total, `j_f ≤ j_g` exactly when f is Turing reducible to g ([Hyland][hyland], as stated by Lee and van Oosten, Theorem 3.4). A topology from Pitts's thesis forces every arithmetical subset of ℕ to be decidable, and its subtopos satisfies true arithmetic without being Boolean ([Lee and van Oosten][lee-van-oosten], Theorems 5.18 and 6.3).
+  - *All the topologies.* Kihara describes every topology on the effective topos through reduction games with imperfect information. Bilayer functions are partial multifunctions whose input has a public and a secret part, and their degrees under bilayered Turing reducibility correspond to the topologies (Corollary 3.5, an isomorphism of poset reflections). As an application, no topology is minimal among those strictly above the identity ([Kihara][kihara]).
+  - *Oracle modalities.* Swan formulates Turing reducibility in homotopy type theory through higher modalities, working in cubical type theory, with models in cubical assemblies and a formalisation in Cubical Agda ([Swan][swan-oracle]). An oracle is a map `χ : A → ∇₀B`, where ∇₀ reflects types onto the double-negation sheaves that are sets, and its modality is nullification at the types saying where the values χ(a) are defined. When B is double-negation separated, these types are propositions, and the modality is topological, hence left exact (Theorem 3.17). Section 9 gives non-topological modalities that can change homotopy groups of sufficiently high dimension; Example 9.8, for a non-computable oracle and assuming Church's thesis, shows that the separation hypothesis of Proposition 9.6 is needed.
+- **Our observation.** On directed graphs, the presheaves on two parallel arrows, the double-negation closure of a subgraph adds every edge between its vertices, so the dense subgraphs are those that contain every vertex. A sheaf must therefore have exactly one edge from each vertex to each vertex, itself included, and the double-negation sheaves are equivalent to sets.
+- **Speculation.** Swan's non-topological examples suggest that, for higher types, adding computational power and changing homotopy are not independent.
+
+## Synthetic axioms and univalence
+
+Several synthetic theories each add an axiom of the same form: a canonical map is an isomorphism. Univalence has that form too.
+
+- **Established.**
+  - *Differential geometry.* For a ring R and D = {d : R | d² = 0}, the Kock–Lawvere axiom says that the map `R × R → R^D` sending (a, b) to d ↦ a + bd is an isomorphism. The derivative of f : R → R at x is then the unique f′(x) with f(x + d) = f(x) + d·f′(x) for all d in D ([Kock][kock]).
+  - *Algebraic geometry.* For a finitely presented R-algebra A, Spec A is the set of R-algebra homomorphisms from A to R, and synthetic quasi-coherence says that the map from A to the functions Spec A → R, sending a to φ ↦ φ(a), is an isomorphism of R-algebras (Axiom 2). The other two axioms say that R is a local ring and give Zariski-local choice, and the authors justify all three using a cubical model of homotopy type theory ([Cherubini, Coquand and Hutzler][sag]).
+  - *Stone duality.* For a countably presented Boolean algebra B, Sp(B) is the set of Boolean morphisms from B to 2, and the first of four axioms says that the evaluation map from B to the maps Sp(B) → 2 is an isomorphism. The axioms prove Markov's principle, LLPO and the negation of WLPO, and every map from the unit interval to itself is continuous in the ε–δ sense ([Cherubini, Coquand, Geerligs and Moeneclaey][ssd]).
+  - *Univalence.* The canonical map from identifications `A = B` to equivalences `A ≃ B` is an equivalence ([HoTT book][hott-book], section 2.10).
+  - *Constructive models.* Bezem, Coquand and Huber modelled type theory in cubical sets, with a universe in which equivalences give equalities, in a constructive metalogic, as a step towards a computational interpretation of univalence ([Bezem, Coquand and Huber][bch]). Cubical type theory, in which univalence is provable, is based on a cubical-set model ([Cohen, Coquand, Huber and Mörtberg][cchm]). Coquand, Höfer and Sattler now build constructive higher sheaf models, including models of synthetic algebraic geometry and synthetic Stone duality ([Coquand, Höfer and Sattler][chs]).
+- **Our observation.** Synthetic quasi-coherence implies the Kock–Lawvere axiom: D is Spec of R[t]/(t²), so the functions D → R are the elements a + bt of that algebra, each written uniquely. All four axioms say that a canonical comparison map is invertible, and each is postulated in the theory that uses it, so a closed term built with one need not compute. For univalence, computation came after a constructive model, and the model that justifies synthetic algebraic geometry is cubical too.
+- **Speculation.** Whether the synthetic axioms can be given computational rules, as univalence was in cubical type theory, and whether that would again need an interval, we do not know.
+
+## Realisability and univalence
+
+Realisability builds a universe in which every function on the natural numbers is computable. Univalent universes have been built inside it using an interval; constructions without one are recent and partial.
+
+- **Established.**
+  - Church's thesis, that every function from ℕ to ℕ is computable, holds in the internal logic of Hyland's effective topos ([Hyland][hyland], as stated by [Swan and Uemura][swan-uemura]).
+  - Uemura built a model of cubical type theory with a univalent and impredicative universe in cubical assemblies, the cubical objects in assemblies, and showed that this universe does not satisfy a form of propositional resizing ([Uemura][uemura]). Church's thesis fails in that interpretation of cubical type theory, although it holds in the internal logic, but it is consistent with univalent type theory: it holds in a reflective subuniverse ([Swan and Uemura][swan-uemura]). Swan and Uemura name cubical assemblies as one possible definition of an (∞,1)-effective topos.
+  - Awodey and Emmenegger propose a candidate effective 2-topos built from coherent groupoids in presheaves on partitioned assemblies, whose fibrant objects are stacks. Its fibrant 0-types form a category equivalent to the effective topos (Corollary 20 of the arXiv version). Π-types and a univalent universe of 0-types are expected but not proved, the universe in work in progress with Anel and Barton ([Awodey and Emmenegger][awodey-emmenegger]).
+  - Hofmann and Streicher's groupoid interpretation, which inspired homotopy type theory, had already considered "universe extensionality", a special case of univalence ([HoTT book][hott-book], introduction).
+  - Maruyama's recent preprints, not yet refereed, claim the following.
+    - A higher tripos-to-topos construction yields elementary ∞-toposes with bounded hierarchies of univalent universes. With strongly inaccessible size bounds, Kleene assemblies give a cumulative hierarchy of univalent universes whose 0-types form the effective topos ([Maruyama][maruyama-triposes]).
+    - Realisability ∞-toposes of the form `Sh_j(Ex_∞ C)/B` are bounded: each object has a finite truncation level, depending on the object. In function realisability, as a map from Baire space into a univalent classifier `U_n` varies (n ≥ 2), the sets of inputs at which it admits a global path from the assigned code to the terminal code are exactly the `G_δ` subsets of Baire space. The effective topos is the category of 0-types of infinitely many pairwise inequivalent realisability ∞-toposes, slices distinguished by cohomology even when their bases have equivalent spaces of global points ([Maruyama][maruyama-realisability]).
+- **Our observation.**
+  - That different ∞-toposes share their 0-types is to be expected. Spaces with an action of the circle, the slice of spaces over BS¹ = K(ℤ, 2), form an ∞-topos whose 0-types are just sets, since a connected group acts trivially on a set. Yet it is not equivalent to spaces: every space is a colimit of copies of the point, but the circle acting freely on itself is not a colimit of copies of the terminal object. Maruyama's examples are slices of the same kind, over Eilenberg–MacLane objects; what is new is that the bases have equivalent spaces of global points.
+  - In the groupoid constructions, identity in a quotient is given by data, the arrows of a groupoid, not by maps out of an interval. Above dimension one, a groupoid object in an ∞-category is a simplicial object satisfying conditions, so shapes return in the presentation.
+- **Speculation.** Cubical type theory followed a constructive cubical model (previous entry). A constructive model of univalent universes in every dimension without an interval might be the corresponding starting point for a type theory without one. The groupoid constructions reach dimension one and Maruyama's claimed ones are bounded, so none yet covers an untruncated type such as the 2-sphere.
 
 [simpson]: https://arxiv.org/abs/math/9810059
 [joyal-kock]: https://arxiv.org/abs/math/0602084
@@ -81,6 +135,8 @@ Homotopy limits preserve truncation; homotopy colimits need not.
 [ilik]: https://arxiv.org/abs/1401.2567
 [ckp]: https://doi.org/10.1007/BF00872942
 [duvieusart]: https://arxiv.org/abs/1911.08986
+[van-den-berg-geerligs]: https://arxiv.org/abs/2402.10568
+[van-den-berg-faber]: https://arxiv.org/abs/2009.12670
 [brown-higgins]: https://doi.org/10.1016/0022-4049(81)90018-9
 [tonks]: https://doi.org/10.1016/0022-4049(92)90136-4
 [nlab-connections]: https://ncatlab.org/nlab/show/connection+on+a+cubical+set
@@ -88,3 +144,22 @@ Homotopy limits preserve truncation; homotopy colimits need not.
 [gkk]: https://arxiv.org/abs/1404.1525
 [dikstein-dinur]: https://arxiv.org/abs/2308.09582
 [narya-param]: https://github.com/gwaithimirdain/narya/blob/900e3a04910c3abcc1fd84d68b1f447d6572acdb/docs/source/parametricity.rst
+[robinson-rosolini]: https://doi.org/10.2307/2274658
+[carboni]: https://doi.org/10.1016/0022-4049(94)00103-P
+[awodey-emmenegger]: https://arxiv.org/abs/2503.24279
+[stefanich]: https://arxiv.org/abs/2310.12925
+[mac-lane-moerdijk]: https://doi.org/10.1007/978-1-4612-0927-0
+[hyland]: https://doi.org/10.1016/S0049-237X(09)70129-6
+[lee-van-oosten]: https://arxiv.org/abs/1201.2571
+[kihara]: https://arxiv.org/abs/2106.03061
+[swan-oracle]: https://arxiv.org/abs/2406.05818
+[kock]: https://doi.org/10.1017/CBO9780511550812
+[sag]: https://arxiv.org/abs/2307.00073
+[ssd]: https://arxiv.org/abs/2412.03203
+[bch]: https://doi.org/10.4230/LIPIcs.TYPES.2013.107
+[cchm]: https://arxiv.org/abs/1611.02108
+[chs]: https://arxiv.org/abs/2605.15126
+[swan-uemura]: https://arxiv.org/abs/1905.03014
+[uemura]: https://arxiv.org/abs/1803.06649
+[maruyama-triposes]: https://arxiv.org/abs/2610.27163
+[maruyama-realisability]: https://arxiv.org/abs/2611.29832
