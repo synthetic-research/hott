@@ -172,6 +172,33 @@ These remain open, and none is being pursued while the research is suspended.
 
 ## Provenance
 
-Exact revisions and CI identifiers are in [pins.json](pins.json). Native univalence and J declarations are derived from [Narya's pinned HOTT tests](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb/test/black/hott.t). The outer equality fragment and specialised comparison signatures originate in [Shulman's fibrancy development](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); the exact original indexed comparison is in bisim.ny. The remaining source is our standalone reconstruction. No upstream repository has been modified.
+Exact revisions and CI identifiers are in [pins.json](pins.json). Native univalence and J declarations are derived from [Narya's pinned HOTT tests](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb/test/black/hott.t). The outer equality fragment and specialised comparison signatures originate in [Shulman's fibrancy development](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); the exact original indexed comparison is in bisim.ny. [Licence](#licence) lists the files that contain upstream code and the terms that apply to them; the rest is our standalone reconstruction. No upstream repository has been modified.
 
 The tagged checkpoint-xv-import snapshot retains the original names and sources on which the archived reports ran. Current names follow the conventions under [Glossary](#glossary), and upstream names are retained where appropriate. The development is not a publication-priority claim.
+
+## Licence
+
+The repository has no licence of its own. Some of its Narya sources contain code from two upstream repositories, whose terms differ. The files below were added, and adapted where stated, on 2026-12-06.
+
+**Narya, under GPL-3.0-or-later.** These files contain code from [Narya at the pinned revision](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb), which is distributed under the GNU General Public License, version 3 or later. They are distributed under the same licence, whose text is in [LICENSES/GPL-3.0-or-later.txt](LICENSES/GPL-3.0-or-later.txt).
+
+| Files | Narya source | Use |
+| --- | --- | --- |
+| `native/tests/univalence.ny` | `test/black/hott.t/univalence.ny` | unmodified copy |
+| `native/tests/J_core.ny`, `J_typal.ny`, `J_strict.ny` | `test/black/hott.t/J.ny` | declarations extracted and modified |
+| `native/tests/native_beta.ny`, `native_beta_reverse.ny`, `bad_beta.ny` | `test/black/hott.t/univalence.ny` | imported; `native_beta.ny` also adapts part of it |
+| `fibrancy/foundations/outer_fragment.ny`, `native/tests/outer_fragment.ny`, `obstruction/tests/outer_fragment.ny` | `test/black/hct-hott.t/bookhott.ny` | adapted from the fibrancy repository's `bookhott.ny`, whose text Narya also distributes |
+| `fibrancy/foundations/bridge_equivalence.ny` | `test/black/hct-hott.t/bookhott.ny` | `Eqv` |
+| `fibrancy/foundations/fibrancy_transfer.ny`, `fibrancy/comparison/abstract_forward_transfer.ny` | `test/black/hct-hott.t/hott_bookhott.ny` | `BridgeEquivInterface`, `forward_transfer` and `forward_transfer_with_bridge_equiv`, adapted |
+| `fibrancy/comparison/outer_criterion.ny`, `obstruction/tests/hereditary.ny` | `lib/hott/visible.ny` | `isBisim` |
+
+A file that imports one of these forms a combined work with it, which can be distributed only under GPL-3.0-or-later. Every Narya source here is one of these files or imports one, directly or indirectly, so each is distributed as such a combined work.
+
+**Shulman's fibrancy repository, without a licence.** These files contain code adapted from the [fibrancy repository at df1f925](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689), which states no licence:
+
+| Files | fibrancy source | Definitions that adapt it |
+| --- | --- | --- |
+| `fibrancy/foundations/fibrancy_transfer.ny` | `bisim.ny` | `FibrancyComparisonWithBridgeEquiv` |
+| `obstruction/tests/indexed.ny` | `bisim.ny` | `𝕄`, `𝕄_spec`, `𝕄_spec_corr`, `corr_𝕄_spec`, `𝕄_spec_isBisim`, `IndexedBisimulationPrinciple`, `IndexedForwardLifting` |
+
+Shorter passages of `bisim.ny`, `univ.ny` and `sfib_eq_lemmas.ny` also appear in `fibrancy/comparison/abstract_forward_transfer.ny`, `abstract_backward_transfer.ny`, `backward_transfer.ny` and `fibrancy/foundations/inverse.ny`. No licence covers this material, so this repository cannot license it, and settling its terms needs its authors' permission. Of the 171 files in `fibrancy/`, 158 import `fibrancy_transfer.ny` directly or indirectly, and 3 of the 10 in `obstruction/` import `indexed.ny`.
