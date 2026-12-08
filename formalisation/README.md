@@ -48,3 +48,7 @@ See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the init
 ## Dependent sections and type-former provenance
 
 [Dependent sections audit](DEPENDENT-SECTIONS.md) compares the local Π/Σ fibrancy constructions with pinned upstream `𝕗Π` and `𝕗Σ`, and traces ordinary/weak compatible sections, hereditary slices, and the generic section lift. The closure statements reproduce established mathematics; the fixed-state interpreters are alternative proof architectures. Local comparison-specific results have no identified exact upstream counterpart in the passages inspected; novelty remains unestablished. No fresh checker run or proof-source changes.
+
+## Observation and obstruction audit
+
+[Observations and reconstruction](OBSERVATIONS.md) distinguishes full one-step fillers, projected successors, the proved observation retraction, the unresolved reverse eta laws and recursive observational equality. [Counterexample ledger](OBSTRUCTIONS.md) records eight inspected generic obstruction modules and exact non-implications, including section lifting, fixed-endpoint transport and symbolic certificates. These are source-level audits, not fresh verification or a refutation of specialised comparison fibrancy. No proof sources changed.
