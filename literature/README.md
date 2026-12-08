@@ -133,3 +133,14 @@ Track B (universe-level algebra and constraints) is the next distinct reading su
 - [Comparison](universe-level-comparison.md): level entailment, inference, cumulativity and independent identity metatheory.
 
 Next Track C: dependent realizability and interaction. For subsequent universe follow-up, see 2026 GAT presentation, impredicative imax canonical forms and universe-polymorphic elaboration. No proof increment.
+
+## Track C — Computational meaning and interaction (9 December 2026)
+
+- [Martin-Löf 1982](meaning-explanations-1982.md): canonical values, equality, hypothetical judgement.
+- [Krivine 2005 lecture revision](classical-realizability-2005.md): saturated poles, stack semantics, adequation.
+- [Girard 2001](ludics-2001.md): selected orthogonality, separation and incarnation proofs.
+- [Dependent games 2015 and Yamada 2017](dependent-games.md): identity via intersections versus selected isomorphisms; revised Yamada PDF refutes univalence, contrary to earlier abstract.
+- [Cubical assemblies](cubical-assemblies-2022.md): nullification and consistency with Church's thesis.
+- [Comparative synthesis](interaction-comparison.md): computational meaning, interaction and higher identity are distinct obligations.
+
+Next documentary priority: formalisation verification and remaining upstream comparison audit, rather than another broad bibliography expansion. No research increment.

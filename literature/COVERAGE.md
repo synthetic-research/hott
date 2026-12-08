@@ -15,7 +15,7 @@ Scope: review of the existing literature index, Shulman programme, recorded sour
 | Higher inductives / coinduction | Selected semantic HIT theorem, displayed coinduction, idempotents | Native positivity/productivity and computational rules |
 | Globular coherence / rewriting | Selected CaTT rules, 2024 model theorem, internal opetopic groupoids, strict units and associativity | Brunerie/van den Berg–Garner/Lumsdaine; full rewriting proof audits; computational dependent identity not obtained |
 | Intensional identity and foundational alternatives | Selected comparisons throughout; Book HoTT not systematically reread | Source-faithful identity/transport rules, elimination, explicit alternative calculi |
-| Realizability / interaction | CHTT meaning explanations; prior transcendental syntax research linked | Classical realizability, proof-theoretic interaction, dependent realizability; do not conflate CHTT with Girard |
+| Realizability / interaction | CHTT, Martin-Löf meaning, Krivine adequation, ludics separation/incarnation, dependent games, cubical assemblies | Direct dependent realizability models, interaction-based dependent identity, exact connection to prior transcendental syntax records |
 
 ## Evidence discipline
 
@@ -41,3 +41,7 @@ Documentation only. No proof-source changes or research restart.
 ## Track B follow-up
 
 [Universe-level comparison](universe-level-comparison.md) separates constraint satisfiability, entailment, solving, bidirectional type checking and cumulativity. Selected metatheorems studied, no native HOTT rule or level assignment proved. Next Track C: dependent realizability and interaction, then verify the formalisation evidence if a checkout and pinned compiler are available. No new research increment.
+
+## Track C follow-up
+
+[Interaction comparison](interaction-comparison.md) covers selected primary passages, including a version-sensitive correction to Yamada's univalence claim. None of the inspected interaction models constructs full computational univalent identity intrinsically. Next consolidate formalisation verification and exact upstream comparison obligations; the original research remains suspended. No new proof increment.
