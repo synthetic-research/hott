@@ -1,0 +1,34 @@
+# Literature
+
+This index is a map of the evidence, not a claim that the listed literature has been mastered. Read beyond the current candidate theory. Existing [exploratory notes](../research/READING.md) remain intact. See [the mathematical inventory](../research/RESULTS.md) and [formalisation map](../formalisation/README.md).
+
+## Recording rules
+
+Record primary source and version; exact sections inspected; primitives and judgement forms; mathematical claims with hypotheses; proof mechanism; limits and open problems; dependencies; links to any actual formalisation. Separate author claims, our reconstruction and conjecture. Do not infer global impossibility from an unsuccessful construction. Do not infer computation from a model or compiler acceptance.
+
+Reading coverage and proof evidence are independent. Reading status is identified, surveyed (abstract/introduction), studied (named mathematical sections), reconstructed (argument reproduced), or formalised (named checked result). A status applies to the specified result or section, never automatically to the whole publication. Prior citations are evidence of a reference, not proof of reading. Record negative results with their precise domain. A new paper need not yield an application to HOTT.
+
+## Initial primary-source records
+
+| Source | Coverage of this audit | Concepts |
+| --- | --- | --- |
+| [Altenkirch–Kaposi, TYPES 2015 (published 2018)](altenkirch-kaposi-2018.md) | Surveyed: publisher abstract | Emergent geometry, parametricity, univalence |
+| [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected introduction, §5.4 and §6; not full proof reconstruction | Parametricity, canonicity, fibrancy |
+| [Bocquet, strict Rezk completions](bocquet-2023.md) | Surveyed: abstract and introduction | Homotopy canonicity, coherence |
+
+## Reading queue (not a research mandate)
+
+| Area | Primary sources to examine | Question to clarify |
+| --- | --- | --- |
+| Intensional identity | [HoTT book](https://homotopytypetheory.org/book/), §§1.12, 2.1, 2.10, 4 | J, transport, equivalence and univalence; strict vs typal computation |
+| Observational equality | [Altenkirch–McBride–Swierstra 2007](https://doi.org/10.1145/1292597.1292608); [Towards HOTT, TYPES 2022](https://types22.inria.fr/files/2022/06/TYPES_2022_paper_37.pdf) | Which equality and transport rules are primitive? |
+| Pre-cubical computation | [Licata–Harper 2012](https://doi.org/10.1145/2103621.2103697) | Scope of Boolean canonicity and dimension restriction |
+| Parametricity | POPL 2024 §§2–5; [Multimodal Dependent Type Theory](https://doi.org/10.46298/lmcs-17(3:11)2021); [Normalization for Multimodal Type Theory](https://arxiv.org/abs/2301.11842) | Local/global syntax, gluing, modality-indexed normalization |
+| HOTT | [Pinned Narya](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb); [pinned fibrancy](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); [retrospective](../research/RETROSPECTIVE.md) | Exact native rules versus internal interpretations; weak versus strong fibrancy |
+| Cubical computation | [CCHM](https://arxiv.org/abs/1611.02108), [Huber](https://arxiv.org/abs/1607.04156), [Sterling–Angiuli](https://arxiv.org/abs/2101.11479) | Which rules are essential to computation and normalization? Track variants separately. |
+| Geometry and models | [Equivariant cartesian cubical sets](https://arxiv.org/abs/2406.18497); simplicial models and algebraic fibrations (bibliography to develop) | Semantic fibrancy versus syntactic computation |
+| Universes and coherence | [Lumsdaine–Warren](https://arxiv.org/abs/1411.1736), [Shulman](https://arxiv.org/abs/1904.07004), [Bocquet](https://arxiv.org/abs/2311.05849) | Stable substitution, classifiers, strictification, saturation |
+| Globular coherence | [CaTT](https://arxiv.org/abs/1706.02866), [Types Are Internal ∞-Groupoids](https://arxiv.org/abs/2105.00024), [Strictly Unital ∞-Categories](https://arxiv.org/abs/2007.08307) | Explicit higher coherence; distinction between coherence syntax and computational univalence |
+| Realizability and interaction | [Earlier transcendental syntax research](https://github.com/synthetic-research/transcendental-syntax); primary bibliography to develop | What logical structure is reconstructed from computation, and what is assumed? |
+
+The queue is not exhaustive, and is not an instruction to pursue a candidate calculus. Expand through primary-source bibliographies and record coverage. Do not mark a row as read merely because it appears here.

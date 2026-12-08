@@ -2,6 +2,15 @@
 
 A formal investigation of computational univalent dependent type theory, or computational homotopy type theory (HoTT). Its objective is a computational formulation of HoTT in which identity and univalence have intrinsic computational rules, without a separately postulated interval or geometric shapes as the fundamental representation of identity. Its candidate theory is higher observational type theory (HOTT), as implemented in Narya. This is a research development, not a completed proof assistant, a proof of consistency, or a claim that a particular geometric model is the final foundation.
 
+## Study and evidence index
+
+- [Literature](literature/README.md): primary-source records, reading scope and queue.
+- [Concepts](concepts/README.md): cross-theory mathematical distinctions.
+- [Formalisation map](formalisation/README.md): existing developments and manifest inventory, without moving sources.
+- [Results and limits](research/RESULTS.md): claim-level evidence and unresolved obligations.
+
+These are documentary consolidation, not resumption of the suspended research.
+
 ## Principal mathematical result
 
 The [fibrancy development](fibrancy/README.md) establishes **mutual derivability** between the internal one-sided comparison lifting criterion and the specialised higher bisimulation statement:

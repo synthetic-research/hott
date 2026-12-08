@@ -1,0 +1,30 @@
+# Formalisation map
+
+This is a navigation layer, not a physical migration. Snapshot: [23a49eb33af5](https://github.com/synthetic-research/hott/tree/23a49eb33af549a73ba7a787748f8f684e492129cce94215b0a87903d1f84174). No checked source is renamed or removed. Preserve historical checkpoints and replay paths. See [manifest inventory](INVENTORY.md), [mathematical results](../research/RESULTS.md) and [literature](../literature/README.md).
+
+## Mathematical ownership
+
+| Existing development | Responsibility | Evidence boundary |
+| --- | --- | --- |
+| [native](../native/README.md) | Upstream native HOTT computation and conversion probes | Pinned compiler acceptance/rejection, not a general metatheory |
+| [obstruction](../obstruction/TECHNICAL-NOTE.md) | Indexed M-type comparison and modal counterexample | Specific proposed signature; crisp modal refutation, not nonmodal impossibility |
+| [fibrancy/foundations](../fibrancy/foundations/) | Outer/inner equality, equivalence, contraction, transfer | Narya mathematical infrastructure |
+| [fibrancy/boundary](../fibrancy/boundary/) | Relative boundary, hereditary inhabitance, sections, fixed-signature interpretation | Generic and conditional constructions |
+| [fibrancy/comparison](../fibrancy/comparison/) | Specialised comparison families and their criteria | Conditional reductions, not unconditional universe fibrancy |
+| [fibrancy/examples](../fibrancy/examples/) | Explicit fillers and computational calibrations | Finite-dimensional examples |
+| [fibrancy/obstructions](../fibrancy/obstructions/) | Counterexamples to precise generic principles | Do not extend refutation to specialised families without proof |
+| [fibrancy/tests](../fibrancy/tests/) | Conversion and regression probes | Expected outcomes in manifest, not independent proofs of impossibility |
+| [agda](../agda/README.md) | Baseline Cubical Agda probes | Prepared, not executed in repository records |
+| [checkpoint scripts](../research/checkpoints/README.md) | External constructions, finite experiments and historical record | Not Narya proofs |
+
+The central reading path is in [fibrancy/README.md](../fibrancy/README.md). Its [dependency audit](../fibrancy/DEPENDENCIES.md) records an earlier 35-module closure; do not treat historical counts as a fresh audit. The actual entry point imports the foundations, boundary tower/representation, comparison tower and tower lifts. The next consolidation task is to regenerate the complete current import graph and identify stable public mathematical declarations versus auxiliary proof modules; reachability is not logical necessity. There is no reason to delete an alternative merely because it is not in the principal closure.
+
+## Current verification inventory
+
+| Suite | Expected accept | Expected reject | Total |
+| --- | ---: | ---: | ---: |
+| native | 8 | 2 | 10 |
+| obstruction | 9 | 1 | 10 |
+| fibrancy | 163 | 8 | 171 |
+
+Counts are from tests.json, not executed checks or counts of theorems. The tree/manifest reconciliation finds 0 unregistered Narya source paths and 0 manifest paths absent from the tree. All tracked .ny paths reconcile with the manifest. Three Agda files are outside this manifest. The pinned verification command remains unchanged.
