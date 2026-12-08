@@ -52,3 +52,7 @@ See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the init
 ## Observation and obstruction audit
 
 [Observations and reconstruction](OBSERVATIONS.md) distinguishes full one-step fillers, projected successors, the proved observation retraction, the unresolved reverse eta laws and recursive observational equality. [Counterexample ledger](OBSTRUCTIONS.md) records eight inspected generic obstruction modules and exact non-implications, including section lifting, fixed-endpoint transport and symbolic certificates. These are source-level audits, not fresh verification or a refutation of specialised comparison fibrancy. No proof sources changed.
+
+## Remaining obstruction probes and upstream universes
+
+The [counterexample ledger](OBSTRUCTIONS.md) now covers all 13 modules of fibrancy/obstructions, separating positive marked-axis probes from refutations. [Native and internal universe audit](UNIVERSES.md) separates archived native conversion tests, the unfinished weak universe, the strong universe under axioms, and our conditional comparison mathematics. The separate indexed M-type suite still needs a declaration-by-declaration source audit. No fresh executions or proof changes.
