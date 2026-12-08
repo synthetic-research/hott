@@ -51,3 +51,13 @@ These are not edges in a single dependency proof. In particular none establishes
 ## Next consolidation
 
 Regenerate the import graph, then assign declaration-level provenance with explicit source links, assumptions, theorem statements and test evidence. Do not count a source as formalised merely because an analogous local definition exists. Consider source-faithful reconstruction of small standalone results only after the owner approves a bounded mathematical increment. Remaining literature gaps include multimodal semantics, Rezk completion, universe-level ordering, the remainder of the papers above, and non-Shulman approaches in the [general reading queue](../literature/README.md). No research restart or new mathematical claim is authorised by this document.
+
+## Multimodal and level-ordering results (9 December 2026)
+
+| Source | Hypothesis | Output |
+| --- | --- | --- |
+| [MTT](../literature/multimodal-dependent-2021.md), Thms. 10.4–5 | Adjunction mode theory | Preservation of Boolean and identity types by left adjoint modality, via crisp induction |
+| [MATT](../literature/shulman/multimodal-adjoint-2023.md), Lemma 4.9, Thm. 6.3 | Small mode theory, limit preservation, LCC, indicated right adjoints | Context locks in enlarged diagram and extensional MATT model |
+| [Directed plump ordering](../literature/shulman/directed-plump-2022.md), (3*4–5) | W-types, coproduct-closed container or list completion | Well-founded strict order compatible with preorder and nonempty finite joins |
+
+Neither MTT nor MATT establishes the forward interpretation of the local nonmodal higher-codata calculus into Narya's modal extension. The directed plump ordering supplies level-order structure, not stratified HOTT syntax or decidable conversion. These are independent mathematical subjects.

@@ -38,7 +38,7 @@ All entries below are identified for detailed reading unless a separate record s
 | [Univalence for inverse EI diagrams](inverse-ei-2017.md), 2017 | Selected §§3, 6–7 studied: indexed matching and gluing |
 | [All (∞,1)-toposes have strict univalent universes](strict-univalent-universes-2019.md), 2019 preprint | Selected theorem/proof study: fibred structures, extension, univalence and coherence; [§§7–8 cobar follow-up](cobar-2019.md) |
 | Gratzer–Shulman–Sterling, [Strict universes for Grothendieck topoi](realignment-2024.md), 2024 preprint | Selected §§1, 4–5 studied: realignment and cumulative hierarchies |
-| Gratzer–Shulman–Sterling, [The directed plump ordering](https://arxiv.org/abs/2202.07329) | Universe-level ordering |
+| Gratzer–Shulman–Sterling, [The directed plump ordering](directed-plump-2022.md) | §§1–3 studied; well-founded preorder with joins, not a universe hierarchy theorem |
 | Lumsdaine–Shulman, [Semantics of higher inductive types](higher-inductive-types-2020.md), 2020 | Selected §§1–2, 11–12 studied: cell monads, typal initiality and stability |
 | [Idempotents in intensional type theory](idempotents-2016.md), 2016 | Selected §§4–9 studied: splitting, preservation of coherence, small fully coherent type |
 
@@ -49,7 +49,7 @@ All entries below are identified for detailed reading unless a separate record s
 | Riehl–Shulman, [A type theory for synthetic ∞-categories](synthetic-infinity-categories-2017.md), 2017 | Selected §§1, 4–5, 8–10 and Appendix A studied (corrected v5): directed composition, covariance and dependent Yoneda |
 | Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](displayed-type-theory.md), 2025 | Selected rule/proof study of the 2024 preprint: displayed corecursor and its semantics |
 | Rijke–Shulman–Spitters, [Modalities in homotopy type theory](modalities-2020.md), 2020 | Selected §§1–3: reflection, elimination, factorization and lex conditions |
-| [Semantics of multimodal adjoint type theory](https://arxiv.org/abs/2303.02572) | Substitution, modes, adjunctions and the substrate behind modal constructions |
+| [Semantics of multimodal adjoint type theory](multimodal-adjoint-2023.md) | Selected §§4–6 studied: co-dextrification, local universes, extensional semantics; [MTT syntax and crisp induction](../multimodal-dependent-2021.md) |
 | Booij–Escardó–Lumsdaine–Shulman, [Parametricity, automorphisms of the universe, and excluded middle](https://arxiv.org/abs/1701.05617) | Universe automorphisms and limits of parametric reasoning |
 | Ahrens–Kapulkin–Shulman, [Univalent categories and the Rezk completion](https://arxiv.org/abs/1303.0584), 2015 | Saturation, equivalence and completion |
 | Ahrens–North–Shulman–Tsementzis, [A Higher Structure Identity Principle](https://arxiv.org/abs/2004.06572), 2020 (abstract surveyed); [The Univalence Principle](univalence-principle-2022.md), v3 | Selected Chs. 5–6, 16–17: indiscernibility and structural equivalence |
