@@ -39,14 +39,14 @@ All entries below are identified for detailed reading unless a separate record s
 | [All (∞,1)-toposes have strict univalent universes](strict-univalent-universes-2019.md), 2019 preprint | Selected theorem/proof study: fibred structures, extension, univalence and coherence; [§§7–8 cobar follow-up](cobar-2019.md) |
 | Gratzer–Shulman–Sterling, [Strict universes for Grothendieck topoi](realignment-2024.md), 2024 preprint | Selected §§1, 4–5 studied: realignment and cumulative hierarchies |
 | Gratzer–Shulman–Sterling, [The directed plump ordering](https://arxiv.org/abs/2202.07329) | Universe-level ordering |
-| Lumsdaine–Shulman, [Semantics of higher inductive types](https://arxiv.org/abs/1705.07088), 2020 | Higher constructors, stability and semantic existence |
+| Lumsdaine–Shulman, [Semantics of higher inductive types](higher-inductive-types-2020.md), 2020 | Selected §§1–2, 11–12 studied: cell monads, typal initiality and stability |
 | [Idempotents in intensional type theory](idempotents-2016.md), 2016 | Selected §§4–9 studied: splitting, preservation of coherence, small fully coherent type |
 
 ## Third: higher structure, identity and modalities
 
 | Work | Why study it |
 | --- | --- |
-| Riehl–Shulman, [A type theory for synthetic ∞-categories](https://arxiv.org/abs/1705.07442), 2017 | How shapes, extension types and directed structure are used; compare rather than adopt |
+| Riehl–Shulman, [A type theory for synthetic ∞-categories](synthetic-infinity-categories-2017.md), 2017 | Selected §§1, 4–5, 8–10 and Appendix A studied (corrected v5): directed composition, covariance and dependent Yoneda |
 | Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](displayed-type-theory.md), 2025 | Selected rule/proof study of the 2024 preprint: displayed corecursor and its semantics |
 | Rijke–Shulman–Spitters, [Modalities in homotopy type theory](https://arxiv.org/abs/1706.07526), 2020 | Reflective subuniverses and the structure of modalities |
 | [Semantics of multimodal adjoint type theory](https://arxiv.org/abs/2303.02572) | Substitution, modes, adjunctions and the substrate behind modal constructions |
