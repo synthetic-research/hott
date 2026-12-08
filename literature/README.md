@@ -36,7 +36,7 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | Pre-cubical computation | [Licata–Harper 2012](licata-harper-2012.md) | Scope of Boolean canonicity and dimension restriction |
 | Parametricity | POPL 2024 §§2–5; [Multimodal Dependent Type Theory](multimodal-dependent-2021.md); [Normalization for Multimodal Type Theory](normalization-mtt-2026.md) | Local/global syntax, gluing, modality-indexed normalization |
 | HOTT | [Pinned Narya](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb); [pinned fibrancy](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); [retrospective](../research/RETROSPECTIVE.md) | Exact native rules versus internal interpretations; weak versus strong fibrancy |
-| Cubical computation | [CCHM](https://arxiv.org/abs/1611.02108), [Huber](https://arxiv.org/abs/1607.04156), [Sterling–Angiuli](https://arxiv.org/abs/2101.11479) | Which rules are essential to computation and normalization? Track variants separately. |
+| Cubical computation | [CCHM](cchm-2018.md), [Huber](huber-canonicity-2019.md), [Sterling–Angiuli](cubical-normalization-2021.md), [Computational higher type theory III](chtt-iii-2017.md) | Which rules are essential to computation and normalization? Track variants separately. |
 | Geometry and models | [Equivariant cartesian cubical sets](https://arxiv.org/abs/2406.18497); simplicial models and algebraic fibrations (bibliography to develop) | Semantic fibrancy versus syntactic computation |
 | Universes and coherence | [Lumsdaine–Warren](https://arxiv.org/abs/1411.1736), [Shulman](https://arxiv.org/abs/1904.07004), [Bocquet](https://arxiv.org/abs/2311.05849) | Stable substitution, classifiers, strictification, saturation |
 | Globular coherence | [CaTT](https://arxiv.org/abs/1706.02866), [Types Are Internal ∞-Groupoids](https://arxiv.org/abs/2105.00024), [Strictly Unital ∞-Categories](https://arxiv.org/abs/2007.08307) | Explicit higher coherence; distinction between coherence syntax and computational univalence |
@@ -62,3 +62,7 @@ The queue is not exhaustive, and is not an instruction to pursue a candidate cal
 - [Two-dimensional type theory (2012)](licata-harper-2012.md): selected §§2–4; strict groupoids, limited universe, Boolean canonicity versus undecidable conversion.
 
 Next: read CCHM and subsequent computational/normalization results comparatively, followed by logical relations and remaining foundational alternatives. No new proof increment.
+
+## Cubical computation: comparative reading
+
+[Comparison of cubical and observational computation](cubical-comparison.md) distinguishes geometric syntax, partial boundary extension, universe composition, cubical realizability and open-term normalization. All four papers studied in selected sections; no full proof reconstruction. Next read logical relations for the indexed M-type obstruction and additional Cartesian cubical models, then return to outstanding observational alternatives. No proof increment.
