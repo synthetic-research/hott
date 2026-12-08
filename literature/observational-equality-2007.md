@@ -1,6 +1,6 @@
 # Observational Equality, Now!
 
-Thorsten Altenkirch, Conor McBride, Wouter Swierstra, PLPV 2007, pp.57–68, [DOI](https://doi.org/10.1145/1292597.1292608). Reading 9 December 2026: selected §§3–6, Lemmas 1,3,6 and Theorem 4/Corollary 5, using [HTML extraction of the paper](https://www.academia.edu/17833495/Observational_equality_now_). Not a proof audit or implementation check.
+Thorsten Altenkirch, Conor McBride, Wouter Swierstra, PLPV 2007, pp.57–68, [DOI](https://doi.org/10.1145/1292597.1292608). Reading 9 December 2026: selected §§3–6, Lemmas 1,3,6 and Theorem 4/Corollary 5, using the [author's PDF](https://people.cs.nott.ac.uk/psztxa/publ/obseqnow.pdf) and extracted text (screenshot unavailable). Not a proof audit or implementation check.
 
 ## Heterogeneous equality and coercion
 
@@ -10,7 +10,7 @@ The primitive coercion coe(S,T,Q,s) takes Q:Eq(S,T), s:S and returns T. Coherenc
 
 ## Computation and conversion
 
-The normalization proof sketch simulates reductions in an intensional system supporting inductive-recursive definitions. Because contravariant recursion swaps the type arguments, the simulation computes both directions together. Consistency (Thm.4) instead uses the extensional model: Lemma 3 identifies observational equality with equality in that model, by induction on type codes; equality reflection is a feature of that model, not the source calculus. Canonicity follows by excluding closed stuck data, using consistency.
+The normalization proof sketch simulates reductions in an intensional system supporting inductive-recursive definitions. Because contravariant recursion swaps the type arguments, the simulation computes both directions together. Lemma 1's sketch explicitly proposes a further encoding of inductive-recursion into indexed families HasCode(S) in a larger universe; §7 says this further encoding has not actually been implemented. The distinction matters when comparing with TTobs's mechanised proof. Consistency (Thm.4) instead uses the extensional model: Lemma 3 identifies observational equality with equality in that model, by induction on type codes; equality reflection is a feature of that model, not the source calculus. Canonicity follows by excluding closed stuck data, using consistency.
 
 The first version of coercion can be stuck even when its two types are definitionally equal (e.g. a neutral type conditional). Section 6 refines conversion by type-directed quotation: eta-expand functions and pairs, identify boxed proofs and erase a neutral coercion when the quoted types coincide. Lemma 6 extends this to coercions at canonical binder types by induction, using disappearance of domain coercion before comparing the dependent range. Reflexive substitution is then definitionally the identity in the strengthened conversion. This is a type-directed equational refinement, not a reduction rule obtained by inspecting the equality proof. Distinguish the initial strong normalization sketch from proof obligations for the strengthened conversion.
 

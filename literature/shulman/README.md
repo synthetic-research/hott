@@ -12,6 +12,7 @@ Read the 2026 synthesis first, then compare the historical presentations in chro
 | [CMU I: Basic syntax](cmu-2022-i.md), 28 April 2022 | Selected slides studied | Observational Id, dependent correspondences, derived J |
 | [CMU II: Symmetries and semicartesian cubes](cmu-2022-ii.md), 5 May 2022 | Selected slides studied | Stuck degeneracies, dimension symmetries, semantic ID structure |
 | [CMU III: Univalent universes](cmu-2022-iii.md), 12 May 2022 | Selected slides studied | Right adjoint, higher coinductive universe and missing eta |
+| [Towards Higher Observational Type Theory, TYPES 2022](../towards-hott-2022.md) | Extended abstract §§1–3 studied | Telescopic congruence and proof-relevant one-to-one correspondences |
 | [Comparison 2022–2026](hott-evolution.md) | Initial synthesis, not proof reconstruction | Distinguish proposed rules, established fragment, semantic model and native computation |
 | [An autonomous foundation, Chapman 2022](chapman-2022.md) | Selected slides studied | Philosophical and mathematical justification |
 | [Internal Parametricity, without an Interval](../altenkirch-et-al-2024.md), POPL 2024 | [Technical reconstruction](../altenkirch-et-al-2024-technical.md) | Exact substrate and gluing proof skeleton |

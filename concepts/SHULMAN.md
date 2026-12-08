@@ -61,3 +61,7 @@ Regenerate the import graph, then assign declaration-level provenance with expli
 | [Directed plump ordering](../literature/shulman/directed-plump-2022.md), (3*4–5) | W-types, coproduct-closed container or list completion | Well-founded strict order compatible with preorder and nonempty finite joins |
 
 Neither MTT nor MATT establishes the forward interpretation of the local nonmodal higher-codata calculus into Narya's modal extension. The directed plump ordering supplies level-order structure, not stratified HOTT syntax or decidable conversion. These are independent mathematical subjects.
+
+## Observational equality and normalization
+
+See [comparison of observational identity theories](../literature/observational-equality-comparison.md). The TYPES 2022 proposal defines universe identities by proof-relevant one-to-one correspondences, not the structural code equality of OTT/TTobs. Gratzer's journal version (2026) Thms.6.4–5 and 6.7, Cor.6.6, 6.8–11 establish normalization and its consequences for the specified MTT calculus, with decidable mode theory required for decidable type checking. These do not prove normalization for full HOTT.

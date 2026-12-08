@@ -1,6 +1,6 @@
 # Normalization for multimodal type theory
 
-Daniel Gratzer, LMCS 22(1:27), published 17 March 2026, [arXiv:2301.11842](https://arxiv.org/pdf/2301.11842), DOI 10.46298/LMCS-22(1:27)2026. Use the 2026 journal-version numbering rather than older preprint theorem numbers. Reading 9 December 2026: §1, Def.4.6–7 and Thm.4.8, selected Lemma 5.6, §6 Lemma 6.2 and Thms.6.4–8/Cor.6.9–11, selected §7 proof. Screenshot failed; PDF extraction accessible. Full renaming and cosmos construction and all connective cases not reconstructed.
+Daniel Gratzer, LMCS 22(1:27), published 17 March 2026, [arXiv:2301.11842](https://arxiv.org/pdf/2301.11842), DOI 10.46298/LMCS-22(1:27)2026. Use the 2026 journal-version numbering rather than older preprint theorem numbers. Reading 9 December 2026: §1, Def.4.6–7 and Thm.4.8, selected Lemma 5.6, §6 Lemma 6.2 and Thms.6.4–8/Cor.6.9–11, selected §7 proof. Journal title-page screenshot verified; PDF extraction accessible. Full renaming and cosmos construction and all connective cases not reconstructed.
 
 ## Proof structure
 
