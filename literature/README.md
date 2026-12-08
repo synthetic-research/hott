@@ -91,3 +91,12 @@ Next: read CCHM and subsequent computational/normalization results comparatively
 - [Sterling–Harper 2021](logical-relations-as-types-2021.md): selected §§2–3,5; phase-separated parametricity, realignment, abstraction theorem.
 - [Goncharov et al. 2024](logical-predicates-higher-order-2024.md): selected §3; mixed variance, relative invariants, contractive fixed points.
 - [Comparative synthesis](internal-parametricity-comparison.md): distinct mechanisms of reconstruction and preservation. Next: Bernardy–Coquand–Moulin 2015 and Moulin's thesis, Cartesian cubical models and strict Rezk completion, then return to outstanding Shulman sources. No proof increment.
+
+## Colored parametricity and coherence (9 December 2026)
+
+- [Bernardy–Coquand–Moulin 2015](colored-parametricity-2015.md): selected §§2–5, strict unary reconstruction, explicit isomorphisms, refined presheaves.
+- [Moulin 2016](moulin-2016.md): thesis overview and selected Ch.3 rules and Thms.3–4; earlier metatheorems surveyed, not reconstructed.
+- [Bocquet 2023](equational-coherence-2023.md): selected §§6,8–9; conditional Morita equivalence and relative truncation.
+- [Cartesian cubical syntax/models](cartesian-models-2021.md): surveyed abstract and indexed primary PDF excerpts only; full text retrieval blocked.
+
+Next: full Cartesian model paper, Orton–Pitts topos axioms, strict Rezk completion and remaining Shulman papers. Distinguish judgemental reconstruction, propositional reconstruction, and conservativity of adding equations. No proof increment.
