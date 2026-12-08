@@ -48,13 +48,15 @@ All entries below are identified for detailed reading unless a separate record s
 | --- | --- |
 | Riehl–Shulman, [A type theory for synthetic ∞-categories](synthetic-infinity-categories-2017.md), 2017 | Selected §§1, 4–5, 8–10 and Appendix A studied (corrected v5): directed composition, covariance and dependent Yoneda |
 | Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](displayed-type-theory.md), 2025 | Selected rule/proof study of the 2024 preprint: displayed corecursor and its semantics |
-| Rijke–Shulman–Spitters, [Modalities in homotopy type theory](https://arxiv.org/abs/1706.07526), 2020 | Reflective subuniverses and the structure of modalities |
+| Rijke–Shulman–Spitters, [Modalities in homotopy type theory](modalities-2020.md), 2020 | Selected §§1–3: reflection, elimination, factorization and lex conditions |
 | [Semantics of multimodal adjoint type theory](https://arxiv.org/abs/2303.02572) | Substitution, modes, adjunctions and the substrate behind modal constructions |
 | Booij–Escardó–Lumsdaine–Shulman, [Parametricity, automorphisms of the universe, and excluded middle](https://arxiv.org/abs/1701.05617) | Universe automorphisms and limits of parametric reasoning |
 | Ahrens–Kapulkin–Shulman, [Univalent categories and the Rezk completion](https://arxiv.org/abs/1303.0584), 2015 | Saturation, equivalence and completion |
-| Ahrens–North–Shulman–Tsementzis, [A Higher Structure Identity Principle](https://arxiv.org/abs/2004.06572), 2020; [The Univalence Principle](https://arxiv.org/abs/2102.06275) | Identity of structured objects, hierarchy of structure, consequences of univalence |
+| Ahrens–North–Shulman–Tsementzis, [A Higher Structure Identity Principle](https://arxiv.org/abs/2004.06572), 2020 (abstract surveyed); [The Univalence Principle](univalence-principle-2022.md), v3 | Selected Chs. 5–6, 16–17: indiscernibility and structural equivalence |
 
 ## Comparative notes
+
+- [Cross-source mathematical index](../../concepts/SHULMAN.md): definitions, theorem inputs and outputs, and audit targets. This is an initial consolidation of the existing reading records, not a comprehensive theorem database.
 
 - [Two semantic construction patterns](semantic-construction-comparison.md): what the displayed-coinduction, classifier and strict-universe theorems establish, and what they do not imply locally.
 

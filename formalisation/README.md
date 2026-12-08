@@ -32,3 +32,7 @@ Counts are from tests.json, not executed checks or counts of theorems. The tree/
 ## Source provenance (initial declaration-level comparison)
 
 The [higher-codata reading record](../literature/shulman/higher-codata.md) compares our five-field `isFibrant` declaration and `forward_transfer` with the pinned upstream `isfibrant.ny` and `hott_bookhott.ny`. The first is a reproduction of the upstream signature; the second follows the upstream `𝕗eqv` construction. Treat `FibrancyComparison` and the fixed-signature presentation/interpreter separately as local developments, with novelty unestablished. No theorem has been rechecked or source moved in this audit.
+
+## Literature-to-formalisation crosswalk
+
+See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the initial distinctions and audit targets. Source-faithful mathematical reconstructions, local adaptations, derived conditional claims and implementation probes must be distinguished. No migration or new proof increment is authorised by this index. The complete import graph and declaration-level provenance audit are still outstanding.

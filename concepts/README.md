@@ -1,6 +1,6 @@
 # Mathematical concept index
 
-Initial cross-theory map. The rows are questions and links, not assertions that the referenced theories are equivalent. Consult [literature](../literature/README.md) for evidence levels and [results](../research/RESULTS.md) for local claims.
+Initial cross-theory map. See the [Shulman cross-source index](SHULMAN.md) for more detailed concept, theorem and provenance links. The rows are questions and links, not assertions that the referenced theories are equivalent. Consult [literature](../literature/README.md) for evidence levels and [results](../research/RESULTS.md) for local claims.
 
 | Concept | Distinctions to preserve | Sources and local evidence |
 | --- | --- | --- |
