@@ -35,12 +35,12 @@ All entries below are identified for detailed reading unless a separate record s
 | [Univalence for inverse diagrams and homotopy canonicity](inverse-diagrams-2015.md), 2015 | Selected §§11–13 and author errata studied |
 | [Reedy categories and their generalizations](https://home.sandiego.edu/~shulman/papers/index.html) | Diagram-category machinery and formalisation of the underlying combinatorics |
 | [The univalence axiom for elegant Reedy presheaves](elegant-reedy-2015.md), 2015 | Selected §§2–3, 6 studied; extension and classification |
-| [Univalence for inverse EI diagrams](https://arxiv.org/abs/1508.02410), 2017 | Models and symmetry of diagram shapes |
+| [Univalence for inverse EI diagrams](inverse-ei-2017.md), 2017 | Selected §§3, 6–7 studied: indexed matching and gluing |
 | [All (∞,1)-toposes have strict univalent universes](strict-univalent-universes-2019.md), 2019 preprint | Selected theorem/proof study: fibred structures, extension, univalence and coherence; [§§7–8 cobar follow-up](cobar-2019.md) |
 | Gratzer–Shulman–Sterling, [Strict universes for Grothendieck topoi](realignment-2024.md), 2024 preprint | Selected §§1, 4–5 studied: realignment and cumulative hierarchies |
 | Gratzer–Shulman–Sterling, [The directed plump ordering](https://arxiv.org/abs/2202.07329) | Universe-level ordering |
 | Lumsdaine–Shulman, [Semantics of higher inductive types](https://arxiv.org/abs/1705.07088), 2020 | Higher constructors, stability and semantic existence |
-| [Idempotents in intensional type theory](https://arxiv.org/abs/1507.03634) | Higher coherence and the distinction between finite data and coherent splittings |
+| [Idempotents in intensional type theory](idempotents-2016.md), 2016 | Selected §§4–9 studied: splitting, preservation of coherence, small fully coherent type |
 
 ## Third: higher structure, identity and modalities
 
