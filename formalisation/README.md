@@ -36,3 +36,7 @@ The [higher-codata reading record](../literature/shulman/higher-codata.md) compa
 ## Literature-to-formalisation crosswalk
 
 See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the initial distinctions and audit targets. Source-faithful mathematical reconstructions, local adaptations, derived conditional claims and implementation probes must be distinguished. No migration or new proof increment is authorised by this index. The complete import graph and declaration-level provenance audit are still outstanding.
+
+## Principal declaration audit
+
+[Principal results](PRINCIPAL-RESULTS.md) traces the actual maps from diagonal lifts to bisimulation and back, distinguishing generic mathematical constructions, specialised local results, source adaptations and open inputs. The [static inventory generator](audit_sources.py) is provided to regenerate module imports and lexical declaration names at a specified Git revision. Full execution remains outstanding: bulk connector retrieval exceeded its call limit. The historical 35-module closure has not been promoted to a fresh result. No proof files changed.
