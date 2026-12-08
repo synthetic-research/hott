@@ -13,12 +13,12 @@ Read the 2026 synthesis first, then compare the historical presentations in chro
 | [CMU II: Symmetries and semicartesian cubes](cmu-2022-ii.md), 5 May 2022 | Selected slides studied | Stuck degeneracies, dimension symmetries, semantic ID structure |
 | [CMU III: Univalent universes](cmu-2022-iii.md), 12 May 2022 | Selected slides studied | Right adjoint, higher coinductive universe and missing eta |
 | [Comparison 2022–2026](hott-evolution.md) | Initial synthesis, not proof reconstruction | Distinguish proposed rules, established fragment, semantic model and native computation |
-| Higher Observational Type Theory: An Autonomous Foundation for Univalent Mathematics, Chapman 2022 ([slides](https://home.sandiego.edu/~shulman/papers/chapman-fall2022.pdf)) | Identified | Philosophical and mathematical justification |
+| [An autonomous foundation, Chapman 2022](chapman-2022.md) | Selected slides studied | Philosophical and mathematical justification |
 | [Internal Parametricity, without an Interval](../altenkirch-et-al-2024.md), POPL 2024 | Selected sections studied | Exact substrate and gluing proof |
-| From HoTT to H.O.T.T., Chapman 2024 (author index) | Identified | Motivations and relationship to other HoTT foundations |
+| [From HoTT to HOTT, Chapman 2024](autonomy-2024.md) | Selected slides studied | Motivations and relationship to other HoTT foundations |
 | [Towards an Implementation of HOTT](implementation-2024.md), Running HoTT 2024 | Selected slides studied | Higher evaluation and normalization architecture |
-| Higher Observational Type Theory, Texas State 2025 (author index) | Identified | Changes since 2022–24 |
-| An Observational Proof Assistant for Higher-Dimensional Mathematics, ASL 2025 (author index) | Identified | Native syntax and implementation |
+| [Higher Observational Type Theory, Texas State 2025](texas-state-2025.md) | Selected slides studied | Changes since 2022–24 |
+| [An Observational Proof Assistant, ASL 2025](asl-2025.md) | Selected slides studied | Native syntax and implementation |
 | [Narya documentation](https://narya.readthedocs.io/) and [fibrancy source](https://github.com/gwaithimirdain/fibrancy) | Previously audited at pinned revisions in [retrospective](../../research/RETROSPECTIVE.md) | Compare theorem statements, accepted definitions, holes, axioms and computational rules; distinguish native implementation and internal model |
 
 ## Second: semantic foundations

@@ -21,4 +21,10 @@ The raw universe correspondence and the recursively fibrant universe are differe
 4. Which coherence/strictification results are needed for the raw universe and fibrant universe respectively?
 5. What part of the 2022 proposed syntax is actually covered by the 2024 gluing proof?
 
-Read the fall 2022 and 2025 slides next to fill the chronological gaps. No proof file has been changed and no new foundational increment has been started.
+The intervening presentations have now been sampled; see the addendum below. No proof file has been changed and no new foundational increment has been started.
+
+## Addendum: intervening presentations (8 December 2026)
+
+The [September 2022 talk](chapman-2022.md) already uses bitotality together with congruence of the identity family, not just the spring seminar's contractible-fibre formulation. The [January 2024 talk](autonomy-2024.md) presents one-to-one correspondences again for philosophical exposition. Thus the chronology is not a simple replacement of one definition by another. The [April 2025 talk](texas-state-2025.md) gives the inverse-transport argument explicitly; the [May 2025 talk](asl-2025.md) makes the recursive field and its limitations explicit. In particular the latter states that double heterogeneity requires higher codata, not the ordinary bisimulation shown on its slides. The exact equivalence between formulations remains to be reconstructed. Historical claims about native computation must be dated; in May 2025 the native transport fields were reported noncomputing, while the internal fibrancy model had a universe computation gap.
+
+All HOTT presentations listed in the author's index as inspected on 8 December 2026 now have selected-section records; none is thereby certified fully reconstructed. Next priority: source-level reconstruction of the 2024 POTT equations, right adjoint and higher codata, then the semantic universe literature. The current reading does not close any of the four connections (semantic classifier, internal predicate, universe identity, native computation).
