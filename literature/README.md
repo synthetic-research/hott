@@ -83,3 +83,11 @@ Next: read CCHM and subsequent computational/normalization results comparatively
 - [Johann–Sojakova 2017](cubical-parametricity-2017.md): selected theorem statements and graph construction, conditional initial/final objects in System F models.
 - [Sojakova–Johann 2018](proof-relevant-parametricity-2018.md): introduction, §6 and Thm.70 excerpt; two-dimensional proof relevance with propositional top-level relations.
 - [Updated comparison](relation-lifting-comparison.md): no inference from a lifting of a functor to totality of the induced relation. Next: Ghani–Nordvall Forsberg–Orsanigo 2016 full paper, mixed-variance logical predicates in higher-order operational semantics, Cavallo–Harper internal parametricity, and Cartesian cubical models. No proof increment.
+
+## Internal parametricity and mixed-variance invariants (9 December 2026)
+
+- [Cavallo–Harper 2021](cavallo-harper-2021.md): §§2.3–2.5, 3.1–3.2 and selected §6; extent, relativity, bridge discreteness.
+- [Ghani–Nordvall Forsberg–Orsanigo 2016](ghani-et-al-2016.md): selected §§2–6; identity extension of proof-relevant polymorphism, scope of later criticism.
+- [Sterling–Harper 2021](logical-relations-as-types-2021.md): selected §§2–3,5; phase-separated parametricity, realignment, abstraction theorem.
+- [Goncharov et al. 2024](logical-predicates-higher-order-2024.md): selected §3; mixed variance, relative invariants, contractive fixed points.
+- [Comparative synthesis](internal-parametricity-comparison.md): distinct mechanisms of reconstruction and preservation. Next: Bernardy–Coquand–Moulin 2015 and Moulin's thesis, Cartesian cubical models and strict Rezk completion, then return to outstanding Shulman sources. No proof increment.
