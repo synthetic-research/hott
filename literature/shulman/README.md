@@ -36,7 +36,7 @@ All entries below are identified for detailed reading unless a separate record s
 | [Reedy categories and their generalizations](https://home.sandiego.edu/~shulman/papers/index.html) | Diagram-category machinery and formalisation of the underlying combinatorics |
 | [The univalence axiom for elegant Reedy presheaves](https://arxiv.org/abs/1307.6248), 2015 | Univalence in diagram models beyond inverse categories |
 | [Univalence for inverse EI diagrams](https://arxiv.org/abs/1508.02410), 2017 | Models and symmetry of diagram shapes |
-| [All (∞,1)-toposes have strict univalent universes](https://arxiv.org/abs/1904.07004), 2019 preprint | Fibred structures, strict universe classification and coherence; not a normalization theorem |
+| [All (∞,1)-toposes have strict univalent universes](strict-univalent-universes-2019.md), 2019 preprint | Selected theorem/proof study: fibred structures, extension, univalence and coherence |
 | Gratzer–Shulman–Sterling, [Strict universes for Grothendieck topoi](https://www.tac.mta.ca/tac/volumes/45/30/45-30abs.html), 2026 | Realignment and cumulative universe hierarchies |
 | Gratzer–Shulman–Sterling, [The directed plump ordering](https://arxiv.org/abs/2202.07329) | Universe-level ordering |
 | Lumsdaine–Shulman, [Semantics of higher inductive types](https://arxiv.org/abs/1705.07088), 2020 | Higher constructors, stability and semantic existence |
@@ -47,12 +47,16 @@ All entries below are identified for detailed reading unless a separate record s
 | Work | Why study it |
 | --- | --- |
 | Riehl–Shulman, [A type theory for synthetic ∞-categories](https://arxiv.org/abs/1705.07442), 2017 | How shapes, extension types and directed structure are used; compare rather than adopt |
-| Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](https://arxiv.org/abs/2311.18781), 2025 | Internal displays, guarded parametricity and higher dependency |
+| Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](displayed-type-theory.md), 2025 | Selected rule/proof study of the 2024 preprint: displayed corecursor and its semantics |
 | Rijke–Shulman–Spitters, [Modalities in homotopy type theory](https://arxiv.org/abs/1706.07526), 2020 | Reflective subuniverses and the structure of modalities |
 | [Semantics of multimodal adjoint type theory](https://arxiv.org/abs/2303.02572) | Substitution, modes, adjunctions and the substrate behind modal constructions |
 | Booij–Escardó–Lumsdaine–Shulman, [Parametricity, automorphisms of the universe, and excluded middle](https://arxiv.org/abs/1701.05617) | Universe automorphisms and limits of parametric reasoning |
 | Ahrens–Kapulkin–Shulman, [Univalent categories and the Rezk completion](https://arxiv.org/abs/1303.0584), 2015 | Saturation, equivalence and completion |
 | Ahrens–North–Shulman–Tsementzis, [A Higher Structure Identity Principle](https://arxiv.org/abs/2004.06572), 2020; [The Univalence Principle](https://arxiv.org/abs/2102.06275) | Identity of structured objects, hierarchy of structure, consequences of univalence |
+
+## Comparative notes
+
+- [Two semantic construction patterns](semantic-construction-comparison.md): what the displayed-coinduction, classifier and strict-universe theorems establish, and what they do not imply locally.
 
 ## Further context
 
