@@ -21,6 +21,11 @@ Read the 2026 synthesis first, then compare the historical presentations in chro
 | [An Observational Proof Assistant, ASL 2025](asl-2025.md) | Selected slides studied | Native syntax and implementation |
 | [Narya documentation](https://narya.readthedocs.io/) and [fibrancy source](https://github.com/gwaithimirdain/fibrancy) | Previously audited at pinned revisions in [retrospective](../../research/RETROSPECTIVE.md) | Compare theorem statements, accepted definitions, holes, axioms and computational rules; distinguish native implementation and internal model |
 
+## Higher coinduction and the right adjoint
+
+- [Higher codata: rules and source comparison](higher-codata.md): live documentation, April 2026 slides, and pinned Narya declarations; distinguishes ordinary, higher-input and displayed codata.
+- [The amazing right adjoint and classifier](amazing-right-adjoint.md): categorical reconstruction and the 2018 crisp-classifier theorem, with its scope and non-internalisation results.
+
 ## Second: semantic foundations
 
 All entries below are identified for detailed reading unless a separate record states otherwise.

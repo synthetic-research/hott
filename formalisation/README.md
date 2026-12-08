@@ -28,3 +28,7 @@ The central reading path is in [fibrancy/README.md](../fibrancy/README.md). Its 
 | fibrancy | 163 | 8 | 171 |
 
 Counts are from tests.json, not executed checks or counts of theorems. The tree/manifest reconciliation finds 0 unregistered Narya source paths and 0 manifest paths absent from the tree. All tracked .ny paths reconcile with the manifest. Three Agda files are outside this manifest. The pinned verification command remains unchanged.
+
+## Source provenance (initial declaration-level comparison)
+
+The [higher-codata reading record](../literature/shulman/higher-codata.md) compares our five-field `isFibrant` declaration and `forward_transfer` with the pinned upstream `isfibrant.ny` and `hott_bookhott.ny`. The first is a reproduction of the upstream signature; the second follows the upstream `𝕗eqv` construction. Treat `FibrancyComparison` and the fixed-signature presentation/interpreter separately as local developments, with novelty unestablished. No theorem has been rechecked or source moved in this audit.

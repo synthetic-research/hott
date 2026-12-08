@@ -22,6 +22,11 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | [Shulman, implementation of HOTT (2024)](shulman/implementation-2024.md) | Studied slides 18–26 | Higher substitution, evaluation, cubical enrichment |
 | [Bocquet, strict Rezk completions](bocquet-2023.md) | Surveyed: abstract and introduction | Homotopy canonicity, coherence |
 
+## Technical follow-up
+
+- [Higher coinduction and pinned Narya sources](shulman/higher-codata.md).
+- [Amazing right adjoints and the 2018 classifier construction](shulman/amazing-right-adjoint.md).
+
 ## Reading queue (not a research mandate)
 
 | Area | Primary sources to examine | Question to clarify |
