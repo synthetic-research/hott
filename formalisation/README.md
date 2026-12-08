@@ -40,3 +40,7 @@ See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the init
 ## Principal declaration audit
 
 [Principal results](PRINCIPAL-RESULTS.md) traces the actual maps from diagonal lifts to bisimulation and back, distinguishing generic mathematical constructions, specialised local results, source adaptations and open inputs. The [static inventory generator](audit_sources.py) is provided to regenerate module imports and lexical declaration names at a specified Git revision. Full execution remains outstanding: bulk connector retrieval exceeded its call limit. The historical 35-module closure has not been promoted to a fresh result. No proof files changed.
+
+## Foundational declaration provenance
+
+[Foundations audit](FOUNDATIONS.md) compares all eight foundational modules against the pinned Narya Book-HoTT/HOTT sources, with a declaration-group inventory, exact mathematical assumptions, and the alternative proof of `Id_eqv`. The audit distinguishes inductive outer `eq` from conversion and from inner `Br`. No fresh compiler run or exhaustive novelty search was performed. The full static import-graph execution and transitive axiom audit remain outstanding.
