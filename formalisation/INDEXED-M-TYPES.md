@@ -62,3 +62,7 @@ See [relation-lifting comparison](../literature/relation-lifting-comparison.md).
 ### Categorical relation lifting follow-up
 
 Kurz–Velebil's fixed-functor coinduction theorem (weak pullback preservation and existence of a final coalgebra) is not the proposed change-of-specification lifting theorem. Johann–Sojakova's graph lemma and conditional final coalgebra statement concern face/degeneracy-preserving functors in suitably structured System F models. Their exact premises are recorded in [the literature comparison](../literature/relation-lifting-comparison.md). No implication to IndexedForwardLifting has been established. The earlier modal refutation and nonmodal gap are unchanged.
+
+## Upstream correspondence follow-up (9 December 2026)
+
+[Upstream correspondence audit](UPSTREAM-CORRESPONDENCE.md) now directly examines bisim.ny lines 878–1010, including the commented-out Br_𝕗eqv, Br_isFibrant_corr, the five incomplete comparison fields of Br_Br_isFibrant and the proposed parameterized bridging HCT. The local tower criterion does not implement or establish the latter. See [verification audit](VERIFICATION-2026-12-09.md) for successful current-manifest CI evidence; no independent local run.

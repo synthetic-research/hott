@@ -49,3 +49,7 @@ The local criterion is a sufficient internal route toward specialized bisimulati
 | Strong universe | Upstream internal construction with four outer axioms and crisp parameters; not native computational universe | [universes](../formalisation/UNIVERSES.md) |
 
 The complete inventory generator has not been run on a checkout. All evidence remains qualified by the pinned experimental checker and by source versus archive distinctions. No research restart is authorised.
+
+## Current verification (9 December 2026)
+
+CI run [48133010345](https://github.com/synthetic-research/hott/actions/runs/48133010345) at 21d046f checks 191 of 191 current manifest files as expected with pinned Narya 900e3a04; the overall run fails only the separate documentary Python lint. The Narya source tree is identical by Git blob ID to the original inventory baseline. See [verification details](../formalisation/VERIFICATION-2026-12-09.md) and the [upstream correspondence audit](../formalisation/UPSTREAM-CORRESPONDENCE.md). This is acceptance evidence, not independent soundness, positivity, productivity, or normalization.

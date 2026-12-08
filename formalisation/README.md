@@ -69,3 +69,7 @@ All ten separate obstruction modules inspected. The full Git checkout could not 
 ## Literature coverage checkpoint
 
 See [coverage and remaining work](../literature/COVERAGE.md). The full static import graph, current-manifest checker run, transitive declaration assumptions and independent metatheory remain outstanding. This documentation branch does not remove or reorganize proof sources. It does not certify every theorem. No speculative increment authorized.
+
+## Current CI and principal source closure (9 December 2026)
+
+[Verification audit](VERIFICATION-2026-12-09.md) records the actual successful check job in CI run 48133010345 (191/191 expected outcomes, pinned Narya), identical Narya source blob IDs to the original inventory baseline, and the freshly retrieved 35-module principal lexical import graph. Overall CI was red due to Python lint of the documentary inventory script, not proof failure; the reported Ruff violations are addressed in this commit, pending CI confirmation. Full repository-wide static inventory and independent metatheory remain outstanding. [Upstream correspondence comparison](UPSTREAM-CORRESPONDENCE.md) audits the remaining incomplete proposal. No proof-source changes.

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Static inventory of tracked Narya sources at a Git revision.
 
 Not a Narya parser, checker, or declaration dependency analyser.
@@ -13,9 +12,9 @@ import subprocess
 from pathlib import Path
 
 ROOT_MODULE = "fibrancy/comparison/diagonal_lifts.ny"
-IMPORT = re.compile(r'^[ \t]*import[ \t]+"([^"\n]+)"', re.M)
-DECL = re.compile(r'^[ \t]*(def|axiom)[ \t]+([^\s(:≔=]+)', re.M)
-KEYWORD = re.compile(r'^[ \t]*(?:import|def|axiom)\b', re.M)
+IMPORT = re.compile(r'^[ \t]*import[ \t]+"([^"\n]+)"', re.MULTILINE)
+DECL = re.compile(r'^[ \t]*(def|axiom)[ \t]+([^\s(:≔=]+)', re.MULTILINE)
+KEYWORD = re.compile(r'^[ \t]*(?:import|def|axiom)\b', re.MULTILINE)
 BLOCK = re.compile(r'\{\x60[\s\S]*?\x60\}')
 
 
@@ -60,14 +59,14 @@ def main():
         imports = list(IMPORT.finditer(clean))
         declarations = list(DECL.finditer(clean))
         graph[module] = sorted({relative_import(module, m[1]) for m in imports})
-        decls.extend((module, clean.count("\n", 0, m.start()) + 1, m[1], m[2])
-                     for m in declarations)
+        decls.extend(
+            (module, clean.count("\n", 0, m.start()) + 1, m[1], m[2]) for m in declarations
+        )
         matched = {m.start() for m in imports + declarations}
         for m in KEYWORD.finditer(clean):
             if m.start() not in matched:
-                warnings.append([module, clean.count("\n", 0, m.start()) + 1,
-                                 "unmatched keyword"])
-        if "{"+chr(96) in clean or chr(96)+"}" in clean:
+                warnings.append([module, clean.count("\n", 0, m.start()) + 1, "unmatched keyword"])
+        if "{" + chr(96) in clean or chr(96) + "}" in clean:
             warnings.append([module, None, "possible unmatched/nested block comment"])
 
     unresolved = [[p, d] for p, ds in graph.items() for d in ds if d not in graph]
@@ -116,14 +115,19 @@ def main():
         "warnings": warnings,
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    write_tsv(args.out / "imports.tsv",
-              ["module", "relative_imports", "principal_closure"],
-              [(p, ";".join(ds), p in closure) for p, ds in graph.items()])
-    write_tsv(args.out / "declarations.tsv",
-              ["module", "line", "kind", "name", "principal_closure"],
-              [(*d, d[0] in closure) for d in decls])
+    write_tsv(
+        args.out / "imports.tsv",
+        ["module", "relative_imports", "principal_closure"],
+        [(p, ";".join(ds), p in closure) for p, ds in graph.items()],
+    )
+    write_tsv(
+        args.out / "declarations.tsv",
+        ["module", "line", "kind", "name", "principal_closure"],
+        [(*d, d[0] in closure) for d in decls],
+    )
     (args.out / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return int(bool(unresolved or cycles or warnings))
 

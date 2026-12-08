@@ -45,3 +45,7 @@ Documentation only. No proof-source changes or research restart.
 ## Track C follow-up
 
 [Interaction comparison](interaction-comparison.md) covers selected primary passages, including a version-sensitive correction to Yamada's univalence claim. None of the inspected interaction models constructs full computational univalent identity intrinsically. Next consolidate formalisation verification and exact upstream comparison obligations; the original research remains suspended. No new proof increment.
+
+## Verification follow-up (9 December 2026)
+
+[Current CI and principal closure](../formalisation/VERIFICATION-2026-12-09.md): 191/191 expected outcomes in actual GitHub Actions log, pinned compiler hash verified, all .ny blob IDs unchanged from baseline; principal 35-module import graph freshly scanned. Local checkout remains DNS-blocked; full graph not yet generated. [Upstream correspondence audit](../formalisation/UPSTREAM-CORRESPONDENCE.md) documents the remaining proposed bisimulation and holes. No research restart.
