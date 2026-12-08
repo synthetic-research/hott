@@ -11,7 +11,7 @@ Scope: review of the existing literature index, Shulman programme, recorded sour
 | Semantic universes / fibrancy | Reedy, local classifier, cobar, strict universes, topos axioms, equivariant cubical models | Exact assumptions across all models and smallness; distinguish weak stability and actual conversion |
 | Coherence and saturation | Ordinary and strict Rezk, realignment, equational extensions | Lumsdaine–Warren local universes full proof; strictification of proposed native equations not established |
 | Modalities | MTT, normalization, MATT, HoTT modalities | Specific model/interpretation of Narya crisp higher-codata extension; nonmodal obstruction transfer |
-| Universe stratification | Directed plump ordering, strict universe hierarchies | Level algebra, universe polymorphism, constraint decidability; native stratification rather than only semantics |
+| Universe stratification | Directed plump ordering, explicit level judgements, loop checking, first-class level normalization, cumulative inductives | Native HOTT stratification; impredicative level algebra, inference and full cumulative metatheory |
 | Higher inductives / coinduction | Selected semantic HIT theorem, displayed coinduction, idempotents | Native positivity/productivity and computational rules |
 | Globular coherence / rewriting | Selected CaTT rules, 2024 model theorem, internal opetopic groupoids, strict units and associativity | Brunerie/van den Berg–Garner/Lumsdaine; full rewriting proof audits; computational dependent identity not obtained |
 | Intensional identity and foundational alternatives | Selected comparisons throughout; Book HoTT not systematically reread | Source-faithful identity/transport rules, elimination, explicit alternative calculi |
@@ -37,3 +37,7 @@ Documentation only. No proof-source changes or research restart.
 ## Track A follow-up
 
 [Globular comparison](globular-comparison.md) now covers selected primary-source rules and theorem arguments. Next Track B: level expressions, constraints, explicit universe polymorphism, and cumulative conversion; then Track C. Current-manifest verification and static dependency generation remain unperformed.
+
+## Track B follow-up
+
+[Universe-level comparison](universe-level-comparison.md) separates constraint satisfiability, entailment, solving, bidirectional type checking and cumulativity. Selected metatheorems studied, no native HOTT rule or level assignment proved. Next Track C: dependent realizability and interaction, then verify the formalisation evidence if a checkout and pinned compiler are available. No new research increment.

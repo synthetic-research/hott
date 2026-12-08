@@ -123,3 +123,13 @@ Next: full Cartesian model paper, Orton–Pitts topos axioms, strict Rezk comple
 - [Comparison](globular-comparison.md): coherence computation versus computational dependent identity.
 
 Track B (universe-level algebra and constraints) is the next distinct reading subject. Track A remains a selected-section study; the weak groupoid syntax and possible extension to a full dependent calculus remain open reading questions. No new proof increment.
+
+## Track B — Universe stratification (9 December 2026)
+
+- [Bezem–Coquand–Dybjer–Escardó 2024 revision](explicit-universe-polymorphism-2024.md): selected §§3–5, level judgements, indexed products and constraints.
+- [Bezem–Coquand 2022](universe-constraints-2022.md): Horn-clause characterization, constructive loop checking and uniform word problem.
+- [Danielsson–Favier–Kubánek 2026](first-class-levels-2026.md): selected §§2–5, normalization and bidirectional decision theorem for first-class levels.
+- [Timany–Sozeau 2018](cumulative-inductives-2018.md): selected §§2–6; cumulative inductive blocks and model soundness.
+- [Comparison](universe-level-comparison.md): level entailment, inference, cumulativity and independent identity metatheory.
+
+Next Track C: dependent realizability and interaction. For subsequent universe follow-up, see 2026 GAT presentation, impredicative imax canonical forms and universe-polymorphic elaboration. No proof increment.
