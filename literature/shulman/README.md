@@ -9,7 +9,10 @@ Read the 2026 synthesis first, then compare the historical presentations in chro
 | Source | Coverage | Reading focus |
 | --- | --- | --- |
 | [Coinductive Universes and Higher Observational Type Theory](coinductive-universes-2026.md), 24 April 2026 | Selected slides studied | Open universe philosophy, POTT-to-HOTT construction, computational gap |
-| Towards Third-Generation HOTT, CMU 2022, [I](https://home.sandiego.edu/~shulman/papers/hott-cmu-day1.pdf), II, III (see author index) | Identified | Basic syntax, evolution of higher identity, fibrancy |
+| [CMU I: Basic syntax](cmu-2022-i.md), 28 April 2022 | Selected slides studied | Observational Id, dependent correspondences, derived J |
+| [CMU II: Symmetries and semicartesian cubes](cmu-2022-ii.md), 5 May 2022 | Selected slides studied | Stuck degeneracies, dimension symmetries, semantic ID structure |
+| [CMU III: Univalent universes](cmu-2022-iii.md), 12 May 2022 | Selected slides studied | Right adjoint, higher coinductive universe and missing eta |
+| [Comparison 2022–2026](hott-evolution.md) | Initial synthesis, not proof reconstruction | Distinguish proposed rules, established fragment, semantic model and native computation |
 | Higher Observational Type Theory: An Autonomous Foundation for Univalent Mathematics, Chapman 2022 ([slides](https://home.sandiego.edu/~shulman/papers/chapman-fall2022.pdf)) | Identified | Philosophical and mathematical justification |
 | [Internal Parametricity, without an Interval](../altenkirch-et-al-2024.md), POPL 2024 | Selected sections studied | Exact substrate and gluing proof |
 | From HoTT to H.O.T.T., Chapman 2024 (author index) | Identified | Motivations and relationship to other HoTT foundations |
