@@ -65,3 +65,7 @@ Direct comparison with [bisim.ny, lines 839–877](https://github.com/gwaithimir
 ## Inventory status
 
 All ten separate obstruction modules inspected. The full Git checkout could not be obtained in this session (DNS resolution of github.com failed in the execution runtime); the connected source API remains accessible but earlier bulk retrieval exceeded call limits. No full static graph or fresh checker run is claimed. See the updated [result ledger](../research/RESULTS.md).
+
+## Literature coverage checkpoint
+
+See [coverage and remaining work](../literature/COVERAGE.md). The full static import graph, current-manifest checker run, transitive declaration assumptions and independent metatheory remain outstanding. This documentation branch does not remove or reorganize proof sources. It does not certify every theorem. No speculative increment authorized.

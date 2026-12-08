@@ -1,0 +1,35 @@
+# Coverage checkpoint — 9 December 2026
+
+Scope: review of the existing literature index, Shulman programme, recorded source audits and mathematical result ledger on the literature branch. This is an area-level coverage assessment, not independent re-reading of every record or a complete bibliography. Earlier next-reading suggestions are historical; use the priorities here. Original research remains suspended.
+
+| Area | Current coverage | Remaining high-value gap |
+| --- | --- | --- |
+| HOTT history / POTT | Extensive selected-section study of talks, 2024 rules/gluing, pinned implementation and weak/strong universe work | Full native rule inventory and independent type-checking/normalization statement; remaining upstream Br_isFibrant_corr |
+| Observational equality | OTT, TTobs, impredicativity, CICobs, early interval-free syntax | Compare additional intensional identity / rewriting alternatives, explicit conversion procedures |
+| Cubical computation | CCHM, CHTT I–III, Huber, Sterling–Angiuli | Full Cartesian syntax/model paper (access blocker); complete universe normalization proof and strict Id rules |
+| Parametricity / relation lifting | Classical, dependent, unary colored, higher and mixed-variance, paths/bridges | Readable Reynolds edition; precise constructive dependent coalgebraic lifting and novelty check |
+| Semantic universes / fibrancy | Reedy, local classifier, cobar, strict universes, topos axioms, equivariant cubical models | Exact assumptions across all models and smallness; distinguish weak stability and actual conversion |
+| Coherence and saturation | Ordinary and strict Rezk, realignment, equational extensions | Lumsdaine–Warren local universes full proof; strictification of proposed native equations not established |
+| Modalities | MTT, normalization, MATT, HoTT modalities | Specific model/interpretation of Narya crisp higher-codata extension; nonmodal obstruction transfer |
+| Universe stratification | Directed plump ordering, strict universe hierarchies | Level algebra, universe polymorphism, constraint decidability; native stratification rather than only semantics |
+| Higher inductives / coinduction | Selected semantic HIT theorem, displayed coinduction, idempotents | Native positivity/productivity and computational rules |
+| Globular coherence / rewriting | Identified in queue; no corresponding detailed records yet | CaTT, weak ∞-groupoid syntax, globular computation, strictly unital variants |
+| Intensional identity and foundational alternatives | Selected comparisons throughout; Book HoTT not systematically reread | Source-faithful identity/transport rules, elimination, explicit alternative calculi |
+| Realizability / interaction | CHTT meaning explanations; prior transcendental syntax research linked | Classical realizability, proof-theoretic interaction, dependent realizability; do not conflate CHTT with Girard |
+
+## Evidence discipline
+
+Study records typically cover named sections, not complete proofs. Multiple notes per paper and talks/technical syntheses mean file counts are not paper counts. Some sources remain surveyed (Cartesian syntax/models; Reynolds excerpts; others explicitly identified in queue). Earlier tool screenshot failures do not invalidate extracted text but constrain visual inspection. Reported external Agda/Coq developments were not independently verified. No theorem is promoted on the basis of a cited abstract or a similar local declaration.
+
+## Original objective
+
+No inspected theory jointly demonstrates the project's requirements of intrinsic untruncated computational univalence without a primitive geometric interval, stratification and decidable checking. This is a coverage-limited finding, not a nonexistence theorem. POTT is a completed restricted parametric fragment, HOTT a candidate with unfinished metatheory, cubical systems provide crucial computational baselines under different primitives. Ordinary HoTT homotopy canonicity is not definitional computation. The indexed M-type obstruction remains a specific conditional collapse and crisp modal refutation, not a general theorem that HOTT cannot work.
+
+## Priorities before another research increment
+
+1. Resolve the formalisation evidence gap: run audit_sources.py on a full checkout; run pinned checker on current manifest; establish transitive assumptions, compiler flag and source identity; audit productivity and unstratified universe dependence. See [formalisation map](../formalisation/README.md). No assertion these have happened.
+2. Fill genuinely distinct foundational gaps: globular syntax/rewriting and universe-level algebra/decidable constraints, then dependent realizability/interaction. Read local universes and full Cartesian paper when accessible. This ranking is an editorial choice, not an owner-approved new research direction.
+3. Reconcile the original ambition with actual target statements. In particular, no derivation connects the local comparison criterion to necessary native computation. Preserve precise provenance and do not attempt another comparison reformulation simply because it is available.
+4. For the M-type note, compare exact dependent higher specification against prior coinductive parametricity, independently establish modal rule soundness and proof productivity, and keep nonmodal refutation open. Do not claim novelty before this.
+
+Documentation only. No proof-source changes or research restart.

@@ -51,8 +51,8 @@ All entries below are identified for detailed reading unless a separate record s
 | Kolomatskaia–Shulman, [Displayed type theory and semi-simplicial types](displayed-type-theory.md), 2025 | Selected rule/proof study of the 2024 preprint: displayed corecursor and its semantics |
 | Rijke–Shulman–Spitters, [Modalities in homotopy type theory](modalities-2020.md), 2020 | Selected §§1–3: reflection, elimination, factorization and lex conditions |
 | [Semantics of multimodal adjoint type theory](multimodal-adjoint-2023.md) | Selected §§4–6 studied: co-dextrification, local universes, extensional semantics; [MTT syntax and crisp induction](../multimodal-dependent-2021.md) |
-| Booij–Escardó–Lumsdaine–Shulman, [Parametricity, automorphisms of the universe, and excluded middle](https://arxiv.org/abs/1701.05617) | Universe automorphisms and limits of parametric reasoning |
-| Ahrens–Kapulkin–Shulman, [Univalent categories and the Rezk completion](https://arxiv.org/abs/1303.0584), 2015 | Saturation, equivalence and completion |
+| Booij–Escardó–Lumsdaine–Shulman, [Parametricity, automorphisms of the universe, and excluded middle](universe-automorphisms-2018.md) | Selected Thms.1,3–4,10–12,16,20; classical principles and equivalence naturality |
+| Ahrens–Kapulkin–Shulman, [Univalent categories and the Rezk completion](rezk-completion-2015.md), 2015 | Selected §8, Thms.8.4–5,8.9; saturation and universal property |
 | Ahrens–North–Shulman–Tsementzis, [A Higher Structure Identity Principle](https://arxiv.org/abs/2004.06572), 2020 (abstract surveyed); [The Univalence Principle](univalence-principle-2022.md), v3 | Selected Chs. 5–6, 16–17: indiscernibility and structural equivalence |
 
 ## Comparative notes

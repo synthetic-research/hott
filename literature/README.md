@@ -20,7 +20,7 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected §§1–6; [technical reconstruction](altenkirch-et-al-2024-technical.md), not complete proof audit | Parametricity, canonicity, fibrancy |
 | [Shulman, coinductive universes (April 2026)](shulman/coinductive-universes-2026.md) | Studied selected slides 11–20, 24–29, 31–42 | Open universes, higher coinduction, fibrancy |
 | [Shulman, implementation of HOTT (2024)](shulman/implementation-2024.md) | Studied slides 18–26 | Higher substitution, evaluation, cubical enrichment |
-| [Bocquet, strict Rezk completions](bocquet-2023.md) | Surveyed: abstract and introduction | Homotopy canonicity, coherence |
+| [Bocquet, strict Rezk completions](bocquet-2023.md) | Selected §§5–6 studied (v2) | Homotopy canonicity, coherence |
 
 ## Technical follow-up
 
@@ -100,3 +100,15 @@ Next: read CCHM and subsequent computational/normalization results comparatively
 - [Cartesian cubical syntax/models](cartesian-models-2021.md): surveyed abstract and indexed primary PDF excerpts only; full text retrieval blocked.
 
 Next: full Cartesian model paper, Orton–Pitts topos axioms, strict Rezk completion and remaining Shulman papers. Distinguish judgemental reconstruction, propositional reconstruction, and conservativity of adding equations. No proof increment.
+
+## Semantic fibrancy and completion (9 December 2026)
+
+- [Orton–Pitts 2018](orton-pitts-2018.md): Fig.1, §§4–6 selected rules and proof of composition-structure realignment.
+- [Cavallo–Mörtberg–Swan 2020](unifying-cubical-2020.md): weak cap law, strictification, line univalence and classifier theorem.
+- [Awodey–Cavallo–Coquand–Riehl–Sattler 2026](equivariant-cubical-2026.md): selected §§1.5–1.6,5.3,6.3; symmetry and model theorem.
+- [Bocquet, strict Rezk completion](bocquet-2023.md): expanded selected-section study of v2.
+- [Ordinary Rezk completion](shulman/rezk-completion-2015.md) and [universe automorphisms](shulman/universe-automorphisms-2018.md): selected theorem/proof study.
+
+## Coverage checkpoint
+
+[Coverage and remaining work](COVERAGE.md) is the current planning index, superseding the historical next-reading suggestions in the accumulated notes. Broad coverage is not proof reconstruction or a completed novelty search. Research remains suspended.
