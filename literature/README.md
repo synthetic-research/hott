@@ -32,9 +32,9 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | Area | Primary sources to examine | Question to clarify |
 | --- | --- | --- |
 | Intensional identity | [HoTT book](https://homotopytypetheory.org/book/), §§1.12, 2.1, 2.10, 4 | J, transport, equivalence and univalence; strict vs typal computation |
-| Observational equality | [Altenkirch–McBride–Swierstra 2007](https://doi.org/10.1145/1292597.1292608); [Towards HOTT, TYPES 2022](https://types22.inria.fr/files/2022/06/TYPES_2022_paper_37.pdf) | Which equality and transport rules are primitive? |
+| Observational equality | [Altenkirch–McBride–Swierstra 2007](observational-equality-2007.md); [Pujet–Tabareau 2022](ttobs-2022.md); [Towards HOTT, TYPES 2022](towards-hott-2022.md) | Which equality and transport rules are primitive? |
 | Pre-cubical computation | [Licata–Harper 2012](https://doi.org/10.1145/2103621.2103697) | Scope of Boolean canonicity and dimension restriction |
-| Parametricity | POPL 2024 §§2–5; [Multimodal Dependent Type Theory](multimodal-dependent-2021.md); [Normalization for Multimodal Type Theory](https://arxiv.org/abs/2301.11842) | Local/global syntax, gluing, modality-indexed normalization |
+| Parametricity | POPL 2024 §§2–5; [Multimodal Dependent Type Theory](multimodal-dependent-2021.md); [Normalization for Multimodal Type Theory](normalization-mtt-2026.md) | Local/global syntax, gluing, modality-indexed normalization |
 | HOTT | [Pinned Narya](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb); [pinned fibrancy](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); [retrospective](../research/RETROSPECTIVE.md) | Exact native rules versus internal interpretations; weak versus strong fibrancy |
 | Cubical computation | [CCHM](https://arxiv.org/abs/1611.02108), [Huber](https://arxiv.org/abs/1607.04156), [Sterling–Angiuli](https://arxiv.org/abs/2101.11479) | Which rules are essential to computation and normalization? Track variants separately. |
 | Geometry and models | [Equivariant cartesian cubical sets](https://arxiv.org/abs/2406.18497); simplicial models and algebraic fibrations (bibliography to develop) | Semantic fibrancy versus syntactic computation |
@@ -49,3 +49,7 @@ The queue is not exhaustive, and is not an instruction to pursue a candidate cal
 - [MTT syntax and crisp induction](multimodal-dependent-2021.md): selected §2, §10.5; not a Narya interpretation.
 - [MATT semantics](shulman/multimodal-adjoint-2023.md): selected §§4–6; extensional models.
 - [Directed plump ordering](shulman/directed-plump-2022.md): §§1–3, paper proof and partial Agda evidence; not a universe formation or conversion theorem.
+
+## Observational identity and normalization (9 December 2026)
+
+[Comparison of observational equality and HOTT](observational-equality-comparison.md) separates structural proof-irrelevant equality, proof-relevant observational identity and metatheoretic normalization. Next: Pujet–Tabareau 2023 impredicative equality, 2024 ESOP and 2025 TOPLAS observational CIC, Altenkirch–Kaposi TYPES 2015 full paper, Licata–Harper 2012. No new proof increment.

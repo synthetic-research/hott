@@ -1,0 +1,21 @@
+# Observational Equality: Now for Good
+
+Loïc Pujet, Nicolas Tabareau, POPL 2022, Article 32, [author PDF](https://pujet.fr/pdf/OTT_now_for_good.pdf), [DOI](https://doi.org/10.1145/3498693). Reading 9 December 2026: §2.2–3, Figs.4–5, Lemma 3.5, Cor.3.6, §§3.4–5, Thm.3.7, selected §4 identity extension. PDF screenshot failed, extracted text inspected. [Author's formalisation link](https://pujet.fr/) identified, Agda proof code not audited.
+
+## Exact separation of equality and computation
+
+TTobs has hierarchies of relevant types U_i and definitionally proof-irrelevant propositions Ω_i. For t,u:A with A relevant, t~_A u lies in Ω. It is a type eliminator computing on A and sometimes t,u, rather than an ordinary inductive type former. At Π it reduces to pointwise equality at the SAME argument (homogeneous); at naturals to truth, falsity or recursively smaller equality according to constructors. Equality of relevant type codes is structural: incompatible canonical heads reduce to falsity; two product types compare their domains, and codomains at inputs aligned by reverse cast. The codomain comparison depends on the domain equality proof; proof irrelevance controls this choice. Proposition extensionality does not mean arbitrary equivalences between relevant types identify their codes.
+
+transport-Ω eliminates into proof-irrelevant motives. For relevant data use cast(A,B,e,t); cast reduces the types to weak-head forms, then acts on their heads. In the product case e supplies domain equality d and a family q of codomain equalities. For a target input b set a=cast(A',A,d^-1,b). The resulting function sends b to cast(P(a),P'(b),q(b),f(a)). Natural-number casts recurse on constructors, same-universe casts return the given code. Incompatible heads or neutral types can leave casts stuck. The basic 2022 calculus does NOT have universal judgemental cast-refl: castrefl witnesses that law propositionally. Proof terms are not reduced or pattern-matched for relevant elimination.
+
+## Metatheory
+
+The paper extends Abel et al.'s syntactic logical relation. The relation stratifies reducibility by levels and distinguishes neutral and canonical types/terms; product cases quantify over reducible inputs under weakening. The type-equality and cast reducibility cases are mutually dependent: in the product case first use domain reducibility and equality to obtain reducible reverse-cast arguments, then apply the codomain clause and cast lemma. Lemma 3.5 gives reducibility and congruence for observational equality; the fundamental lemma gives weak-head normalization (Cor.3.6). Canonicity additionally requires consistency because a neutral term may eliminate a proof of falsity. Algorithmic conversion reduces relevant terms to weak-head forms, compares heads and recurses. Soundness is by the conversion rules; completeness repeats the logical-relation proof with algorithmic conversion. §3.5 models the calculus in setoids in constructive set theory with inductive-recursive definitions and a Grothendieck universe. Soundness Thm.3.10 gives consistency Thm.3.7. This is a proof mechanism summary, not a fresh formal proof. The paper reports machine-checked logical-relation metatheory.
+
+## Additional identity type
+
+The extension in §4 introduces a separate relevant Id with Idrefl and strict J beta at Idrefl, plus Idpath(e) from observational equality. Casting Idrefl along equality of identity-type codes cannot generally return Idrefl, because target endpoints may only be propositionally equal. It returns Idpath of the composed endpoint equalities instead. J on Idpath uses a cast. Equality between proofs of the added Id computes to truth, so this extension does not provide higher homotopy identity. Do not transfer the base calculus's checked metatheory automatically to every extension. Later observational CIC specifically revisits strict computation for indexed induction.
+
+## Scope
+
+TTobs is a computational proof-irrelevant extensional theory, not computational HoTT. In particular structural universe equality is incompatible with identifying all equivalent relevant types of distinct canonical shapes. The transport computation shares variance structure with HOTT, but the underlying witness theories differ. Next read the 2023 impredicative development and ESOP 2024/TOPLAS 2025 observational CIC, not yet studied.
