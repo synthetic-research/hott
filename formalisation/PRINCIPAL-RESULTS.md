@@ -65,3 +65,8 @@ Run from a checkout with Python 3:
     python3 formalisation/audit_sources.py --ref HEAD --out /tmp/hott-audit
 
 This reads tracked Narya blobs at the named revision, not working-tree files, and emits summary.json, imports.tsv and declarations.tsv. The script has not been executed against the checkout in this session. It is a conservative lexical inventory, not a proof checker, and cannot establish logical necessity of imports or determine provenance automatically. Verify warnings and compare the principal closure to the earlier audit before recording results. No new proof increment authorised.
+
+
+## Provenance correction (9 December 2026)
+
+Direct comparison with [bisim.ny, lines 839–877](https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny#L839-L877) identifies isFibrant_iso as the upstream counterpart of FibrancyComparisonWithBridgeEquiv instantiated with Id_eqv, isFibrant_iso_eqv as the unfinished counterpart of forward_comparison, and isBisim_isFibrant_iso as the unfinished counterpart of ComparisonBisimulation. The five fields match modulo notation, the explicit relative-equivalence parameter, and its chosen implementation. The local forward comparison completes the missing lift/path-algebra fields; its first transport clause and recursive structure follow upstream. Equality/equivalence of the predicates instantiated with distinct relative equivalence proofs has not been established. This supersedes the earlier limited-source classification of the predicate as local. The specialised supporting constructions and conditional reductions still require separate provenance and novelty audits. See [comparison and indexed M-type audit](INDEXED-M-TYPES.md).

@@ -1,17 +1,18 @@
 # Mathematical results and limits
 
-Initial claim-level audit, 8 December 2026. This ledger summarizes the scope of the existing evidence and points to primary declarations or reports. It does not certify new proofs. Compiler checks are reported by repository records; this audit did not execute them. The [retrospective](RETROSPECTIVE.md) preserves the owner's suspension decision.
+Claim-level audit, initially 8 December 2026; updated 9 December 2026. This ledger summarizes the scope of the existing evidence and points to primary declarations or reports. It does not certify new proofs. Compiler checks are reported by repository records; this audit did not execute them. The [retrospective](RETROSPECTIVE.md) preserves the owner's suspension decision.
 
 | Claim | Status / evidence | Scope and limitation | Source |
 | --- | --- | --- | --- |
 | Generic forward and backward univalence transport | Reported checked, judgemental | Tested native HOTT glue constructions, not transport in the universe | [native](../native/README.md) |
 | Strict generic J beta for tested derived J | Expected conversion rejection reported reproduced | Particular eliminator and compiler; typal beta is accepted; alternative J not refuted | [native](../native/README.md) |
-| Indexed forward lifting implies outer partner uniqueness and inverse laws | Reported checked | Raw higher bisimulation, exact indexed proposal with documented added hypothesis | [technical note §§1–3](../obstruction/TECHNICAL-NOTE.md) |
+| Indexed forward lifting implies outer partner uniqueness and inverse laws | Source inspected; historical check recorded | Raw higher bisimulation, upstream proposal with documented added hypothesis; not witness uniqueness | [indexed audit](../formalisation/INDEXED-M-TYPES.md) |
+| Non-indexed strict-label tree lifting | Maps both ways with source-partner uniqueness, given backward selection with witnesses | Historical check recorded; no inverse laws or independent productivity proof | [selected_branch_criterion.ny](../obstruction/tests/selected_branch_criterion.ny) |
 | Crisp indexed/forward lifting principle | Reported checked refutation | Discrete-spatial modal extension; no nonmodal sound interpretation theorem | [technical note §4](../obstruction/TECHNICAL-NOTE.md) |
 | Generic projection reconstruction and section/transport lifting | Reported checked counterexamples | Specified generic principles only, not specialised comparison eta or lifts | [obstructions](../fibrancy/obstructions/); [fibrancy summary](../fibrancy/README.md) |
 | Complete forward and backward fillers through dimension three | Reported checked | Particular comparison families, finite dimensions only | [retrospective §3](RETROSPECTIVE.md) |
 | All-dimensional comparison fillers and bisimulation | Reported mutual derivability | Conditional, no inhabitants of either type thereby constructed | [comparison_tower.ny](../fibrancy/comparison/comparison_tower.ny) |
-| ComparisonDiagonalLifts and ComparisonBisimulation | Explicit maps inspected; repository reports checked | Mutual derivability, no inverse laws and no unconditional inhabitants | [diagonal_lifts.ny](../fibrancy/comparison/diagonal_lifts.ny) |
+| ComparisonDiagonalLifts and ComparisonBisimulation | Explicit maps inspected; repository reports checked | Mutual derivability, no inverse laws and no unconditional inhabitants; target adapts upstream isBisim_isFibrant_iso | [diagonal_lifts.ny](../fibrancy/comparison/diagonal_lifts.ny) |
 | Fixed-signature fibrancy interpreter | Explicit conditional construction inspected | Requires ClosedLiftPresentation including full next-fibre equivalence; not proof of existence of the input | [closed_lift_presentation.ny](../fibrancy/boundary/closed_lift_presentation.ny) |
 | Dimension-uniform successor from replacement units | Reported conditional result | Units unproved; generic obstructions do not decide specialised instances | [checkpoint XXXVI](checkpoints/CHECKPOINT-XXXVI.md) |
 | External marked-axis semantics and stratification | Paper argument, conditional | Native interpretation, terminality and checked level assignment outstanding | [XXXVII](checkpoints/XXXVII-MARKED-AXIS-COALGEBRA.md); [universe](checkpoints/XXXVII-STRATIFIED-UNIVERSE.md) |
@@ -29,8 +30,22 @@ Initial claim-level audit, 8 December 2026. This ledger summarizes the scope of 
 | Does the upstream strong-fibrancy model compute all universe transports? | The retrospective identifies stuck axioms in its inspected construction; alternative native computation not ruled out. |
 | Canonicity, normalization, decidable checking, productivity and consistent stratified universes for full HOTT? | Not established by this repository. Distinguish restricted published results from full HOTT. |
 | Impossibility of the original interval-free objective? | Not established; negative results delimit specific approaches. |
-| Publication novelty of local results? | Not established; systematic source comparison incomplete. |
+| Publication novelty of local results? | Not established. The comparison predicate and target are upstream adaptations; indexed obstruction is a candidate local contribution. |
 
 ## Dependency direction
 
 The local criterion is a sufficient internal route toward specialized bisimulation; the link from that bisimulation to a complete native computational universe is unproved. The fixed-signature interpreter consumes full relative-fibre representations, not just pointwise observations. Do not count reformulations of an open obligation as its resolution. No research direction is resumed by this inventory.
+
+## Consolidation additions
+
+| Result | Scope and evidence | Audit |
+| --- | --- | --- |
+| Fibrancy comparison signature and transfer witness | Adapts upstream isFibrant_iso and completes missing fields of isFibrant_iso_eqv using alternative relative-equivalence proof; no equivalence of chosen implementations shown | [indexed audit](../formalisation/INDEXED-M-TYPES.md) |
+| Π/Σ fibrancy, bridge equivalence | Established upstream statements; alternative local proof organisation | [foundations](../formalisation/FOUNDATIONS.md), [dependent sections](../formalisation/DEPENDENT-SECTIONS.md) |
+| Hereditary inhabitance and inner contraction plus fibrancy | Explicit maps both ways, no inverse laws | [foundations](../formalisation/FOUNDATIONS.md) |
+| Observation retraction | observe after assemble by reflexivity; reverse eta open | [observations](../formalisation/OBSERVATIONS.md) |
+| Positive marked-axis and relative decoder | Particular signatures, no general decoder | [obstructions](../formalisation/OBSTRUCTIONS.md) |
+| Square univalence | Upstream square construction under supplied higher bisimulation; not arbitrary universe transport | [universes](../formalisation/UNIVERSES.md) |
+| Strong universe | Upstream internal construction with four outer axioms and crisp parameters; not native computational universe | [universes](../formalisation/UNIVERSES.md) |
+
+The complete inventory generator has not been run on a checkout. All evidence remains qualified by the pinned experimental checker and by source versus archive distinctions. No research restart is authorised.

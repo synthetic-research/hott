@@ -31,7 +31,7 @@ Counts are from tests.json, not executed checks or counts of theorems. The tree/
 
 ## Source provenance (initial declaration-level comparison)
 
-The [higher-codata reading record](../literature/shulman/higher-codata.md) compares our five-field `isFibrant` declaration and `forward_transfer` with the pinned upstream `isfibrant.ny` and `hott_bookhott.ny`. The first is a reproduction of the upstream signature; the second follows the upstream `𝕗eqv` construction. Treat `FibrancyComparison` and the fixed-signature presentation/interpreter separately as local developments, with novelty unestablished. No theorem has been rechecked or source moved in this audit.
+The [higher-codata reading record](../literature/shulman/higher-codata.md) compares our five-field `isFibrant` declaration and `forward_transfer` with the pinned upstream `isfibrant.ny` and `hott_bookhott.ny`. The first is a reproduction of the upstream signature; the second follows the upstream `𝕗eqv` construction. `FibrancyComparison` adapts Shulman's `isFibrant_iso`; the fixed-signature presentation/interpreter is a separate local construction, with novelty unestablished. No theorem has been rechecked or source moved in this audit.
 
 ## Literature-to-formalisation crosswalk
 
@@ -55,4 +55,13 @@ See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the init
 
 ## Remaining obstruction probes and upstream universes
 
-The [counterexample ledger](OBSTRUCTIONS.md) now covers all 13 modules of fibrancy/obstructions, separating positive marked-axis probes from refutations. [Native and internal universe audit](UNIVERSES.md) separates archived native conversion tests, the unfinished weak universe, the strong universe under axioms, and our conditional comparison mathematics. The separate indexed M-type suite still needs a declaration-by-declaration source audit. No fresh executions or proof changes.
+The [counterexample ledger](OBSTRUCTIONS.md) now covers all 13 modules of fibrancy/obstructions, separating positive marked-axis probes from refutations. [Native and internal universe audit](UNIVERSES.md) separates archived native conversion tests, the unfinished weak universe, the strong universe under axioms, and our conditional comparison mathematics. The separate indexed M-type suite is audited in [Indexed M-types](INDEXED-M-TYPES.md). No fresh executions or proof changes.
+
+
+## Provenance correction (9 December 2026)
+
+Direct comparison with [bisim.ny, lines 839–877](https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny#L839-L877) identifies isFibrant_iso as the upstream counterpart of FibrancyComparisonWithBridgeEquiv instantiated with Id_eqv, isFibrant_iso_eqv as the unfinished counterpart of forward_comparison, and isBisim_isFibrant_iso as the unfinished counterpart of ComparisonBisimulation. The five fields match modulo notation, the explicit relative-equivalence parameter, and its chosen implementation. The local forward comparison completes the missing lift/path-algebra fields; its first transport clause and recursive structure follow upstream. Equality/equivalence of the predicates instantiated with distinct relative equivalence proofs has not been established. This supersedes the earlier limited-source classification of the predicate as local. The specialised supporting constructions and conditional reductions still require separate provenance and novelty audits. See [comparison and indexed M-type audit](INDEXED-M-TYPES.md).
+
+## Inventory status
+
+All ten separate obstruction modules inspected. The full Git checkout could not be obtained in this session (DNS resolution of github.com failed in the execution runtime); the connected source API remains accessible but earlier bulk retrieval exceeded call limits. No full static graph or fresh checker run is claimed. See the updated [result ledger](../research/RESULTS.md).

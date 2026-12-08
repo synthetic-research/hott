@@ -38,7 +38,7 @@ All eight files are registered in tests.json under parametric flags (-parametric
 | [fibrancy_transfer](../fibrancy/foundations/fibrancy_transfer.ny): isFibrant | Reproduced upstream isfibrant | Five dimension-one fields |
 | BridgeEquivInterface, bridge_equiv_interface | Adapted signature of Id_eqv | Explicit interface plus actual local inhabitant, not a postulate |
 | forward_transfer | Adapted 𝕗eqv | Same five clauses, different bridge-equivalence proof |
-| FibrancyComparisonWithBridgeEquiv, FibrancyComparison, forward_comparison | Local comparison construction | Compares transport/lift data by outer equality/eqd; recursive child uses chosen relative equivalence; comparison to the particular transferred witness only |
+| FibrancyComparisonWithBridgeEquiv, FibrancyComparison, forward_comparison | Adaptation of upstream isFibrant_iso; completion of isFibrant_iso_eqv with local relative equivalence | Compares transport/lift data by outer equality/eqd; recursive child uses chosen relative equivalence; comparison to the particular transferred witness only |
 | [inner_contraction](../fibrancy/foundations/inner_contraction.ny): InnerContr, inner_contr_from_hereditary, fibrant_from_hereditary | Local | Hereditary implies inner contraction and fibrancy, not outer contraction |
 | lift_source, inner_contr_bridge, hereditary_from_inner_contr | Local | Fibrancy plus inner contraction gives hereditary inhabitance; relative bridge induction uses coherent higher contraction/fibrancy witnesses |
 | inner_concat, inner_inverse | Adapted upstream concat and inverse | Same family-transport mechanism without packaging the type and fibrancy as Fib |
@@ -71,3 +71,8 @@ This is an audit of declarations, not the introduction of a new proof. Its preci
 ## Remaining work
 
 Audit comparison/backward_specs, forward_specs, boundary/compatible_sections and the dependent contraction/section constructions that the foundational directory depends on through hereditary_inhabitance. Compare the upstream fibrant Π/Σ proofs against the local versions before attributing them. Check the actual import graph and transitive assumptions using the inventory generator in a full checkout. A graph of module reachability will not by itself establish declaration-level axiom dependencies. No fresh checker verification and no comprehensive literature novelty search were performed; no proof files were modified.
+
+
+## Provenance correction (9 December 2026)
+
+Direct comparison with [bisim.ny, lines 839–877](https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny#L839-L877) identifies isFibrant_iso as the upstream counterpart of FibrancyComparisonWithBridgeEquiv instantiated with Id_eqv, isFibrant_iso_eqv as the unfinished counterpart of forward_comparison, and isBisim_isFibrant_iso as the unfinished counterpart of ComparisonBisimulation. The five fields match modulo notation, the explicit relative-equivalence parameter, and its chosen implementation. The local forward comparison completes the missing lift/path-algebra fields; its first transport clause and recursive structure follow upstream. Equality/equivalence of the predicates instantiated with distinct relative equivalence proofs has not been established. This supersedes the earlier limited-source classification of the predicate as local. The specialised supporting constructions and conditional reductions still require separate provenance and novelty audits. See [comparison and indexed M-type audit](INDEXED-M-TYPES.md).

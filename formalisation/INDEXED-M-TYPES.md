@@ -1,0 +1,56 @@
+# Indexed M-types and the upstream comparison problem
+
+Audit at [d8f18fa](https://github.com/synthetic-research/hott/tree/d8f18fae1b5869c7cf77cf6726aedb6a0a9ffcc53074c5909096ba7368904025). All ten files in obstruction/tests inspected, with the original [technical note](../obstruction/TECHNICAL-NOTE.md), historical results and current test manifest. Upstream [bisim.ny](https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny) at df1f9252820a218fca2dc90ac1dfc955e24c6689, lines 149–157, 540–548, 716–836 and 839–877, directly inspected. No fresh compiler run, soundness theorem, comprehensive novelty search or proof changes.
+
+## 1. Exact proposal
+
+An indexed M specification has index type R, labels A(r), branches B(r,a), and next index k(r,a,b). M(s,r) observes recv:A(r) and send(b):M(s,k(r,recv,b)). A specification correspondence relates indices, labels, branches and transitions. The comparison M-type has indices (r0,r1,r2,x0,x1), observes a label relation witness, and its branches range over the TOTAL type of pairs of branches with a relation witness. A comparison must recurse at every such triple, not merely a selected partner.
+
+The local M_spec, M, M_spec_corr and corr_M_spec reproduce the upstream definitions modulo aliases. The raw isBisim in hereditary.ny matches upstream lines 149–157. Local M_spec_isBisim adds the index isBisim field commented out upstream; deleting this extra field makes the upstream premise from the local premise. Thus an inhabitant of the upstream proposed signature supplies the local IndexedBisimulationPrinciple, not conversely by this argument. The local IndexedForwardLifting forgets all but the forward map and its comparison witness. The upstream source has holes in M_bisim, and no claim of a completed theorem is made.
+
+## 2. Non-indexed criterion
+
+For fixed B,C and R:B→C→Type, Tree B B and Tree B C share label type B. Compare requires outer equality of labels, plus a child for each related branch pair and relation witness. The source tree expose(b) has root label b and each child d labelled d. A putative forward comparison gives g(c)=target.send(c).recv and, for every r:R(b,c), an outer path g(c)=b. Composing the inverses of these paths yields b=b' whenever b and b' both relate to c. No coinductive extensionality, global B inhabitant, or witness uniqueness is needed.
+
+Conversely, suppose a backward selection s:C→B and λ(c):R(s(c),c) is supplied, as well as uniqueness of source partners. Reindex the tree recursively at s(c). Each child comparison at arbitrary b,c,r uses uniqueness to cast the recursively selected child comparison along s(c)=b, via cast_source. The maps necessary and sufficient_selected establish mutual derivability of TreeForward and UniqueSourcePartners under the selected-witness premise. No inverse laws. Productivity of the recursive comparison underneath the identity eliminator is not independently established. The argument does not extend automatically to arbitrary dependent indexed transitions that depend on the relation witness itself.
+
+## 3. Indexed consequences
+
+Instantiate both index types and index relation with Unit; labels B on both sides with strict outer equality as relation; branches B,C with arbitrary R and raw isBisim. All transitions constant. diagonal_bisim supplies label bisimulation using outer singleton contractions; ibisim supplies the added index premise. In forward_collision the actual comparison M child at ((b,c),r) exposes exactly the path from the non-indexed proof. Hence even IndexedForwardLifting implies uniqueness of source partners for ALL raw higher bisimulations.
+
+reverse_bisim reverses direction at each recursive relative fibre; applying the same forward collision gives uniqueness of target partners. forward_inverse builds outer gf~id and fg~id from the selected lift witnesses. This is quasi-inverse data, not a proved coherent equivalence structure in this suite. support_to_graph and graph_to_support for the full indexed premise give maps between R(b,c) and eq(f(b),c), with no inverse laws or witness uniqueness. contr_from_hereditary_forward gives outer contractibility from hereditary inhabitance by applying collision to the constant Unit relation to Unit, using all_bisim. This is conditional on the proposed principle.
+
+## 4. Modal refutation, not nonmodal impossibility
+
+K=Sharp Bool has k0,k1 carrying different Boolean constructors; its raw bridges are empty records. hereditary_k and hereditary_unit give all_bisim for constant Unit correspondence. The label bisimulation is diagonal_bisim K, not an assumed outer equality between the distinct points. sharp_ap requires crisp x,y and p, and separates via Boolean constructor discrimination. no_crisp_forward and no_crisp_indexed have a crisp premise and return Empty. There is no unrestricted projection K→Bool in the proof. negative.ny is separately a conversion rejection of rfl, not the internal refutation itself.
+
+A sound interpretation of the relevant nonmodal calculus in the modal extension, respecting these constructions and crisp closed terms, has not been proved. Do not infer a nonmodal syntactic impossibility from this modal counterexample alone. The full experimental calculus has unchecked recursion and Type:Type; checker acceptance is not soundness. No conclusion about HOTT universe fibrancy follows.
+
+## 5. Declaration groups and provenance
+
+| Module | Principal declarations | Provenance / scope |
+| --- | --- | --- |
+| outer_fragment | eq, cat, inv | Upstream inductive outer identity fragment |
+| branch_collision | branch_collision | Standard outer path composition |
+| tree_collision | Tree, Compare, expose, tree_collision | Elementary logical-relation obstruction specialised to trees |
+| hereditary | Contr, Hereditary, contr_bridge, hereditary_from_contr, all_bisim | Local generic constructions; raw isBisim reproduces upstream |
+| outer11 | contr_pair_bridge, Outer11, outer11_bridge, bisim_outer11, diagonal11, diagonal_bisim | Outer contraction adaptation of upstream one-to-one correspondence mechanism; diagonal singleton contractions standard |
+| indexed | specification and correspondence, IndexedBisimulationPrinciple, IndexedForwardLifting, plain_bisim, forward_collision, indexed_collision_right, collapse_bisim, contr_from_hereditary, support_to_graph, graph_to_support | Upstream signatures plus local specialization and conditional consequences |
+| selected_branch_criterion | reindex_tree, cast_source, reindex_lift, necessary, sufficient_selected, reverse_bisim, unique_right_partner, forward_inverse, contr_from_hereditary_forward | Standard reindexing and local exact criterion; forward-only consequences |
+| modal | Sharp, K, hereditary_k, counter_bisim, separate_crisp, no_crisp_lift/generic/componentwise | Modal calibration and conditional internal refutations |
+| indexed_modal | no_crisp_indexed, no_crisp_forward | Local application to proposed signature |
+| negative | bad | Expected rejection of reflexivity, not a theorem |
+
+Potential contribution: the application to the exact higher indexed proposal with actual raw higher bisimulation and a crisp modal refutation. Elementary branch collision and reindexing do not constitute novelty claims. Need independent soundness/productivity, related-work search and accurate upstream historical attribution before publication.
+
+## 6. Evidence reconciliation
+
+Archived obstruction/results.json: seven invocations, six accept and one expected rejection, all matched. Archive uses historical names total.ny and repair.ny, and older declaration names (Total, Claim, ForwardClaim, etc.); current manifest has hereditary.ny and selected_branch_criterion.ny and ten entries (nine expected accept, one reject). Current source inspection does not establish byte identity with archived sources. Preserve both counts and evidence types. No fresh execution.
+
+## 7. Provenance correction: the principal comparison predicate
+
+Upstream [isFibrant_iso](https://github.com/gwaithimirdain/fibrancy/blob/df1f9252820a218fca2dc90ac1dfc955e24c6689/bisim.ny#L839-L877) matches all five local FibrancyComparisonWithBridgeEquiv fields with Id_eqv supplied as N. In particular the two transport equalities, dependent lift equalities using those paths, and recursive child at e.fro(b0),e.fro(b1) are already in upstream. Local forward_comparison completes the unfinished isFibrant_iso_eqv with compare_lift and half-adjoint triangle, and adapts the same first transport clause and recursive call. The target ComparisonBisimulation is the quantified form of upstream isBisim_isFibrant_iso, with the local relative-equivalence choice. This is a correction to earlier notes that only examined Narya's hct-hott source excerpts and classified the predicate as local. It is not a proof that distinct implementations of Id_eqv are equal or that the two resulting predicate families are equivalent. The source itself explicitly distinguishes the failed direct Br-isFibrant approach and the proposed Br_isFibrant_corr/Br_Br_isFibrant comparison, whose unfinished fields merit further source-specific reading. Our conditional boundary criteria address this adapted target, not an original formulation of the upstream problem. No implication to native computational universe transport established.
+
+## 8. Remaining consolidation
+
+The result ledger has been updated with this correction. A checkout attempt in the execution runtime failed to resolve github.com; full import-graph generation remains outstanding. The connected API was sufficient to audit these ten files, not to perform a complete proof recheck. Do not restart speculative research. Next: use an actual checkout to run the inventory and pinned checks, audit remaining upstream Br_isFibrant_corr and the precise relation of weak and strong criteria, and fill remaining general literature gaps (multimodal semantics, universe-level ordering, non-Shulman computational identity theories).
