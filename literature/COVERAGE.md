@@ -13,7 +13,7 @@ Scope: review of the existing literature index, Shulman programme, recorded sour
 | Modalities | MTT, normalization, MATT, HoTT modalities | Specific model/interpretation of Narya crisp higher-codata extension; nonmodal obstruction transfer |
 | Universe stratification | Directed plump ordering, strict universe hierarchies | Level algebra, universe polymorphism, constraint decidability; native stratification rather than only semantics |
 | Higher inductives / coinduction | Selected semantic HIT theorem, displayed coinduction, idempotents | Native positivity/productivity and computational rules |
-| Globular coherence / rewriting | Identified in queue; no corresponding detailed records yet | CaTT, weak ∞-groupoid syntax, globular computation, strictly unital variants |
+| Globular coherence / rewriting | Selected CaTT rules, 2024 model theorem, internal opetopic groupoids, strict units and associativity | Brunerie/van den Berg–Garner/Lumsdaine; full rewriting proof audits; computational dependent identity not obtained |
 | Intensional identity and foundational alternatives | Selected comparisons throughout; Book HoTT not systematically reread | Source-faithful identity/transport rules, elimination, explicit alternative calculi |
 | Realizability / interaction | CHTT meaning explanations; prior transcendental syntax research linked | Classical realizability, proof-theoretic interaction, dependent realizability; do not conflate CHTT with Girard |
 
@@ -33,3 +33,7 @@ No inspected theory jointly demonstrates the project's requirements of intrinsic
 4. For the M-type note, compare exact dependent higher specification against prior coinductive parametricity, independently establish modal rule soundness and proof productivity, and keep nonmodal refutation open. Do not claim novelty before this.
 
 Documentation only. No proof-source changes or research restart.
+
+## Track A follow-up
+
+[Globular comparison](globular-comparison.md) now covers selected primary-source rules and theorem arguments. Next Track B: level expressions, constraints, explicit universe polymorphism, and cumulative conversion; then Track C. Current-manifest verification and static dependency generation remain unperformed.

@@ -112,3 +112,14 @@ Next: full Cartesian model paper, Orton–Pitts topos axioms, strict Rezk comple
 ## Coverage checkpoint
 
 [Coverage and remaining work](COVERAGE.md) is the current planning index, superseding the historical next-reading suggestions in the accumulated notes. Broad coverage is not proof reconstruction or a completed novelty search. Research remains suspended.
+
+## Track A — Globular foundations (9 December 2026)
+
+- [Finster–Mimram 2017](catt-2017.md): pasting schemes, support restrictions, coherence syntax.
+- [Benjamin–Finster–Mimram 2024](globular-models-2024.md): selected §6, initiality and equivalence of model categories.
+- [Finster–Allioux–Sozeau 2021](internal-groupoids-2021.md): polynomial monads, opetopic multiplicativity and the internal groupoid equivalence.
+- [Strict units 2022](strict-units-2022.md): three reductions, normalization and conservativity on operations.
+- [Strict associativity and units 2024](strict-associativity-2024.md): insertion, strong termination and confluence.
+- [Comparison](globular-comparison.md): coherence computation versus computational dependent identity.
+
+Track B (universe-level algebra and constraints) is the next distinct reading subject. Track A remains a selected-section study; the weak groupoid syntax and possible extension to a full dependent calculus remain open reading questions. No new proof increment.
