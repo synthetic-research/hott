@@ -17,7 +17,7 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | Source | Coverage of this audit | Concepts |
 | --- | --- | --- |
 | [Altenkirch–Kaposi, TYPES 2015 (published 2018)](altenkirch-kaposi-2018.md) | Surveyed: publisher abstract | Emergent geometry, parametricity, univalence |
-| [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected introduction, §5.4 and §6; not full proof reconstruction | Parametricity, canonicity, fibrancy |
+| [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected §§1–6; [technical reconstruction](altenkirch-et-al-2024-technical.md), not complete proof audit | Parametricity, canonicity, fibrancy |
 | [Shulman, coinductive universes (April 2026)](shulman/coinductive-universes-2026.md) | Studied selected slides 11–20, 24–29, 31–42 | Open universes, higher coinduction, fibrancy |
 | [Shulman, implementation of HOTT (2024)](shulman/implementation-2024.md) | Studied slides 18–26 | Higher substitution, evaluation, cubical enrichment |
 | [Bocquet, strict Rezk completions](bocquet-2023.md) | Surveyed: abstract and introduction | Homotopy canonicity, coherence |

@@ -14,7 +14,7 @@ Read the 2026 synthesis first, then compare the historical presentations in chro
 | [CMU III: Univalent universes](cmu-2022-iii.md), 12 May 2022 | Selected slides studied | Right adjoint, higher coinductive universe and missing eta |
 | [Comparison 2022–2026](hott-evolution.md) | Initial synthesis, not proof reconstruction | Distinguish proposed rules, established fragment, semantic model and native computation |
 | [An autonomous foundation, Chapman 2022](chapman-2022.md) | Selected slides studied | Philosophical and mathematical justification |
-| [Internal Parametricity, without an Interval](../altenkirch-et-al-2024.md), POPL 2024 | Selected sections studied | Exact substrate and gluing proof |
+| [Internal Parametricity, without an Interval](../altenkirch-et-al-2024.md), POPL 2024 | [Technical reconstruction](../altenkirch-et-al-2024-technical.md) | Exact substrate and gluing proof skeleton |
 | [From HoTT to HOTT, Chapman 2024](autonomy-2024.md) | Selected slides studied | Motivations and relationship to other HoTT foundations |
 | [Towards an Implementation of HOTT](implementation-2024.md), Running HoTT 2024 | Selected slides studied | Higher evaluation and normalization architecture |
 | [Higher Observational Type Theory, Texas State 2025](texas-state-2025.md) | Selected slides studied | Changes since 2022–24 |
