@@ -58,3 +58,7 @@ The result ledger has been updated with this correction. A checkout attempt in t
 ## Literature follow-up: preservation versus total lifting (9 December 2026)
 
 See [relation-lifting comparison](../literature/relation-lifting-comparison.md). The universal related-input condition is standard logical-relation structure. Abstraction theorems relate already specified interpretations of a well-typed term; they do not assert arbitrary forward totality of the induced exponential relation. The set-level analogy to the collision is factorization through a collapsing map with a strictly discriminating output. Strong transition-system bisimulation using powerset lifting allows existential successor matching, unlike the proposed universal branch comparison. Neither observation establishes publication novelty or an impossibility theorem for nonmodal higher codata. No new theorem or source change.
+
+### Categorical relation lifting follow-up
+
+Kurz–Velebil's fixed-functor coinduction theorem (weak pullback preservation and existence of a final coalgebra) is not the proposed change-of-specification lifting theorem. Johann–Sojakova's graph lemma and conditional final coalgebra statement concern face/degeneracy-preserving functors in suitably structured System F models. Their exact premises are recorded in [the literature comparison](../literature/relation-lifting-comparison.md). No implication to IndexedForwardLifting has been established. The earlier modal refutation and nonmodal gap are unchanged.

@@ -1,0 +1,15 @@
+# A General Framework for Relational Parametricity
+
+Kristina Sojakova and Patricia Johann, [arXiv:1805.00067v3](https://arxiv.org/pdf/1805.00067), May 2018, LICS 2018. Read 9 December 2026: introduction, selected theorem statements 66–68, §6 Example69, Thm.70 proof sketch, §7. Screenshot failed; text inspected. Earlier technical-gap allegations below are the authors' assessment, not our independent refutation of the earlier work.
+
+Example69 uses Set-level endpoints and type-valued binary relations, in its specified impredicative extensional CIC ambient setting. A 2-relation consists of four boundary relations forming a square and a Prop-valued predicate on the tuple of four points and four relation witnesses. The endpoints of the boundary witnesses must agree at the vertices. This is proof-relevant at level one, but the square predicate is proof-irrelevant; it is not an untruncated hierarchy.
+
+Two degeneracies of a binary relation repeat it in either direction, with equality relations on the remaining edges and equality of the repeated witnesses as the square predicate (transport implicit under endpoint equalities). Two connections place it on adjacent edges, filling the rest with equality. The composites of these operations with equality at level zero are naturally isomorphic.
+
+The polymorphic product at level zero includes a family of elements, a chosen witness of relational preservation at every relation, a chosen proof of compatibility at every square, and the required uniformity under isomorphisms. At level one the relation between these polymorphic values also includes compatibility with each degeneration/connection. Thus merely choosing arbitrary witnesses of parametricity would not define the appropriate higher-parametric element.
+
+Theorem70 establishes a λ2-fibration for this construction and identifies it as a parametric System F model using the authors' hybrid definition. The proof sketch obtains faithfulness of the forgetful comparison from compatibility with degeneracy (which determines the top-level natural transformation), and fullness by a compatible extension; the object-level comparison uses the degeneracy isomorphism. Full categorical proof not reconstructed. §7 explicitly leaves graph lemmas/initiality applications for future work in this framework; do not transplant Thm.35 of the 2017 preprint into this model without checking assumptions.
+
+The paper identifies a gap in the earlier proof-relevant model by Orsanigo (its cited Lemma9.4 universal-quantifier case): reindexing a degeneracy-preserving functor may fail to preserve degeneracy. Their construction is independent rather than a verified repair of that earlier proof. The related Ghani–Nordvall Forsberg–Orsanigo 2016 paper was located, but only its abstract surveyed in this session.
+
+Scope: relates chosen witnesses at the next dimension and supplies polymorphic uniformity. It does not prove fibrancy of arbitrary proof-relevant relations or total lifting of the higher M-type comparison. No proof-source modification.

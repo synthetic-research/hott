@@ -75,3 +75,11 @@ Next: read CCHM and subsequent computational/normalization results comparatively
 - [Bisimulation as a logical relation (2022)](bisimulation-logical-relation-2022.md): selected powerset lifting and strong bisimulation argument.
 - [CHTT I–II (2016)](chtt-i-ii-2016.md): selected semantic definitions; not full proof audit.
 - [Comparison with the indexed M-type obstruction](relation-lifting-comparison.md): distinguishes preservation from total lifting. No new proof increment. Next: relation lifting for mixed-variance functors and coalgebras, higher-dimensional parametricity, then Cartesian cubical syntax/models and strict Rezk completion.
+
+## Relation lifting and higher parametricity (9 December 2026)
+
+- [Kurz–Velebil 2016](relation-lifting-2016.md): selected §§2.D,3.A,4.A; weak pullback criterion and coalgebraic coinduction.
+- [Hermida–Reddy–Robinson 2019](predicate-logic-relations-2019.md): selected §§2,5–7; fibred adjunctions and change of base, strictness issue for exponentials.
+- [Johann–Sojakova 2017](cubical-parametricity-2017.md): selected theorem statements and graph construction, conditional initial/final objects in System F models.
+- [Sojakova–Johann 2018](proof-relevant-parametricity-2018.md): introduction, §6 and Thm.70 excerpt; two-dimensional proof relevance with propositional top-level relations.
+- [Updated comparison](relation-lifting-comparison.md): no inference from a lifting of a functor to totality of the induced relation. Next: Ghani–Nordvall Forsberg–Orsanigo 2016 full paper, mixed-variance logical predicates in higher-order operational semantics, Cavallo–Harper internal parametricity, and Cartesian cubical models. No proof increment.
