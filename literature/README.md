@@ -16,7 +16,7 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 
 | Source | Coverage of this audit | Concepts |
 | --- | --- | --- |
-| [Altenkirch–Kaposi, TYPES 2015 (published 2018)](altenkirch-kaposi-2018.md) | Surveyed: publisher abstract | Emergent geometry, parametricity, univalence |
+| [Altenkirch–Kaposi, TYPES 2015 (published 2018)](altenkirch-kaposi-2018.md) | Studied selected §§1–3 and Appendix A | Emergent geometry, parametricity, univalence |
 | [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected §§1–6; [technical reconstruction](altenkirch-et-al-2024-technical.md), not complete proof audit | Parametricity, canonicity, fibrancy |
 | [Shulman, coinductive universes (April 2026)](shulman/coinductive-universes-2026.md) | Studied selected slides 11–20, 24–29, 31–42 | Open universes, higher coinduction, fibrancy |
 | [Shulman, implementation of HOTT (2024)](shulman/implementation-2024.md) | Studied slides 18–26 | Higher substitution, evaluation, cubical enrichment |
@@ -33,7 +33,7 @@ The owner's priority is to study more of Michael Shulman's work. Start with the 
 | --- | --- | --- |
 | Intensional identity | [HoTT book](https://homotopytypetheory.org/book/), §§1.12, 2.1, 2.10, 4 | J, transport, equivalence and univalence; strict vs typal computation |
 | Observational equality | [Altenkirch–McBride–Swierstra 2007](observational-equality-2007.md); [Pujet–Tabareau 2022](ttobs-2022.md); [Towards HOTT, TYPES 2022](towards-hott-2022.md) | Which equality and transport rules are primitive? |
-| Pre-cubical computation | [Licata–Harper 2012](https://doi.org/10.1145/2103621.2103697) | Scope of Boolean canonicity and dimension restriction |
+| Pre-cubical computation | [Licata–Harper 2012](licata-harper-2012.md) | Scope of Boolean canonicity and dimension restriction |
 | Parametricity | POPL 2024 §§2–5; [Multimodal Dependent Type Theory](multimodal-dependent-2021.md); [Normalization for Multimodal Type Theory](normalization-mtt-2026.md) | Local/global syntax, gluing, modality-indexed normalization |
 | HOTT | [Pinned Narya](https://github.com/gwaithimirdain/narya/tree/900e3a04910c3abcc1fd84d68b1f447d6572acdb); [pinned fibrancy](https://github.com/gwaithimirdain/fibrancy/tree/df1f9252820a218fca2dc90ac1dfc955e24c6689); [retrospective](../research/RETROSPECTIVE.md) | Exact native rules versus internal interpretations; weak versus strong fibrancy |
 | Cubical computation | [CCHM](https://arxiv.org/abs/1611.02108), [Huber](https://arxiv.org/abs/1607.04156), [Sterling–Angiuli](https://arxiv.org/abs/2101.11479) | Which rules are essential to computation and normalization? Track variants separately. |
@@ -53,3 +53,12 @@ The queue is not exhaustive, and is not an instruction to pursue a candidate cal
 ## Observational identity and normalization (9 December 2026)
 
 [Comparison of observational equality and HOTT](observational-equality-comparison.md) separates structural proof-irrelevant equality, proof-relevant observational identity and metatheoretic normalization. Next: Pujet–Tabareau 2023 impredicative equality, 2024 ESOP and 2025 TOPLAS observational CIC, Altenkirch–Kaposi TYPES 2015 full paper, Licata–Harper 2012. No new proof increment.
+
+## Further computational identity reading
+
+- [Impredicative observational equality (2023)](impredicative-observational-2023.md): selected §§2–6; proof-irrelevant impredicativity versus computational strength.
+- [Observational equality meets CIC (2025)](observational-cic-2025.md): selected §§2,4–7; strict cast conversion and indexed induction. Earlier ESOP version identified but not separately audited.
+- [Interval-free cubical syntax (2018)](altenkirch-kaposi-2018.md): detailed follow-up to abstract survey.
+- [Two-dimensional type theory (2012)](licata-harper-2012.md): selected §§2–4; strict groupoids, limited universe, Boolean canonicity versus undecidable conversion.
+
+Next: read CCHM and subsequent computational/normalization results comparatively, followed by logical relations and remaining foundational alternatives. No new proof increment.
