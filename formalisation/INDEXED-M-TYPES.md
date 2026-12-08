@@ -54,3 +54,7 @@ Upstream [isFibrant_iso](https://github.com/gwaithimirdain/fibrancy/blob/df1f925
 ## 8. Remaining consolidation
 
 The result ledger has been updated with this correction. A checkout attempt in the execution runtime failed to resolve github.com; full import-graph generation remains outstanding. The connected API was sufficient to audit these ten files, not to perform a complete proof recheck. Do not restart speculative research. Next: use an actual checkout to run the inventory and pinned checks, audit remaining upstream Br_isFibrant_corr and the precise relation of weak and strong criteria, and fill remaining general literature gaps (multimodal semantics, universe-level ordering, non-Shulman computational identity theories).
+
+## Literature follow-up: preservation versus total lifting (9 December 2026)
+
+See [relation-lifting comparison](../literature/relation-lifting-comparison.md). The universal related-input condition is standard logical-relation structure. Abstraction theorems relate already specified interpretations of a well-typed term; they do not assert arbitrary forward totality of the induced exponential relation. The set-level analogy to the collision is factorization through a collapsing map with a strictly discriminating output. Strong transition-system bisimulation using powerset lifting allows existential successor matching, unlike the proposed universal branch comparison. Neither observation establishes publication novelty or an impossibility theorem for nonmodal higher codata. No new theorem or source change.

@@ -66,3 +66,12 @@ Next: read CCHM and subsequent computational/normalization results comparatively
 ## Cubical computation: comparative reading
 
 [Comparison of cubical and observational computation](cubical-comparison.md) distinguishes geometric syntax, partial boundary extension, universe composition, cubical realizability and open-term normalization. All four papers studied in selected sections; no full proof reconstruction. Next read logical relations for the indexed M-type obstruction and additional Cartesian cubical models, then return to outstanding observational alternatives. No proof increment.
+
+## Logical relations and computational meaning (9 December 2026)
+
+- [Classical logical relations](logical-relations-1983-2014.md): Reynolds primary-source excerpts only; selected sections of Hermida–Reddy–Robinson (2014).
+- [Proofs for free (2012)](proofs-for-free-2012.md): PTS translation and abstraction theorem, selected §3.
+- [Dependent reflexive graph model (2014)](atkey-ghani-johann-2014.md): selected §§2,4–5; restricted universe and indexed initiality.
+- [Bisimulation as a logical relation (2022)](bisimulation-logical-relation-2022.md): selected powerset lifting and strong bisimulation argument.
+- [CHTT I–II (2016)](chtt-i-ii-2016.md): selected semantic definitions; not full proof audit.
+- [Comparison with the indexed M-type obstruction](relation-lifting-comparison.md): distinguishes preservation from total lifting. No new proof increment. Next: relation lifting for mixed-variance functors and coalgebras, higher-dimensional parametricity, then Cartesian cubical syntax/models and strict Rezk completion.
