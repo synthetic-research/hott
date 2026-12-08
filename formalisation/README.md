@@ -44,3 +44,7 @@ See [the Shulman concept and theorem index](../concepts/SHULMAN.md) for the init
 ## Foundational declaration provenance
 
 [Foundations audit](FOUNDATIONS.md) compares all eight foundational modules against the pinned Narya Book-HoTT/HOTT sources, with a declaration-group inventory, exact mathematical assumptions, and the alternative proof of `Id_eqv`. The audit distinguishes inductive outer `eq` from conversion and from inner `Br`. No fresh compiler run or exhaustive novelty search was performed. The full static import-graph execution and transitive axiom audit remain outstanding.
+
+## Dependent sections and type-former provenance
+
+[Dependent sections audit](DEPENDENT-SECTIONS.md) compares the local Π/Σ fibrancy constructions with pinned upstream `𝕗Π` and `𝕗Σ`, and traces ordinary/weak compatible sections, hereditary slices, and the generic section lift. The closure statements reproduce established mathematics; the fixed-state interpreters are alternative proof architectures. Local comparison-specific results have no identified exact upstream counterpart in the passages inspected; novelty remains unestablished. No fresh checker run or proof-source changes.
