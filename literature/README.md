@@ -8,12 +8,18 @@ Record primary source and version; exact sections inspected; primitives and judg
 
 Reading coverage and proof evidence are independent. Reading status is identified, surveyed (abstract/introduction), studied (named mathematical sections), reconstructed (argument reproduced), or formalised (named checked result). A status applies to the specified result or section, never automatically to the whole publication. Prior citations are evidence of a reference, not proof of reading. Record negative results with their precise domain. A new paper need not yield an application to HOTT.
 
+## Current reading priority: Shulman's research programme
+
+The owner's priority is to study more of Michael Shulman's work. Start with the [Shulman source map](shulman/README.md): the 2026 synthesis, the chronological HOTT presentations, and the surrounding work on univalent universes, diagram semantics, higher inductive types, modalities and higher structure identity. Other strands remain in the queue; this is a priority for reading, not a decision to adopt HOTT or resume formal research.
+
 ## Initial primary-source records
 
 | Source | Coverage of this audit | Concepts |
 | --- | --- | --- |
 | [Altenkirch–Kaposi, TYPES 2015 (published 2018)](altenkirch-kaposi-2018.md) | Surveyed: publisher abstract | Emergent geometry, parametricity, univalence |
 | [Altenkirch–Chamoun–Kaposi–Shulman, POPL 2024](altenkirch-et-al-2024.md) | Studied selected introduction, §5.4 and §6; not full proof reconstruction | Parametricity, canonicity, fibrancy |
+| [Shulman, coinductive universes (April 2026)](shulman/coinductive-universes-2026.md) | Studied selected slides 11–20, 24–29, 31–42 | Open universes, higher coinduction, fibrancy |
+| [Shulman, implementation of HOTT (2024)](shulman/implementation-2024.md) | Studied slides 18–26 | Higher substitution, evaluation, cubical enrichment |
 | [Bocquet, strict Rezk completions](bocquet-2023.md) | Surveyed: abstract and introduction | Homotopy canonicity, coherence |
 
 ## Reading queue (not a research mandate)
