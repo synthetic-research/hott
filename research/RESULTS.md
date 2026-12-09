@@ -75,3 +75,7 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Ordered versus equivariant label lifting
 
 [Ordered and equivariant lifting](../obstruction/ORDERED-AND-EQUIVARIANT.md): explicit natural ordered matching sections give iterated relative choices, but not mono lifting. The 2-coskeletal counterexample has an invariant all-e square boundary with exactly two fillers swapped by transposition. The quotient-boundary mono has no lift. A skeletal proof identifies quotient-boundary lifting for all permutation subgroups with all-mono lifting in classical semicartesian presheaves. This settles the stronger semantic label-premise comparison, not necessity for every higher M-type theorem or nonderivability of native isBisim. Written proof only.
+
+## Ordered M-type preservation
+
+[Ordered M-type preservation](../obstruction/ORDERED-M-TYPE-PRESERVATION.md) proves the stronger-in-applicability semantic result: complete branch projection isomorphisms and natural ordered label matching sections suffice for natural ordered sections of the tree projections. A marked pullback lemma handles arbitrary dependent branch domains over a distinguished representable cube; chosen relative truncation lifts assemble by recursion and finality. An infinite-stream instance separates this theorem from mono lifting. No native higher-codata construction, independent mechanization or novelty claim.

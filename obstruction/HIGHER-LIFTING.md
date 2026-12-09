@@ -89,3 +89,7 @@ Positive result: coherent complete-pair contraction passes to relative fibres, a
 ## Label premise follow-up
 
 [Ordered and equivariant lifting](ORDERED-AND-EQUIVARIANT.md) proves that explicit ordered recursive relative choices give representable boundary extensions, but even natural choices in unmarked parameters need not imply mono lifting. A 2-coskeletal example has two swapped fillers for an invariant square boundary, neither fixed. In classical semicartesian presheaves, quotient-boundary lifting for all stabilizer subgroups is equivalent to mono lifting; equivariant chosen matching sections suffice. This settles the stronger premise comparison in the explicit semantic interface, not native isBisim nonderivability or necessity of mono lifting for all possible repairs. The theorem in §4 is unchanged.
+
+## Weaker ordered preservation theorem
+
+[Ordered M-type preservation](ORDERED-M-TYPE-PRESERVATION.md) removes the mono-lifting premise for the explicit ordered interface. The marked pullback lemma extends natural matching sections to dependent child domains marked by a map to y[n]. Induction on relative truncation maps constructs selected lifts, and their compatible limit supplies natural ordered matching sections for the tree projections. No additional choice of fillers or equivariance is needed. The stronger theorem above remains valid but is unnecessary for this ordered conclusion.
