@@ -1,0 +1,19 @@
+# Univalence for inverse diagrams and homotopy canonicity
+
+Michael Shulman, MSCS 25 (2015), 1203–1277. [arXiv v3](https://arxiv.org/pdf/1203.3253v3), 18 November 2013; [author's errata](https://home.sandiego.edu/~shulman/papers/invdia-errata.pdf), 28 August 2015. Coverage on 8 December 2026: introduction, selected §§11–13 (Definitions 11.3, 11.15, 11.17; Theorems 11.11, 11.19, 11.21, 13.7, 13.12; Remark 13.13), both errata entries. Screenshot requests failed; extracted text accessible. Not a complete proof audit.
+
+## Matching and relative matching objects
+
+An inverse category admits well-founded induction over nonidentity arrows. For x, the matching category x//I is the coslice minus id_x. M_x A is the limit of the previously constructed diagram restricted along x//I → I. Extension of A at x consists of A_x → M_x A; extension of a map f:A→B consists of A_x → M_x A ×_{M_x B} B_x. Definition 11.3 requires the latter map to be a fibration. Thus Reedy fibrancy tracks dependencies rather than only pointwise fibrancy. A type-valued triangle over three edge values is an elementary example of this shape; it is not a Kan filler operation.
+
+Under the admissibility hypotheses of §11 (including Reedy limits), Theorem 11.11 gives a type-theoretic fibration category on the Reedy-fibrant diagrams. With Ũ→U a universe, construct Ṽ→V by well-founded induction. Over M_x V, set V_x to the fibrewise exponential of the constant family with fibre U by M_x Ṽ→M_x V. Evaluation V_x ×_{M_x V} M_x Ṽ→U classifies the next small family Ṽ_x. This simultaneously ensures Reedy fibrancy of V and Reedy fibration Ṽ→V. Proposition 11.16 identifies the class as Reedy-small fibrations. Theorem 11.19 additionally requires universe-admissibility, i.e. appropriate matching limits preserve small fibrations; Theorem 11.21 transfers univalence using the corresponding equivalence-object induction. Corollary 11.22 specializes to simplicial sets with inaccessible cardinals above |I|. The proofs of dependent product closure and univalence compare to the arrow case in §§8–10, not reconstructed in this pass.
+
+## Gluing and the computational boundary
+
+Section 12 generalizes matching objects to oplax limits of varying fibration categories; §13 applies gluing to syntactic global sections. Theorem 13.7 assumes 0-truncation of all types, funext, a strong homotopy natural numbers object and one univalent universe not required to contain the numbers. Theorem 13.12 assumes 1-truncation, funext, two nested univalent universes and a strong homotopy natural numbers object in the second universe. The groupoid-valued scone supplies a strict section into the glued category; a closed number lifts into the subgroupoid of terms homotopic to numerals (Lemma 13.11). The proof of that lemma uses excluded middle externally. This is homotopy canonicity, not judgemental reduction. The author explicitly identifies a strictly functorial higher-groupoid-valued global sections construction as an obstacle to the untruncated generalization in this method. The remark on unary and higher logical relations connects oplax gluing to parametricity.
+
+## Errata and comparison
+
+The first erratum derives condition (6) for type-theoretic fibration categories from (1)–(5), using cancellation of acyclic cofibrations. The second fills a gap in Proposition 2.13: a map of fibrant objects having left lifting against fibrations of fibrant objects is an ambient acyclic cofibration, by factorization followed by the retract argument. Do not treat the erratum as retracting the universe results.
+
+The local boundary tower is not established to be a Reedy diagram in the requisite category. Matching fibrancy and Kan filling are distinct. The 2015 homotopy-canonicity argument also differs in scope and equality from the 2024 internal-parametricity Boolean canonicity theorem. Next reading: §§8–10 and the details of Lemma 13.11, then [inverse EI diagrams](https://arxiv.org/abs/1508.02410).

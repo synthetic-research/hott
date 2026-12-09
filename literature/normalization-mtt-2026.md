@@ -1,0 +1,17 @@
+# Normalization for multimodal type theory
+
+Daniel Gratzer, LMCS 22(1:27), published 17 March 2026, [arXiv:2301.11842](https://arxiv.org/pdf/2301.11842), DOI 10.46298/LMCS-22(1:27)2026. Use the 2026 journal-version numbering rather than older preprint theorem numbers. Reading 9 December 2026: §1, Def.4.6–7 and Thm.4.8, selected Lemma 5.6, §6 Lemma 6.2 and Thms.6.4–8/Cor.6.9–11, selected §7 proof. Journal title-page screenshot verified; PDF extraction accessible. Full renaming and cosmos construction and all connective cases not reconstructed.
+
+## Proof structure
+
+Gluing along the renaming inclusion (rather than global points only) supports normalization of open terms. The modal setting requires gluing a 2-natural transformation of presheaf cosmoi, not just one functor. Synthetic Tait computability (STC) uses a distinguished proposition syn; under syn recover the syntactic component. Realignment (Def.4.6) replaces an isomorphic candidate type/predicate with one agreeing strictly with supplied syntactic data under syn. This use of realignment is a metatheoretic gluing construction, not an object-language equality axiom.
+
+Computable types contain code, predicate, reflection of neutrals and reification to normal forms; the data agree with syntax on syn. For a dependent product the candidate predicate is the modal dependent function space of computable arguments to computable results; realign it to the syntactic term object. Reflection applies a neutral function to a reified argument and reflects the resulting neutral; reification applies a computable function to a reflected variable and reifies the result, yielding a normal lambda (Lemma 5.6). The full normalization cosmos is Thm.5.12.
+
+By interpretation of syntax (Thm.3.9) evaluate a term in the glued model. Lemma 6.2 constructs atoms_Γ lying over identity substitution by induction on Γ: reflect the new variable in context extension; apply the modal context operation for a lock, using the identity-substitution equation. Reification at atoms_Γ produces the normal form. Projection to syntax and Yoneda prove decoding gives the original term. Since interpretation is on equivalence classes, normalization respects conversion. Type normalization uses the code field. Tightness (Thm.6.7) uses simultaneous induction on neutral forms, normal forms and normal types, showing evaluation at atoms followed by reification recovers them.
+
+## Results and scope
+
+Thm.6.4/5 normalize well-typed terms/types, with decoding and conversion invariance. Cor.6.6: conversion iff equal normal forms; Cor.6.8: isomorphism between syntactic equivalence classes and normal forms; Cor.6.9: injectivity of function type constructors; Cor.6.10: decidable type checking provided the underlying mode theory is decidable (including 1- and 2-cell equality); Cor.6.11: Boolean canonicity even in a locked empty context, without the earlier additional context equation. This normalization theorem is not a claim that every arbitrary rewrite sequence terminates.
+
+Section 7 extends the proof to crisp identity induction: the computational predicate for identity distinguishes a reflected neutral from the reflexivity case (plus the syntactic boundary case); the lifted eliminator uses that case split. The author states §6 continues to hold after the extension. No arbitrary higher codata or HOTT universe rules are covered. The result is a concrete metatheoretic comparison for the earlier [MTT record](multimodal-dependent-2021.md), not a proof of soundness of the Narya modal counterexample.

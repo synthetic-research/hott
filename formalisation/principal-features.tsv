@@ -1,0 +1,36 @@
+module	manifest_mode	lexical_features	universe_token	flagged_axiom_hole_glue_modal_strong_axiom
+fibrancy/foundations/bridge_equivalence.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/foundations/contraction.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/foundations/dependent_equality.ny	parametric		Type	none
+fibrancy/foundations/fibrancy_transfer.ny	parametric	Br;higherField;codata	Type	none
+fibrancy/foundations/inner_contraction.ny	parametric	Br;rel;sym;higherField	Type	none
+fibrancy/foundations/inverse.ny	parametric		Type	none
+fibrancy/foundations/outer_fragment.ny	parametric	data	Type	none
+fibrancy/boundary/boundary_rep.ny	parametric	rel	Type	none
+fibrancy/boundary/boundary_tower.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/boundary/closed_lift_presentation.ny	parametric	Br;rel;higherField;codata	Type	none
+fibrancy/boundary/compatible_sections.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/boundary/hereditary_assembly.ny	parametric	Br;rel;higherField;higherLambda	Type	none
+fibrancy/boundary/hereditary_inhabitance.ny	parametric	Br;rel;higherField;higherLambda;codata	Type	none
+fibrancy/boundary/hereditary_presentation.ny	parametric	higherField;codata	Type	none
+fibrancy/boundary/hereditary_retract.ny	parametric	higherField	Type	none
+fibrancy/boundary/uniform_selection.ny	parametric	Br;rel;higherField;data	Type	none
+fibrancy/boundary/weak_compatible_sections.ny	parametric	Br;rel;higherField;higherLambda	Type	none
+fibrancy/comparison/backward.ny	parametric	Br;rel;sym;higherField;higherLambda	Type	none
+fibrancy/comparison/backward_specs.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/comparison/backward_transfer.ny	parametric	Br;higherField	Type	none
+fibrancy/comparison/comparison_tower.ny	parametric	higherField	Type	none
+fibrancy/comparison/diagonal_lifts.ny	parametric	Br;rel	Type	none
+fibrancy/comparison/direct_backward.ny	parametric	Br;rel;sym;higherField;higherLambda	Type	none
+fibrancy/comparison/direct_forward.ny	parametric	Br;rel;sym;higherField;higherLambda	Type	none
+fibrancy/comparison/eta_assembly.ny	parametric	higherField	Type	none
+fibrancy/comparison/forward.ny	parametric	Br;rel;sym;higherField;higherLambda	Type	none
+fibrancy/comparison/forward_specs.ny	parametric	Br;rel	Type	none
+fibrancy/comparison/hereditary_criterion.ny	parametric	Br;rel;higherField;higherLambda	Type	none
+fibrancy/comparison/inner_criterion.ny	parametric	rel	Type	none
+fibrancy/comparison/lift_alignment.ny	parametric	Br	Type	none
+fibrancy/comparison/local_boundary.ny	parametric	Br;rel;higherLambda	Type	none
+fibrancy/comparison/observations.ny	parametric	Br	Type	none
+fibrancy/comparison/outer_criterion.ny	parametric	Br;rel;higherField;higherLambda;codata	Type	none
+fibrancy/comparison/selections.ny	parametric	Br;rel	Type	none
+fibrancy/comparison/tower_lifts.ny	parametric	Br;rel;higherField	Type	none

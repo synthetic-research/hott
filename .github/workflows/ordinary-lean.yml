@@ -1,0 +1,37 @@
+name: independent ordinary Lean proofs
+
+on:
+  pull_request:
+    paths:
+      - 'obstruction/lean/**'
+      - '.github/workflows/ordinary-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install fixed Lean release
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check ordinary proofs and axiom reports
+        run: |
+          set -o pipefail
+          lean --version
+          lean obstruction/lean/OrdinaryLifting.lean 2>&1 | tee "$RUNNER_TEMP/ordinary.log"
+          if grep -Eq 'depends on axioms:|sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/ordinary.log"; then
+            echo "Unexpected axioms or placeholders"
+            exit 1
+          fi
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/ordinary.log")" -eq 15
