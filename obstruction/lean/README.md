@@ -1,0 +1,9 @@
+# Independent ordinary proofs (Lean)
+
+First bounded mechanisation target: manuscript Proposition 2.1, its selected-partner and empty-carrier qualifications, and Example 2.2. This is independent of the Narya proof files and requires only Lean 4.19.0 (Init, no Mathlib). The release asset was identified via GitHub release metadata; its digest field is null, so the workflow pins the release version, not a separately verified hash. Do not call this a content-addressed toolchain.
+
+Run `lean obstruction/lean/OrdinaryLifting.lean` from the repository root with that version. The accompanying workflow checks the exit status and expects 15 axiom-free reports. A type-valued inductive Path (rather than Lean's proof-irrelevant Eq) is used for all witness constructions. Lift and Factor are Type-valued; no propositional existential is used to erase chosen data. This is an intensional-style reconstruction inside Lean, not a model of untruncated HoTT or a verification of MLTT metatheory.
+
+The witness-dependent example uses actual finite words of branch witnesses for singleton-branch streams: after each witness r, the related-index witness becomes r. The displayed IndexedCompare requires the corresponding label at every finite word. The two one-step words force a contradiction. Label forward/backward maps and endpoint uniqueness are included. This formalises the finite-observation contradiction, not the categorical finality of the indexed comparison object or all raw higher assumptions.
+
+**Status at authoring:** source drafted, not yet independently kernel-checked. Local environment had no Lean, Agda or Narya executable and github.com did not resolve. Separate read-only CI added to test this file; do not treat the presence of the workflow as acceptance. No native sources or manifests changed. The remaining categorical manuscript theorems are not included in this increment.

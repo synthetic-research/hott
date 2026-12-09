@@ -87,3 +87,7 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Consolidated manuscript (10 December 2026)
 
 [Manuscript](../obstruction/MANUSCRIPT.md) collects the negative and positive results in one extensional semantic setting. [Audit](../obstruction/MANUSCRIPT-AUDIT.md) records 13,304 truncated composition checks and 22,892 finite ordered-filler naturality checks, all passed, and two swapped all-e fillers with no fixed filler. These are finite executable evidence, not independent proof checking. Explicit span realization added as a proof, not native syntax. No resumption of native universe work or novelty claim.
+
+## Independent ordinary mechanisation (10 December 2026)
+
+[Lean proof source](../obstruction/lean/OrdinaryLifting.lean) and a separate CI workflow added for the finite-word factorization and witness-dependent obstruction. Draft source pending actual checker evidence; no claim of machine verification at authoring. The categorical theorems and native universe work remain outside this increment.

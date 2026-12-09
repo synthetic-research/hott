@@ -164,3 +164,7 @@ a=[c for c in cells(2) if all(c[0].values())]
 assert len(a)==2 and restrict(a[0],(1,0),2)==a[1] and restrict(a[1],(1,0),2)==a[0]
 print('all-e boundary:',len(a),'fillers, fixed:',sum(restrict(c,(1,0),2)==c for c in a))
 ```
+
+## First independent mechanisation increment
+
+[OrdinaryLifting.lean](lean/OrdinaryLifting.lean) reconstructs Proposition 2.1 (including conditional factorization and selected partner uniqueness) and Example 2.2 in type-valued inductive identity, lists and dependent functions/pairs in Lean Init. The indexed counterexample is expressed by finite words of relation witnesses, not a formal proof of categorical finality. See [reproduction and verification status](lean/README.md). Local executable unavailable and DNS blocks download. A version-pinned independent GitHub workflow was added; no claim of successful verification until actual logs are inspected.
