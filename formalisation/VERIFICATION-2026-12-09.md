@@ -23,3 +23,7 @@ Local environment: git ls-remote https://github.com/synthetic-research/hott.git 
 ## Follow-up at daaef16
 
 [CI run 48143221049](https://github.com/synthetic-research/hott/actions/runs/48143221049), check job 147750183371: both tarball and executable SHA256 checks OK, final log again 191 of 191 files as expected, Narya 900e3a04. Lint job 147750182916: Ruff check passed, Ruff format failed; its exact diff requests a blank line after the module docstring and double quotes around DECL, KEYWORD and BLOCK regex literals. Applied that diff in this update; subsequent CI not yet inspected. No independent local execution. The complete 191-module lexical inventory remains outstanding.
+
+## Green CI at 51cbbc2
+
+[Run 48260413094](https://github.com/synthetic-research/hott/actions/runs/48260413094), lint job 148152569561 and check job 148152569867 both succeeded. Inspected the latter log: pinned release tarball and executable SHA256 checks OK; final line 191 of 191 files as expected, Narya 900e3a04. The previous Ruff format failure is resolved. This is existing exact-head CI evidence, not a newly launched local execution. No claim of a complete repository-wide static graph or soundness. This refers to 51cbbc2, not the new documentary commit.

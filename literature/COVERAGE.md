@@ -53,3 +53,7 @@ Documentation only. No proof-source changes or research restart.
 ## Assumption audit follow-up
 
 [Principal assumptions](../formalisation/PRINCIPAL-ASSUMPTIONS.md) identifies the ambient POTT rules used by selected declarations on the two principal routes. All 35 modules scanned lexically; no explicit axioms or named strong-fibrancy assumptions found. This is not minimal declaration reachability, productivity or stratification. Full repository-wide graph and independent metatheory remain outstanding. No research restart.
+
+## Consolidation endpoint (9 December 2026)
+
+[Research reassessment](../research/REASSESSMENT.md) supersedes the earlier proposed documentary sequence. All three broad supplementary tracks received initial study; upstream correspondence was inspected, current-manifest CI and principal lexical import closure verified, and selected ambient dependencies traced. Remaining literature and evidence gaps are recorded, not erased. The full repository static graph, declaration-minimal dependencies, independent metatheory and publication novelty remain unverified. Do not automatically start another track. Owner review of the documentary PR is the proposed next decision; any further investigation is governed by the unchanged protocol.

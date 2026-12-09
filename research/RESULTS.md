@@ -57,3 +57,7 @@ CI run [48133010345](https://github.com/synthetic-research/hott/actions/runs/481
 ## Native assumptions of principal conditional results
 
 See [principal assumptions](../formalisation/PRINCIPAL-ASSUMPTIONS.md) for selected declaration-level tracing and 35-module lexical feature inventory. Ordinary outer equality and half-adjoint equivalence mathematics do not by themselves supply higher action or higher matching. Both directions use native parametric higher structure; neither is a native HOTT universe computation theorem. The pinned compiler lacks a consistent universe hierarchy and positivity/termination checks. No stratified translation, productivity proof or declaration-minimal audit established.
+
+## Consolidation decision (9 December 2026)
+
+[Research reassessment](REASSESSMENT.md) classifies results by independent mathematical value, provenance, evidence and relevance to the original objective. The indexed M-type result is the strongest candidate for a self-contained note, not a certified novel or publication-ready theorem. The larger comparison route remains conditional, and the necessity of its target for native computation remains unestablished. Latest audited CI [48260413094](https://github.com/synthetic-research/hott/actions/runs/48260413094) at 51cbbc2 passed both jobs; actual check log confirms 191/191 expected outcomes with pinned Narya. The old lint failure above is historical. No research resumption or publication authorised.

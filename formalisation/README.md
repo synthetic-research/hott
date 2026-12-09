@@ -77,3 +77,7 @@ See [coverage and remaining work](../literature/COVERAGE.md). The full static im
 ## Native assumptions audit (9 December 2026)
 
 [Principal assumptions](PRINCIPAL-ASSUMPTIONS.md) traces the ambient rules through selected declarations in both directions of the principal result, and records a lexical feature scan of all 35 principal modules. This is not a compiler-generated minimal declaration graph or an independent soundness theorem. All 35 are checked in parametric mode, not native HOTT. No explicit holes/axioms or named strong-fibrancy axioms were found. The pinned Narya documentation explicitly states the inconsistency of Type:Type and missing positivity and termination checks. The main route has no identified use of the optional observation-eta hypotheses; the imported nested-corecursion alternatives remain conditional and unaudited for productivity. The verification job on daaef16 again passed 191/191; only Ruff format remained failing, addressed by the exact logged diff in this update.
+
+## Consolidation endpoint
+
+[Research reassessment](../research/REASSESSMENT.md) distinguishes independently useful mathematical arguments from conditional progress towards native HOTT. Current CI at 51cbbc2 passed lint and all 191 expected Narya outcomes (run 48260413094); prior red lint is historical. The full repository lexical inventory and independent semantic, productivity and universe-size verification remain open. This documentation is not a certification or a resumption of proof development.

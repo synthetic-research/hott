@@ -8,6 +8,7 @@ A formal investigation of computational univalent dependent type theory, or comp
 - [Concepts](concepts/README.md): cross-theory mathematical distinctions.
 - [Formalisation map](formalisation/README.md): existing developments and manifest inventory, without moving sources.
 - [Results and limits](research/RESULTS.md): claim-level evidence and unresolved obligations.
+- [Research reassessment](research/REASSESSMENT.md): independent mathematical value, publication readiness, remaining limitations and the stopping decision.
 
 These are documentary consolidation, not resumption of the suspended research.
 
