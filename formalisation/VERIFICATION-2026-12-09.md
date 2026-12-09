@@ -19,3 +19,7 @@ Fetched 35 actual source blobs via connector at 21d046f, in four batches. Histor
 ## Outstanding
 
 Local environment: git ls-remote https://github.com/synthetic-research/hott.git HEAD failed with Could not resolve host: github.com; narya, opam and gh not found on PATH. Source API 24-file batch exceeded tool call limit. The full audit_sources.py invocation on a checkout was not executed. Run from checkout: python3 formalisation/audit_sources.py --ref HEAD --out /tmp/hott-audit. Inspect warnings and resolve them before calling the result complete. Independent transitive declaration assumptions (including native primitives), productivity/positivity and stratified universe metatheory remain unproved. A source scan and absence of diagnostic axioms/holes do not establish these. No research increment.
+
+## Follow-up at daaef16
+
+[CI run 48143221049](https://github.com/synthetic-research/hott/actions/runs/48143221049), check job 147750183371: both tarball and executable SHA256 checks OK, final log again 191 of 191 files as expected, Narya 900e3a04. Lint job 147750182916: Ruff check passed, Ruff format failed; its exact diff requests a blank line after the module docstring and double quotes around DECL, KEYWORD and BLOCK regex literals. Applied that diff in this update; subsequent CI not yet inspected. No independent local execution. The complete 191-module lexical inventory remains outstanding.

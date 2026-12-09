@@ -53,3 +53,7 @@ The complete inventory generator has not been run on a checkout. All evidence re
 ## Current verification (9 December 2026)
 
 CI run [48133010345](https://github.com/synthetic-research/hott/actions/runs/48133010345) at 21d046f checks 191 of 191 current manifest files as expected with pinned Narya 900e3a04; the overall run fails only the separate documentary Python lint. The Narya source tree is identical by Git blob ID to the original inventory baseline. See [verification details](../formalisation/VERIFICATION-2026-12-09.md) and the [upstream correspondence audit](../formalisation/UPSTREAM-CORRESPONDENCE.md). This is acceptance evidence, not independent soundness, positivity, productivity, or normalization.
+
+## Native assumptions of principal conditional results
+
+See [principal assumptions](../formalisation/PRINCIPAL-ASSUMPTIONS.md) for selected declaration-level tracing and 35-module lexical feature inventory. Ordinary outer equality and half-adjoint equivalence mathematics do not by themselves supply higher action or higher matching. Both directions use native parametric higher structure; neither is a native HOTT universe computation theorem. The pinned compiler lacks a consistent universe hierarchy and positivity/termination checks. No stratified translation, productivity proof or declaration-minimal audit established.

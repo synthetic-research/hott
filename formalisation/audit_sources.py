@@ -3,6 +3,7 @@
 Not a Narya parser, checker, or declaration dependency analyser.
 Run from the repository checkout. Outputs are separate from proof sources.
 """
+
 import argparse
 import csv
 import json
@@ -13,9 +14,9 @@ from pathlib import Path
 
 ROOT_MODULE = "fibrancy/comparison/diagonal_lifts.ny"
 IMPORT = re.compile(r'^[ \t]*import[ \t]+"([^"\n]+)"', re.MULTILINE)
-DECL = re.compile(r'^[ \t]*(def|axiom)[ \t]+([^\s(:≔=]+)', re.MULTILINE)
-KEYWORD = re.compile(r'^[ \t]*(?:import|def|axiom)\b', re.MULTILINE)
-BLOCK = re.compile(r'\{\x60[\s\S]*?\x60\}')
+DECL = re.compile(r"^[ \t]*(def|axiom)[ \t]+([^\s(:≔=]+)", re.MULTILINE)
+KEYWORD = re.compile(r"^[ \t]*(?:import|def|axiom)\b", re.MULTILINE)
+BLOCK = re.compile(r"\{\x60[\s\S]*?\x60\}")
 
 
 def git(*args):

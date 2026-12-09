@@ -49,3 +49,7 @@ Documentation only. No proof-source changes or research restart.
 ## Verification follow-up (9 December 2026)
 
 [Current CI and principal closure](../formalisation/VERIFICATION-2026-12-09.md): 191/191 expected outcomes in actual GitHub Actions log, pinned compiler hash verified, all .ny blob IDs unchanged from baseline; principal 35-module import graph freshly scanned. Local checkout remains DNS-blocked; full graph not yet generated. [Upstream correspondence audit](../formalisation/UPSTREAM-CORRESPONDENCE.md) documents the remaining proposed bisimulation and holes. No research restart.
+
+## Assumption audit follow-up
+
+[Principal assumptions](../formalisation/PRINCIPAL-ASSUMPTIONS.md) identifies the ambient POTT rules used by selected declarations on the two principal routes. All 35 modules scanned lexically; no explicit axioms or named strong-fibrancy assumptions found. This is not minimal declaration reachability, productivity or stratification. Full repository-wide graph and independent metatheory remain outstanding. No research restart.
