@@ -71,3 +71,7 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Higher closure and semantic repair (9 December 2026)
 
 [Higher lifting](../obstruction/HIGHER-LIFTING.md) applies the existing contr_pair_bridge lemma to a uniform full branch-witness contraction, giving closure at finite relative depths. The stronger presheaf theorem uses invertible complete branch projections, label projections with mono right lifting, and compatible finite terminal-sequence approximations; both tree projections then lift whole boundaries. Its comparison object is identified by ordinary finality. This is a written sufficient semantic repair with explicit stronger label premise, not raw higher isBisim or native universe computation. The upstream Id_𝕄_iso depends on explicit 𝕄_ext and refl_𝕄_ext axioms, now recorded. No new checked declarations or novelty claim.
+
+## Ordered versus equivariant label lifting
+
+[Ordered and equivariant lifting](../obstruction/ORDERED-AND-EQUIVARIANT.md): explicit natural ordered matching sections give iterated relative choices, but not mono lifting. The 2-coskeletal counterexample has an invariant all-e square boundary with exactly two fillers swapped by transposition. The quotient-boundary mono has no lift. A skeletal proof identifies quotient-boundary lifting for all permutation subgroups with all-mono lifting in classical semicartesian presheaves. This settles the stronger semantic label-premise comparison, not necessity for every higher M-type theorem or nonderivability of native isBisim. Written proof only.
