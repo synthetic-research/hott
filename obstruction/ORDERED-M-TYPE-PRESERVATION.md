@@ -82,3 +82,7 @@ The combined final coalgebra is the stream object X^N (countable product, N the 
 ## 6. Outcome and remaining obligations
 
 The hypothesis is established at the stated semantic level. The earlier equivariance obstruction does not prevent M-type preservation of natural ordered matching sections: the marked pullback lemma is sufficient for the dependent child construction. The corrected branch premise is stronger than raw bisimulation, but no strengthening of the explicit ordered label premise to mono lifting is required. The mathematical result does not prove native higher syntax soundness, stratification, productivity, independence from native coinductive extensionality axioms, or computational univalence. Written proof, not independently mechanized; no novelty claim. No native proof sources, tests or manifest modified. Stop this increment here.
+
+## Signature-level interpretation follow-up
+
+[isBisim semantics](ISBISIM-SEMANTICS.md) constructs the higher signature as a final coalgebra of an endofunctor on the slice of span codes using the right adjoint to dimension shift. Its terms identify naturally with ordered matching sections, and the ordinary M-type relative code is identified by finite unfolding and the dependent-function span isomorphism. Thus the preservation theorem gives a semantic isBisim term for the repaired branch premise. This is not a full native syntax soundness theorem.

@@ -79,3 +79,7 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Ordered M-type preservation
 
 [Ordered M-type preservation](../obstruction/ORDERED-M-TYPE-PRESERVATION.md) proves the stronger-in-applicability semantic result: complete branch projection isomorphisms and natural ordered label matching sections suffice for natural ordered sections of the tree projections. A marked pullback lemma handles arbitrary dependent branch domains over a distinguished representable cube; chosen relative truncation lifts assemble by recursion and finality. An infinite-stream instance separates this theorem from mono lifting. No native higher-codata construction, independent mechanization or novelty claim.
+
+## Interpretation of the higher signature
+
+[isBisim semantics](../obstruction/ISBISIM-SEMANTICS.md) constructs H as the final coalgebra of O × Q_G Π_h r* on the slice over small span codes. The adjunction interprets the actual shifted-input recursive field, and the finite terminal sequence proves the natural bijection with both ordered matching section families. Ordinary M-type relative-code semantics follows by dependent-function span decomposition and finite observations; coinductive extensionality is valid semantically, not derived natively. Ordered preservation now supplies an H-term for the repaired comparison; the unrestricted claim fails in this restricted signature interpretation. No full checker soundness, native syntactic nonderivability, independent mechanization or novelty claim.
