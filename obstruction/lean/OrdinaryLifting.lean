@@ -71,12 +71,10 @@ def liftToFactor {B : Type u} {C : Type v} {R : B → C → Type w}
 
 def mapPath {B : Type u} {C : Type v} {R : B → C → Type w}
     (s : C → B) (h : (b : B) → (c : C) → R b c → Path (s c) b)
-    (es : List (Edge R)) :
-    Path (es.map src) ((es.map tgt).map s) := by
-  induction es with
-  | nil => exact .refl
-  | cons e es ih =>
-    exact Path.cons (Path.inv (h e.1 e.2.1 e.2.2)) ih
+    : (es : List (Edge R)) → Path (es.map src) ((es.map tgt).map s)
+  | [] => .refl
+  | e :: es =>
+    Path.cons (Path.inv (h e.1 e.2.1 e.2.2)) (mapPath s h es)
 
 def factorToLift {B : Type u} {C : Type v} {R : B → C → Type w}
     (f : Factor R) : Lift R := by
