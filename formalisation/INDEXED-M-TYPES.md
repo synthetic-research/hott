@@ -66,3 +66,7 @@ Kurz–Velebil's fixed-functor coinduction theorem (weak pullback preservation a
 ## Upstream correspondence follow-up (9 December 2026)
 
 [Upstream correspondence audit](UPSTREAM-CORRESPONDENCE.md) now directly examines bisim.ny lines 878–1010, including the commented-out Br_𝕗eqv, Br_isFibrant_corr, the five incomplete comparison fields of Br_Br_isFibrant and the proposed parameterized bridging HCT. The local tower criterion does not implement or establish the latter. See [verification audit](VERIFICATION-2026-12-09.md) for successful current-manifest CI evidence; no independent local run.
+
+## Ordinary proof development
+
+See [finite-word and indexed lifting](../obstruction/ORDINARY-LIFTING.md) for a proof independent of unchecked Narya corecursion in the non-indexed case, and a sufficient ordinary indexed forward-lift condition (contraction of complete backward branch-witness fibres, with selected labels and ordinary indexed final coalgebras). See [explicit presheaf obstruction](../obstruction/PRESHEAF-COUNTEREXAMPLE.md) for a concrete semantic instance with two outer-distinct points, terminal relative bridges, and no ordinary forward lift. This strengthens the semantic motivation, not the modal-to-nonmodal syntactic result. Full higher-codata interpretation and independent mechanization remain open.
