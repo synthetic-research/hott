@@ -38,3 +38,129 @@ The first check exhausts every truncated cell and composable pair of substitutio
 ## Status
 
 Working manuscript completed, not independently refereed or mechanically verified. No authorship or submission decision made. The recommended independent checks are the dependent right-adjoint classifier/representation proof, the finite relative-code comparison (especially parameter reindexing), and the indexed projection naturality argument, followed by a mechanization in a consistent stratified setting and a targeted novelty review. No native source changes or research restart.
+
+## Reproducibility appendix
+
+Copy the following standalone Python block to a file and run with Python 3. This is the finite diagnostic script executed in the session, retained verbatim as an audit appendix (not a native proof test or a CI dependency).
+
+```python
+from itertools import product, combinations
+from functools import lru_cache
+from random import Random
+
+@lru_cache(None)
+def maps(m,n):
+    return [a for a in product(range(-2,m),repeat=n) if len([x for x in a if x>=0])==len(set(x for x in a if x>=0))]
+
+def comp(f,g):
+    return tuple(g[x] if x>=0 else x for x in f)
+
+@lru_cache(None)
+def faces(n,d):
+    return [a for a in maps(d,n) if [x for x in a if x>=0]==list(range(d))]
+
+# edges indexed by canonical face maps; square order 0 means first axis first,
+# 1 second axis first, -1 forced degenerate square.
+def deg(b):
+    # b edges are looked up by face maps in canonical order
+    return ((b[(-2,0)]==b[(-1,0)]==0 and b[(0,-2)]==b[(0,-1)]) or
+            (b[(0,-2)]==b[(0,-1)]==0 and b[(-2,0)]==b[(-1,0)]))
+
+def square(edges,orientation):
+    return (edges,{(0,1):-1 if deg(edges) else orientation})
+
+def cells(n):
+    if n<2:
+        return [(dict(zip(faces(n,1),a)),{}) for a in product((0,1),repeat=len(faces(n,1)))]
+    out=[]
+    for a in product((0,1),repeat=4):
+        b=dict(zip(faces(2,1),a))
+        out.extend(square(b,o) for o in ([0] if deg(b) else [0,1]))
+    return out
+
+def edge(c,f):
+    return c[0][f] if 0 in f else 0
+
+def sq(c,f):
+    if not (0 in f and 1 in f): return -1
+    if f.index(0)<f.index(1): return c[1][f]
+    o=c[1][tuple(1-x if x>=0 else x for x in f)]
+    return -1 if o==-1 else 1-o
+
+def restrict(c,f,m):
+    return ({e:edge(c,comp(f,e)) for e in faces(m,1)},
+            {s:sq(c,comp(f,s)) for s in faces(m,2)})
+
+def const_map(n,j,b):
+    return tuple(b if i==j else i-(i>j) for i in range(n))
+
+def boundary(c,n,m):
+    return {(j,b):restrict(c,const_map(n+m,j,b),n+m-1) for j in range(n) for b in [-2,-1]}
+
+def fill(n,m,bdy):
+    k=n+m
+    es={}; ss={}
+    for e in faces(k,1):
+        bound=next(((j,e[j]) for j in range(n) if e[j]<0),None)
+        es[e]=edge(bdy[bound],e[:bound[0]]+e[bound[0]+1:]) if bound else 0
+    for s in faces(k,2):
+        bound=next(((j,s[j]) for j in range(n) if s[j]<0),None)
+        if bound:
+            ss[s]=sq(bdy[bound],s[:bound[0]]+s[bound[0]+1:])
+        else:
+            edges={e:edge((es,{}),comp(s,e)) for e in faces(2,1)}
+            ss[s]=-1 if deg(edges) else 0 # marked axes first, in increasing order
+    return es,ss
+
+def reparam(bdy,n,f,l):
+    return {key:restrict(c,tuple(range(n-1))+tuple(v+n-1 if v>=0 else v for v in f),n-1+l) for key,c in bdy.items()}
+
+count=0
+for n in range(3):
+    for c in cells(n):
+        assert restrict(c,tuple(range(n)),n)==c
+        for m in range(3):
+            for f in maps(m,n):
+                cf=restrict(c,f,m)
+                assert cf in cells(m)
+                for l in range(3):
+                    for g in maps(l,m):
+                        assert restrict(cf,g,l)==restrict(c,comp(f,g),l)
+                        count+=1
+print('truncated composition tests',count,'cell counts',[len(cells(i)) for i in range(3)])
+count=0
+for m in range(3):
+    for a,b in product(cells(m),repeat=2):
+        bdy={(0,-2):a,(0,-1):b}
+        c=fill(1,m,bdy)
+        assert boundary(c,1,m)==bdy
+        for l in range(3):
+            for f in maps(l,m):
+                r=restrict(c,(0,)+tuple(v+1 if v>=0 else v for v in f),1+l)
+                assert r==fill(1,l,reparam(bdy,1,f,l))
+                count+=1
+print('one-marked-axis naturality tests',count)
+rng=Random(20261210)
+count=0
+for m in range(2):
+    k=m+2
+    if m==0: inputs=cells(2)
+    else:
+        inputs=[]
+        for _ in range(100):
+            es={e:rng.randrange(2) for e in faces(k,1)}
+            ss={s:-1 if deg({e:edge((es,{}),comp(s,e)) for e in faces(2,1)}) else rng.randrange(2) for s in faces(k,2)}
+            inputs.append((es,ss))
+    for inp in inputs:
+        bdy=boundary(inp,2,m); c=fill(2,m,bdy)
+        assert boundary(c,2,m)==bdy
+        for l in range(3):
+            for f in maps(l,m):
+                r=restrict(c,(0,1)+tuple(v+2 if v>=0 else v for v in f),2+l)
+                assert r==fill(2,l,reparam(bdy,2,f,l))
+                count+=1
+print('two-marked-axis naturality tests',count)
+a=[c for c in cells(2) if all(c[0].values())]
+assert len(a)==2 and restrict(a[0],(1,0),2)==a[1] and restrict(a[1],(1,0),2)==a[0]
+print('all-e boundary:',len(a),'fillers, fixed:',sum(restrict(c,(1,0),2)==c for c in a))
+```
