@@ -25,3 +25,5 @@ Limitations: modal crisp refutations are not a nonmodal negation. Productivity, 
 [Higher bisimulation and indexed M-types in semicartesian cubical presheaves](MANUSCRIPT.md) consolidates the obstruction, ordered matching representation, repaired preservation theorem and relative-code interpretation. [Audit](MANUSCRIPT-AUDIT.md) records proof scope and independent finite checks. An explicit span-realization lemma shows the collapse span can also arise from an actual shifted specification. Working draft, no novelty or publication claim.
 
 [Independent ordinary Lean development](lean/README.md): first mechanisation target, Proposition 2.1 and Example 2.2. Source and separate CI added; kernel result pending at authoring. No change to native manifest.
+
+Independent ordinary Lean check passed at 50fa7318: [run 48383327527](https://github.com/synthetic-research/hott/actions/runs/48383327527), 15/15 axiom-free reports. See [exact verification scope and reproduction](lean/README.md).

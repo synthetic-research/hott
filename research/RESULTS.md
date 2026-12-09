@@ -91,3 +91,5 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Independent ordinary mechanisation (10 December 2026)
 
 [Lean proof source](../obstruction/lean/OrdinaryLifting.lean) and a separate CI workflow added for the finite-word factorization and witness-dependent obstruction. Draft source pending actual checker evidence; no claim of machine verification at authoring. The categorical theorems and native universe work remain outside this increment.
+
+The independent ordinary proof source passed Lean 4.19.0 at 50fa7318, [CI run 48383327527](https://github.com/synthetic-research/hott/actions/runs/48383327527); all 15 declared axiom audits clean. See [verification record](../obstruction/lean/README.md). The earlier draft status is superseded for this exact proof revision. No categorical or native universe theorem mechanized.
