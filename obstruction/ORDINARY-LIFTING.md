@@ -91,6 +91,21 @@ The index k2 depends on r. A path b_c=b between source branches alone does not i
 
 One can apply the theorem with source and target exchanged if the corresponding label lift and opposite full branch fibres are supplied. This gives ordinary maps both ways with comparison witnesses, not the recursive higher field of raw isBisim. In particular the theorem supplies no higher parametricity or computational universe theorem.
 
+## 2.2 Endpoint uniqueness does not suffice in general
+
+Here is a counterexample in ordinary Set to replacing the complete-pair contraction by uniqueness of source branches, even when both branch types are singletons and all label correspondences are bijections.
+
+Both index types are Unit, both label types are Bool, both branch types are Unit, and both index transitions are constant. Let the index correspondence Q(*,*) be Bool. At index witness u, the label correspondence L(u,a0,a1) is the equality a1=a0 xor u. It has chosen inverse maps (xor with u is an involution), and its fibres are subsingletons. At every related label pair, set R(*,*)=Bool, independent of all labels and index witnesses, with the chosen relation witness false in either direction. Both endpoint-partner uniqueness conditions hold because both branch types are Unit. However, the complete backward branch-witness fibre is Unit×Bool, not contractible. Set the related-index transition k2(...,r)=r.
+
+Take initial index witness u=false and the source tree constantly labelled false. Suppose a target y and a comparison exist. Its root label witness requires recv(y)=false. The comparison has two children, one at each branch triple (*,*,r) for r=false,true. Both children compare the SAME source child and SAME target child, because neither ordinary tree branches on r. Their next index witnesses are false and true respectively. The label witnesses at these two children require
+
+    recv(send(y,*)) = false xor false = false,
+    recv(send(y,*)) = false xor true  = true.
+
+Contradiction. No target works, not just the selected unfolding.
+
+Thus uniqueness of both endpoint partners, even together with bijective label correspondences, inhabited relation fibres and chosen witnesses in both directions, is insufficient for general dependent indexed forward lifting. The relation witness can carry essential information in the transition. This is an ordinary Set counterexample to that weakened sufficient condition; the ordinary two-way chosen witnesses here are NOT a claim that the Bool-valued witness family has a raw higher isBisim in a specified parametric interpretation. The counterexample is distinct from the earlier strict-label endpoint collision and makes no assertion that full branch-fibre contraction is necessary.
+
 ## 3. Outcome and verification
 
 The finite-word proof strengthens the existing theorem and is expressible using ordinary inductive lists, avoiding coinductive productivity assumptions. The indexed theorem supplies a sufficient condition in an explicitly stated ordinary categorical setting, identifies why the selected-branch recursion alone is inadequate, and does not establish that this condition holds for the specialised HOTT fibrancy construction. The elementary relational and finality arguments are not claimed novel. New proofs are written mathematics; not yet mechanically checked. No new native files, tests or manifest entries, no claims about the soundness of the full experimental calculus. The next question of interpreting raw higher bisimulation is treated separately in [PRESHEAF-COUNTEREXAMPLE.md](PRESHEAF-COUNTEREXAMPLE.md). No resumption of native universe research.
