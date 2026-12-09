@@ -109,3 +109,7 @@ Thus uniqueness of both endpoint partners, even together with bijective label co
 ## 3. Outcome and verification
 
 The finite-word proof strengthens the existing theorem and is expressible using ordinary inductive lists, avoiding coinductive productivity assumptions. The indexed theorem supplies a sufficient condition in an explicitly stated ordinary categorical setting, identifies why the selected-branch recursion alone is inadequate, and does not establish that this condition holds for the specialised HOTT fibrancy construction. The elementary relational and finality arguments are not claimed novel. New proofs are written mathematics; not yet mechanically checked. No new native files, tests or manifest entries, no claims about the soundness of the full experimental calculus. The next question of interpreting raw higher bisimulation is treated separately in [PRESHEAF-COUNTEREXAMPLE.md](PRESHEAF-COUNTEREXAMPLE.md). No resumption of native universe research.
+
+## Higher follow-up
+
+[Higher lifting](HIGHER-LIFTING.md) proves a semantic strengthening with complete branch fibres contractible over all related labels and label projections lifting against monos. Both combined tree projections then lift entire prescribed cubical boundaries (assuming the hypotheses for both). A finality argument identifies their joint fibre with the ordinary comparison M-type. No native higher isBisim claim.

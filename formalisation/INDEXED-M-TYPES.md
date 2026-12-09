@@ -70,3 +70,7 @@ Kurz–Velebil's fixed-functor coinduction theorem (weak pullback preservation a
 ## Ordinary proof development
 
 See [finite-word and indexed lifting](../obstruction/ORDINARY-LIFTING.md) for a proof independent of unchecked Narya corecursion in the non-indexed case, and a sufficient ordinary indexed forward-lift condition (contraction of complete backward branch-witness fibres, with selected labels and ordinary indexed final coalgebras). See [explicit presheaf obstruction](../obstruction/PRESHEAF-COUNTEREXAMPLE.md) for a concrete semantic instance with two outer-distinct points, terminal relative bridges, and no ordinary forward lift. This strengthens the semantic motivation, not the modal-to-nonmodal syntactic result. Full higher-codata interpretation and independent mechanization remain open.
+
+## Higher repair follow-up
+
+[Higher lifting](../obstruction/HIGHER-LIFTING.md) distinguishes coherent relative full-pair contraction from isolated endpoint contractions and supplies a semantic theorem for complete boundary lifting. Reopened upstream bisim.ny 540–715: the two encode/decode round trips of Id_𝕄_iso rely on axioms 𝕄_ext and refl_𝕄_ext. They must not be attributed to the local axiom-free source or silently assumed in a native repair. The semantic proof uses ordinary finality instead. The raw label premise is not shown to imply its stronger mono-lifting premise, and higher coherent selection is not established. No change to checker sources.
