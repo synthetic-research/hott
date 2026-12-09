@@ -109,3 +109,7 @@ We have supplied a model of these specified operations and the state-coalgebra r
 ## 7. Outcome
 
 The proposed signature-level interpretation succeeds: finality of the positive right-adjoint endofunctor, exact ordered matching correspondence, the ordinary M-type relative-code isomorphism, and semantic repaired lifting all have written proofs. The existence of a model for these operations does not by itself establish the soundness of native syntax or a native implementation. No new checker sources, manifest entries or tests; no independent mechanization or novelty claim. Stop the bounded investigation here; native universe research remains suspended.
+
+## Manuscript consolidation
+
+[MANUSCRIPT.md](MANUSCRIPT.md) §§3–8 restate the constructions with explicit smallness, marked order and complete relative base conditions. Lemma 3.2 proves a section of span extraction by case analysis, so the collapse example can also be realized as an actual shifted specification. It does not identify the universe of shifted codes with spans. The original unrestricted proposal already uses arbitrary correspondences. See [audit](MANUSCRIPT-AUDIT.md) for verification limits.

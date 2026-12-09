@@ -83,3 +83,7 @@ The [witness-dependent counterexample](../obstruction/ORDINARY-LIFTING.md#22-end
 ## Interpretation of the higher signature
 
 [isBisim semantics](../obstruction/ISBISIM-SEMANTICS.md) constructs H as the final coalgebra of O × Q_G Π_h r* on the slice over small span codes. The adjunction interprets the actual shifted-input recursive field, and the finite terminal sequence proves the natural bijection with both ordered matching section families. Ordinary M-type relative-code semantics follows by dependent-function span decomposition and finite observations; coinductive extensionality is valid semantically, not derived natively. Ordered preservation now supplies an H-term for the repaired comparison; the unrestricted claim fails in this restricted signature interpretation. No full checker soundness, native syntactic nonderivability, independent mechanization or novelty claim.
+
+## Consolidated manuscript (10 December 2026)
+
+[Manuscript](../obstruction/MANUSCRIPT.md) collects the negative and positive results in one extensional semantic setting. [Audit](../obstruction/MANUSCRIPT-AUDIT.md) records 13,304 truncated composition checks and 22,892 finite ordered-filler naturality checks, all passed, and two swapped all-e fillers with no fixed filler. These are finite executable evidence, not independent proof checking. Explicit span realization added as a proof, not native syntax. No resumption of native universe work or novelty claim.

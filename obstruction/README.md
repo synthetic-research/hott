@@ -19,3 +19,7 @@ Limitations: modal crisp refutations are not a nonmodal negation. Productivity, 
 [Ordered M-type preservation](ORDERED-M-TYPE-PRESERVATION.md) proves preservation of natural ordered matching sections under invertible complete branch projections via a marked pullback extension lemma and chosen relative truncation lifts. The proof uses no equivariant or mono-lifting hypothesis and no new countable choice of fillers. It covers the ordinary comparison span by finality, not the native higher-codata syntax.
 
 [isBisim semantics](ISBISIM-SEMANTICS.md) gives a positive right-adjoint final-coalgebra interpretation of the specific higher signature, its exact ordered matching representation, ordinary M-type relative-code semantics and repaired semantic theorem. It also sharpens the scope of the unrestricted counterexample. Written proofs only; no full native soundness claim.
+
+## Consolidated manuscript (10 December 2026)
+
+[Higher bisimulation and indexed M-types in semicartesian cubical presheaves](MANUSCRIPT.md) consolidates the obstruction, ordered matching representation, repaired preservation theorem and relative-code interpretation. [Audit](MANUSCRIPT-AUDIT.md) records proof scope and independent finite checks. An explicit span-realization lemma shows the collapse span can also arise from an actual shifted specification. Working draft, no novelty or publication claim.
